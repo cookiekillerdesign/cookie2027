@@ -1,0 +1,292 @@
+/* =====================================================================
+   cookiekiller® — shared motion layer. Load after js/lenis.min.js, at the end of <body>.
+   window.CK = { lenis, cover(href), close(label), reveal(), arrived }
+   - Lenis smooth scroll (off for reduced motion), paused while a dialog locks the body
+   - Page transitions: four slats + a ticket naming the destination; the next page rises in under them
+   - Scroll progress hairline, film grain, velocity skew on [data-skew], parallax on [data-speed],
+     magnets on [data-magnet], a cursor for pages that have none
+   One rAF loop drives everything; it only writes styles that changed.
+   ===================================================================== */
+'use strict';
+(() => {
+ const doc = document.documentElement;
+ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
+ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+ const ru = () => (doc.lang || '').startsWith('ru');
+ const NAMES = {index:['HOME', 'ГЛАВНАЯ'], about:['ABOUT', 'ОБО МНЕ'], work:['WORK', 'РАБОТЫ']};
+ const nameOf = href => { const m = new URL(href, location.href).pathname.match(/([\w-]+)\.html$/); const k = m ? m[1] : 'index'; return (NAMES[k] || NAMES.index)[ru() ? 1 : 0]; };
+
+ /* ---------- transition overlay: the oven door ---------- */
+ const ov = document.createElement('div');
+ ov.className = 'ckt'; ov.setAttribute('aria-hidden', 'true');
+ ov.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="h" fill="#F58634" d="M0 0H100V100H0Z"/><path class="k" fill="#110B09" d="M0 0H100V100H0Z"/></svg><div class="w"><b></b><small>COOKIEKILLER® · 666°</small></div>';
+ document.body.append(ov);
+ const tagB = ov.querySelector('b'), heatP = ov.querySelector('.h'), inkP = ov.querySelector('.k');
+ const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;          // in-out cubic
+ const outE = t => 1 - Math.pow(1 - t, 4);
+ // a panel whose edge sits at y (0 top … 100 bottom) and bulges by b at the centre
+ const rising = (y, b) => `M0 100V${y.toFixed(2)}Q50 ${(y - b).toFixed(2)} 100 ${y.toFixed(2)}V100Z`;
+ const leaving = (y, b) => `M0 0H100V${y.toFixed(2)}Q50 ${(y + b).toFixed(2)} 0 ${y.toFixed(2)}Z`;
+ const run = (ms, fn) => new Promise(res => { const t0 = performance.now(); const f = now => { const t = Math.min(1, (now - t0) / ms); fn(t); t < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
+ const word = (y, o, sk) => { tagB.style.setProperty('--wy', y + '%'); tagB.style.setProperty('--wo', o); tagB.style.setProperty('--ws', sk + 'deg'); };
+
+ // close the door: heat runs ahead, ink follows with a bulge that flattens as it lands; the word climbs in
+ const close = label => {
+  // '@logo' puts the cookiekiller® logo on the door instead of a word (used by the home loader's finale)
+  if (label === '@logo') tagB.innerHTML = '<img class="lg" src="img/logo.svg" alt="cookiekiller®" width="177" height="52">'; else tagB.textContent = label;
+  ov.className = 'ckt on';
+  if (RM) { heatP.setAttribute('d', 'M0 0H100V100H0Z'); inkP.setAttribute('d', 'M0 0H100V100H0Z'); word(0, 1, 0); return Promise.resolve(); }
+  return run(900, t => {
+   const th = ease(Math.min(1, t / .82)), tk = ease(Math.max(0, (t - .1) / .9));
+   heatP.setAttribute('d', rising(100 - 100 * th, Math.sin(Math.PI * th) * 22));
+   inkP.setAttribute('d', rising(100 - 100 * tk, Math.sin(Math.PI * tk) * 26));
+   const tw = outE(Math.max(0, (t - .58) / .42));
+   word(120 * (1 - tw), Math.min(1, tw * 1.6), -6 * (1 - tw));
+  });
+ };
+ let leavingNow = false;
+ const cover = href => {
+  if (leavingNow) return; leavingNow = true;
+  try { sessionStorage.setItem('ck-t', nameOf(href)); } catch (e) {}
+  lenis && lenis.stop();
+  close(nameOf(href)).then(() => { location.href = href; });
+ };
+ // open the door on the new page: word flies up and out, the panel lifts with a sagging edge, the page rises
+ const reveal = () => {
+  ov.className = 'ckt on';
+  heatP.setAttribute('d', 'M0 0H100V100H0Z'); inkP.setAttribute('d', 'M0 0H100V100H0Z');
+  if (RM) { doc.classList.remove('ck-in'); ov.className = 'ckt'; return Promise.resolve(); }
+  word(0, 1, 0);
+  doc.classList.add('ck-rise');
+  requestAnimationFrame(() => doc.classList.remove('ck-in'));
+  return run(1150, t => {
+   const tw = Math.min(1, t / .45); word(-130 * ease(tw), 1 - tw, 5 * tw);
+   const tk = ease(Math.max(0, (t - .12) / .88)), th = ease(Math.max(0, (t - .2) / .8));
+   inkP.setAttribute('d', leaving(100 - 100 * tk, Math.sin(Math.PI * tk) * 24));
+   heatP.setAttribute('d', leaving(100 - 100 * th, Math.sin(Math.PI * th) * 20));
+  }).then(() => { ov.className = 'ckt'; doc.classList.remove('ck-rise'); });
+ };
+ const arrived = doc.classList.contains('ck-in');
+ if (arrived) {
+  try { tagB.textContent = sessionStorage.getItem('ck-t') || ''; sessionStorage.removeItem('ck-t'); } catch (e) {}
+  ov.className = 'ckt on';
+  doc.classList.add('ck-ready');   // the real door is up: drop the first-paint cover
+ }
+ // back/forward cache: never come back to a closed door
+ addEventListener('pageshow', e => { if (e.persisted) { leavingNow = false; ov.className = 'ckt'; doc.classList.remove('ck-in', 'ck-rise'); lenis && lenis.start(); } });
+
+ document.addEventListener('click', e => {
+  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = e.target.closest('a[href]'); if (!a || a.target || a.hasAttribute('download') || a.closest('[data-no-ck]')) return;
+  const url = new URL(a.href, location.href);
+  if (url.origin !== location.origin || !/(\.html|\/)$/.test(url.pathname)) return;
+  if (url.pathname === location.pathname) return;           // same page: hashes are handled by the page
+  e.preventDefault(); cover(url.href);
+ });
+
+ /* ---------- Lenis ---------- */
+ let lenis = null;
+ if (!RM && window.Lenis) {
+  lenis = new window.Lenis({lerp:.085, wheelMultiplier:.95, smoothWheel:true, anchors:{offset:-90}});
+  $$('.drawer,.sheet,.menu,.radio-card,[role=dialog]').forEach(el => el.setAttribute('data-lenis-prevent', ''));
+  const sync = () => { (document.body.classList.contains('lock') || leavingNow) ? lenis.stop() : lenis.start(); };
+  new MutationObserver(sync).observe(document.body, {attributes:true, attributeFilter:['class']}); sync();
+ }
+
+ /* ---------- small living layers ---------- */
+ const bar = document.createElement('div'); bar.className = 'ckp'; bar.setAttribute('aria-hidden', 'true'); document.body.append(bar);
+ if (!RM && !matchMedia('(max-width:999px)').matches && !(navigator.connection && navigator.connection.saveData)) { const g = document.createElement('div'); g.className = 'ckg';
+  // grain is a tiny alpha-noise tile drawn once; no blend modes, so the GPU only slides one layer
+  const cv = document.createElement('canvas'); cv.width = cv.height = 160; const cx = cv.getContext('2d'), im = cx.createImageData(160, 160);
+  for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() < .5 ? 0 : 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = Math.random() * 26; }
+  cx.putImageData(im, 0, 0); g.style.backgroundImage = `url(${cv.toDataURL()})`; g.setAttribute('aria-hidden', 'true'); document.body.append(g); }
+ let cur = null;
+ if (FINE && !document.getElementById('cur')) { cur = document.createElement('div'); cur.className = 'ckc'; cur.setAttribute('aria-hidden', 'true'); cur.innerHTML = '<i></i>'; document.body.append(cur); }
+
+ const MQP = matchMedia('(max-width:999px)');
+ MQP.addEventListener('change', () => pars.forEach(p => { p.y = 0; p.el.style.translate = ''; }));
+ const skews = $$('[data-skew]'), pars = $$('[data-speed]').map(el => ({el, s:+el.dataset.speed, y:0}));
+ const mags = FINE && !RM ? $$('[data-magnet]').map(el => ({el, x:0, y:0, tx:0, ty:0})) : [];
+ const P = {cx:-99, cy:-99, kx:-99, ky:-99};
+ let sk = 0, skT = 0, lastY = scrollY, lastSp = -1, lastSk = 99, parY = -1, parH = -1;
+
+ if (FINE) addEventListener('pointermove', e => {
+  P.cx = e.clientX; P.cy = e.clientY;
+  if (cur) cur.classList.toggle('big', !!e.target.closest('a,button,[role=button],label'));
+  mags.forEach(m => { const r = m.el.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+   const near = Math.abs(dx) < r.width * .75 && Math.abs(dy) < r.height * 1.1; m.tx = near ? Math.max(-8, Math.min(8, dx * .1)) : 0; m.ty = near ? Math.max(-6, Math.min(6, dy * .14)) : 0; });
+ }, {passive:true});
+
+ const loop = t => {
+  lenis && lenis.raf(t);
+  const y = lenis ? lenis.scroll : scrollY, vh = innerHeight;
+  // progress
+  const max = Math.max(1, document.documentElement.scrollHeight - vh), sp = clamp(y / max, 0, 1);
+  if (Math.abs(sp - lastSp) > .0005) { bar.style.setProperty('--sp', sp.toFixed(4)); lastSp = sp; }
+  // velocity skew, eased so it settles softly
+  if (skews.length && !RM) {
+   const v = lenis ? lenis.velocity : y - lastY;
+   skT = clamp(v * .14, -4.5, 4.5); sk += (skT - sk) * .12;
+   if (Math.abs(sk - lastSk) > .01) { doc.style.setProperty('--sk', sk.toFixed(3)); lastSk = sk; }
+  }
+  lastY = y;
+  // parallax: offset from the centre of the screen, scaled by data-speed (layout position, not the moved one)
+  // parallax is a desktop luxury: on phones the stickers sit in a row and must stay put
+  // parallax only does work when something moved (scroll or resize), not every idle frame
+  if (!RM && !MQP.matches && pars.length && (y !== parY || vh !== parH)) { parY = y; parH = vh; pars.forEach(p => { const r = p.el.getBoundingClientRect(), c = r.top - p.y + r.height / 2 - vh / 2;
+   if (r.bottom < -vh || r.top > vh * 2) return;
+   // rest position = where the designer put it: offsets count from the first screen (or from the screen edge for things below the fold)
+   if (p.c0 == null) p.c0 = c + y; const ref = Math.max(-vh / 2, Math.min(vh / 2, p.c0)); const ny = -(c - ref) * p.s; if (Math.abs(ny - p.y) > .2) { p.y = ny; p.el.style.translate = `0 ${ny.toFixed(1)}px`; } }); }
+  // magnets
+  mags.forEach(m => { m.x += (m.tx - m.x) * .16; m.y += (m.ty - m.y) * .16; m.el.style.translate = `${m.x.toFixed(1)}px ${m.y.toFixed(1)}px`; });
+  // cursor
+  if (cur) { P.kx += (P.cx - P.kx) * .3; P.ky += (P.cy - P.ky) * .3; cur.style.transform = `translate3d(${P.kx.toFixed(1)}px,${P.ky.toFixed(1)}px,0)`; }
+  requestAnimationFrame(loop);
+ };
+ requestAnimationFrame(loop);
+
+
+ /* ---------- MOBILE: dock + menu + tap feedback ---------- */
+ const MQ = matchMedia('(max-width:999px)');
+ const L = {menu:['Menu','Меню'], go:['Let’s Work','Заказать'], home:['Home','Главная'], work:['Work','Работы'], about:['About','Обо мне'], contacts:['Contacts','Контакты'], radio:['Radio','Радио']};
+ const T = k => L[k][ru() ? 1 : 0];
+ const here = (location.pathname.match(/([\w-]+)\.html$/) || [, 'index'])[1];
+ const pageRadio = document.querySelector('[data-radio]');
+ const dock = document.createElement('div');
+ dock.className = 'ckd'; dock.setAttribute('role', 'toolbar'); dock.setAttribute('aria-label', 'Quick actions');
+ dock.innerHTML = `<button class="m" type="button" aria-expanded="false" aria-controls="ckm" aria-label="${T('menu')}"><i></i></button>`
+  + (pageRadio ? `<button class="r" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5c.4 2.6-1 4-2.3 5.4C6.4 8.4 5 9.9 5 12.4a5 5 0 0 0 10 0c0-1.9-.9-3.2-1.9-4.3.1 1.3-.4 2.4-1.4 2.9.4-2.3-.4-4.6-1.7-6.3-.3-1.1 0-2.2 0-3.2Z"/></svg><span>${T('radio')}</span></button>` : '')
+  + `<a class="g" href="index.html#brief">${T('go')} </a>`;
+ const menu = document.createElement('div');
+ menu.className = 'ckm'; menu.id = 'ckm'; menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-modal', 'true'); menu.setAttribute('aria-label', T('menu'));
+ const item = (href, k, i, n) => `<a href="${href}" style="--i:${i}"${here === n ? ' aria-current="page"' : ''}><span>${T(k)}</span><small>0${i + 1}</small></a>`;
+ menu.innerHTML = `<nav>${item('index.html', 'home', 0, 'index')}${item('work.html', 'work', 1, 'work')}${item('about.html', 'about', 2, 'about')}${item('about.html#oven', 'contacts', 3, '')}</nav>
+  <div class="foot"><div class="soc"><a href="https://t.me/cookiekiller_design" target="_blank" rel="noopener">Telegram</a><a href="https://instagram.com/cookiekiller" target="_blank" rel="noopener">Instagram</a></div>
+  <div class="lg"><a href="index.html#privacy">Privacy · GDPR</a><a href="index.html#cookies">Cookies</a><a href="index.html#terms">Terms</a></div></div>`;
+ document.body.append(menu, dock);
+ doc.classList.add('ck-dock');
+ const mBtn = dock.querySelector('.m'), rBtn = dock.querySelector('.r'), gBtn = dock.querySelector('.g');
+ let menuOn = false;
+ const setMenu = on => {
+  menuOn = on; const r = mBtn.getBoundingClientRect();
+  menu.style.setProperty('--ox', `${r.left + r.width / 2}px`); menu.style.setProperty('--oy', `${r.top + r.height / 2}px`);
+  menu.classList.toggle('open', on); mBtn.setAttribute('aria-expanded', on);
+  document.body.classList.toggle('lock', on || !!document.querySelector('.sheet.open,.drawer.open'));
+  if (on) setTimeout(() => menu.querySelector('a').focus({preventScroll:true}), 300);
+ };
+ mBtn.addEventListener('click', () => setMenu(!menuOn));
+ menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+ addEventListener('keydown', e => { if (e.key === 'Escape' && menuOn) { setMenu(false); mBtn.focus(); } });
+ // same-page hashes (e.g. #oven on About) scroll smoothly instead of reloading
+ menu.addEventListener('click', e => { const a = e.target.closest('a[href*="#"]'); if (!a) return; const u = new URL(a.href, location.href);
+  if (u.pathname === location.pathname && u.hash) { const t = document.querySelector(u.hash); if (t) { e.preventDefault(); setTimeout(() => lenis ? lenis.scrollTo(t, {offset:-20}) : t.scrollIntoView({behavior:'smooth'}), 350); } } });
+ if (rBtn) {
+  rBtn.addEventListener('click', () => pageRadio.click());
+  new MutationObserver(() => rBtn.setAttribute('aria-pressed', pageRadio.getAttribute('aria-pressed'))).observe(pageRadio, {attributes:true, attributeFilter:['aria-pressed']});
+ }
+ const pageBrief = document.querySelector('[data-brief]');
+ gBtn.addEventListener('click', e => { if (pageBrief) { e.preventDefault(); e.stopPropagation(); pageBrief.click(); } });
+ // the dock slides in once the page has settled; it tucks in a little while you scroll down
+ const showDock = () => dock.classList.add('on');
+ if (document.getElementById('ld') && !arrived) { const ld = document.getElementById('ld'); new MutationObserver((_, o) => { if (ld.classList.contains('gone')) { o.disconnect(); setTimeout(showDock, 1400); } }).observe(ld, {attributes:true}); }
+ else setTimeout(showDock, arrived ? 1100 : 500);
+ // drawers and sheets of the page own the screen: the dock steps out of their way
+ new MutationObserver(() => dock.classList.toggle('hid', document.body.classList.contains('lock') && !menuOn)).observe(document.body, {attributes:true, attributeFilter:['class']});
+ // top bar: away while scrolling down past the first screen, back when scrolling up
+ const topNav = document.getElementById('nav');
+ if (topNav && document.documentElement.scrollHeight > innerHeight * 1.5) { let ny = scrollY; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - ny) < 6) return; topNav.classList.toggle('ck-away', y > ny && y > 160); ny = y; }, {passive:true}); }
+ let dockY = scrollY;
+ addEventListener('scroll', () => { const y = scrollY; dock.classList.toggle('tuck', y > dockY + 2 && y > 200); dockY = y; }, {passive:true});
+ // labels follow the language switch
+ new MutationObserver(() => {
+  mBtn.setAttribute('aria-label', T('menu')); gBtn.textContent = T('go') + ' '; if (rBtn) rBtn.querySelector('span').textContent = T('radio');
+  menu.querySelectorAll('nav a').forEach((a, i) => { a.querySelector('span').textContent = T(['home', 'work', 'about', 'contacts'][i]); });
+ }).observe(doc, {attributes:true, attributeFilter:['lang']});
+ // tap feedback: a quick squish and a tick of haptics where the phone supports it
+ if (!RM) {
+  document.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') return; const t = e.target.closest('a,button,label,.tk,.step'); if (!t) return;
+   t.classList.add('ck-tap', 'ck-press'); navigator.vibrate && navigator.vibrate(6); }, {passive:true});
+  const up = () => document.querySelectorAll('.ck-press').forEach(t => { t.classList.remove('ck-press'); setTimeout(() => t.classList.remove('ck-tap'), 500); });
+  addEventListener('pointerup', up, {passive:true}); addEventListener('pointercancel', up, {passive:true});
+ }
+
+ window.CK = {lenis, cover, close, reveal, arrived};
+ // pages without their own loader lift the curtain straight away
+ if (arrived && !document.getElementById('ld')) reveal();
+})();
+
+/* Nav links: split into rolling letters (hover), splat on press.
+   The real text lives in a visually-hidden span that keeps data-i, so the page's EN/RU switch keeps working;
+   the letters are rebuilt from it whenever it changes. */
+(() => {
+ const RMq = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const build = (a, src) => {
+  const t = src.textContent.trim(), old = a.querySelector('.rl');
+  const rl = document.createElement('span'); rl.className = 'rl'; rl.setAttribute('aria-hidden', 'true');
+  rl.innerHTML = [...t].map((c, i) => c === ' ' ? '<i class="sp"> </i>' : `<i style="--i:${i}"><b>${c}</b><b>${c}</b></i>`).join('');
+  old ? old.replaceWith(rl) : a.append(rl);
+ };
+ document.querySelectorAll('.nav-l a').forEach(a => {
+  if (a.dataset.split) return; a.dataset.split = 1;
+  const src = document.createElement('span'); src.className = 'rl-t';
+  src.textContent = a.textContent.trim();
+  if (a.dataset.i) { src.dataset.i = a.dataset.i; a.removeAttribute('data-i'); }
+  a.textContent = ''; a.append(src); build(a, src);
+  new MutationObserver(() => build(a, src)).observe(src, {childList: true, characterData: true, subtree: true});
+  a.addEventListener('pointerdown', () => {
+   if (RMq) return;
+   a.style.setProperty('--sr', (Math.random() * 16 - 8).toFixed(1) + 'deg');   // every splat lands at its own angle
+   a.classList.remove('splat'); void a.offsetWidth; a.classList.add('splat');
+  });
+  a.addEventListener('animationend', e => { if (e.animationName === 'navSplat') a.classList.remove('splat'); });
+ });
+})();
+
+/* Cursed Radio pill: EQ bars + a label that tunes to "666 FM" on hover; live state is driven by aria-pressed. */
+document.querySelectorAll('.b-radio').forEach(b => {
+ if (b.dataset.fx) return; b.dataset.fx = 1;
+ const sp = b.querySelector('span'); if (!sp) return;
+ const t = sp.textContent.trim(); b.setAttribute('aria-label', t);
+ sp.className = 'rd-l'; sp.setAttribute('aria-hidden', 'true');
+ sp.innerHTML = `<span class="rd-a">${t}</span><span class="rd-b">666 FM · ON AIR</span>`;
+ const eq = document.createElement('i'); eq.className = 'rd-eq'; eq.setAttribute('aria-hidden', 'true');
+ eq.innerHTML = '<b></b><b></b><b></b><b></b>'; b.append(eq);
+});
+
+/* Language switch: visible copy "re-tunes" — letters scramble through Latin/Cyrillic/glyphs and lock in left to right,
+   the RU/EN button flips. Triggered by <html lang> changing, so it works with every page's own i18n code. */
+(() => {
+ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ const GU = 'ABCDEFGHJKLMNPRSTUVXYZАБВГДЖЗИЛПФЦЧШЭЮЯ0123456789#%&*', GLo = 'abcdeghknoprstuvxyzабвгджзиклнопрстуфцчшэюя';   // keep each letter's case so lines don't jump in width
+ const html = document.documentElement; let prev = html.lang, busy = [];
+ const leaves = () => {
+  const out = [];
+  document.querySelectorAll('[data-i]').forEach(el => {
+   const r = el.getBoundingClientRect();
+   if (!r.width || r.bottom < 0 || r.top > innerHeight) return;
+   (el.children.length ? el.querySelectorAll('*') : [el]).forEach(n => {
+    if (!n.children.length && n.textContent.trim() && n.textContent.length < 140 && !n.closest('svg')) out.push(n);
+   });
+  });
+  return out;
+ };
+ const run = () => {
+  busy.forEach(cancelAnimationFrame); busy = [];
+  document.querySelectorAll('.b-lang').forEach(b => { b.classList.remove('lang-flip'); void b.offsetWidth; b.classList.add('lang-flip'); });
+  leaves().forEach((n, k) => {
+   const fin = n.textContent, len = fin.length, t0 = performance.now() + k * 18, dur = 380 + Math.min(len, 40) * 12;
+   const step = now => {
+    const p = Math.max(0, (now - t0) / dur);
+    if (p >= 1) { n.textContent = fin; return; }
+    const lock = Math.floor(p * len); let s = '';
+    for (let i = 0; i < len; i++) { const c = fin[i]; const set = c.toLowerCase() === c && c.toUpperCase() !== c ? GLo : GU; s += i < lock || /\s|[.,!?—–-]/.test(c) ? c : set[(Math.random() * set.length) | 0]; }
+    n.textContent = s; busy.push(requestAnimationFrame(step));
+   };
+   busy.push(requestAnimationFrame(step));
+  });
+  html.classList.remove('lang-swap'); void html.offsetWidth; html.classList.add('lang-swap');
+ };
+ new MutationObserver(() => { if (html.lang !== prev) { prev = html.lang; run(); } }).observe(html, {attributes: true, attributeFilter: ['lang']});
+})();

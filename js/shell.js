@@ -1,0 +1,221 @@
+/* =====================================================================
+   cookiekiller® — shell: brief, legal sheet, Cursed Radio, toasts.
+   Load on every page after js/fx.js. Builds its own markup, follows <html lang>,
+   opens from [data-brief], [data-legal], [data-radio], any link to #brief/#privacy/#cookies/#terms
+   (on any page of the site) and from the URL hash.  window.Shell = {openBrief, openLegal, setRadio, toast, closeAll}
+   ===================================================================== */
+'use strict';
+(() => {
+ const doc = document.documentElement, body = document.body;
+ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // on touch screens focus goes to the dialog itself, so no focus ring flashes around a button nobody pressed
+ const TOUCH = matchMedia('(hover:none)').matches;
+ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
+ const ru = () => (doc.lang || '').startsWith('ru');
+ const MAIL = 'hello@cookiekiller.online', TG = 'https://t.me/cookiekiller_design';
+
+ /* ---------- words ---------- */
+ const W = {
+  en:{h:'Order a <em>batch</em>', lead:'Six quick answers. The brief lands in my inbox — I answer within 48 hours.', who:'Who is it for?', what:'What do you need?', whatS:'pick any', when:'How soon?', bud:'Budget',
+   about:'Tell me about it — name, genre or niche, links, references', name:'Your name', contact:'Email or Telegram', send:'Send the brief', tg:'Telegram', copy:'Copy for Telegram',
+   need:'Pick what you need and leave your name and a contact.', baked:'BAKED.', done:'Your mail app opened with the brief. Press send there — and it’s in the oven. Rather chat?', copied:'Brief copied — paste it into the chat.', clip:'Clipboard is blocked — use “Send the brief”.',
+   tabs:['Privacy · GDPR', 'Cookies', 'Terms'], ruNote:'', radio:'Cursed Radio', onAir:'ON AIR · SPOTIFY', close:'Close', heat:'Heat'},
+  ru:{h:'Заказать <em>партию</em>', lead:'Шесть быстрых ответов. Бриф придёт мне на почту — отвечу в течение 48 часов.', who:'Для кого?', what:'Что нужно?', whatS:'можно несколько', when:'Как скоро?', bud:'Бюджет',
+   about:'Расскажи подробнее — название, жанр или ниша, ссылки, референсы', name:'Как тебя зовут', contact:'Почта или Telegram', send:'Отправить бриф', tg:'Telegram', copy:'Скопировать для Telegram',
+   need:'Выбери, что нужно, и оставь имя и контакт.', baked:'ИСПЕЧЕНО.', done:'Открылась почта с брифом. Нажми «отправить» — и он в печи. Удобнее в чате?', copied:'Бриф скопирован — вставь его в чат.', clip:'Буфер обмена недоступен — нажми «Отправить бриф».',
+   tabs:['Конфиденциальность', 'Cookies', 'Условия'], ruNote:'Русская версия готовится; действует английский текст.', radio:'Cursed Radio', onAir:'В ЭФИРЕ · SPOTIFY', close:'Закрыть', heat:'Жар'},
+ };
+ const t = k => W[ru() ? 'ru' : 'en'][k];
+ const OPTS = {
+  who:[['artists', 'Artist / band / label', 'Артист / группа / лейбл'], ['brands', 'Brand / product', 'Бренд / продукт'], ['other', 'Something else', 'Другое']],
+  what:[['logo', 'Logo', 'Логотип'], ['identity', 'Brand identity', 'Айдентика'], ['cover', 'Cover / artwork', 'Обложка / арт'], ['merch', 'Merch', 'Мерч'], ['site', 'Website', 'Сайт'], ['product', 'App / product', 'Приложение / продукт'], ['unsure', 'Not sure yet', 'Пока не знаю']],
+  when:[['asap', 'ASAP', 'Горит'], ['month', 'Within a month', 'В течение месяца'], ['later', 'No rush', 'Не горит']],
+  budget:[['s', 'Under €500', 'До €500'], ['m', '€500–1,500', '€500–1 500'], ['l', '€1,500–4,000', '€1 500–4 000'], ['xl', '€4,000+', '€4 000+'], ['?', 'Let’s discuss', 'Обсудим']],
+ };
+ const TG_SVG = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M228.88 26.19a9 9 0 0 0-9.16-1.57L17.06 103.93a14.22 14.22 0 0 0 2.43 27.21L72 141.45V200a15.92 15.92 0 0 0 10 14.83 15.91 15.91 0 0 0 17.51-3.73l25.32-26.26L165 220a15.88 15.88 0 0 0 10.51 4 16.3 16.3 0 0 0 5-.79 15.85 15.85 0 0 0 10.67-11.63L231.77 35a9 9 0 0 0-2.89-8.81Z"/></svg>';
+
+ /* ---------- markup ---------- */
+ const scrim = document.createElement('div'); scrim.className = 'sh-scrim';
+ const brief = document.createElement('aside'); brief.className = 'sh-brief'; brief.id = 'brief';
+ brief.setAttribute('role', 'dialog'); brief.tabIndex = -1; brief.setAttribute('aria-modal', 'true'); brief.setAttribute('aria-labelledby', 'sh-bh'); brief.setAttribute('data-lenis-prevent', '');
+ const legal = document.createElement('div'); legal.className = 'sh-legal'; legal.id = 'legal';
+ legal.setAttribute('role', 'dialog'); legal.tabIndex = -1; legal.setAttribute('aria-modal', 'true'); legal.setAttribute('aria-label', 'Legal'); legal.setAttribute('data-lenis-prevent', '');
+ const radio = document.createElement('div'); radio.className = 'sh-radio'; radio.setAttribute('aria-hidden', 'true');
+ const toastEl = document.createElement('div'); toastEl.className = 'sh-toast'; toastEl.setAttribute('role', 'status');
+ body.append(scrim, brief, legal, radio, toastEl);
+
+ const buildBrief = () => {
+  const keep = {}; $$('input', brief).forEach(i => { if (i.type === 'checkbox' || i.type === 'radio') { if (i.checked) (keep[i.name] = keep[i.name] || []).push(i.value); } else keep[i.name] = i.value; });
+  const ta = $('textarea', brief); if (ta) keep.about = ta.value;
+  const q = (name, n, label, multi, sub) => `<fieldset class="sh-q" style="--d:${n + 3}"><legend>${label}${sub ? ` <small>${sub}</small>` : ''}</legend><div class="sh-ch">${
+   OPTS[name].map(o => `<label><input type="${multi ? 'checkbox' : 'radio'}" name="${name}" value="${o[0]}"${(keep[name] || []).includes(o[0]) ? ' checked' : ''}><span>${esc(ru() ? o[2] : o[1])}</span></label>`).join('')}</div></fieldset>`;
+  brief.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="o" fill="#F58634" d=""/><path class="k" fill="#110B09" d=""/></svg>
+  <button class="sh-x" type="button" data-sh-close aria-label="${t('close')}">✕</button>
+  <form class="in sh-form" novalidate>
+   <h2 id="sh-bh" style="--d:0">${t('h')}</h2>
+   <p class="lead" style="--d:1">${t('lead')}</p>
+   <div class="sh-heat" style="--d:2" aria-hidden="true"><i></i><b>0°</b></div>
+   ${q('who', 0, t('who'))}${q('what', 1, t('what'), true, t('whatS'))}${q('when', 2, t('when'))}${q('budget', 3, t('bud'))}
+   <label class="sh-f" style="--d:7"><textarea name="about" rows="3">${esc(keep.about || '')}</textarea><span>${t('about')}</span></label>
+   <label class="sh-f" style="--d:8"><input name="name" autocomplete="name" value="${esc(keep.name || '')}"><span>${t('name')}</span></label>
+   <label class="sh-f" style="--d:9"><input name="contact" autocomplete="email" value="${esc(keep.contact || '')}"><span>${t('contact')}</span></label>
+   <p class="sh-err" role="alert" style="--d:10"></p>
+   <div class="sh-send" style="--d:11"><button class="sh-btn go" type="submit"><span>${t('send')} →</span></button><button class="sh-btn tg" type="button" data-sh-copy aria-label="${t('copy')}"><span class="l">${t('copy')}</span><span class="s">Telegram</span>${TG_SVG}</button></div>
+  </form>
+  <div class="sh-done" role="status"><div class="st">${t('baked')}</div><p>${t('done')}</p><div class="sh-send"><a class="sh-btn tg" href="${TG}" target="_blank" rel="noopener"><span>${t('tg')}</span>${TG_SVG}</a></div></div>`;
+  heat(); filled();
+ };
+ const filled = () => $$('.sh-f', brief).forEach(f => f.classList.toggle('filled', !!$('input,textarea', f).value.trim()));
+ const heat = () => {
+  const f = new FormData($('form', brief)); const n = ['who', 'what', 'when', 'budget'].filter(k => f.getAll(k).length).length + ['name', 'contact'].filter(k => String(f.get(k) || '').trim()).length;
+  const h = n / 6; $('.sh-heat', brief).style.setProperty('--h', h.toFixed(3)); $('.sh-heat b', brief).textContent = Math.round(h * 666) + '°';
+ };
+
+ /* liquid edge for the brief panel: the left edge pours in, bulging, then settles flat */
+ const run = (ms, fn) => new Promise(res => { const t0 = performance.now(); const f = now => { const k = Math.min(1, (now - t0) / ms); fn(k); k < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
+ const io = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+ const edge = (x, b) => `M100 0H${x.toFixed(2)}Q${(x - b).toFixed(2)} 50 ${x.toFixed(2)} 100H100Z`;
+ const pour = (open) => {
+  const o = $('path.o', brief), k = $('path.k', brief);
+  if (RM) { o.setAttribute('d', open ? edge(0, 0) : edge(100, 0)); k.setAttribute('d', open ? edge(0, 0) : edge(100, 0)); return Promise.resolve(); }
+  return run(open ? 720 : 560, p => {
+   const a = io(Math.min(1, p / .85)), c = io(Math.max(0, (p - .12) / .88));
+   const xo = open ? 100 - 100 * a : 100 * c, xk = open ? 100 - 100 * c : 100 * a;
+   o.setAttribute('d', edge(xo, Math.sin(Math.PI * (open ? a : c)) * 14));
+   k.setAttribute('d', edge(xk, Math.sin(Math.PI * (open ? c : a)) * 16));
+  });
+ };
+
+ /* ---------- open / close ---------- */
+ let lastFocus = null, current = null;
+ const lockOn = () => body.classList.add('lock');
+ const lockOff = () => { if (!$('.ckm.open,.menu.open,.cs.open')) body.classList.remove('lock'); };   // a case sheet underneath keeps the page locked
+ const closeMenus = () => { const m = $('.menu.open'); if (m) $('#burger')?.click(); const k = $('.ckm.open'); if (k) $('.ckd .m')?.click(); };
+ const openBrief = who => {
+  if (current === brief) return; closeAll(true); closeMenus();
+  lastFocus = document.activeElement; current = brief;
+  buildBrief();
+  if (who) { const r = $(`input[name=who][value="${who}"]`, brief); if (r) { r.checked = true; heat(); } }
+  $('.sh-done', brief).classList.remove('on');
+  brief.classList.add('open'); scrim.classList.add('on'); lockOn();
+  pour(true).then(() => { brief.classList.add('ready'); if (!TOUCH) $('.sh-x', brief).focus({preventScroll:true}); else brief.focus({preventScroll:true}); });
+ };
+ const openLegal = key => {
+  const show = () => {
+   if (!window.CK_LEGAL || !window.CK_LEGAL[key]) return;
+   if (current !== legal) { closeAll(true); closeMenus(); lastFocus = document.activeElement; current = legal; }
+   const tabs = ['privacy', 'cookies', 'terms'];
+   legal.innerHTML = `<header><div class="sh-tabs" role="tablist">${tabs.map((k, i) => `<button type="button" role="tab" aria-selected="${k === key}" data-tab="${k}">${t('tabs')[i]}</button>`).join('')}<i></i></div>
+    <button class="sh-x" type="button" data-sh-close aria-label="${t('close')}">✕</button><span class="prog"></span></header>
+    <div class="body"><article class="doc">${window.CK_LEGAL[key]}${ru() && t('ruNote') ? `<p class="note">${t('ruNote')}</p>` : ''}</article></div>`;
+   $$('.doc>*', legal).forEach((el, i) => el.style.setProperty('--i', Math.min(i, 14)));
+   const sel = $('[aria-selected=true]', legal), pill = $('.sh-tabs i', legal);
+   pill.style.width = sel.offsetWidth + 'px'; pill.style.transform = `translateX(${sel.offsetLeft}px)`;
+   const b = $('.body', legal); b.addEventListener('scroll', () => legal.style.setProperty('--lp', (b.scrollTop / Math.max(1, b.scrollHeight - b.clientHeight)).toFixed(3)), {passive:true});
+   legal.style.setProperty('--lp', 0);
+   legal.classList.add('open'); lockOn();
+   setTimeout(() => TOUCH ? legal.focus({preventScroll:true}) : sel.focus({preventScroll:true}), 400);
+  };
+  if (window.CK_LEGAL) show();
+  else { const s = document.createElement('script'); s.src = 'js/legal.js'; s.onload = show; document.head.append(s); }
+ };
+ const closeAll = quiet => {
+  const was = current; current = null;
+  if (was === brief) { brief.classList.remove('ready'); scrim.classList.remove('on'); pour(false).then(() => { if (current !== brief) brief.classList.remove('open'); }); }
+  if (was === legal) legal.classList.remove('open');
+  lockOff();
+  if (/^#(brief|privacy|cookies|terms)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+  if (!quiet && lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+ };
+
+ /* ---------- brief: behaviour ---------- */
+ const label = (n, v) => { const o = OPTS[n].find(o => o[0] === v); return o ? o[1] : v; };
+ const briefText = () => {
+  const f = new FormData($('form', brief)), what = f.getAll('what').map(v => label('what', v)).join(', ') || '—';
+  return {f, what, text:`BRIEF · cookiekiller®\n\nFor: ${f.get('who') ? label('who', f.get('who')) : '—'}\nNeeds: ${what}\nWhen: ${f.get('when') ? label('when', f.get('when')) : '—'}\nBudget: ${f.get('budget') ? label('budget', f.get('budget')) : '—'}\n\n${String(f.get('about') || '').trim() || '—'}\n\nName: ${f.get('name')}\nContact: ${f.get('contact')}\n`};
+ };
+ const valid = () => {
+  const {f} = briefText(), okWhat = f.getAll('what').length, okN = String(f.get('name') || '').trim(), okC = String(f.get('contact') || '').trim();
+  $('[name=name]', brief).closest('.sh-f').classList.toggle('bad', !okN); $('[name=contact]', brief).closest('.sh-f').classList.toggle('bad', !okC);
+  const ok = okWhat && okN && okC; $('.sh-err', brief).textContent = ok ? '' : t('need');
+  if (!ok) { brief.classList.remove('shake'); void brief.offsetWidth; brief.classList.add('shake'); navigator.vibrate && navigator.vibrate([10, 40, 10]); }
+  return ok;
+ };
+ const rain = () => {
+  if (RM) return; const box = $('.sh-done', brief), pics = ['img/ab/st-drip.webp', 'img/ab/st-star.webp', 'img/s-wink.webp', 'img/s-king.webp', 'img/ab/tag-poisoned.webp'];
+  for (let i = 0; i < 16; i++) { const im = new Image(); im.src = pics[i % pics.length]; im.alt = ''; im.className = 'sh-rain';
+   im.style.cssText = `left:${Math.random() * 90}%;--w:${50 + Math.random() * 70}px;--t:${1.6 + Math.random() * 1.4}s;--dl:${Math.random() * .6}s;--x:${(Math.random() - .5) * 160}px;--r:${(Math.random() - .5) * 720}deg`;
+   box.append(im); setTimeout(() => im.remove(), 4000); }
+ };
+ const baked = () => { const d = $('.sh-done', brief); d.classList.add('on'); rain(); navigator.vibrate && navigator.vibrate([12, 60, 24]); setTimeout(() => $('.sh-btn', d).focus({preventScroll:true}), 700); };
+ brief.addEventListener('change', heat);
+ const recheck = () => { if (!$('.sh-err', brief).textContent) return; const {f} = briefText(); const ok = f.getAll('what').length && String(f.get('name') || '').trim() && String(f.get('contact') || '').trim(); if (ok) { $('.sh-err', brief).textContent = ''; $$('.sh-f.bad', brief).forEach(x => x.classList.remove('bad')); } };
+ brief.addEventListener('input', () => { heat(); filled(); recheck(); });
+ brief.addEventListener('change', recheck);
+ brief.addEventListener('submit', e => {
+  e.preventDefault(); if (!valid()) return;
+  const {f, text, what} = briefText();
+  location.href = `mailto:${MAIL}?subject=${encodeURIComponent(`Brief — ${what} — ${f.get('name')}`)}&body=${encodeURIComponent(text)}`;
+  baked();
+ });
+ brief.addEventListener('click', async e => {
+  if (!e.target.closest('[data-sh-copy]')) return;
+  if (!valid()) return;
+  try { await navigator.clipboard.writeText(briefText().text); toast(t('copied')); window.open(TG, '_blank', 'noopener'); }
+  catch (x) { $('.sh-err', brief).textContent = t('clip'); }
+ });
+
+ /* ---------- legal tabs ---------- */
+ legal.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b && b.getAttribute('aria-selected') !== 'true') openLegal(b.dataset.tab); });
+
+ /* ---------- radio ---------- */
+ const buildRadio = () => {
+  radio.innerHTML = `<header><span class="rec" aria-hidden="true"></span><div><b>${t('radio')}</b><small>${t('onAir')}</small></div><span class="sh-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button type="button" data-radio-close aria-label="${t('close')}">✕</button></header><div class="slot">${radio.dataset.loaded ? $('.slot', radio)?.innerHTML || '' : ''}</div>`;
+ };
+ let radioOn = false;
+ const setRadio = on => {
+  radioOn = on;
+  if (!radio.firstChild) buildRadio();
+  if (on && !$('iframe', radio)) { $('.slot', radio).innerHTML = '<iframe title="Cursed Radio — Spotify playlist" src="https://open.spotify.com/embed/playlist/37i9dQZF1EQpgT26jgbgRI?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>'; radio.dataset.loaded = '1'; }
+  radio.classList.toggle('on', on); radio.setAttribute('aria-hidden', !on);
+  $$('[data-radio]').forEach(b => b.setAttribute('aria-pressed', on));
+ };
+ radio.addEventListener('click', e => { if (e.target.closest('[data-radio-close]')) setRadio(false); });
+
+ /* ---------- toast ---------- */
+ let tt = 0;
+ const toast = msg => { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 3200); };
+
+ /* ---------- wiring (capture phase: runs before page transitions) ---------- */
+ document.addEventListener('click', e => {
+  if (e.button || e.metaKey || e.ctrlKey) return;
+  if (e.target.closest('[data-sh-close]') || e.target === scrim) { e.preventDefault(); closeAll(); return; }
+  const r = e.target.closest('[data-radio]'); if (r) { e.preventDefault(); e.stopPropagation(); setRadio(!radioOn); return; }
+  const b = e.target.closest('[data-brief]'); if (b) { e.preventDefault(); e.stopPropagation(); openBrief(b.dataset.brief); return; }
+  const l = e.target.closest('[data-legal]'); if (l) { e.preventDefault(); e.stopPropagation(); openLegal(l.dataset.legal); return; }
+  const a = e.target.closest('a[href*="#"]');
+  if (a) { const u = new URL(a.href, location.href); const h = u.hash.slice(1);
+   if (u.origin === location.origin && /^(brief|privacy|cookies|terms)$/.test(h)) { e.preventDefault(); e.stopPropagation(); h === 'brief' ? openBrief() : openLegal(h); } }
+ }, true);
+ addEventListener('keydown', e => {
+  if (e.key === 'Escape' && current) { e.stopPropagation(); closeAll(); return; }
+  if (e.key === 'Tab' && current) {
+   const f = $$('a[href],button,input,textarea', current).filter(x => !x.disabled && x.offsetParent && !x.closest('.sh-done:not(.on)'));
+   if (!f.length) return;
+   if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+   else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  }
+ }, true);
+ // language switch rebuilds whatever is open
+ new MutationObserver(() => { if (current === brief) buildBrief(); if (current === legal) openLegal($('[aria-selected=true]', legal).dataset.tab); if (radio.firstChild) { const l = radio.dataset.loaded; const ifr = $('iframe', radio); buildRadio(); if (ifr) $('.slot', radio).append(ifr); } })
+  .observe(doc, {attributes:true, attributeFilter:['lang']});
+ // deep links: /#brief, /about.html#terms …
+ const route = () => { const h = location.hash.slice(1); if (h === 'brief') openBrief(); else if (/^(privacy|cookies|terms)$/.test(h)) openLegal(h); };
+ addEventListener('hashchange', route);
+ window.Shell = {openBrief, openLegal, setRadio, toast, closeAll, route};
+ // pages with an intro call Shell.route() when it ends; others route now
+ // (the home page's loader calls Shell.route() itself when the intro ends)
+ if (doc.classList.contains('ck-in')) setTimeout(route, 1300);
+ else if (!document.getElementById('ld')) route();
+})();
