@@ -319,7 +319,7 @@ main .top,#grid,.show,.all-h,.sw-hud{display:none!important}
 /* Footer per Figma 48:4591 — Anton Regular (400, never synthetic bold), skewed titles/buttons, Anton 24 bottom line with faint slashes */
 .oven{padding:48px var(--pad) 12px!important}
 .oven h2{font:400 clamp(58px,8.33vw,160px)/1.15 Anton,Impact,sans-serif!important;transform:skewX(-12deg) scaleY(.98);margin-top:48px}
-.oven h2 em{color:inherit}
+.oven h2 em{font-style:normal;color:#F58634}
 .oven p{margin:12px auto 0!important;max-width:963px!important;font:600 clamp(18px,1.25vw,24px)/1.15 Onest,sans-serif!important}
 .oven .btns{display:flex;justify-content:center;flex-wrap:wrap;gap:0!important;margin:48px 0}
 .oven .btn{height:auto!important;padding:8px 24px!important;gap:4px!important;font:400 36px/1.15 Anton,Impact,sans-serif!important}
@@ -367,8 +367,8 @@ main .top,#grid,.show,.all-h,.sw-hud{display:none!important}
 </main>
 
 <section class="oven" id="oven" aria-labelledby="ov-h">
- <h2 id="ov-h" class="ant" data-rv><span data-i="ov-a">THE OVEN IS ON.</span></h2>
- <p data-i="ov-p">One band, one label, one brand at a time. Tell me what you're cooking.</p>
+ <h2 id="ov-h" class="ant" data-rv><span data-i="ov-a">HUNGRY FOR</span> <em data-i="ov-b">MORE?</em></h2>
+ <p data-i="ov-p">Your band, label or brand could be next on the menu.</p>
  <div class="btns">
   <a class="btn go" href="#brief" data-brief data-magnet><span data-i="b-go">LET’S WORK</span></a>
   <a class="btn tg" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener" data-magnet><span>telegram</span><img src="img/ab/telegram-logo-fill.svg" alt="" width="36" height="36"></a>
@@ -400,7 +400,7 @@ const WORKS = [{"id": "nomoremorse", "t": "Nø Mø[RE]morse", "k": "Band logo", 
 /* ================= i18n ================= */
 const RU = {skip:'К содержимому', 'n-work':'Работы', 'n-about':'Обо мне', 'n-contact':'Контакты', go:'Заказать',
  lead:'Логотипы, сигилы, обложки и сайты — <b>каждый испечён для одной группы, лейбла или бренда.</b> Открой любой, чтобы рассмотреть.',
- 'ov-a':'ПЕЧЬ ГОРИТ.', 'ov-p':'Одна группа, один лейбл, один бренд за раз. Расскажи, что готовим.', l1:'Конфиденциальность', 'b-go':'ЗАКАЗАТЬ', motto:'Испечено, пока горят небеса', terms:'Условия',
+ 'ov-a':'ГОЛОДЕН', 'ov-b':'ЕЩЁ?', 'ov-p':'Твоя группа, лейбл или бренд может стать следующим блюдом в меню.', l1:'Конфиденциальность', 'b-go':'ЗАКАЗАТЬ', motto:'Испечено, пока горят небеса', terms:'Условия',
  'cv-go':'ХОЧУ ТАКОЕ', peek:'СМОТРЕТЬ →'};
 const TITLE = {en:'THE MENU', ru:'МЕНЮ'};
 const FILTERS = [['all', 'All', 'Все'], ['logo', 'Logos', 'Логотипы'], ['art', 'Artwork', 'Арт'], ['web', 'Web', 'Сайты']];
