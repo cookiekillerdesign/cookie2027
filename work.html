@@ -241,7 +241,9 @@ main .top,#grid,.show,.all-h,.sw-hud{display:none!important}
 .pv-c{display:block;color:#FFF4E5;text-align:left;cursor:pointer;background:none;border:0;padding:0;font:inherit;opacity:1;transition:opacity .5s,transform .5s}
 .pv-c.out{opacity:0;transform:scale(.96);pointer-events:none;position:absolute;visibility:hidden}
 .pv-m{position:relative;aspect-ratio:16/10;overflow:hidden;background:#1a1210;transform-origin:50% 100%;
- transform:perspective(900px) rotateX(calc(var(--b,0) * 55deg)) scaleY(calc(1 - var(--b,0) * .25));border-radius:calc(var(--b,0) * 60px) calc(var(--b,0) * 60px) 0 0}
+ transform:scaleY(calc(1 - var(--b,0) * .32));border-radius:50% 50% 0 0 / calc(var(--b,0) * 70px) calc(var(--b,0) * 70px) 0 0}
+/* the image inside stays undistorted: counter-scale it so the fold reads as a curved roll, not a squashed trapezoid */
+.pv-m img{transform:scaleY(calc(1 / (1 - var(--b,0) * .32)));transform-origin:50% 100%}
 .pv-m img{width:100%;height:100%;object-fit:cover;transition:scale 1.1s cubic-bezier(.16,1,.3,1),filter .6s}
 .pv-c:hover .pv-m img{scale:1.06}
 .pv-cap{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 12px;padding:10px 0 14px;border-bottom:1px solid rgba(255,244,229,.18);font:600 15px/1.3 Onest,sans-serif}
@@ -270,8 +272,8 @@ main .top,#grid,.show,.all-h,.sw-hud{display:none!important}
 .pv-c .pv-m{clip-path:inset(100% 0 0 0 round 6px)}
 .pv-c .pv-m img{scale:1.35;translate:0 var(--py,0px)}
 .pv-c.in .pv-m{clip-path:inset(0 0 0 0 round 0px);transition:clip-path 1.3s cubic-bezier(.16,1,.3,1) var(--d,0s)}
-.pv-c.in .pv-m img{scale:1.08;transition:scale 1.6s cubic-bezier(.16,1,.3,1) var(--d,0s),filter .6s}
-.pv-c.in:hover .pv-m img{scale:1.15;transition:scale 1.2s cubic-bezier(.16,1,.3,1)}
+.pv-c.in .pv-m img{scale:1.16;transition:scale 1.6s cubic-bezier(.16,1,.3,1) var(--d,0s),filter .6s}
+.pv-c.in:hover .pv-m img{scale:1.22;transition:scale 1.2s cubic-bezier(.16,1,.3,1)}
 .pv-c .pv-cap{opacity:0;transform:translateY(14px)}
 .pv-c.in .pv-cap{opacity:1;transform:none;transition:opacity .9s calc(var(--d,0s) + .25s),transform 1.1s cubic-bezier(.16,1,.3,1) calc(var(--d,0s) + .25s)}
 .pv-cap{background-image:linear-gradient(#80F566,#80F566);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .8s cubic-bezier(.16,1,.3,1)}
@@ -313,6 +315,26 @@ main .top,#grid,.show,.all-h,.sw-hud{display:none!important}
 @media (max-width:700px){.pv-g{grid-template-columns:1fr}.pv-bar{flex-wrap:wrap;gap:14px}.pv-s{height:56vh}}
 @media (prefers-reduced-motion:reduce){.pv-m{transform:none!important;border-radius:0!important}}
 </style>
+<style>
+/* Footer per Figma 48:4591 — Anton Regular (400, never synthetic bold), skewed titles/buttons, Anton 24 bottom line with faint slashes */
+.oven{padding:48px var(--pad) 12px!important}
+.oven h2{font:400 clamp(58px,8.33vw,160px)/1.15 Anton,Impact,sans-serif!important;transform:skewX(-12deg) scaleY(.98);margin-top:48px}
+.oven h2 em{color:inherit}
+.oven p{margin:12px auto 0!important;max-width:963px!important;font:600 clamp(18px,1.25vw,24px)/1.15 Onest,sans-serif!important}
+.oven .btns{display:flex;justify-content:center;flex-wrap:wrap;gap:0!important;margin:48px 0}
+.oven .btn{height:auto!important;padding:8px 24px!important;gap:4px!important;font:400 36px/1.15 Anton,Impact,sans-serif!important}
+.oven .btn span{display:inline-block;transform:skewX(-12deg) scaleY(.98)}
+.oven .btn img{width:36px;height:36px}
+.oven .btn.tg{background:#279FDB}
+.oven .btn.ig{background:linear-gradient(90deg,#FF00FB,#FF5666 52.6%,#FF9000);color:#FFF4E5}
+.oven .foot{display:flex!important;justify-content:space-between;align-items:flex-start;gap:50px;margin-top:50px!important;padding:0!important;border:0!important;text-align:left;font:400 24px/1.15 Anton,Impact,sans-serif!important;color:#FFF4E5;opacity:1!important}
+.oven .foot span,.oven .foot a{font:inherit!important;letter-spacing:0!important;color:inherit;opacity:1!important}
+.oven .foot nav{display:flex;gap:16px;align-items:center;text-transform:uppercase;white-space:nowrap}
+.oven .foot nav i{font-style:normal;opacity:.24}
+.oven .foot a:hover{color:#80F566}
+@media (max-width:900px){.oven .foot{flex-direction:column;align-items:center;gap:14px;font-size:18px!important;text-align:center}.oven .btn{font-size:28px!important}.oven .btn img{width:28px;height:28px}}
+</style>
+<style>.oven .btn img{filter:brightness(0) invert(.96)}</style>
 </head>
 <body>
 <a class="skip" href="#main" data-i="skip">Skip to content</a>
@@ -345,14 +367,15 @@ main .top,#grid,.show,.all-h,.sw-hud{display:none!important}
 </main>
 
 <section class="oven" id="oven" aria-labelledby="ov-h">
- <h2 id="ov-h" class="ant" data-rv><span data-i="ov-a">HUNGRY FOR</span> <em data-i="ov-b">MORE?</em></h2>
- <p data-i="ov-p">Your band, label or brand could be next on the menu.</p>
+ <h2 id="ov-h" class="ant" data-rv><span data-i="ov-a">THE OVEN IS ON.</span></h2>
+ <p data-i="ov-p">One band, one label, one brand at a time. Tell me what you're cooking.</p>
  <div class="btns">
   <a class="btn go" href="#brief" data-brief data-magnet><span data-i="b-go">LET’S WORK</span></a>
-  <a class="btn tg" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener" data-magnet><span>telegram</span><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M228.88 26.19a9 9 0 0 0-9.16-1.57L17.06 103.93a14.22 14.22 0 0 0 2.43 27.21L72 141.45V200a15.92 15.92 0 0 0 10 14.83 15.91 15.91 0 0 0 17.51-3.73l25.32-26.26L165 220a15.88 15.88 0 0 0 10.51 4 16.3 16.3 0 0 0 5-.79 15.85 15.85 0 0 0 10.67-11.63L231.77 35a9 9 0 0 0-2.89-8.81Z"/></svg></a>
+  <a class="btn tg" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener" data-magnet><span>telegram</span><img src="img/ab/telegram-logo-fill.svg" alt="" width="36" height="36"></a>
+  <a class="btn ig" href="https://instagram.com/cookiekiller" target="_blank" rel="noopener" data-magnet><span>instagram</span><img src="img/ab/instagram-logo-fill.svg" alt="" width="36" height="36"></a>
  </div>
  <div class="foot"><span>© 2026 cookiekiller® · <span data-i="motto">Baked before heaven burns</span></span>
-  <nav aria-label="Legal"><a href="#privacy" data-legal="privacy">Privacy · GDPR</a><a href="#cookies" data-legal="cookies">Cookies</a><a href="#terms" data-legal="terms" data-i="terms">Terms of use</a></nav></div>
+  <nav aria-label="Legal"><a href="#privacy" data-legal="privacy" data-i="l1">Privacy policy</a><i aria-hidden="true">/</i><a href="#privacy" data-legal="privacy">GDPR</a><i aria-hidden="true">/</i><a href="#cookies" data-legal="cookies">Cookies</a><i aria-hidden="true">/</i><a href="#terms" data-legal="terms" data-i="terms">Terms of use</a></nav></div>
 </section>
 
 <div class="cs" id="cs" role="dialog" aria-modal="true" aria-labelledby="cs-h" data-lenis-prevent>
@@ -377,7 +400,7 @@ const WORKS = [{"id": "nomoremorse", "t": "Nø Mø[RE]morse", "k": "Band logo", 
 /* ================= i18n ================= */
 const RU = {skip:'К содержимому', 'n-work':'Работы', 'n-about':'Обо мне', 'n-contact':'Контакты', go:'Заказать',
  lead:'Логотипы, сигилы, обложки и сайты — <b>каждый испечён для одной группы, лейбла или бренда.</b> Открой любой, чтобы рассмотреть.',
- 'ov-a':'ГОЛОДЕН', 'ov-b':'ЕЩЁ?', 'ov-p':'Твоя группа, лейбл или бренд может стать следующим блюдом в меню.', 'b-go':'ЗАКАЗАТЬ', motto:'Испечено, пока горят небеса', terms:'Условия',
+ 'ov-a':'ПЕЧЬ ГОРИТ.', 'ov-p':'Одна группа, один лейбл, один бренд за раз. Расскажи, что готовим.', l1:'Конфиденциальность', 'b-go':'ЗАКАЗАТЬ', motto:'Испечено, пока горят небеса', terms:'Условия',
  'cv-go':'ХОЧУ ТАКОЕ', peek:'СМОТРЕТЬ →'};
 const TITLE = {en:'THE MENU', ru:'МЕНЮ'};
 const FILTERS = [['all', 'All', 'Все'], ['logo', 'Logos', 'Логотипы'], ['art', 'Artwork', 'Арт'], ['web', 'Web', 'Сайты']];
@@ -525,7 +548,7 @@ const openCase = (id, card) => {
  g.addEventListener('click', e => { const c = e.target.closest('.pv-c'); if (c) openCase(c.dataset.id, c.querySelector('.pv-m')); });
  /* grid: each card's image folds back at the top edge as it leaves, like paper curling over a roller */
  const bend = () => {
-  if (view === 'g' && !RM) { const vh = innerHeight, top = vh * .2; $$('.pv-m', g).forEach(m => { const r = m.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return; const b = Math.min(1, Math.max(0, (top - r.top) / r.height)); m._b = (m._b || 0) + (b * b - (m._b || 0)) * .18; m.style.setProperty('--b', m._b.toFixed(4)); m.style.setProperty('--py', ((r.top + r.height / 2 - vh / 2) * -.07).toFixed(1) + 'px'); }); }
+  if (view === 'g' && !RM) { const vh = innerHeight, top = vh * .34; $$('.pv-m', g).forEach(m => { const r = m.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return; const b = Math.min(1, Math.max(0, (top - r.top) / r.height)); m._b = (m._b || 0) + (b * b - (m._b || 0)) * .18; m.style.setProperty('--b', m._b.toFixed(4)); m.style.setProperty('--py', ((r.top + r.height / 2 - vh / 2) * -.07).toFixed(1) + 'px'); }); }
  };
  /* slider: cards on the inside of a cylinder — the farther from centre, the more they turn toward you and grow */
  let curI = -1, swT = 0;
