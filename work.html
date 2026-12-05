@@ -241,9 +241,7 @@ main .top,#grid,.show,.all-h,.sw-hud{display:none!important}
 .pv-c{display:block;color:#FFF4E5;text-align:left;cursor:pointer;background:none;border:0;padding:0;font:inherit;opacity:1;transition:opacity .5s,transform .5s}
 .pv-c.out{opacity:0;transform:scale(.96);pointer-events:none;position:absolute;visibility:hidden}
 .pv-m{position:relative;aspect-ratio:16/10;overflow:hidden;background:#1a1210;transform-origin:50% 100%;
- transform:scaleY(calc(1 - var(--b,0) * .32));border-radius:50% 50% 0 0 / calc(var(--b,0) * 70px) calc(var(--b,0) * 70px) 0 0}
-/* the image inside stays undistorted: counter-scale it so the fold reads as a curved roll, not a squashed trapezoid */
-.pv-m img{transform:scaleY(calc(1 / (1 - var(--b,0) * .32)));transform-origin:50% 100%}
+ }
 .pv-m img{width:100%;height:100%;object-fit:cover;transition:scale 1.1s cubic-bezier(.16,1,.3,1),filter .6s}
 .pv-c:hover .pv-m img{scale:1.06}
 .pv-cap{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 12px;padding:10px 0 14px;border-bottom:1px solid rgba(255,244,229,.18);font:600 15px/1.3 Onest,sans-serif}
