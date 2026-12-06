@@ -3,8 +3,8 @@
    all protection lives in Row Level Security (supabase/schema.sql). Leave empty and the site
    runs exactly as before on its built-in data. */
 window.CK_SB = {
- url: '',      // e.g. 'https://abcd1234.supabase.co'
- anon: ''      // the "anon public" key
+ url: 'https://ivvxdftcemutnjlcznnz.supabase.co',
+ anon: 'sb_publishable_VB4r5poYUbmdUVyTigRYFg_mVdjt7sD'   // publishable key: safe in the browser, RLS guards the data
 };
 
 (() => {

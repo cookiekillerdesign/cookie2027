@@ -113,3 +113,8 @@ create policy "work images admin update" on storage.objects
 drop policy if exists "work images admin delete" on storage.objects;
 create policy "work images admin delete" on storage.objects
   for delete using (bucket_id = 'work' and public.is_admin());
+
+-- ── Realtime: new briefs pop into the open admin ─────────────────────
+do $$ begin
+  alter publication supabase_realtime add table public.briefs;
+exception when duplicate_object then null; when undefined_object then null; end $$;
