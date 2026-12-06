@@ -54,7 +54,6 @@
   brief.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="o" fill="#F58634" d=""/><path class="k" fill="#110B09" d=""/></svg>
   <button class="sh-x" type="button" data-sh-close aria-label="${t('close')}">✕</button>
   <div class="sh-side" aria-hidden="true">
-   <span class="sh-tag">${R ? 'КУХНЯ ОТКРЫТА' : 'KITCHEN IS OPEN'}</span>
    <div class="sh-big">${t('h')}</div>
    <p>${t('lead')}</p>
    <div class="sh-tk"><div class="sh-tk-h"><span>cookiekiller®</span><span>${R ? 'ЗАКАЗ' : 'ORDER'} #${String(Date.now()).slice(-4)}</span></div>
