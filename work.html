@@ -275,7 +275,7 @@ main .top,#grid,.show,.all-h,.sw-hud{display:none!important}
 .pv-c.in:hover .pv-m img{scale:1.22;transition:scale 1.2s cubic-bezier(.16,1,.3,1)}
 .pv-c .pv-cap{opacity:0;transform:translateY(14px)}
 .pv-c.in .pv-cap{opacity:1;transform:none;transition:opacity .9s calc(var(--d,0s) + .25s),transform 1.1s cubic-bezier(.16,1,.3,1) calc(var(--d,0s) + .25s)}
-.pv-cap{background-image:linear-gradient(#80F566,#80F566);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .8s cubic-bezier(.16,1,.3,1)}
+.pv-cap{background-image:none;background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .8s cubic-bezier(.16,1,.3,1)}
 .pv-c:hover .pv-cap{background-size:100% 1px}
 .pv-c:hover .pv-cap span{color:#80F566;transition:color .3s}
 .pv-s .pv-sl{box-shadow:0 30px 80px -30px rgba(17,11,9,.8)}
@@ -386,8 +386,6 @@ addEventListener('DOMContentLoaded',()=>{
 .pv-c .pv-cap span::before{content:"→";display:inline-block;width:0;overflow:hidden;color:#80F566;transform:skewX(0);transition:width .5s cubic-bezier(.16,1,.3,1)}
 .pv-c:hover .pv-cap span{gap:.25em;color:#FFF4E5!important}
 .pv-c:hover .pv-cap span::before{width:.9em}
-.pv-c .pv-cap span{background:linear-gradient(#80F566,#80F566) 0 92%/0 .12em no-repeat;transition:background-size .6s cubic-bezier(.16,1,.3,1),gap .5s cubic-bezier(.16,1,.3,1)}
-.pv-c:hover .pv-cap span{background-size:100% .12em}
 </style>
 </head>
 <body>
