@@ -333,6 +333,50 @@ main .top,#grid,.show,.all-h,.sw-hud{display:none!important}
 @media (max-width:900px){.oven .foot{flex-direction:column;align-items:center;gap:14px;font-size:18px!important;text-align:center}.oven .btn{font-size:28px!important}.oven .btn img{width:28px;height:28px}}
 </style>
 <style>.oven .btn img{filter:brightness(0) invert(.96)}</style>
+<style>
+/* variant reset: no per-card 3D bending/tilt, no velocity skew */
+.pv-g{transform:none!important;perspective:none}
+.pv-c:not(.in){transform:translateY(40px)!important;opacity:0}
+.pv-c.in{transform:none!important;transition:opacity .9s var(--d,0s),transform 1.2s cubic-bezier(.16,1,.3,1) var(--d,0s)!important}
+.pv-c.in:hover .pv-m,.pv-m{transform:none!important}
+.pv-c .pv-m,.pv-c.in:hover .pv-m{border-radius:18px!important}
+.pv-c .pv-m::after{display:none}
+.pv-c:hover .pv-m img{filter:none}
+</style>
+<style>
+/* C — BENTO: rhythmic mixed sizes, hover spotlights one dish and dims the rest; a ticker strip slides in */
+.pv-g{width:min(1400px,calc(100% - 2*var(--pad,24px)));grid-template-columns:repeat(12,1fr);gap:20px}
+.pv-c{grid-column:span 6;transition:opacity .5s,filter .5s!important}
+.pv-c:nth-child(6n+1){grid-column:span 7}.pv-c:nth-child(6n+2){grid-column:span 5}
+.pv-c:nth-child(6n+3){grid-column:span 5}.pv-c:nth-child(6n+4){grid-column:span 7}
+.pv-c:nth-child(6n+5),.pv-c:nth-child(6n+6){grid-column:span 6}
+.pv-c .pv-m{aspect-ratio:16/9;height:auto;border-radius:18px!important}
+/* type of work as a badge on the image */
+.pv-c .pv-m .bd{position:absolute;right:16px;top:16px;z-index:2;padding:9px 16px 8px;border-radius:99px;background:#FFF4E5;color:#110B09;font:400 17px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;box-shadow:0 6px 20px -6px rgba(17,11,9,.5);transition:background .35s,color .35s,transform .5s cubic-bezier(.34,1.56,.64,1)}
+.pv-c .pv-m .bd b{display:inline-block;font-weight:400;transform:skewX(-12deg)}
+.pv-c:hover .pv-m .bd{background:#80F566;transform:rotate(-4deg) scale(1.06)}
+.pv-c .pv-cap small{display:none}
+.pv-g:has(.pv-c:hover) .pv-c:not(:hover){opacity:.35;filter:grayscale(1)}
+.pv-c.in:hover .pv-m img{scale:1.2!important}
+.pv-c .pv-m .tk{position:absolute;left:0;right:0;bottom:0;z-index:2;overflow:hidden;background:#110B09;color:#80F566;font:400 20px/1 Anton,Impact,sans-serif;padding:12px 0;transform:translateY(101%);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.pv-c:hover .pv-m .tk{transform:none}
+.pv-c .pv-m .tk div{display:flex;gap:28px;width:max-content;animation:tk 9s linear infinite}
+.pv-c .pv-m .tk span{transform:skewX(-12deg)}
+@keyframes tk{to{transform:translateX(-50%)}}
+.pv-c .pv-m .no{position:absolute;left:18px;top:14px;z-index:2;font:400 clamp(40px,4vw,72px)/1 Anton,Impact,sans-serif;color:#FFF4E5;transform:skewX(-12deg) translateY(-20px);opacity:0;transition:all .5s cubic-bezier(.16,1,.3,1);text-shadow:0 4px 20px rgba(0,0,0,.4)}
+.pv-c:hover .pv-m .no{transform:skewX(-12deg);opacity:1}
+.pv-c .pv-cap{border:0;padding-top:12px}
+.pv-c .pv-cap span{font:400 clamp(26px,2.2vw,40px)/1 Anton,Impact,sans-serif;text-transform:uppercase;transform:skewX(-12deg);transform-origin:0 100%}
+@media (max-width:800px){.pv-c,.pv-c:nth-child(n){grid-column:span 12}}
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const g=document.getElementById('pv-g'),RU=()=>document.documentElement.lang==='ru';
+ const dec=()=>g.querySelectorAll('.pv-c:not([data-dec])').forEach((c,i)=>{c.dataset.dec=1;const m=c.querySelector('.pv-m'),k=[...g.children].indexOf(c)+1,w=(RU()?'СМОТРЕТЬ КЕЙС':'VIEW CASE')+' ✦ ';
+  const sm=c.querySelector('.pv-cap small');m.insertAdjacentHTML('beforeend',`<span class="bd"><b>${sm?sm.textContent:''}</b></span><span class="no">${String(k).padStart(2,'0')}</span><div class="tk"><div>${('<span>'+w+'</span>').repeat(10)}</div></div>`)});
+ dec();new MutationObserver(dec).observe(g,{childList:true});
+});
+</script>
 </head>
 <body>
 <a class="skip" href="#main" data-i="skip">Skip to content</a>
