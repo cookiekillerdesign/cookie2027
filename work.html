@@ -378,6 +378,17 @@ addEventListener('DOMContentLoaded',()=>{
  dec();new MutationObserver(dec).observe(g,{childList:true});
 });
 </script>
+<style>
+/* caption under each dish: no rule line, no corner arrow — on hover a green arrow pushes the title along and the title rolls */
+.pv-c .pv-cap{border:0!important;background:none!important;padding:14px 0 0!important;display:flex!important;align-items:center}
+.pv-c .pv-cap i{display:none!important}
+.pv-c .pv-cap span{display:inline-flex!important;align-items:center;gap:0;transition:gap .5s cubic-bezier(.16,1,.3,1),color .3s}
+.pv-c .pv-cap span::before{content:"→";display:inline-block;width:0;overflow:hidden;color:#80F566;transform:skewX(0);transition:width .5s cubic-bezier(.16,1,.3,1)}
+.pv-c:hover .pv-cap span{gap:.25em;color:#FFF4E5!important}
+.pv-c:hover .pv-cap span::before{width:.9em}
+.pv-c .pv-cap span{background:linear-gradient(#80F566,#80F566) 0 92%/0 .12em no-repeat;transition:background-size .6s cubic-bezier(.16,1,.3,1),gap .5s cubic-bezier(.16,1,.3,1)}
+.pv-c:hover .pv-cap span{background-size:100% .12em}
+</style>
 </head>
 <body>
 <a class="skip" href="#main" data-i="skip">Skip to content</a>

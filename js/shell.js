@@ -50,16 +50,25 @@
   const ta = $('textarea', brief); if (ta) keep.about = ta.value;
   const q = (name, n, label, multi, sub) => `<fieldset class="sh-q" style="--d:${n + 3}"><legend>${label}${sub ? ` <small>${sub}</small>` : ''}</legend><div class="sh-ch">${
    OPTS[name].map(o => `<label><input type="${multi ? 'checkbox' : 'radio'}" name="${name}" value="${o[0]}"${(keep[name] || []).includes(o[0]) ? ' checked' : ''}><span>${esc(ru() ? o[2] : o[1])}</span></label>`).join('')}</div></fieldset>`;
+  const R = ru(), num = k => `<b class="sh-n">0${k}</b>`;
   brief.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="o" fill="#F58634" d=""/><path class="k" fill="#110B09" d=""/></svg>
   <button class="sh-x" type="button" data-sh-close aria-label="${t('close')}">✕</button>
+  <div class="sh-side" aria-hidden="true">
+   <span class="sh-tag">${R ? 'КУХНЯ ОТКРЫТА' : 'KITCHEN IS OPEN'}</span>
+   <div class="sh-big">${t('h')}</div>
+   <p>${t('lead')}</p>
+   <div class="sh-tk"><div class="sh-tk-h"><span>cookiekiller®</span><span>${R ? 'ЗАКАЗ' : 'ORDER'} #${String(Date.now()).slice(-4)}</span></div>
+    <ul class="sh-tk-l"></ul>
+    <div class="sh-heat"><span>${R ? 'ПЕЧЬ' : 'OVEN'}</span><i></i><b>0°</b></div></div>
+   <img class="sh-stk" src="img/s-king.webp" alt="" width="360" height="336">
+  </div>
   <form class="in sh-form" novalidate>
-   <h2 id="sh-bh" style="--d:0">${t('h')}</h2>
-   <p class="lead" style="--d:1">${t('lead')}</p>
-   <div class="sh-heat" style="--d:2" aria-hidden="true"><i></i><b>0°</b></div>
-   ${q('who', 0, t('who'))}${q('what', 1, t('what'), true, t('whatS'))}${q('when', 2, t('when'))}${q('budget', 3, t('bud'))}
+   <h2 id="sh-bh" class="sh-vh">${t('h').replace(/<[^>]+>/g, '')}</h2>
+   ${q('who', 0, num(1) + t('who'))}${q('what', 1, num(2) + t('what'), true, t('whatS'))}${q('when', 2, num(3) + t('when'))}${q('budget', 3, num(4) + t('bud'))}
+   <fieldset class="sh-q sh-q-f" style="--d:7"><legend>${num(5)}${R ? 'Подробности' : 'The details'}</legend>
    <label class="sh-f" style="--d:7"><textarea name="about" rows="3">${esc(keep.about || '')}</textarea><span>${t('about')}</span></label>
    <label class="sh-f" style="--d:8"><input name="name" autocomplete="name" value="${esc(keep.name || '')}"><span>${t('name')}</span></label>
-   <label class="sh-f" style="--d:9"><input name="contact" autocomplete="email" value="${esc(keep.contact || '')}"><span>${t('contact')}</span></label>
+   <label class="sh-f" style="--d:9"><input name="contact" autocomplete="email" value="${esc(keep.contact || '')}"><span>${t('contact')}</span></label></fieldset>
    <p class="sh-err" role="alert" style="--d:10"></p>
    <div class="sh-send" style="--d:11"><button class="sh-btn go" type="submit"><span>${t('send')} →</span></button><button class="sh-btn tg" type="button" data-sh-copy aria-label="${t('copy')}"><span class="l">${t('copy')}</span><span class="s">Telegram</span>${TG_SVG}</button></div>
   </form>
@@ -70,6 +79,10 @@
  const heat = () => {
   const f = new FormData($('form', brief)); const n = ['who', 'what', 'when', 'budget'].filter(k => f.getAll(k).length).length + ['name', 'contact'].filter(k => String(f.get(k) || '').trim()).length;
   const h = n / 6; $('.sh-heat', brief).style.setProperty('--h', h.toFixed(3)); $('.sh-heat b', brief).textContent = Math.round(h * 666) + '°';
+  const R = ru(), L = (n, v) => { const o = OPTS[n].find(o => o[0] === v); return o ? (R ? o[2] : o[1]) : v; };
+  const rows = [[R ? 'Для кого' : 'For', f.getAll('who').map(v => L('who', v))], [R ? 'Блюдо' : 'Dish', f.getAll('what').map(v => L('what', v))], [R ? 'Срок' : 'When', f.getAll('when').map(v => L('when', v))], [R ? 'Бюджет' : 'Budget', f.getAll('budget').map(v => L('budget', v))], [R ? 'Кто' : 'Name', [String(f.get('name') || '').trim()].filter(Boolean)]];
+  const ul = $('.sh-tk-l', brief);
+  if (ul) ul.innerHTML = rows.map(([k, v]) => `<li class="${v.length ? 'on' : ''}"><span>${esc(k)}</span><i></i><b>${v.length ? esc(v.join(', ')) : '—'}</b></li>`).join('');
  };
 
  /* liquid edge for the brief panel: the left edge pours in, bulging, then settles flat */

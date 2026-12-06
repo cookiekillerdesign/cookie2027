@@ -141,3 +141,60 @@
  .sh-legal header{padding:12px 14px}
 }
 @media(prefers-reduced-motion:reduce){.sh-brief .in>*,.sh-legal .doc>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}.sh-radio .rec,.sh-eq i{animation:none}}
+
+/* ════════ Brief, redesign: a full-screen order page — poster side with a live kitchen ticket + numbered questions ════════ */
+.sh-brief{width:100%!important}
+.sh-brief>svg{width:calc(100% + 80px)}
+.sh-brief .sh-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;padding:0}
+.sh-side{position:absolute;left:0;top:0;bottom:0;width:44%;z-index:1;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:clamp(24px,3.2vw,56px);background:#F42D16;color:#FFF4E5;
+ opacity:0;transform:translateX(-40px);transition:opacity .4s,transform .9s var(--sh-out)}
+.sh-brief.ready .sh-side{opacity:1;transform:none}
+.sh-side::before{content:"";position:absolute;inset:-10%;z-index:-1;background:url(../img/tex-icecream.webp) 60% 30%/70% no-repeat;opacity:.16;transform:rotate(-14deg)}
+.sh-tag{align-self:flex-start;padding:8px 14px 7px;border-radius:99px;background:#110B09;font:600 12px/1 Onest,system-ui,sans-serif;letter-spacing:.18em}
+.sh-tag::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#80F566;box-shadow:0 0 10px #80F566;vertical-align:1px;animation:shBlink 1.2s steps(2) infinite}
+@keyframes shBlink{50%{opacity:.2}}
+.sh-big{font:400 clamp(64px,8.4vw,170px)/.84 Anton,Impact,sans-serif;text-transform:uppercase;transform:skewX(-12deg);transform-origin:0 100%;margin-top:auto}
+.sh-big em{font-style:normal;color:#110B09;display:block}
+.sh-side>p{max-width:36ch;margin:0;font:600 clamp(15px,1.1vw,19px)/1.4 Onest,system-ui,sans-serif}
+/* kitchen ticket */
+.sh-tk{position:relative;width:min(100%,420px);padding:20px 22px 18px;background:#FFF4E5;color:#110B09;font:500 14px/1.3 Onest,system-ui,sans-serif;transform:rotate(-2deg);box-shadow:0 30px 60px -24px rgba(17,11,9,.7);
+ -webkit-mask:radial-gradient(7px at 50% 100%,#0000 98%,#000) 50% 100%/18px 100% repeat-x;mask:radial-gradient(7px at 50% 100%,#0000 98%,#000) 50% 100%/18px 100% repeat-x;padding-bottom:28px}
+.sh-tk-h{display:flex;justify-content:space-between;padding-bottom:10px;margin-bottom:8px;border-bottom:2px dashed rgba(17,11,9,.35);font:400 18px/1 Anton,Impact,sans-serif;letter-spacing:.02em}
+.sh-tk-l{list-style:none;margin:0;padding:0}
+.sh-tk-l li{display:flex;align-items:baseline;gap:8px;padding:5px 0;opacity:.4;transition:opacity .3s}
+.sh-tk-l li.on{opacity:1;animation:shTk .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes shTk{from{transform:translateX(-8px)}}
+.sh-tk-l li span{flex:none;font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.14em}
+.sh-tk-l li i{flex:1;border-bottom:1.5px dotted rgba(17,11,9,.4);transform:translateY(-3px)}
+.sh-tk-l li b{max-width:62%;text-align:right;font-weight:700}
+.sh-tk .sh-heat{position:static;display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:10px 0 0;border-top:2px dashed rgba(17,11,9,.35);background:none;backdrop-filter:none}
+.sh-tk .sh-heat span{font:700 11px/1 Onest,system-ui,sans-serif;letter-spacing:.14em}
+.sh-tk .sh-heat i{background:rgba(17,11,9,.12)}
+.sh-tk .sh-heat b{color:#F42D16}
+.sh-stk{position:absolute;right:-30px;top:16%;width:clamp(120px,13vw,240px);height:auto;transform:rotate(14deg);filter:brightness(0);opacity:.9;animation:shStk 5s ease-in-out infinite alternate;pointer-events:none}
+@keyframes shStk{to{transform:rotate(6deg) translateY(10px)}}
+/* questions */
+.sh-brief .in.sh-form{left:44%;padding:clamp(70px,7vw,110px) clamp(24px,4.4vw,80px) calc(60px + env(safe-area-inset-bottom))}
+.sh-brief .sh-x{z-index:5}
+.sh-q{margin:0 0 clamp(30px,3.4vw,48px)!important;padding:0 0 clamp(26px,3vw,40px)!important;border-bottom:1px solid rgba(255,244,229,.12)!important}
+.sh-q legend{display:flex!important;align-items:center;gap:14px;margin-bottom:18px!important;font:400 clamp(28px,2.4vw,44px)/1 Anton,Impact,sans-serif!important;text-transform:uppercase}
+.sh-q legend small{font:600 13px/1 Onest,system-ui,sans-serif!important;color:#80F566!important;transform:none!important;letter-spacing:.06em;text-transform:none}
+.sh-n{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,244,229,.35);font:400 16px/1 Anton,Impact,sans-serif;transition:background .3s,color .3s,border-color .3s}
+.sh-q:has(input:checked) .sh-n,.sh-q-f:has(.filled) .sh-n{background:#80F566;border-color:#80F566;color:#110B09}
+.sh-ch{display:flex;flex-wrap:wrap;gap:10px}
+.sh-ch label{position:relative;cursor:pointer}
+.sh-ch input{position:absolute;opacity:0;pointer-events:none}
+.sh-ch span{display:inline-flex!important;align-items:center;gap:8px;padding:14px 22px!important;border-radius:14px!important;border:1.5px solid rgba(255,244,229,.22)!important;background:rgba(255,244,229,.03)!important;color:#FFF4E5!important;font:600 16px/1 Onest,system-ui,sans-serif!important;transition:background .25s,border-color .25s,color .25s,transform .35s cubic-bezier(.34,1.56,.64,1)!important}
+.sh-ch label:hover span{border-color:#FFF4E5!important;transform:translateY(-2px)}
+.sh-ch input:checked+span{background:#FFF4E5!important;border-color:#FFF4E5!important;color:#110B09!important;transform:rotate(-2deg) scale(1.03)}
+.sh-ch input:checked+span::after{content:"✓"!important;font-weight:800;color:#F42D16}
+.sh-ch input:focus-visible+span{outline:2px solid #80F566;outline-offset:3px}
+.sh-q-f .sh-f{margin-top:18px}
+.sh-form .sh-send{margin-top:26px}
+.sh-form .sh-btn.go{padding:20px 34px!important;font-size:24px!important}
+@media(max-width:900px){
+ .sh-side{display:none}
+ .sh-brief .in.sh-form{left:0;padding-top:22px}
+ .sh-brief .sh-vh{position:static!important;width:auto;height:auto;overflow:visible;clip-path:none;margin:0 70px 26px 0!important;font:400 clamp(50px,15vw,80px)/.86 Anton,Impact,sans-serif;text-transform:uppercase;transform:skewX(-12deg);transform-origin:0 100%}
+}
+.sh-brief .in.sh-form{background:#110B09}   /* full-width page: the form panel must be opaque */
