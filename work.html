@@ -439,6 +439,7 @@ addEventListener('DOMContentLoaded',()=>{
 
 <script src="js/lenis.min.js"></script>
 <script src="js/fx.js"></script>
+<script src="js/sb.js"></script>
 <script src="js/shell.js"></script>
 <script>
 'use strict';
@@ -447,7 +448,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
-const WORKS = [{"id": "nomoremorse", "t": "Nø Mø[RE]morse", "k": "Band logo", "kr": "Логотип группы", "f": "logo", "img": "01", "d": "A sigil that reads as a wound in a grid: broken geometry around the brackets of RE.", "dr": "Сигил, который читается как рана в сетке: сломанная геометрия вокруг скобок RE."}, {"id": "darkstructure", "t": "Dark Structure", "k": "Band logo + sigil", "kr": "Логотип и сигил группы", "f": "logo", "img": "02", "d": "Wordmark and winged sigil for a Chișinău black-metal band, drawn to drip.", "dr": "Шрифтовой знак и крылатый сигил для кишинёвской блэк-метал группы — нарисованы, чтобы стекать."}, {"id": "dora", "t": "Дора", "k": "Artist website", "kr": "Сайт артиста", "f": "web", "img": "dora", "d": "Fan site built as a gift: eras of the artist, chrome lettering, soft pink sky.", "dr": "Фан-сайт в подарок: эры артистки, хромовые буквы, мягкое розовое небо."}, {"id": "platonic", "t": "Platonic", "k": "Band logo", "kr": "Логотип группы", "f": "logo", "img": "03", "d": "Scratched hand lettering plus a stacked monogram for merch and avatars.", "dr": "Процарапанный леттеринг и монограмма для мерча и аватарок."}, {"id": "covers", "t": "Covers & artwork", "k": "Release art", "kr": "Арт для релизов", "f": "art", "img": "09", "d": "Single and album covers: one mood per release, merch-ready files.", "dr": "Обложки синглов и альбомов: одно настроение на релиз, файлы под мерч."}, {"id": "nomads", "t": "Nomads Phenomenow", "k": "Band logo", "kr": "Логотип группы", "f": "logo", "img": "04", "d": "A hooded figure that swallows its own name, in three lockups.", "dr": "Фигура в капюшоне, проглатывающая собственное имя, в трёх вариантах."}, {"id": "unreadable", "t": "Unreadable. As intended.", "k": "Death-metal logo", "kr": "Дэт-метал логотип", "f": "logo", "img": "05", "d": "Thorned, symmetric, illegible on purpose: the genre asks for it.", "dr": "Шипастый, симметричный и нарочно нечитаемый: жанр требует."}, {"id": "cagedchoice", "t": "Caged Choice", "k": "Band logo", "kr": "Логотип группы", "f": "logo", "img": "06", "d": "A fanged skull and a star in its jaw, with a clean wordmark for posters.", "dr": "Клыкастый череп со звездой в пасти и чистый знак для афиш."}, {"id": "ravencage", "t": "Ravencage", "k": "Band logo", "kr": "Логотип группы", "f": "logo", "img": "07", "d": "A quiet serif wordmark with a raven on the perch.", "dr": "Спокойный шрифтовой знак с вороном на жёрдочке."}, {"id": "lilly", "t": "Lilly Alicante", "k": "Artist logotype", "kr": "Логотип артиста", "f": "logo", "img": "08", "d": "Bouncy hand-cut letters for a pop artist.", "dr": "Пружинистые вырезанные буквы для поп-артистки."}, {"id": "mcm", "t": "Metal Community Moldova", "k": "Community identity", "kr": "Айдентика сообщества", "f": "logo", "img": "10", "d": "A horned emblem for the local metal scene.", "dr": "Рогатая эмблема для местной метал-сцены."}, {"id": "weapon", "t": "Weapon Guide", "k": "Logotype", "kr": "Логотип", "f": "logo", "img": "11", "d": "Blade-edged lettering for a gaming guide.", "dr": "Леттеринг с лезвиями для игрового гайда."}];
+const WORKS = [{"id":"nomoremorse","t":"Nø Mø[RE]morse","k":"Band logo","kr":"Логотип группы","f":"logo","img":"01","d":"A sigil that reads as a wound in a grid: broken geometry around the brackets of RE.","dr":"Сигил, который читается как рана в сетке: сломанная геометрия вокруг скобок RE.","a":"artists"},{"id":"darkstructure","t":"Dark Structure","k":"Band logo + sigil","kr":"Логотип и сигил группы","f":"logo","img":"02","d":"Wordmark and winged sigil for a Chișinău black-metal band, drawn to drip.","dr":"Шрифтовой знак и крылатый сигил для кишинёвской блэк-метал группы — нарисованы, чтобы стекать.","a":"artists"},{"id":"dora","t":"Дора","k":"Artist website","kr":"Сайт артиста","f":"web","img":"dora","d":"Fan site built as a gift: eras of the artist, chrome lettering, soft pink sky.","dr":"Фан-сайт в подарок: эры артистки, хромовые буквы, мягкое розовое небо.","a":"artists"},{"id":"platonic","t":"Platonic","k":"Band logo","kr":"Логотип группы","f":"logo","img":"03","d":"Scratched hand lettering plus a stacked monogram for merch and avatars.","dr":"Процарапанный леттеринг и монограмма для мерча и аватарок.","a":"artists"},{"id":"covers","t":"Covers & artwork","k":"Release art","kr":"Арт для релизов","f":"art","img":"09","d":"Single and album covers: one mood per release, merch-ready files.","dr":"Обложки синглов и альбомов: одно настроение на релиз, файлы под мерч.","a":"artists"},{"id":"nomads","t":"Nomads Phenomenow","k":"Band logo","kr":"Логотип группы","f":"logo","img":"04","d":"A hooded figure that swallows its own name, in three lockups.","dr":"Фигура в капюшоне, проглатывающая собственное имя, в трёх вариантах.","a":"artists"},{"id":"unreadable","t":"Unreadable. As intended.","k":"Death-metal logo","kr":"Дэт-метал логотип","f":"logo","img":"05","d":"Thorned, symmetric, illegible on purpose: the genre asks for it.","dr":"Шипастый, симметричный и нарочно нечитаемый: жанр требует.","a":"artists"},{"id":"cagedchoice","t":"Caged Choice","k":"Band logo","kr":"Логотип группы","f":"logo","img":"06","d":"A fanged skull and a star in its jaw, with a clean wordmark for posters.","dr":"Клыкастый череп со звездой в пасти и чистый знак для афиш.","a":"artists"},{"id":"ravencage","t":"Ravencage","k":"Band logo","kr":"Логотип группы","f":"logo","img":"07","d":"A quiet serif wordmark with a raven on the perch.","dr":"Спокойный шрифтовой знак с вороном на жёрдочке.","a":"artists"},{"id":"lilly","t":"Lilly Alicante","k":"Artist logotype","kr":"Логотип артиста","f":"logo","img":"08","d":"Bouncy hand-cut letters for a pop artist.","dr":"Пружинистые вырезанные буквы для поп-артистки.","a":"artists"},{"id":"mcm","t":"Metal Community Moldova","k":"Community identity","kr":"Айдентика сообщества","f":"logo","img":"10","d":"A horned emblem for the local metal scene.","dr":"Рогатая эмблема для местной метал-сцены.","a":"artists"},{"id":"weapon","t":"Weapon Guide","k":"Logotype","kr":"Логотип","f":"logo","img":"11","d":"Blade-edged lettering for a gaming guide.","dr":"Леттеринг с лезвиями для игрового гайда.","a":"brands"}];
 
 /* ================= i18n ================= */
 const RU = {skip:'К содержимому', 'n-work':'Работы', 'n-about':'Обо мне', 'n-contact':'Контакты', go:'Заказать',
@@ -461,7 +462,7 @@ try { LANG = localStorage.getItem('ck6-lang') || ((navigator.language || '').sta
 const EN = {}; $$('[data-i]').forEach(el => { EN[el.dataset.i] = el.innerHTML; });
 const t = k => (LANG === 'ru' && RU[k]) || EN[k] || k;
 let filter = 'all';
-const thumb = w => `work/${w.img}${w.img === 'dora' ? '' : 's'}.webp`, full = w => `work/${w.img}.webp`;
+const thumb = w => w.srcS || `work/${w.img}${w.img === 'dora' ? '' : 's'}.webp`, full = w => w.src || `work/${w.img}.webp`;
 const title = () => {
  const h = $('#h1t'); h.innerHTML = [...TITLE[LANG]].map((c, i) => c === ' ' ? '<span class="lt">&nbsp;</span>' : `<span class="lt"><span style="--i:${i}">${esc(c)}</span></span>`).join('');
 };
@@ -575,14 +576,15 @@ const openCase = (id, card) => {
  let view = 'g', filter = 'all', list = WORKS.slice(), pos = 0, target = 0, vel = 0;
  try { view = localStorage.getItem('ck-view') === 's' ? 's' : 'g'; } catch (e) {}
  const L = () => LANG === 'ru';
- const FL = () => [['all', L() ? 'Все' : 'All'], ['logo', L() ? 'Логотипы' : 'Logos'], ['art', L() ? 'Арт' : 'Artwork'], ['web', L() ? 'Сайты' : 'Web']];
+ /* two kitchens: artists & labels / brands & products (field `a`) */
+ const FL = () => [['all', L() ? 'Всё' : 'All'], ['artists', L() ? 'Артисты и лейблы' : 'Artists & labels'], ['brands', L() ? 'Бренды и продукты' : 'Brands & products']];
  const drawBar = () => {
-  fbox.innerHTML = FL().map(([k, n]) => `<button type="button" data-f="${k}" aria-pressed="${k === filter}">${n}<sup>${k === 'all' ? WORKS.length : WORKS.filter(w => w.f === k).length}</sup></button>`).join('');
+  fbox.innerHTML = FL().map(([k, n]) => `<button type="button" data-f="${k}" aria-pressed="${k === filter}">${n}<sup>${k === 'all' ? WORKS.length : WORKS.filter(w => w.a === k).length}</sup></button>`).join('');
   $$('.pv-v button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === view));
   $('.pv-hint').textContent = L() ? 'Колесо · тяни · ← →' : 'Scroll · drag · ← →';
  };
  const draw = () => {
-  list = WORKS.filter(w => filter === 'all' || w.f === filter);
+  list = WORKS.filter(w => filter === 'all' || w.a === filter);
   g.innerHTML = list.map((w, k) => `<button class="pv-c" type="button" data-id="${esc(w.id)}" style="--d:${(k % 2) * .12}s"><div class="pv-m"><img src="${thumb(w)}" alt="${esc(w.t)}" loading="lazy" decoding="async"></div><div class="pv-cap"><span>${esc(w.t)}</span><small>${esc(L() ? w.kr : w.k)}</small><i>↘</i></div></button>`).join('');
   track.innerHTML = list.map(w => `<div class="pv-sl" data-id="${esc(w.id)}"><img src="${full(w)}" alt="${esc(w.t)}" loading="lazy" decoding="async" draggable="false"></div>`).join('');
   pos = target = Math.min(target, list.length - 1); setCap(true);
@@ -657,7 +659,10 @@ const openCase = (id, card) => {
  }, {passive: true});
  addEventListener('pointerdown', () => cur.classList.add('down')); addEventListener('pointerup', () => cur.classList.remove('down'));
  document.addEventListener('pointerleave', () => cur.classList.remove('on'));
+ { const q = new URLSearchParams(location.search).get('for'); if (q === 'artists' || q === 'brands') filter = q; }
  drawBar(); draw(); setView(view); requestAnimationFrame(tick);
+ /* live menu from Supabase (when configured): swap the built-in list in place and redraw */
+ window.CK_SB && CK_SB.on && CK_SB.works().then(ws => { if (!ws) return; WORKS.splice(0, WORKS.length, ...ws.map(x => ({...x, a: x.a || 'artists'}))); drawBar(); draw(); });
  new MutationObserver(() => { drawBar(); draw(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
 }
 

@@ -237,6 +237,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .oven .foot,.oven .foot *,.oven .btn,.oven .btn span,.oven h2{font-weight:400!important}
 .oven .btns{gap:0!important}
 </style>
+<style>/* never let the next card cover the previous one's day badge: shallow overlap at every width */
+.step{margin-bottom:-22px!important}.step:nth-child(4){margin-bottom:0!important}
+.step>.card{min-height:0}</style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -298,6 +301,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <script>{const z=()=>{const w=document.documentElement.clientWidth;document.body.style.zoom=w>1920?(w/1920).toFixed(4):''};z();addEventListener('resize',z)}</script>
 <script src="js/lenis.min.js"></script>
 <script src="js/fx.js"></script>
+<script src="js/sb.js"></script>
 <script src="js/shell.js"></script>
 <script>
 'use strict';

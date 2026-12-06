@@ -168,8 +168,13 @@
  brief.addEventListener('submit', e => {
   e.preventDefault(); if (!valid()) return;
   const {f, text, what} = briefText();
-  location.href = `mailto:${MAIL}?subject=${encodeURIComponent(`Brief — ${what} — ${f.get('name')}`)}&body=${encodeURIComponent(text)}`;
-  baked();
+  const mail = () => { location.href = `mailto:${MAIL}?subject=${encodeURIComponent(`Brief — ${what} — ${f.get('name')}`)}&body=${encodeURIComponent(text)}`; baked(); };
+  if (!(window.CK_SB && CK_SB.on)) return mail();
+  /* Supabase configured: the brief goes straight to the admin inbox; mail stays as the fallback */
+  const btn = $('.sh-btn.go', brief); btn.disabled = true;
+  CK_SB.brief({ who: String(f.get('who') || ''), what: f.getAll('what').map(String), when: String(f.get('when') || ''), budget: String(f.get('budget') || ''),
+   about: String(f.get('about') || '').slice(0, 4000), name: String(f.get('name')).trim().slice(0, 120), contact: String(f.get('contact')).trim().slice(0, 200), lang: ru() ? 'ru' : 'en' })
+   .then(ok => { btn.disabled = false; if (ok) { $('.sh-done p', brief).textContent = ru() ? 'Бриф уже у меня. Отвечу в течение 48 часов. Хочешь быстрее — пиши в Telegram.' : 'The brief is in my inbox. I answer within 48 hours. Faster? Ping me on Telegram.'; baked(); } else mail(); });
  });
  brief.addEventListener('click', async e => {
   if (!e.target.closest('[data-sh-copy]')) return;

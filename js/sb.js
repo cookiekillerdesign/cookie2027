@@ -1,0 +1,38 @@
+/* cookiekiller® — Supabase bridge.
+   Fill in URL and anon key (Supabase → Project Settings → API). The anon key is public by design;
+   all protection lives in Row Level Security (supabase/schema.sql). Leave empty and the site
+   runs exactly as before on its built-in data. */
+window.CK_SB = {
+ url: '',      // e.g. 'https://abcd1234.supabase.co'
+ anon: ''      // the "anon public" key
+};
+
+(() => {
+ const C = window.CK_SB;
+ C.on = !!(C.url && C.anon);
+ let client = null;
+ C.client = async () => {
+  if (!C.on) return null;
+  if (client) return client;
+  const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm');
+  client = createClient(C.url, C.anon, { auth: { persistSession: true, autoRefreshToken: true } });
+  return client;
+ };
+ /* published works in menu order → site format; null when off or on error (site keeps its built-in list) */
+ C.works = async () => {
+  try {
+   const sb = await C.client(); if (!sb) return null;
+   const { data, error } = await sb.from('works').select('id,a,f,t,k,kr,d,dr,img_url,thumb_url,gallery,link,year').eq('published', true).order('sort');
+   if (error || !data || !data.length) return null;
+   return data.map(w => ({ id: w.id, a: w.a, f: w.f, t: w.t, k: w.k, kr: w.kr, d: w.d, dr: w.dr, src: w.img_url, srcS: w.thumb_url || w.img_url, gallery: w.gallery || [], link: w.link, year: w.year }));
+  } catch (e) { return null; }
+ };
+ /* a brief from the site; resolves true/false, never throws */
+ C.brief = async b => {
+  try {
+   const sb = await C.client(); if (!sb) return false;
+   const { error } = await sb.from('briefs').insert(b);
+   return !error;
+  } catch (e) { return false; }
+ };
+})();

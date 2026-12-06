@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>cookiekiller® — kitchen admin</title>
+<link rel="icon" href="favicon.svg">
+<style>
+@font-face{font-family:Anton;src:url(type/antonck.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Onest;src:url(type/onest-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Onest;src:url(type/onest-var-cyr.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0400-04FF}
+:root{--ink:#110B09;--ink2:#1A1311;--ink3:#241A17;--line:rgba(255,244,229,.12);--cream:#FFF4E5;--mute:rgba(255,244,229,.55);--red:#F42D16;--red2:#F65B43;--orange:#F58634;--green:#80F566;--e:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--cream);font:500 15px/1.45 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.ant{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;transform:skewX(-12deg);display:inline-block}
+.hide{display:none!important}
+/* shell */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:14px clamp(16px,3vw,40px);background:rgba(17,11,9,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.top .logo img{height:30px}
+.top .logo span{font:400 13px/1 Onest;letter-spacing:.2em;color:var(--mute)}
+.tabs{display:flex;gap:6px;margin-left:auto;padding:5px;border-radius:99px;background:var(--ink2);border:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:9px 18px;border-radius:99px;font-weight:700;color:var(--mute);transition:background .25s,color .25s}
+.tabs button[aria-selected=true]{background:var(--cream);color:var(--ink)}
+.tabs .cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:6px;padding:0 6px;border-radius:99px;background:var(--red);color:var(--cream);font-size:11px}
+.who{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--ink2);padding:10px 16px;border-radius:12px;font-weight:700;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.btn:hover{border-color:var(--cream)}
+.btn:active{transform:scale(.97)}
+.btn.go{background:var(--red2);border-color:var(--red2)}
+.btn.go:hover{background:var(--green);border-color:var(--green);color:var(--ink)}
+.btn.ghost{background:none}
+.btn.sm{padding:7px 11px;font-size:13px;border-radius:10px}
+.btn.danger:hover{background:var(--red);border-color:var(--red)}
+.btn:disabled{opacity:.45;pointer-events:none}
+main{padding:clamp(20px,3vw,40px)}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.head h1{margin:0;font-size:clamp(44px,5vw,84px);line-height:.9}
+.head h1 em{font-style:normal;color:var(--orange)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:none;padding:8px 14px;border-radius:99px;font-weight:600;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+/* centre cards: setup / login */
+.center{min-height:calc(100svh - 70px);display:grid;place-items:center;padding:24px}
+.card{width:min(100%,460px);padding:34px;border-radius:24px;background:var(--ink2);border:1px solid var(--line);box-shadow:0 40px 100px -40px #000}
+.card h2{margin:0 0 6px;font-size:52px;line-height:.9}
+.card h2 em{font-style:normal;color:var(--orange)}
+.card p{color:var(--mute);margin:10px 0 0}
+.card pre{white-space:pre-wrap;background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px;color:var(--green);overflow:auto}
+.fld{display:block;margin-top:16px}
+.fld>span{display:block;margin-bottom:6px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.fld input,.fld select,.fld textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--ink);outline:none;transition:border-color .2s}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--green)}
+.fld textarea{min-height:92px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.msg{min-height:20px;margin-top:12px;font-size:13px;color:var(--red2)}
+.msg.ok{color:var(--green)}
+/* works table */
+.list{display:flex;flex-direction:column;gap:8px}
+.it{display:grid;grid-template-columns:28px 112px 1fr auto auto;align-items:center;gap:16px;padding:10px 14px 10px 10px;border-radius:16px;background:var(--ink2);border:1px solid var(--line);transition:border-color .2s,transform .3s var(--e),opacity .2s}
+.it:hover{border-color:rgba(255,244,229,.3)}
+.it.drag{opacity:.4}
+.it.over{border-color:var(--green);transform:translateY(4px)}
+.it .grip{cursor:grab;color:var(--mute);font-size:18px;text-align:center;user-select:none}
+.it .th{width:112px;aspect-ratio:16/9;border-radius:10px;object-fit:cover;background:var(--ink3)}
+.it .tt{min-width:0}
+.it .tt b{display:block;font:400 22px/1.05 Anton,Impact,sans-serif;text-transform:uppercase;transform:skewX(-12deg);transform-origin:0 100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .tt small{color:var(--mute)}
+.pill{display:inline-block;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--ink3);color:var(--mute)}
+.pill.a-artists{background:rgba(245,134,52,.16);color:var(--orange)}
+.pill.a-brands{background:rgba(39,159,219,.16);color:#6CC4F0}
+.tg{position:relative;width:46px;height:26px;border-radius:99px;border:0;background:var(--ink3);transition:background .25s}
+.tg::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--mute);transition:transform .3s var(--e),background .25s}
+.tg[aria-pressed=true]{background:var(--green)}
+.tg[aria-pressed=true]::after{transform:translateX(20px);background:var(--ink)}
+.acts{display:flex;gap:6px}
+.empty{padding:60px 20px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:20px}
+/* drawer */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(5,3,2,.6);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.scrim.on{opacity:1;visibility:visible;transition:opacity .3s}
+.dw{position:fixed;top:0;right:0;bottom:0;z-index:41;width:min(100%,640px);display:flex;flex-direction:column;background:var(--ink2);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .55s var(--e)}
+.dw.on{transform:none}
+.dw header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line)}
+.dw header h3{margin:0;font-size:36px}
+.dw .body{flex:1;overflow:auto;padding:4px 24px 24px}
+.dw footer{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:16px 24px;border-top:1px solid var(--line)}
+.drop{position:relative;display:grid;place-items:center;aspect-ratio:16/9;border-radius:16px;border:1.5px dashed rgba(255,244,229,.25);background:var(--ink) center/cover no-repeat;color:var(--mute);text-align:center;overflow:hidden;cursor:pointer;transition:border-color .2s}
+.drop:hover,.drop.over{border-color:var(--green)}
+.drop.has span{opacity:0}
+.drop.has:hover span{opacity:1;background:rgba(17,11,9,.7);padding:8px 14px;border-radius:99px;color:var(--cream)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:8px}
+.gal figure{position:relative;margin:0;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--ink)}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal button{position:absolute;right:4px;top:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(17,11,9,.8);font-size:12px}
+.gal label{display:grid;place-items:center;aspect-ratio:16/9;border-radius:10px;border:1.5px dashed var(--line);color:var(--mute);cursor:pointer;position:relative}
+.gal label input{position:absolute;inset:0;opacity:0;cursor:pointer}
+/* briefs */
+.inbox{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:16px;align-items:start}
+.bl{display:flex;flex-direction:column;gap:8px;max-height:calc(100svh - 230px);overflow:auto;padding-right:4px}
+.b{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--ink2);transition:border-color .2s,background .2s}
+.b:hover{border-color:rgba(255,244,229,.3)}
+.b[aria-current=true]{border-color:var(--cream);background:var(--ink3)}
+.b .r1{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.b .r1 b{font-size:16px}
+.b .r1 time{color:var(--mute);font-size:12px;white-space:nowrap}
+.b .r2{margin-top:6px;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b.new .r1 b::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--red2);vertical-align:1px}
+.st{padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.st-new{background:var(--red2);color:var(--cream)}.st-seen{background:var(--ink3);color:var(--cream)}.st-replied{background:rgba(39,159,219,.2);color:#6CC4F0}.st-done{background:var(--green);color:var(--ink)}.st-spam{background:#3a2a26;color:var(--mute)}
+.bd{position:sticky;top:90px;padding:28px;border-radius:24px;background:var(--ink2);border:1px solid var(--line);min-height:300px}
+.bd h3{margin:0;font-size:46px;line-height:.95}
+.bd .meta{display:grid;grid-template-columns:120px 1fr;gap:10px 16px;margin:22px 0}
+.bd .meta dt{color:var(--mute);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding-top:2px}
+.bd .meta dd{margin:0;font-weight:600}
+.bd .about{white-space:pre-wrap;padding:16px;border-radius:14px;background:var(--ink);border:1px solid var(--line)}
+.bd .bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.toast{position:fixed;left:50%;bottom:24px;z-index:60;translate:-50% 0;padding:12px 18px;border-radius:14px;background:var(--cream);color:var(--ink);font-weight:700;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .4s var(--e);pointer-events:none}
+.toast.on{opacity:1;transform:none}
+@media(max-width:900px){
+ .it{grid-template-columns:22px 80px 1fr;row-gap:10px}.it .th{width:80px}.it .acts,.it .tg{grid-column:2/-1}
+ .inbox{grid-template-columns:1fr}.bd{position:static}.bl{max-height:none}
+ .row2{grid-template-columns:1fr}
+ .top .who span{display:none}
+}
+</style>
+</head>
+<body>
+<div class="top">
+ <a class="logo" href="index.html"><img src="img/logo.svg" alt="cookiekiller®" width="120" height="35"><span>KITCHEN</span></a>
+ <div class="tabs hide" id="tabs" role="tablist">
+  <button role="tab" data-tab="works" aria-selected="true">Меню</button>
+  <button role="tab" data-tab="briefs" aria-selected="false">Брифы<span class="cnt hide" id="cnt"></span></button>
+ </div>
+ <div class="who hide" id="who"><span id="who-e"></span><button class="btn sm ghost" id="out">Выйти</button></div>
+</div>
+
+<!-- not configured -->
+<section class="center hide" id="v-setup"><div class="card">
+ <h2 class="ant">Подключи <em>Supabase</em></h2>
+ <p>1. Создай проект на supabase.com.<br>2. SQL Editor → вставь и запусти <b>supabase/schema.sql</b>.<br>3. Project Settings → API: скопируй <b>URL</b> и <b>anon public key</b> в <b>js/sb.js</b>.<br>4. Authentication → Users → Add user (твой email + пароль).<br>5. В SQL Editor сделай себя админом:</p>
+ <pre>insert into public.admins (user_id)
+select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
+</div></section>
+
+<!-- login -->
+<section class="center hide" id="v-login"><form class="card" id="f-login">
+ <h2 class="ant">Вход на <em>кухню</em></h2>
+ <p>Только для повара.</p>
+ <label class="fld"><span>Email</span><input name="email" type="email" autocomplete="username" required></label>
+ <label class="fld"><span>Пароль</span><input name="password" type="password" autocomplete="current-password" required></label>
+ <div class="msg" id="login-msg" role="alert"></div>
+ <button class="btn go" style="width:100%;margin-top:8px;padding:14px" type="submit">Войти →</button>
+</form></section>
+
+<!-- not admin -->
+<section class="center hide" id="v-noadmin"><div class="card">
+ <h2 class="ant">Нет <em>доступа</em></h2>
+ <p>Ты вошёл, но этот аккаунт не повар. Выполни в Supabase → SQL Editor:</p>
+ <pre id="noadmin-sql"></pre>
+ <button class="btn" id="noadmin-retry" style="margin-top:12px">Проверить снова</button>
+</div></section>
+
+<main class="hide" id="v-app">
+ <!-- WORKS -->
+ <section id="p-works">
+  <div class="head">
+   <h1 class="ant">Меню <em>работ</em></h1>
+   <div class="seg" id="w-flt"></div>
+   <div style="display:flex;gap:8px"><button class="btn" id="w-seed">Импорт встроенных</button><button class="btn go" id="w-new">+ Новая работа</button></div>
+  </div>
+  <div class="list" id="w-list"></div>
+ </section>
+ <!-- BRIEFS -->
+ <section id="p-briefs" class="hide">
+  <div class="head"><h1 class="ant">Брифы <em>в печи</em></h1><div class="seg" id="b-flt"></div></div>
+  <div class="inbox"><div class="bl" id="b-list"></div><article class="bd" id="b-det"><p style="color:var(--mute)">Выбери бриф слева.</p></article></div>
+ </section>
+</main>
+
+<!-- work editor -->
+<div class="scrim" id="scrim"></div>
+<aside class="dw" id="dw" role="dialog" aria-modal="true" aria-labelledby="dw-h">
+ <header><h3 class="ant" id="dw-h">Работа</h3><button class="btn sm ghost" data-close aria-label="Закрыть">✕</button></header>
+ <form class="body" id="f-work" novalidate>
+  <label class="fld"><span>Обложка (16:9)</span><div class="drop" id="drop"><span>Перетащи или кликни — JPG/PNG/WebP</span><input type="file" accept="image/*" id="f-img"></div></label>
+  <div class="row2">
+   <label class="fld"><span>Кухня</span><select name="a"><option value="artists">Артисты и лейблы</option><option value="brands">Бренды и продукты</option></select></label>
+   <label class="fld"><span>Тип</span><select name="f"><option value="logo">Логотип</option><option value="art">Арт / обложки</option><option value="web">Сайт / продукт</option></select></label>
+  </div>
+  <label class="fld"><span>Название</span><input name="t" maxlength="120" required></label>
+  <label class="fld"><span>Slug (для ссылки)</span><input name="id" maxlength="60" pattern="[a-z0-9-]{2,60}" required></label>
+  <div class="row2">
+   <label class="fld"><span>Тип работы · EN</span><input name="k" maxlength="80" placeholder="Band logo"></label>
+   <label class="fld"><span>Тип работы · RU</span><input name="kr" maxlength="80" placeholder="Логотип группы"></label>
+  </div>
+  <label class="fld"><span>Описание · EN</span><textarea name="d" maxlength="1000"></textarea></label>
+  <label class="fld"><span>Описание · RU</span><textarea name="dr" maxlength="1000"></textarea></label>
+  <div class="row2">
+   <label class="fld"><span>Ссылка (сайт, Behance…)</span><input name="link" type="url" placeholder="https://"></label>
+   <label class="fld"><span>Год</span><input name="year" type="number" min="2000" max="2100"></label>
+  </div>
+  <div class="fld"><span>Галерея кейса</span><div class="gal" id="gal"></div></div>
+  <div class="msg" id="w-msg" role="alert"></div>
+ </form>
+ <footer><button class="btn danger ghost" id="w-del">Удалить</button><div style="display:flex;gap:8px;align-items:center"><label style="display:flex;gap:8px;align-items:center;color:var(--mute)"><button type="button" class="tg" id="w-pub" aria-pressed="false" aria-label="Опубликовано"></button>На сайте</label><button class="btn go" id="w-save">Сохранить</button></div></footer>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/sb.js"></script>
+<script>
+'use strict';
+(async () => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const show = id => ['v-setup', 'v-login', 'v-noadmin', 'v-app'].forEach(v => $('#' + v).classList.toggle('hide', v !== id));
+const toast = (t, bad) => { const el = $('#toast'); el.textContent = t; el.style.background = bad ? 'var(--red2)' : ''; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2600); };
+const KITCHEN = {artists: 'Артисты и лейблы', brands: 'Бренды и продукты'}, TYPE = {logo: 'Логотип', art: 'Арт', web: 'Сайт / продукт'};
+const STATUS = {new: 'Новый', seen: 'Просмотрен', replied: 'Отвечен', done: 'Готово', spam: 'Спам'};
+
+if (!CK_SB.on) { show('v-setup'); return; }
+const sb = await CK_SB.client();
+
+/* ---------- auth ---------- */
+const boot = async () => {
+ const { data: { session } } = await sb.auth.getSession();
+ if (!session) { show('v-login'); $('#tabs').classList.add('hide'); $('#who').classList.add('hide'); return; }
+ $('#who-e').textContent = session.user.email; $('#who').classList.remove('hide');
+ const { data: isAdmin } = await sb.rpc('is_admin');
+ if (!isAdmin) { $('#noadmin-sql').textContent = `insert into public.admins (user_id)\nvalues ('${session.user.id}');`; show('v-noadmin'); return; }
+ show('v-app'); $('#tabs').classList.remove('hide');
+ await Promise.all([loadWorks(), loadBriefs()]);
+};
+$('#f-login').addEventListener('submit', async e => {
+ e.preventDefault(); const f = new FormData(e.target), m = $('#login-msg'); m.textContent = '';
+ const { error } = await sb.auth.signInWithPassword({ email: f.get('email'), password: f.get('password') });
+ if (error) { m.textContent = error.message === 'Invalid login credentials' ? 'Неверный email или пароль.' : error.message; return; }
+ boot();
+});
+$('#out').addEventListener('click', async () => { await sb.auth.signOut(); boot(); });
+$('#noadmin-retry').addEventListener('click', boot);
+$$('#tabs [data-tab]').forEach(b => b.addEventListener('click', () => {
+ $$('#tabs [data-tab]').forEach(x => x.setAttribute('aria-selected', x === b));
+ $('#p-works').classList.toggle('hide', b.dataset.tab !== 'works'); $('#p-briefs').classList.toggle('hide', b.dataset.tab !== 'briefs');
+}));
+
+/* ---------- works ---------- */
+let works = [], wf = 'all';
+const loadWorks = async () => {
+ const { data, error } = await sb.from('works').select('*').order('sort');
+ if (error) { toast(error.message, true); return; }
+ works = data; drawWorks();
+};
+const drawWorks = () => {
+ const n = k => k === 'all' ? works.length : works.filter(w => w.a === k).length;
+ $('#w-flt').innerHTML = [['all', 'Все'], ['artists', KITCHEN.artists], ['brands', KITCHEN.brands]].map(([k, t]) => `<button data-k="${k}" aria-pressed="${k === wf}">${t} · ${n(k)}</button>`).join('');
+ const list = works.filter(w => wf === 'all' || w.a === wf);
+ $('#w-list').innerHTML = list.length ? list.map(w => `<div class="it" draggable="${wf === 'all'}" data-id="${esc(w.id)}">
+  <span class="grip" title="Перетащи, чтобы поменять порядок">⋮⋮</span>
+  <img class="th" src="${esc(w.thumb_url || w.img_url) || 'favicon.svg'}" alt="" loading="lazy">
+  <div class="tt"><b>${esc(w.t)}</b><small><span class="pill a-${w.a}">${KITCHEN[w.a]}</span> · ${esc(w.kr || w.k || TYPE[w.f])}</small></div>
+  <button class="tg" data-pub aria-pressed="${w.published}" aria-label="На сайте"></button>
+  <div class="acts"><button class="btn sm" data-edit>Изменить</button></div></div>`).join('')
+  : `<div class="empty">Пока пусто. Нажми «Импорт встроенных», чтобы перенести текущие 12 работ, или «+ Новая работа».</div>`;
+};
+$('#w-flt').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { wf = b.dataset.k; drawWorks(); } });
+$('#w-list').addEventListener('click', async e => {
+ const it = e.target.closest('.it'); if (!it) return; const w = works.find(x => x.id === it.dataset.id);
+ if (e.target.closest('[data-pub]')) { const v = !w.published; const { error } = await sb.from('works').update({ published: v }).eq('id', w.id); if (error) return toast(error.message, true); w.published = v; drawWorks(); toast(v ? 'Работа на сайте' : 'Работа скрыта'); }
+ if (e.target.closest('[data-edit]')) openWork(w);
+});
+/* drag to reorder (only in "All", so the order is the real menu order) */
+let dragId = null;
+$('#w-list').addEventListener('dragstart', e => { const it = e.target.closest('.it'); if (!it) return; dragId = it.dataset.id; it.classList.add('drag'); e.dataTransfer.effectAllowed = 'move'; });
+$('#w-list').addEventListener('dragover', e => { const it = e.target.closest('.it'); if (!it || !dragId) return; e.preventDefault(); $$('.it.over').forEach(x => x.classList.remove('over')); if (it.dataset.id !== dragId) it.classList.add('over'); });
+$('#w-list').addEventListener('dragend', () => { dragId = null; $$('.it').forEach(x => x.classList.remove('drag', 'over')); });
+$('#w-list').addEventListener('drop', async e => {
+ e.preventDefault(); const it = e.target.closest('.it'); if (!it || !dragId || it.dataset.id === dragId) return;
+ const from = works.findIndex(w => w.id === dragId), to = works.findIndex(w => w.id === it.dataset.id);
+ const [m] = works.splice(from, 1); works.splice(to, 0, m); drawWorks();
+ const rows = works.map((w, i) => ({ ...w, sort: i })); works = rows;
+ const { error } = await sb.from('works').upsert(rows.map(({ id, sort, a, f, t }) => ({ id, sort, a, f, t })), { onConflict: 'id' });
+ error ? toast(error.message, true) : toast('Порядок сохранён');
+});
+/* import the 12 built-in works (images keep their local paths) */
+$('#w-seed').addEventListener('click', async () => {
+ if (works.length && !confirm('В базе уже есть работы. Добавить встроенные, не трогая существующие?')) return;
+ const seed = await fetch('supabase/works.seed.json').then(r => r.json()).catch(() => null);
+ if (!seed) return toast('Не нашёл supabase/works.seed.json', true);
+ const have = new Set(works.map(w => w.id));
+ const rows = seed.filter(w => !have.has(w.id)).map((w, i) => ({ id: w.id, sort: works.length + i, a: w.a || 'artists', f: w.f, t: w.t, k: w.k, kr: w.kr, d: w.d, dr: w.dr,
+  img_url: `work/${w.img}.webp`, thumb_url: `work/${w.img}${w.img === 'dora' ? '' : 's'}.webp`, published: true }));
+ if (!rows.length) return toast('Все встроенные уже в базе');
+ const { error } = await sb.from('works').insert(rows); if (error) return toast(error.message, true);
+ toast(`Импортировано: ${rows.length}`); loadWorks();
+});
+
+/* editor */
+let cur = null, isNew = false, img = null, gal = [];
+const dw = $('#dw'), fw = $('#f-work');
+const openWork = w => {
+ isNew = !w; cur = w || { id: '', a: wf === 'brands' ? 'brands' : 'artists', f: 'logo', t: '', k: '', kr: '', d: '', dr: '', link: '', year: null, img_url: '', thumb_url: '', gallery: [], published: false };
+ ['id', 'a', 'f', 't', 'k', 'kr', 'd', 'dr', 'link', 'year'].forEach(k => fw.elements[k].value = cur[k] ?? '');
+ fw.elements.id.readOnly = !isNew; img = null; gal = [...(cur.gallery || [])];
+ setDrop(cur.img_url); drawGal(); $('#w-pub').setAttribute('aria-pressed', !!cur.published);
+ $('#dw-h').textContent = isNew ? 'Новая работа' : cur.t; $('#w-del').classList.toggle('hide', isNew); $('#w-msg').textContent = '';
+ dw.classList.add('on'); $('#scrim').classList.add('on'); setTimeout(() => fw.elements.t.focus(), 300);
+};
+const closeWork = () => { dw.classList.remove('on'); $('#scrim').classList.remove('on'); };
+$('#w-new').addEventListener('click', () => openWork(null));
+$('#scrim').addEventListener('click', closeWork); $('[data-close]', dw).addEventListener('click', closeWork);
+addEventListener('keydown', e => { if (e.key === 'Escape' && dw.classList.contains('on')) closeWork(); });
+fw.elements.t.addEventListener('input', () => { if (isNew) fw.elements.id.value = fw.elements.t.value.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').slice(0, 60); });
+$('#w-pub').addEventListener('click', e => { const b = e.currentTarget; b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); });
+const setDrop = url => { const d = $('#drop'); d.style.backgroundImage = url ? `url("${url}")` : ''; d.classList.toggle('has', !!url); };
+const drawGal = () => { $('#gal').innerHTML = gal.map((u, i) => `<figure><img src="${esc(typeof u === 'string' ? u : u.preview)}" alt=""><button type="button" data-rm="${i}" aria-label="Убрать">✕</button></figure>`).join('') + `<label>+ кадр<input type="file" accept="image/*" multiple id="gal-in"></label>`; };
+$('#gal').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) { gal.splice(+b.dataset.rm, 1); drawGal(); } });
+$('#gal').addEventListener('change', e => { if (e.target.id !== 'gal-in') return; [...e.target.files].forEach(f => gal.push({ file: f, preview: URL.createObjectURL(f) })); drawGal(); });
+$('#f-img').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; img = f; setDrop(URL.createObjectURL(f)); });
+['dragover', 'dragleave', 'drop'].forEach(t => $('#drop').addEventListener(t, e => { e.preventDefault(); $('#drop').classList.toggle('over', t === 'dragover'); if (t === 'drop' && e.dataTransfer.files[0]) { img = e.dataTransfer.files[0]; setDrop(URL.createObjectURL(img)); } }));
+
+/* images: re-encode to WebP — full ≤2400px wide, thumb 960px — then upload to the public "work" bucket */
+const toWebp = (file, maxW) => new Promise((res, rej) => {
+ const im = new Image(); im.onload = () => { const s = Math.min(1, maxW / im.naturalWidth), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s);
+  c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); c.toBlob(b => b ? res(b) : rej(new Error('encode')), 'image/webp', .86); URL.revokeObjectURL(im.src); };
+ im.onerror = () => rej(new Error('Не удалось прочитать картинку')); im.src = URL.createObjectURL(file);
+});
+const put = async (blob, path) => {
+ const { error } = await sb.storage.from('work').upload(path, blob, { contentType: 'image/webp', upsert: true, cacheControl: '31536000' });
+ if (error) throw error; return sb.storage.from('work').getPublicUrl(path).data.publicUrl;
+};
+$('#w-save').addEventListener('click', async () => {
+ const f = new FormData(fw), m = $('#w-msg'); m.className = 'msg'; m.textContent = '';
+ const id = String(f.get('id') || '').trim();
+ if (!String(f.get('t')).trim()) return m.textContent = 'Нужно название.';
+ if (!/^[a-z0-9-]{2,60}$/.test(id)) return m.textContent = 'Slug: латиница, цифры и дефис, 2–60 символов.';
+ if (isNew && works.some(w => w.id === id)) return m.textContent = 'Такой slug уже есть.';
+ if (!img && !cur.img_url) return m.textContent = 'Добавь обложку.';
+ const btn = $('#w-save'); btn.disabled = true; btn.textContent = 'Пеку…';
+ try {
+  const v = Date.now().toString(36); let img_url = cur.img_url, thumb_url = cur.thumb_url;
+  if (img) { img_url = await put(await toWebp(img, 2400), `${id}/cover-${v}.webp`); thumb_url = await put(await toWebp(img, 960), `${id}/thumb-${v}.webp`); }
+  const g = [];
+  for (const [i, x] of gal.entries()) g.push(typeof x === 'string' ? x : await put(await toWebp(x.file, 2400), `${id}/g${i}-${v}.webp`));
+  const row = { id, a: f.get('a'), f: f.get('f'), t: String(f.get('t')).trim(), k: String(f.get('k')).trim(), kr: String(f.get('kr')).trim(), d: String(f.get('d')).trim(), dr: String(f.get('dr')).trim(),
+   link: String(f.get('link')).trim(), year: f.get('year') ? +f.get('year') : null, img_url, thumb_url, gallery: g, published: $('#w-pub').getAttribute('aria-pressed') === 'true' };
+  if (isNew) row.sort = works.length;
+  const { error } = isNew ? await sb.from('works').insert(row) : await sb.from('works').update(row).eq('id', id);
+  if (error) throw error;
+  toast('Сохранено'); closeWork(); loadWorks();
+ } catch (err) { m.textContent = err.message || String(err); }
+ finally { btn.disabled = false; btn.textContent = 'Сохранить'; }
+});
+$('#w-del').addEventListener('click', async () => {
+ if (!confirm(`Удалить «${cur.t}» насовсем? Картинки в хранилище останутся.`)) return;
+ const { error } = await sb.from('works').delete().eq('id', cur.id); if (error) return toast(error.message, true);
+ toast('Удалено'); closeWork(); loadWorks();
+});
+
+/* ---------- briefs ---------- */
+let briefs = [], bf = 'open', sel = null;
+const LBL = { who: {artists: 'Артист / группа / лейбл', brands: 'Бренд / продукт', other: 'Другое'} };
+const loadBriefs = async () => {
+ const { data, error } = await sb.from('briefs').select('*').order('created_at', { ascending: false }).limit(500);
+ if (error) { toast(error.message, true); return; }
+ briefs = data; drawBriefs();
+};
+const fmt = d => new Date(d).toLocaleString('ru-RU', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+const drawBriefs = () => {
+ const nNew = briefs.filter(b => b.status === 'new').length, c = $('#cnt'); c.textContent = nNew; c.classList.toggle('hide', !nNew);
+ const groups = [['open', 'Активные', b => !['done', 'spam'].includes(b.status)], ['new', 'Новые', b => b.status === 'new'], ['done', 'Готово', b => b.status === 'done'], ['spam', 'Спам', b => b.status === 'spam'], ['all', 'Все', () => true]];
+ $('#b-flt').innerHTML = groups.map(([k, t, fn]) => `<button data-k="${k}" aria-pressed="${k === bf}">${t} · ${briefs.filter(fn).length}</button>`).join('');
+ const list = briefs.filter(groups.find(g => g[0] === bf)[2]);
+ $('#b-list').innerHTML = list.length ? list.map(b => `<button class="b ${b.status === 'new' ? 'new' : ''}" data-id="${b.id}" aria-current="${b.id === sel}">
+  <div class="r1"><b>${esc(b.name)}</b><time>${fmt(b.created_at)}</time></div>
+  <div class="r2">${esc((b.what || []).join(', ') || '—')} · ${esc(b.budget || '—')}</div></button>`).join('') : `<div class="empty">Здесь пусто.</div>`;
+};
+$('#b-flt').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { bf = b.dataset.k; drawBriefs(); } });
+$('#b-list').addEventListener('click', async e => {
+ const el = e.target.closest('.b'); if (!el) return; sel = el.dataset.id; const b = briefs.find(x => x.id === sel);
+ if (b.status === 'new') { b.status = 'seen'; sb.from('briefs').update({ status: 'seen' }).eq('id', b.id).then(({ error }) => error && toast(error.message, true)); }
+ drawBriefs(); drawDetail(b);
+});
+const contactLink = c => /@/.test(c) && !/^@/.test(c) ? `mailto:${c}` : `https://t.me/${c.replace(/^@|https?:\/\/t\.me\//g, '')}`;
+const drawDetail = b => {
+ $('#b-det').innerHTML = `<div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><h3 class="ant">${esc(b.name)}</h3><span class="st st-${b.status}">${STATUS[b.status]}</span></div>
+  <dl class="meta"><dt>Контакт</dt><dd><a href="${esc(contactLink(b.contact))}" target="_blank" rel="noopener" style="color:var(--green)">${esc(b.contact)}</a></dd>
+  <dt>Для кого</dt><dd>${esc(LBL.who[b.who] || b.who || '—')}</dd><dt>Что нужно</dt><dd>${esc((b.what || []).join(', ') || '—')}</dd>
+  <dt>Срок</dt><dd>${esc(b.when || '—')}</dd><dt>Бюджет</dt><dd>${esc(b.budget || '—')}</dd><dt>Язык</dt><dd>${b.lang.toUpperCase()}</dd><dt>Пришёл</dt><dd>${fmt(b.created_at)}</dd></dl>
+  <div class="about">${esc(b.about || 'Без описания.')}</div>
+  <label class="fld"><span>Заметка (видишь только ты)</span><textarea id="b-note" maxlength="2000">${esc(b.note)}</textarea></label>
+  <div class="bar">${['seen', 'replied', 'done', 'spam'].map(s => `<button class="btn sm${b.status === s ? ' go' : ''}" data-st="${s}">${STATUS[s]}</button>`).join('')}<span style="flex:1"></span><button class="btn sm danger ghost" data-delb>Удалить</button></div>`;
+};
+$('#b-det').addEventListener('click', async e => {
+ const b = briefs.find(x => x.id === sel); if (!b) return;
+ const s = e.target.closest('[data-st]');
+ if (s) { const { error } = await sb.from('briefs').update({ status: s.dataset.st, note: $('#b-note').value }).eq('id', b.id); if (error) return toast(error.message, true); b.status = s.dataset.st; b.note = $('#b-note').value; drawBriefs(); drawDetail(b); toast('Статус: ' + STATUS[b.status]); }
+ if (e.target.closest('[data-delb]')) { if (!confirm('Удалить бриф насовсем?')) return; const { error } = await sb.from('briefs').delete().eq('id', b.id); if (error) return toast(error.message, true); briefs = briefs.filter(x => x.id !== b.id); sel = null; drawBriefs(); $('#b-det').innerHTML = '<p style="color:var(--mute)">Удалено.</p>'; }
+});
+$('#b-det').addEventListener('focusout', async e => {
+ if (e.target.id !== 'b-note') return; const b = briefs.find(x => x.id === sel); if (!b || b.note === e.target.value) return;
+ const { error } = await sb.from('briefs').update({ note: e.target.value }).eq('id', b.id); if (!error) { b.note = e.target.value; toast('Заметка сохранена'); }
+});
+/* live: new briefs pop in while the admin is open */
+sb.channel('briefs').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'briefs' }, p => { briefs.unshift(p.new); drawBriefs(); toast('Новый бриф: ' + p.new.name); }).subscribe();
+
+sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_OUT') boot(); });
+boot();
+})();
+</script>
+</body>
+</html>
