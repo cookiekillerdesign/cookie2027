@@ -17,7 +17,7 @@
  const DUR = () => (window.CKDevice && (CKDevice.touch || CKDevice.narrow)) ? .68 : 1;
  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
  const ru = () => (doc.lang || '').startsWith('ru');
- const NAMES = {index:['HOME', 'ГЛАВНАЯ'], about:['ABOUT', 'ОБО МНЕ'], work:['WORK', 'РАБОТЫ'], contact:['CONTACTS', 'КОНТАКТЫ']};
+ const NAMES = {index:['HOME', 'ГЛАВНАЯ'], about:['ABOUT', 'ОБО МНЕ'], work:['WORK', 'РАБОТЫ'], labels:['LABELS', 'ЛЕЙБЛАМ'], contact:['CONTACTS', 'КОНТАКТЫ']};
  const nameOf = href => { const m = new URL(href, location.href).pathname.match(/([\w-]+)\.html$/); const k = m ? m[1] : 'index'; return (NAMES[k] || NAMES.index)[ru() ? 1 : 0]; };
 
  /* ---------- transition overlay: the oven door ---------- */
@@ -152,7 +152,7 @@
 
  /* ---------- MOBILE: dock + menu + tap feedback ---------- */
  const MQ = matchMedia('(max-width:999px)');
- const L = {menu:['Menu','Меню'], go:['Let’s Work','Заказать'], home:['Home','Главная'], work:['Work','Работы'], about:['About','Обо мне'], contacts:['Contacts','Контакты'], radio:['Radio','Радио']};
+ const L = {menu:['Menu','Меню'], go:['Let’s Work','Заказать'], home:['Home','Главная'], work:['Work','Работы'], about:['About','Обо мне'], labels:['For labels','Лейблам'], contacts:['Contacts','Контакты'], radio:['Radio','Радио']};
  const T = k => L[k][ru() ? 1 : 0];
  const here = (location.pathname.match(/([\w-]+)\.html$/) || [, 'index'])[1];
  const pageRadio = document.querySelector('[data-radio]');
@@ -164,7 +164,7 @@
  const menu = document.createElement('div');
  menu.className = 'ckm'; menu.id = 'ckm'; menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-modal', 'true'); menu.setAttribute('aria-label', T('menu'));
  const item = (href, k, i, n) => `<a href="${href}" style="--i:${i}"${here === n ? ' aria-current="page"' : ''}><span>${T(k)}</span><small>0${i + 1}</small></a>`;
- menu.innerHTML = `<nav>${item('index.html', 'home', 0, 'index')}${item('work.html', 'work', 1, 'work')}${item('about.html', 'about', 2, 'about')}${item('contact.html', 'contacts', 3, 'contact')}</nav>
+ menu.innerHTML = `<nav>${item('index.html', 'home', 0, 'index')}${item('work.html', 'work', 1, 'work')}${item('about.html', 'about', 2, 'about')}${item('labels.html', 'labels', 3, 'labels')}${item('contact.html', 'contacts', 4, 'contact')}</nav>
   <div class="foot"><div class="soc"><a href="https://t.me/cookiekiller_design" target="_blank" rel="noopener">Telegram</a><a href="https://instagram.com/cookiekiller" target="_blank" rel="noopener">Instagram</a></div>
   <div class="lg"><a href="index.html#privacy">Privacy · GDPR</a><a href="index.html#cookies">Cookies</a><a href="index.html#terms">Terms</a></div></div>`;
  document.body.append(menu, dock);
@@ -204,7 +204,7 @@
  // labels follow the language switch
  new MutationObserver(() => {
   mBtn.setAttribute('aria-label', T('menu')); gBtn.textContent = T('go') + ' '; if (rBtn) rBtn.querySelector('span').textContent = T('radio');
-  menu.querySelectorAll('nav a').forEach((a, i) => { a.querySelector('span').textContent = T(['home', 'work', 'about', 'contacts'][i]); });
+  menu.querySelectorAll('nav a').forEach((a, i) => { a.querySelector('span').textContent = T(['home', 'work', 'about', 'labels', 'contacts'][i]); });
  }).observe(doc, {attributes:true, attributeFilter:['lang']});
  // tap feedback: a quick squish and a tick of haptics where the phone supports it
  if (!RM) {

@@ -8,7 +8,9 @@
 <meta name="description" content="I’m Cookie. By day I design marketplace apps and teach UX. By night I build identities, websites and fan experiences for artists and labels, from black metal to pop and electronic.">
 <meta name="theme-color" content="#F42D16">
 <meta property="og:title" content="Sold my soul — About cookiekiller®">
-<meta property="og:image" content="og.jpg">
+<meta property="og:image" content="https://cookiekiller.online/og.jpg">
+<meta property="og:url" content="https://cookiekiller.online/about.html">
+<link rel="canonical" href="https://cookiekiller.online/about.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="type/antonck.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="type/onest-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -327,7 +329,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:899px){.courses{grid-template-columns:1fr}.course h3{flex-direction:column;align-items:flex-start;gap:8px}.course h3 small{order:-1}}
 @media (max-width:480px){.dish .pr{font-size:26px}.menu-card::before{inset:6px}}
 </style>
-<link rel="stylesheet" href="css/mobile.css?v=20261207b">
+<link rel="stylesheet" href="css/mobile.css?v=20261207d">
 <link rel="stylesheet" href="css/a11y.css?v=20261207b">
 </head>
 <body>
@@ -337,7 +339,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <header class="nav" id="nav">
  <a class="logo" href="index.html" aria-label="cookiekiller® — home"><img src="img/logo.svg" alt="cookiekiller® — Too Sweet For Salvation" width="177" height="52"></a>
- <nav class="nav-l" aria-label="Main"><a href="work.html" data-i="n-work">Work</a><a href="about.html" aria-current="page" data-i="n-about">About</a><a href="contact.html" data-i="n-contact">Contacts</a></nav>
+ <nav class="nav-l" aria-label="Main"><a href="work.html" data-i="n-work">Work</a><a href="about.html" aria-current="page" data-i="n-about">About</a><a href="labels.html" data-i="n-labels">For labels</a><a href="contact.html" data-i="n-contact">Contacts</a></nav>
  <div class="nav-r">
   <button class="b-lang" type="button" id="lang" aria-label="Переключить на русский">RU</button>
   <button class="b-radio" type="button" data-radio aria-pressed="false"><img src="img/ab/fire-fill.svg" alt="" width="20" height="20"><span>Cursed Radio</span></button>
@@ -449,7 +451,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <script>{const z=()=>{const w=document.documentElement.clientWidth;document.body.style.zoom=w>1920?(w/1920).toFixed(4):''};z();addEventListener('resize',z)}</script>
 <script src="js/lenis.min.js?v=20261207a"></script>
-<script src="js/fx.js?v=20261207c"></script>
+<script src="js/fx.js?v=20261207d"></script>
 <script src="js/sb.js?v=20261207a"></script>
 <script src="js/shell.js?v=20261207c"></script>
 <script src="js/mobile.js?v=20261207b" defer></script>
@@ -460,7 +462,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const RU = {
- 'skip':'К содержимому','n-work':'Работы','n-about':'Обо мне','n-contact':'Контакты','go':'Заказать',
+ 'skip':'К содержимому','n-work':'Работы','n-about':'Обо мне','n-labels':'Лейблам','n-contact':'Контакты','go':'Заказать',
  'h1':'ПРОДАЛ ДУШУ','p':'Я Cookie. Днём проектирую маркетплейсы и преподаю UX. Ночью делаю айдентику, сайты и фан-платформы для артистов и лейблов — от блэк-метала до попа и электроники. Обе работы научили одному: <em>скука — единственный настоящий баг.</em>',
  'bake-h':'Как печётся','bake-p':'Четыре шага без тайн. Ты всегда знаешь, что в печи и когда оно выйдет.',
  's1h':'Бриф с демоном','s1p':'Пять минут вопросов. В течение двух дней отвечаю объёмом, сроками и ценой.','s1t':'День 1–2',
