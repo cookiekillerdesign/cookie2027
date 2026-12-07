@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <script src="js/device.js?v=20261207b"></script>
 <title>cookiekiller® — Leave boring design at the door</title>
-<meta name="description" content="cookiekiller® — design for brands that refuse to be wallpaper, and artists who refuse to be background noise. Logos, covers, websites and product design from Chișinău.">
+<meta name="description" content="cookiekiller® — identity, websites and fan experiences for artists and labels, and design for brands that refuse to be wallpaper. From Chișinău.">
 <meta name="theme-color" content="#F42D16">
 <meta property="og:type" content="website">
 <meta property="og:title" content="cookiekiller® — Leave boring design at the door">
@@ -146,6 +146,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero h1{font-weight:700;font-size:clamp(44px,3.75vw,90px);line-height:1.05;letter-spacing:-.01em;text-box:trim-both cap alphabetic}
 .hero h1 .w{display:inline-block;overflow:clip;overflow-clip-margin:.14em;vertical-align:top}
 .hero h1 .w>span{display:inline-block}
+.hero p.sub b{font-weight:800;color:#110B09}
 .hero p.sub{margin-top:36px;font-size:clamp(17px,1.25vw,26px);line-height:1.05;text-box:trim-both cap alphabetic}
 .tix{display:flex;flex-wrap:wrap;gap:12px;margin-top:60px}
 @media(min-width:1000px){.tix{flex-wrap:nowrap;width:max-content}}
@@ -314,7 +315,7 @@ html[lang=ru] .hero h1{max-width:820px;font-size:clamp(42px,4.3vw,82px)!importan
  <div class="lay" data-depth="20" aria-hidden="true"><div class="gr"><img src="img/graffiti2.webp" alt="" width="923" height="478"></div></div>
  <div class="hero-c">
   <h1 id="h1" data-i="h1">Leave boring design at the door</h1>
-  <p class="sub" data-i="sub">cookiekiller® - design for brands that refuse to be wallpaper, and artists who refuse to be background noise.</p>
+  <p class="sub" data-i="sub" data-html><b>Identity + websites &amp; fan experiences for artists and labels.</b> And for brands that refuse to be wallpaper.</p>
   <div class="tix">
    <a class="tk" href="#brief" data-brief="artists" data-mag><span class="tk-in"><b data-i="t-art">Artists &amp; labels</b><i></i><small>ADMIT ONE</small></span></a>
    <a class="tk dk" href="#brief" data-brief="brands" data-mag><span class="tk-in"><b data-i="t-brand">Brands &amp; products</b><i></i><small>ADMIT ONE</small></span></a>
@@ -341,17 +342,17 @@ const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
 /* ================= i18n ================= */
 const RU = {
  'skip':'К содержимому','ld-a':'РАЗОГРЕВАЮ ПЕЧЬ','ld-b':'Скучный дизайн остаётся за дверью.','n-work':'Работы','n-about':'Обо мне','n-contact':'Контакты','go':'Заказать',
- 'h1':'Оставь скучный дизайн за дверью','sub':'cookiekiller® - дизайн для брендов, которые не хотят быть обоями, и артистов, которые не хотят быть фоновым шумом.',
+ 'h1':'Оставь скучный дизайн за дверью','sub':'<b>Айдентика, сайты и фан-платформы для артистов и лейблов.</b> И для брендов, которые не хотят быть обоями.',
  't-art':'Артисты и лейблы','t-brand':'Бренды и продукты',
 };
 let LANG = 'en';
 try { LANG = localStorage.getItem('ck6-lang') || ((navigator.language || '').startsWith('ru') ? 'ru' : 'en'); } catch (e) {}
-const EN = {}; $$('[data-i]').forEach(el => { EN[el.dataset.i] = el.textContent; });
+const EN = {}; $$('[data-i]').forEach(el => { EN[el.dataset.i] = el.hasAttribute('data-html') ? el.innerHTML : el.textContent; });   // data-html: the string carries its own markup (ours, never user input)
 const t = k => (LANG === 'ru' && RU[k]) || EN[k] || k;
 const wordify = el => { el.innerHTML = el.textContent.trim().split(/\s+/).map((w, i) => `<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(' '); };
 const applyLang = () => {
  document.documentElement.lang = LANG;
- $$('[data-i]').forEach(el => { el.textContent = t(el.dataset.i); });
+ $$('[data-i]').forEach(el => { if (el.hasAttribute('data-html')) el.innerHTML = t(el.dataset.i); else el.textContent = t(el.dataset.i); });
  wordify($('#h1'));
  $$('[data-lang]').forEach(b => { b.textContent = LANG === 'ru' ? 'EN' : 'RU'; b.setAttribute('aria-label', LANG === 'ru' ? 'Switch to English' : 'Переключить на русский'); });
  document.title = LANG === 'ru' ? 'cookiekiller® — Оставь скучный дизайн за дверью' : 'cookiekiller® — Leave boring design at the door';
