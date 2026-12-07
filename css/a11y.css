@@ -1,0 +1,32 @@
+/* =====================================================================
+   cookiekiller® — contrast pass (WCAG 2.2 AA). Linked last on every page.
+   Chosen option: captions lose their transparency, filled buttons get dark text;
+   the red background, layout and type stay as designed.
+   Ratios measured against the brand colours:
+     cream #FFF4E5 on red #F42D16 = 3.69 (passes only for large text)
+     ink   #110B09 on red #F42D16 = 4.87 · on #F65B43 = 6.04 · on #279FDB = 6.57
+   ===================================================================== */
+
+/* ---------- work grid captions (were cream at 55% = 1.92:1) ---------- */
+.pv-cap small{color:#110B09;font-weight:600}                         /* "Band logo": ink on red, 4.87:1 */
+.pv-cap i{color:#110B09}                                             /* the ↘ arrow */
+.pv-c:hover .pv-cap i{color:#110B09}
+.pv-cap{border-bottom-color:rgba(17,11,9,.35)}
+/* small cream titles on red only pass as "large text": keep them at ≥18.66px bold */
+.pv-cap span{font-size:max(19px,1em);font-weight:700}
+.pv-c:hover .pv-cap span{color:#110B09}                              /* was green on red, 2.9:1 */
+.pv-cap2 small{color:#FFF4E5}
+.pv-hint{color:#110B09;font-weight:600}                              /* "Scroll · drag" was 1.55:1 */
+
+/* ---------- filled buttons: dark text ---------- */
+.b-go,.btn.go,.btn.tg,.btn.ig,.oven .btn.ig,.cs .order,.sh-btn.go,.sh-btn.tg,.ckd .g{color:#110B09!important}
+.oven .btn img,.btn img{filter:brightness(0)!important}               /* icons follow the text */
+.sh-btn.tg svg,.ckd .g::after{color:#110B09}
+
+/* ---------- About ---------- */
+.soul p em{color:#110B09}                                            /* "boring is the only real bug": green on red was 2.9:1 */
+.step:nth-child(2){--cfg:#B01E0C}                                    /* Directions card: red on cream 2.97 → 6.36:1 */
+
+/* ---------- filter bar: idle filters were cream at 55% over the dark glass (3.98:1) ---------- */
+.pv-f button,.pv-v button{color:rgba(255,244,229,.8)}                /* ≈6.2:1 */
+.pv-f button[aria-pressed=true],.pv-v button[aria-pressed=true]{color:#FFF4E5;text-decoration:underline 2px #80F566;text-underline-offset:6px}

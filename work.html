@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<script src="js/device.js?v=20261207b"></script>
 <title>The menu — cookiekiller®</title>
 <meta name="description" content="Logos, sigils, covers and websites by cookiekiller® — each one baked for a single band, label or brand.">
 <meta name="theme-color" content="#F42D16">
@@ -203,8 +204,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  .js .card .ph{clip-path:none}.js .card .cap,.js [data-rv],.js .top h1 .lt>span,.js .top .row>*{opacity:1;transform:none}}
 @media(max-width:999px){.foot nav a{display:inline-flex;align-items:center;min-height:40px}}
 </style>
-<link rel="stylesheet" href="css/fx.css?v=20261207a">
-<link rel="stylesheet" href="css/shell.css?v=20261207a">
+<link rel="stylesheet" href="css/fx.css?v=20261207b">
+<link rel="stylesheet" href="css/shell.css?v=20261207b">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('ck-t'))document.documentElement.classList.add('ck-in')}catch(e){}</script>
 <style>
 /* Case sheet, old layout: slides scroll down on the left, facts stay pinned on the right */
@@ -387,6 +388,8 @@ addEventListener('DOMContentLoaded',()=>{
 .pv-c:hover .pv-cap span{gap:.25em;color:#FFF4E5!important}
 .pv-c:hover .pv-cap span::before{width:.9em}
 </style>
+<link rel="stylesheet" href="css/mobile.css?v=20261207b">
+<link rel="stylesheet" href="css/a11y.css?v=20261207b">
 </head>
 <body>
 <a class="skip" href="#main" data-i="skip">Skip to content</a>
@@ -413,7 +416,7 @@ addEventListener('DOMContentLoaded',()=>{
  <div class="grid" id="grid"></div>
 <div class="pv-bar" id="pv-bar"><div class="pv-f" id="pv-f" role="group" aria-label="Filter"></div>
  <div class="pv-v" role="group" aria-label="View"><button type="button" data-v="s" aria-pressed="false" aria-label="Slider"><svg viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="2" width="10" height="12" rx="1"/><path d="M3 4v8M19 4v8M1 6v4M21 6v4"/></svg></button><button type="button" data-v="g" aria-pressed="true" aria-label="Grid"><svg viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="1" width="9" height="6" rx="1"/><rect x="12" y="1" width="9" height="6" rx="1"/><rect x="1" y="9" width="9" height="6" rx="1"/><rect x="12" y="9" width="9" height="6" rx="1"/></svg></button></div></div>
- <div class="pv-g" id="pv-g"></div>
+ <div class="pv-wrap"><div class="pv-g" id="pv-g"></div></div>
  <div class="pv-cur" id="pv-cur" aria-hidden="true"><span>OPEN</span></div>
  <div class="pv-s pv-hide" id="pv-s" aria-roledescription="carousel" data-lenis-prevent><div class="pv-ghost" id="pv-ghost" aria-hidden="true"></div><div class="pv-big" aria-hidden="true"><span class="roll"><b id="pv-bn"></b></span><small id="pv-bt"></small></div><div class="pv-t" id="pv-t"></div><div class="pv-fr" aria-hidden="true"><b></b><b></b><b></b><b></b></div><div class="pv-cap2" id="pv-cap2" aria-live="polite"><span></span></div><div class="pv-hint" aria-hidden="true">Scroll · drag · ← →</div></div>
 </main>
@@ -438,9 +441,10 @@ addEventListener('DOMContentLoaded',()=>{
 <div class="peek" id="peek" aria-hidden="true"><span data-i="peek">OPEN →</span></div>
 
 <script src="js/lenis.min.js?v=20261207a"></script>
-<script src="js/fx.js?v=20261207a"></script>
+<script src="js/fx.js?v=20261207b"></script>
 <script src="js/sb.js?v=20261207a"></script>
-<script src="js/shell.js?v=20261207a"></script>
+<script src="js/shell.js?v=20261207b"></script>
+<script src="js/mobile.js?v=20261207b" defer></script>
 <script>
 'use strict';
 {
@@ -554,6 +558,8 @@ const flyFrom = (fromEl, toEl, back) => new Promise(res => {
  if (RM || !fromEl || !toEl) return res();
  const a = fromEl.getBoundingClientRect(), b = toEl.getBoundingClientRect();
  if (!a.width || !b.width) return res();
+ // the card is off-screen (deep link, scrolled away): a flight from nowhere reads as a glitch, the sheet's own wipe is enough
+ if (a.bottom < 0 || a.top > innerHeight) return res();
  const fly = new Image(); fly.className = 'fly'; fly.src = toEl.currentSrc || toEl.src; document.body.append(fly);
  const s0 = back ? b : a, e = back ? a : b;
  Object.assign(fly.style, {left:s0.left + 'px', top:s0.top + 'px', width:s0.width + 'px', height:s0.height + 'px'});
@@ -581,12 +587,14 @@ const openCase = (id, card) => {
  const drawBar = () => {
   fbox.innerHTML = FL().map(([k, n]) => `<button type="button" data-f="${k}" aria-pressed="${k === filter}">${n}<sup>${k === 'all' ? WORKS.length : WORKS.filter(w => w.a === k).length}</sup></button>`).join('');
   $$('.pv-v button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === view));
-  $('.pv-hint').textContent = L() ? 'Колесо · тяни · ← →' : 'Scroll · drag · ← →';
+  $('.pv-hint').textContent = (window.CKDevice && CKDevice.touch) ? (L() ? 'Листай пальцем' : 'Swipe') : (L() ? 'Колесо · тяни · ← →' : 'Scroll · drag · ← →');
  };
  const draw = () => {
   list = WORKS.filter(w => filter === 'all' || w.a === filter);
-  g.innerHTML = list.map((w, k) => `<button class="pv-c" type="button" data-id="${esc(w.id)}" style="--d:${(k % 2) * .12}s"><div class="pv-m"><img src="${thumb(w)}" alt="${esc(w.t)}" loading="lazy" decoding="async"></div><div class="pv-cap"><span>${esc(w.t)}</span><small>${esc(L() ? w.kr : w.k)}</small><i>↘</i></div></button>`).join('');
-  track.innerHTML = list.map(w => `<div class="pv-sl" data-id="${esc(w.id)}"><img src="${full(w)}" alt="${esc(w.t)}" loading="lazy" decoding="async" draggable="false"></div>`).join('');
+  g.innerHTML = list.map((w, k) => `<a class="pv-c" href="#${esc(w.id)}" data-id="${esc(w.id)}" style="--d:${(k % 2) * .12}s"><div class="pv-m"><img src="${thumb(w)}" alt="${esc(w.t)}" width="800" height="450" ${k < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div><div class="pv-cap"><span>${esc(w.t)}</span><small>${esc(L() ? w.kr : w.k)}</small><i>↘</i></div></a>`).join('');
+  // phones and tablets get the light thumbnails in the slider; the full piece loads only when a case opens
+  const sm = window.CKDevice && CKDevice.narrow;
+  track.innerHTML = list.map(w => `<div class="pv-sl" data-id="${esc(w.id)}"><img src="${sm ? thumb(w) : full(w)}" width="800" height="500" alt="${esc(w.t)}" loading="lazy" decoding="async" draggable="false"></div>`).join('');
   pos = target = Math.min(target, list.length - 1); setCap(true);
   $$('.pv-c', g).forEach(c => io.observe(c));
  };
@@ -597,9 +605,12 @@ const openCase = (id, card) => {
   if (!RM) { const el = v === 'g' ? g : sl; el.animate([{opacity: 0, filter: 'blur(14px)', transform: 'translateY(30px) scale(.97)'}, {opacity: 1, filter: 'blur(0)', transform: 'none'}], {duration: 900, easing: 'cubic-bezier(.16,1,.3,1)'}); if (v === 's') { pos = target - 6; } }
   if (v === 's') { CK.lenis && CK.lenis.scrollTo(0, {duration: .8}); }
  };
- fbox.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b || b.dataset.f === filter) return; filter = b.dataset.f; target = 0; drawBar(); g.animate([{opacity: 0, transform: 'translateY(20px)'}, {opacity: 1, transform: 'none'}], {duration: 600, easing: 'cubic-bezier(.16,1,.3,1)'}); draw(); });
+ fbox.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b || b.dataset.f === filter) return; filter = b.dataset.f; target = 0;
+  // phones/tablets: a native View Transition where supported; desktop keeps its own animation untouched
+  if (window.CKDevice && CKDevice.narrow && !RM && document.startViewTransition) { document.startViewTransition(() => { drawBar(); draw(); $$('.pv-c', g).forEach(c => c.classList.add('in')); }); return; }
+  drawBar(); g.animate([{opacity: 0, transform: 'translateY(20px)'}, {opacity: 1, transform: 'none'}], {duration: 600, easing: 'cubic-bezier(.16,1,.3,1)'}); draw(); });
  $('.pv-v').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) setView(b.dataset.v); });
- g.addEventListener('click', e => { const c = e.target.closest('.pv-c'); if (c) openCase(c.dataset.id, c.querySelector('.pv-m')); });
+ g.addEventListener('click', e => { const c = e.target.closest('.pv-c'); if (!c || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return; e.preventDefault(); openCase(c.dataset.id, c.querySelector('.pv-m')); });   // modified clicks keep the browser's own new-tab / new-window
  /* grid: each card's image folds back at the top edge as it leaves, like paper curling over a roller */
  const bend = () => {
   if (view === 'g' && !RM) { const vh = innerHeight, top = vh * .34; $$('.pv-m', g).forEach(m => { const r = m.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return; const b = Math.min(1, Math.max(0, (top - r.top) / r.height)); m._b = (m._b || 0) + (b * b - (m._b || 0)) * .18; m.style.setProperty('--b', m._b.toFixed(4)); m.style.setProperty('--py', ((r.top + r.height / 2 - vh / 2) * -.07).toFixed(1) + 'px'); }); }
@@ -615,14 +626,18 @@ const openCase = (id, card) => {
   swT = setTimeout(() => { cap.firstElementChild.innerHTML = `${esc(w.t)}<small>${esc(L() ? w.kr : w.k)}</small>`; cap.classList.remove('sw'); gh.textContent = w.t; gh.classList.remove('sw'); }, force ? 0 : 160);
  };
  const lay = () => {
-  const W = sl.clientWidth, sw = Math.min(W * .32, 520), gap = sw * 1.08;
+  const W = sl.clientWidth, sw = W < 768 ? W * .74 : W < 1025 ? W * .5 : Math.min(W * .32, 520), gap = sw * 1.08;
+  const FLAT = window.CKDevice && CKDevice.flat;   // weak GPU / save-data / reduced motion: same markup, flat snap carousel
   sl.style.setProperty('--sw', sw + 'px');
+  // cylinder depth follows the viewport so the outer cards never clip on a narrow screen
+  if (W < 1025) sl.style.perspective = Math.round(Math.max(700, W * 1.6)) + 'px';
   [...track.children].forEach((el, i) => {
    const d = i - pos, x = d * gap, a = Math.max(-1, Math.min(1, d / 3));
-   const rot = -a * 52 + vel * -140, z = Math.abs(a) * sw * .8, sc = 1 + Math.abs(a) * .12 + Math.max(0, .06 - Math.abs(d) * .06);
+   const rot = FLAT ? 0 : -a * 52 + vel * -140, z = FLAT ? 0 : Math.abs(a) * sw * (W < 1025 ? .45 : .8), sc = FLAT ? 1 : 1 + Math.abs(a) * .12 + Math.max(0, .06 - Math.abs(d) * .06);
    el.style.transform = `translate3d(${x}px,0,${z}px) rotateY(${rot}deg) scale(${sc})`;
    el.style.zIndex = 100 - Math.round(Math.abs(d) * 10);
-   el.style.filter = `blur(${Math.min(6, Math.abs(vel) * 60 * Math.min(1, Math.abs(d))).toFixed(1)}px) brightness(${(1 - Math.min(.5, Math.abs(d) * .14)).toFixed(2)}) saturate(${(1 - Math.min(.4, Math.abs(d) * .12)).toFixed(2)})`;
+   el.style.contentVisibility = Math.abs(d) > 4.2 ? 'hidden' : '';
+   if (!FLAT) el.style.filter = `blur(${Math.min(6, Math.abs(vel) * 60 * Math.min(1, Math.abs(d))).toFixed(1)}px) brightness(${(1 - Math.min(.5, Math.abs(d) * .14)).toFixed(2)}) saturate(${(1 - Math.min(.4, Math.abs(d) * .12)).toFixed(2)})`;
    el.style.setProperty('--sl', d > 0 ? Math.min(.7, d * .3).toFixed(2) : 0); el.style.setProperty('--sr', d < 0 ? Math.min(.7, -d * .3).toFixed(2) : 0);
    el.classList.toggle('c', Math.abs(d) < .5);
    el.classList.toggle('hide', Math.abs(d) > 4.2);
@@ -633,9 +648,11 @@ const openCase = (id, card) => {
  let dx0 = null, t0 = 0, moved = 0;
  sl.addEventListener('pointerdown', e => { dx0 = e.clientX; t0 = target; moved = 0; sl.classList.add('drag'); sl.setPointerCapture(e.pointerId); });
  sl.addEventListener('pointermove', e => { if (dx0 == null) return; const dx = e.clientX - dx0; moved = Math.max(moved, Math.abs(dx)); target = Math.max(-.4, Math.min(list.length - .6, t0 - dx / (sl.clientWidth * .3))); });
+ // a vertical swipe hands the gesture to the page (touch-action: pan-y) and the browser cancels ours: snap back cleanly
+ sl.addEventListener('pointercancel', () => { sl.classList.remove('drag'); if (dx0 == null) return; dx0 = null; go(Math.round(target)); });
  sl.addEventListener('pointerup', e => {
   sl.classList.remove('drag'); if (dx0 == null) return; dx0 = null;
-  if (moved < 6) { const el = e.target.closest('.pv-sl') || document.elementFromPoint(e.clientX, e.clientY)?.closest('.pv-sl'); if (el) { const i = [...track.children].indexOf(el); if (i === Math.round(pos)) openCase(el.dataset.id, el); else go(i); } }
+  if (moved < 10) { const el = e.target.closest('.pv-sl') || document.elementFromPoint(e.clientX, e.clientY)?.closest('.pv-sl'); if (el) { const i = [...track.children].indexOf(el); if (i === Math.round(pos)) openCase(el.dataset.id, el); else go(i); } }
   else go(Math.round(target));
  });
  addEventListener('keydown', e => { if (view !== 's' || document.querySelector('.cs.open')) return; if (e.key === 'ArrowRight') go(Math.round(target) + 1); if (e.key === 'ArrowLeft') go(Math.round(target) - 1); if (e.key === 'Enter' && document.activeElement === document.body) { const w = list[Math.round(pos)]; w && openCase(w.id, track.children[Math.round(pos)]); } });

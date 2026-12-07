@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<script src="js/device.js?v=20261207b"></script>
 <title>About — cookiekiller®</title>
 <meta name="description" content="I’m Cookie. By day I design marketplace apps and teach UX. By night I draw logos and do branding sites for bands that sound like the end of the world.">
 <meta name="theme-color" content="#F42D16">
@@ -230,8 +231,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 @media(max-width:999px){.foot nav a{display:inline-flex;align-items:center;min-height:40px}}
 </style>
-<link rel="stylesheet" href="css/fx.css?v=20261207a">
-<link rel="stylesheet" href="css/shell.css?v=20261207a">
+<link rel="stylesheet" href="css/fx.css?v=20261207b">
+<link rel="stylesheet" href="css/shell.css?v=20261207b">
 <script>try{if(sessionStorage.getItem('ck-t'))document.documentElement.classList.add('ck-in')}catch(e){}</script>
 <style>/* Figma 48:4591: Anton is Regular only — no faux bold; buttons sit edge to edge */
 .oven .foot,.oven .foot *,.oven .btn,.oven .btn span,.oven h2{font-weight:400!important}
@@ -240,6 +241,64 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <style>/* never let the next card cover the previous one's day badge: shallow overlap at every width */
 .step{margin-bottom:-22px!important}.step:nth-child(4){margin-bottom:0!important}
 .step>.card{min-height:0}</style>
+<style>
+/* ── Prices: subscription plans, a word for vet volunteers, and how the subscription works ── */
+.price{position:relative;max-width:1920px;margin:0 auto;padding:clamp(70px,9vw,160px) var(--pad,24px) clamp(60px,7vw,120px)}
+.price-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(24px,3vw,44px)}
+.price-h h2{font-size:clamp(56px,7vw,130px);line-height:.9;padding-left:.12em}
+.price-h p{max-width:46ch;font:600 clamp(18px,1.4vw,24px)/1.3 Onest,sans-serif;color:#110B09}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.4vw,24px)}
+.plan{display:flex;flex-direction:column;min-height:clamp(440px,36vw,600px);padding:clamp(24px,2.6vw,44px);border-radius:clamp(20px,1.8vw,28px);background:#110B09;color:#FFF4E5;box-shadow:0 20px 40px rgba(17,11,9,.25)}
+.plan .tag{align-self:flex-start;margin-bottom:18px;padding:6px 12px;border-radius:99px;background:#80F566;color:#110B09;font:700 13px/1 Onest,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.plan .tag.mute{background:rgba(255,244,229,.12);color:#FFF4E5}
+.plan h3{font:400 clamp(40px,3.6vw,68px)/.95 Anton,Impact,sans-serif;transform:skewX(-12deg);transform-origin:0 100%}
+.plan .for{margin-top:10px;font:500 16px/1.4 Onest,sans-serif;color:rgba(255,244,229,.75)}
+.plan ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:8px;font:600 clamp(16px,1.1vw,19px)/1.35 Onest,sans-serif}
+.plan li{display:flex;gap:10px}.plan li::before{content:"✦";color:#F58634;flex:none}
+.plan .terms{align-self:flex-start;margin-top:18px;font:500 15px/1 Onest,sans-serif;color:rgba(255,244,229,.75);text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.plan .terms:hover{color:#80F566}
+.plan .cost{margin-top:auto;padding-top:32px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.plan .cost b{font:400 clamp(64px,6.4vw,120px)/.9 Anton,Impact,sans-serif;transform:skewX(-12deg);transform-origin:0 100%;font-weight:400}
+.plan .cost span{font:600 16px/1.2 Onest,sans-serif;color:rgba(255,244,229,.75)}
+.plan .cta{display:flex;gap:4px;margin-top:22px}
+.plan .cta a{display:inline-flex;align-items:center;justify-content:center;height:60px;border-radius:99px;font:700 17px/1 Onest,sans-serif;border:1.5px solid #FFF4E5;color:#FFF4E5;transition:background .25s,color .25s,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.plan .cta a:first-child{padding:0 28px}.plan .cta a:last-child{width:60px;font-size:20px}
+.plan .cta a:hover{background:#FFF4E5;color:#110B09}
+.plan.hot .cta a{background:#F65B43;border-color:#F65B43;color:#110B09}
+.plan.hot .cta a:hover{background:#FFF4E5;border-color:#FFF4E5}
+.price-note{margin-top:16px;font:500 15px/1.5 Onest,sans-serif;color:#110B09}
+.price-note a{text-decoration:underline;text-underline-offset:3px;font-weight:700}
+/* vet volunteers */
+.vets{display:flex;align-items:center;gap:clamp(16px,2vw,32px);margin-top:clamp(18px,2vw,28px);padding:clamp(20px,2.4vw,36px);border-radius:clamp(20px,1.8vw,28px);background:#80F566;color:#110B09}
+.vets .paw{flex:none;width:clamp(56px,5vw,84px);aspect-ratio:1;border-radius:50%;background:#110B09;display:grid;place-items:center}
+.vets .paw svg{width:58%;height:58%;color:#80F566}
+.vets h3{font:400 clamp(28px,2.6vw,46px)/1 Anton,Impact,sans-serif;transform:skewX(-12deg);transform-origin:0 100%}
+.vets p{margin-top:8px;max-width:62ch;font:500 clamp(16px,1.15vw,19px)/1.4 Onest,sans-serif}
+.vets a{flex:none;margin-left:auto;display:inline-flex;align-items:center;height:56px;padding:0 24px;border-radius:99px;background:#110B09;color:#FFF4E5;font:700 16px/1 Onest,sans-serif;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.vets a:hover{transform:translateY(-3px) rotate(-2deg)}
+/* how the subscription works */
+.rules{margin-top:clamp(18px,2vw,28px);padding:clamp(24px,2.6vw,44px);border-radius:clamp(20px,1.8vw,28px);background:#110B09;color:#FFF4E5;scroll-margin-top:110px}
+.rules h3{font:400 clamp(34px,3vw,56px)/1 Anton,Impact,sans-serif;transform:skewX(-12deg);transform-origin:0 100%;margin-bottom:12px}
+.rules details{border-top:1px solid rgba(255,244,229,.14)}
+.rules details:last-of-type{border-bottom:1px solid rgba(255,244,229,.14)}
+.rules summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px;padding:12px 0;cursor:pointer;list-style:none;font:700 clamp(17px,1.3vw,22px)/1.25 Onest,sans-serif}
+.rules summary::-webkit-details-marker{display:none}
+.rules summary::after{content:"+";flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,244,229,.1);font-weight:500;font-size:22px;transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .25s,color .25s}
+.rules details[open] summary::after{transform:rotate(45deg);background:#80F566;color:#110B09}
+.rules summary:hover{color:#80F566}
+.rules details p{max-width:72ch;padding:0 0 20px;font:400 clamp(16px,1.1vw,18px)/1.55 Onest,sans-serif;color:rgba(255,244,229,.85)}
+.rules details[open] p{animation:rulesIn .45s cubic-bezier(.16,1,.3,1)}
+@keyframes rulesIn{from{opacity:0;transform:translateY(-6px)}}
+@media (max-width:899px){
+ .plans{grid-template-columns:1fr}
+ .plan{min-height:0}
+ .vets{flex-wrap:wrap}.vets a{margin-left:0;width:100%;justify-content:center}
+}
+@media (max-width:480px){.plan .cta a:first-child{flex:1}.price-h h2{font-size:clamp(48px,15vw,72px)}}
+@media (prefers-reduced-motion:reduce){.rules details[open] p{animation:none}}
+</style>
+<link rel="stylesheet" href="css/mobile.css?v=20261207b">
+<link rel="stylesheet" href="css/a11y.css?v=20261207b">
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -270,7 +329,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  </section>
 
  <section class="bake" aria-labelledby="bake-h">
-  <div class="bake-h" id="bakeh" data-skew><h2 class="ant" id="bake-h" data-i="bake-h">How its baked</h2><p data-i="bake-p">Four steps, no mystery. You always know what’s in the oven and when it comes out.</p></div>
+  <div class="bake-h" id="bakeh" data-skew><h2 class="ant" id="bake-h" data-i="bake-h">How it’s baked</h2><p data-i="bake-p">Four steps, no mystery. You always know what’s in the oven and when it comes out.</p></div>
   <ol class="steps" data-skew>
    <li class="step"><div class="card"><span class="ic"><img src="img/ab/ic-brief.webp" alt="" width="160" height="160"></span><div><h3 data-i="s1h">Brief with the demon</h3><p data-i="s1p">Five minutes of questions. I reply with a scope, timeline and price within two days.</p><span class="pill" data-i="s1t">Day 1-2</span></div></div></li>
    <li class="step"><div class="card"><span class="ic"><img src="img/ab/ic-dir.webp" alt="" width="160" height="160"></span><div><h3 data-i="s2h">Directions</h3><p data-i="s2p">Two or three routes with references and rough sketches. You pick one, or we mix.</p><span class="pill" data-i="s2t">Week 1</span></div></div></li>
@@ -278,6 +337,57 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
    <li class="step"><div class="card"><span class="ic"><img src="img/ab/ic-files.webp" alt="" width="160" height="160"></span><div><h3 data-i="s4h">Files and launch</h3><p data-i="s4p">Every format you’ll need, a short guide, and help when it goes live.</p><span class="pill" data-i="s4t">Final week</span></div></div></li>
   <li class="bakery" id="bakery" data-speed=".1" aria-hidden="true"><img src="img/ab/tag-bakery.webp" alt="" width="648" height="328" loading="lazy"></li>
   </ol>
+ </section>
+ <section class="price" id="price" aria-labelledby="price-h">
+  <div class="price-h"><h2 class="ant" id="price-h" data-i="pr-h">PRICES</h2><p data-i="pr-p">A monthly subscription instead of a quote for every piece. One task at a time, each one ready in 2–3 business days. Pause whenever you like.</p></div>
+  <div class="plans">
+   <article class="plan" aria-labelledby="pl1-h">
+    <span class="tag mute" data-i="pl1-tag">Bands · artists · labels</span>
+    <h3 id="pl1-h">THE BATCH</h3>
+    <p class="for" data-i="pl1-for">Everything a release cycle eats: logos, covers, merch, posters and socials.</p>
+    <ul>
+     <li data-i="pl-a">Unlimited tasks and revisions a month</li>
+     <li data-i="pl-b">One task at a time</li>
+     <li data-i="pl-c">Delivered in 2–3 business days *</li>
+     <li data-i="pl1-d">Async in Telegram</li>
+    </ul>
+    <a class="terms" href="#rules" data-i="pl-terms">Full terms</a>
+    <div class="cost"><b data-i="pl1-cost">€1,490</b><span data-i="pl-mo">/ month</span></div>
+    <div class="cta"><a href="index.html#brief" data-brief="artists" data-i="pl-go">Get a quote</a><a href="index.html#brief" data-brief="artists" aria-label="Get a quote: The Batch">↗</a></div>
+   </article>
+   <article class="plan hot" aria-labelledby="pl2-h">
+    <span class="tag" data-i="pl2-tag">Brands · products · full stack</span>
+    <h3 id="pl2-h">THE FULL OVEN</h3>
+    <p class="for" data-i="pl2-for">The Batch, plus websites, landing pages and product UI, with a weekly call.</p>
+    <ul>
+     <li data-i="pl-a">Unlimited tasks and revisions a month</li>
+     <li data-i="pl-b">One task at a time</li>
+     <li data-i="pl-c">Delivered in 2–3 business days *</li>
+     <li data-i="pl2-d">Websites, landings, app and product UI</li>
+     <li data-i="pl2-e">A 30-minute call every week</li>
+    </ul>
+    <a class="terms" href="#rules" data-i="pl-terms">Full terms</a>
+    <div class="cost"><b data-i="pl2-cost">€2,490</b><span data-i="pl-mo">/ month</span></div>
+    <div class="cta"><a href="index.html#brief" data-brief="brands" data-i="pl-go">Get a quote</a><a href="index.html#brief" data-brief="brands" aria-label="Get a quote: The Full Oven">↗</a></div>
+   </article>
+  </div>
+  <p class="price-note" data-i="pr-note" data-html>* Weekends don’t count. Just one logo or one cover? One-off projects start at €490 — <a href="index.html#brief" data-brief>send a brief</a>.</p>
+
+  <aside class="vets" aria-labelledby="vets-h">
+   <span class="paw"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 13c-3 0-6 3.2-6 5.6C6 20.4 7.4 21 9 21c1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 3-.6 3-2.4C18 16.2 15 13 12 13Zm-6.5-2.5c1.2-.4 1.7-2 1.1-3.5S4.7 4.7 3.5 5.1 1.8 7.1 2.4 8.6s1.9 2.3 3.1 1.9Zm4-3c1.4 0 2.5-1.6 2.5-3.5S10.9 1 9.5 1 7 2.6 7 4.5 8.1 7.5 9.5 7.5Zm5 0C15.9 7.5 17 5.9 17 4s-1.1-3.5-2.5-3.5S12 2.1 12 4s1.1 3.5 2.5 3.5Zm6-2.4c-1.2-.4-2.6.4-3.2 1.9s-.1 3.1 1.1 3.5 2.6-.4 3.2-1.9.1-3.1-1.1-3.5Z"/></svg></span>
+   <div><h3 id="vets-h" data-i="v-h">VET VOLUNTEERS, SPECIAL TERMS</h3><p data-i="v-p">If you rescue, foster or treat animals as a volunteer, a shelter or a small vet project, write to me. We’ll agree on terms that fit your budget, even if there’s no budget at all, as long as we agree on all the details first.</p></div>
+   <a href="https://t.me/cookiekiller_design" target="_blank" rel="noopener" data-i="v-go">Write to me</a>
+  </aside>
+
+  <div class="rules" id="rules" aria-labelledby="rules-h">
+   <h3 id="rules-h" data-i="r-h">HOW THE SUBSCRIPTION WORKS</h3>
+   <details open><summary data-i="r1h">What counts as one task</summary><p data-i="r1p">A task is a piece of work that can be delivered within one turnaround: one screen, one banner, one design concept or one website section.</p></details>
+   <details><summary data-i="r2h">How the queue works</summary><p data-i="r2p">There is always one task in progress. As soon as it’s delivered, we take the next one from your list. Tasks are not done in parallel, and that’s what makes it possible not to price each one separately.</p></details>
+   <details><summary data-i="r3h">Large tasks</summary><p data-i="r3p">If a request is bigger than one task, for example a landing page with 10–20 screens, we split it into several tasks and work through them one after another. We decide how to split it, so the timelines stay realistic whatever the size of the request.</p></details>
+   <details><summary data-i="r4h">2–3 day turnaround</summary><p data-i="r4p">This is the deadline for delivering a task, not the time of continuous work on it. We don’t spend all three days on it non-stop: it’s the date by which the result is ready. Weekends don’t count.</p></details>
+   <details><summary data-i="r5h">Revisions</summary><p data-i="r5p">Revisions to a delivered task are unlimited within the same brief. But they go into the same queue: until the revisions are closed, the next task doesn’t start. It’s the same one-slot mechanic as splitting large tasks. A new idea or a change of direction is the next task in the queue.</p></details>
+   <details><summary data-i="r6h">Pause and cancellation</summary><p data-i="r6p">You can pause or cancel the subscription at any time, with no obligations for the remaining months.</p></details>
+  </div>
  </section>
 </main>
 
@@ -300,9 +410,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <script>{const z=()=>{const w=document.documentElement.clientWidth;document.body.style.zoom=w>1920?(w/1920).toFixed(4):''};z();addEventListener('resize',z)}</script>
 <script src="js/lenis.min.js?v=20261207a"></script>
-<script src="js/fx.js?v=20261207a"></script>
+<script src="js/fx.js?v=20261207b"></script>
 <script src="js/sb.js?v=20261207a"></script>
-<script src="js/shell.js?v=20261207a"></script>
+<script src="js/shell.js?v=20261207b"></script>
+<script src="js/mobile.js?v=20261207b" defer></script>
 <script>
 'use strict';
 {
@@ -319,6 +430,21 @@ const RU = {
  's4h':'Файлы и запуск','s4p':'Все нужные форматы, короткий гайд и помощь при запуске.','s4t':'Финальная неделя',
  'oven-h':'ПЕЧЬ ГОРИТ.','oven-p':'Одна группа, один лейбл, один бренд за раз. Расскажи, что готовим.','b-go':'ЗАКАЗАТЬ',
  'copy':'© 2026 cookiekiller® · Испечено, пока горят небеса','l1':'Конфиденциальность','l2':'Cookies','l3':'Условия',
+ 'pr-h':'ЦЕНЫ','pr-p':'Месячная подписка вместо сметы на каждую мелочь. Одна задача за раз, каждая готова за 2–3 рабочих дня. Пауза — когда захочешь.',
+ 'pl1-tag':'Группы · артисты · лейблы','pl1-for':'Всё, чем питается релизный цикл: логотипы, обложки, мерч, афиши и соцсети.',
+ 'pl-a':'Безлимит задач и правок в месяц','pl-b':'Одна задача за раз','pl-c':'Готово за 2–3 рабочих дня *','pl1-d':'Асинхронно в Telegram',
+ 'pl-terms':'Все условия','pl1-cost':'1 490 €','pl2-cost':'2 490 €','pl-mo':'/ месяц','pl-go':'Узнать подробнее',
+ 'pl2-tag':'Бренды · продукты · под ключ','pl2-for':'Всё из The Batch, плюс сайты, лендинги и интерфейсы продукта, и созвон раз в неделю.',
+ 'pl2-d':'Сайты, лендинги, приложения и UI продукта','pl2-e':'Созвон на 30 минут раз в неделю',
+ 'pr-note':'* Выходные не считаются. Нужен один логотип или одна обложка? Разовые проекты — от 490 € — <a href="index.html#brief" data-brief>отправь бриф</a>.',
+ 'v-h':'ВЕТЕРИНАРНЫМ ВОЛОНТЁРАМ — ОСОБЫЕ УСЛОВИЯ','v-p':'Если ты спасаешь, передерживаешь или лечишь животных — как волонтёр, приют или небольшой ветеринарный проект, — напиши мне. Договоримся об условиях под твой бюджет — даже если денег нет совсем, главное — заранее согласовать все детали.','v-go':'Написать мне',
+ 'r-h':'КАК РАБОТАЕТ ПОДПИСКА',
+ 'r1h':'Что считается одной задачей','r1p':'Задача — это работа, которую можно сдать за один цикл: один экран, один баннер, один дизайн-концепт или одна секция сайта.',
+ 'r2h':'Как устроена очередь','r2p':'В работе всегда одна задача. Как только она сдана, берём следующую из твоего списка. Задачи не делаются параллельно — именно поэтому не нужно оценивать каждую отдельно.',
+ 'r3h':'Большие задачи','r3p':'Если запрос больше одной задачи — например, лендинг на 10–20 экранов, — делим его на несколько задач и делаем по очереди. Как делить, решаем мы, поэтому сроки остаются реалистичными при любом объёме.',
+ 'r4h':'2–3 дня на задачу','r4p':'Это срок сдачи задачи, а не время непрерывной работы над ней. Мы не сидим над ней все три дня без перерыва: это дата, к которой результат готов. Выходные не считаются.',
+ 'r5h':'Правки','r5p':'Правки к сданной задаче не ограничены в рамках того же брифа. Но они идут в ту же очередь: пока правки не закрыты, следующая задача не начинается. Это та же механика одного слота, что и при делении больших задач. Новая идея или смена направления — это следующая задача в очереди.',
+ 'r6h':'Пауза и отмена','r6p':'Подписку можно поставить на паузу или отменить в любой момент, без обязательств за оставшиеся месяцы.',
 };
 const EN = {};
 $$('[data-i]').forEach(el => { EN[el.dataset.i] = 'html' in el.dataset ? el.innerHTML : el.textContent; });

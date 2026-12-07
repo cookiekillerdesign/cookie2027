@@ -65,9 +65,9 @@
    <h2 id="sh-bh" class="sh-vh">${t('h').replace(/<[^>]+>/g, '')}</h2>
    ${q('who', 0, num(1) + t('who'))}${q('what', 1, num(2) + t('what'), true, t('whatS'))}${q('when', 2, num(3) + t('when'))}${q('budget', 3, num(4) + t('bud'))}
    <fieldset class="sh-q sh-q-f" style="--d:7"><legend>${num(5)}${R ? 'Подробности' : 'The details'}</legend>
-   <label class="sh-f" style="--d:7"><textarea name="about" rows="3">${esc(keep.about || '')}</textarea><span>${t('about')}</span></label>
-   <label class="sh-f" style="--d:8"><input name="name" autocomplete="name" value="${esc(keep.name || '')}"><span>${t('name')}</span></label>
-   <label class="sh-f" style="--d:9"><input name="contact" autocomplete="email" value="${esc(keep.contact || '')}"><span>${t('contact')}</span></label></fieldset>
+   <label class="sh-f" style="--d:7"><textarea name="about" rows="3" enterkeyhint="enter" autocapitalize="sentences">${esc(keep.about || '')}</textarea><span>${t('about')}</span></label>
+   <label class="sh-f" style="--d:8"><input name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" value="${esc(keep.name || '')}"><span>${t('name')}</span></label>
+   <label class="sh-f" style="--d:9"><input name="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" value="${esc(keep.contact || '')}"><span>${t('contact')}</span></label></fieldset>
    <p class="sh-err" role="alert" style="--d:10"></p>
    <div class="sh-send" style="--d:11"><button class="sh-btn go" type="submit"><span>${t('send')} →</span></button><button class="sh-btn tg" type="button" data-sh-copy aria-label="${t('copy')}"><span class="l">${t('copy')}</span><span class="s">Telegram</span>${TG_SVG}</button></div>
   </form>
@@ -174,7 +174,13 @@
   const btn = $('.sh-btn.go', brief); btn.disabled = true;
   CK_SB.brief({ who: String(f.get('who') || ''), what: f.getAll('what').map(String), when: String(f.get('when') || ''), budget: String(f.get('budget') || ''),
    about: String(f.get('about') || '').slice(0, 4000), name: String(f.get('name')).trim().slice(0, 120), contact: String(f.get('contact')).trim().slice(0, 200), lang: ru() ? 'ru' : 'en' })
-   .then(ok => { btn.disabled = false; if (ok) { $('.sh-done p', brief).textContent = ru() ? 'Бриф уже у меня. Отвечу в течение 48 часов. Хочешь быстрее — пиши в Telegram.' : 'The brief is in my inbox. I answer within 48 hours. Faster? Ping me on Telegram.'; baked(); } else mail(); });
+   .then(ok => { btn.disabled = false; if (ok) { $('.sh-done p', brief).textContent = ru() ? 'Бриф уже у меня. Отвечу в течение 48 часов. Хочешь быстрее — пиши в Telegram.' : 'The brief is in my inbox. I answer within 48 hours. Faster? Ping me on Telegram.'; baked(); } else {
+     // never a fake success: say it failed, keep everything typed, offer mail and Telegram
+     const href = `mailto:${MAIL}?subject=${encodeURIComponent(`Brief — ${what} — ${f.get('name')}`)}&body=${encodeURIComponent(text)}`;
+     $('.sh-err', brief).innerHTML = (ru() ? 'Бриф не отправился. Отправь его почтой или в Telegram — всё, что ты ввёл, сохранено. ' : 'The brief didn’t go through. Send it by email or Telegram — nothing you typed is lost. ')
+      + `<a href="${esc(href)}">${ru() ? 'Отправить почтой' : 'Send by email'}</a> · <a href="${TG}" target="_blank" rel="noopener">Telegram</a>`;
+     navigator.vibrate && navigator.vibrate([10, 40, 10]);
+    } });
  });
  brief.addEventListener('click', async e => {
   if (!e.target.closest('[data-sh-copy]')) return;

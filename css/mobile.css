@@ -1,0 +1,277 @@
+/* === RESPONSIVE === */
+/* =====================================================================
+   cookiekiller® — shared mobile layer (320–1024, touch, landscape).
+   Linked after every other stylesheet. Desktop is untouched: every rule below sits inside
+   a width, pointer or orientation query that a desktop mouse at >1024px never matches,
+   except a few invisible ones (inert, tap highlight).
+   Classes from js/device.js: ck-touch · ck-fine · ck-rm · ck-low · ck-flat
+   ===================================================================== */
+
+/* ---------- page grid / slider / case / oven: width breakpoints (moved here from index.html so every page shares them) ---------- */
+/* =====================================================================
+   RESPONSIVE — desktop-first overrides: 1024 (tablet) · 768 (small tablet / big phone) · 480 (phone).
+   Kept last so it wins over the variant blocks above; !important only where those blocks use it.
+   ===================================================================== */
+@media (max-width:1024px){
+ html,body{max-width:100%}
+ video,iframe{max-width:100%}
+ .pv-m img,.pv-sl img,.cs-g img,.cs-next img{object-fit:cover}
+}
+
+/* touch screens: no sticky hover states (dimmed siblings, ticker, number), badge always readable */
+@media (hover:none){
+ .pv-g:has(.pv-c:hover) .pv-c:not(:hover){opacity:1;filter:none}
+ .pv-c .pv-m .tk,.pv-c .pv-m .no{display:none}
+ .pv-c.in:hover .pv-m img{scale:1.16!important}
+ .pv-s:hover .pv-fr b{animation:none}
+}
+
+/* ---------- ≤1024: tablets ---------- */
+@media (max-width:1024px){
+ :root{--pad:clamp(16px,4vw,40px)}
+ .pv-bar{width:auto;max-width:calc(100% - 2 * var(--pad));margin:clamp(96px,14vw,120px) auto 20px;padding:6px 8px 6px 16px;gap:16px}
+ .pv-f{gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .pv-f::-webkit-scrollbar{display:none}
+ .pv-f button,.pv-v button{min-height:44px;min-width:44px;padding:0 10px;flex:none;display:inline-flex;align-items:center;justify-content:center}
+ .pv-v{gap:4px;flex:none}
+ .pv-g{width:calc(100% - 2 * var(--pad));gap:28px 16px}
+ .pv-c,.pv-c:nth-child(n){grid-column:span 6}
+ .pv-c .pv-m .bd{right:12px;top:12px;font-size:15px;padding:8px 12px 7px}
+ .pv-s{height:clamp(360px,58vh,560px)}
+ .pv-ghost{font-size:clamp(90px,18vw,200px)}
+ .pv-big{font-size:clamp(48px,8vw,90px);top:4%}
+ .cs-bar{padding:10px var(--pad)}
+ .cs-bar button{width:48px;height:48px}
+ .oven h2{font-size:clamp(44px,10vw,110px)!important;margin-top:24px}
+ .oven .btns{gap:10px!important;margin:32px auto!important}
+ .oven .btn{min-height:56px;justify-content:center}
+ .oven .foot nav{flex-wrap:wrap;justify-content:center;white-space:normal;gap:4px 12px}
+ .oven .foot nav a{display:inline-flex;align-items:center;min-height:44px}
+}
+
+/* ---------- ≤768: small tablets / big phones ---------- */
+@media (max-width:768px){
+ .nav{height:60px;padding:8px 8px 8px 16px}
+ .nav .logo img{width:clamp(112px,34vw,150px)}
+ .b-lang{min-width:44px;min-height:44px}
+ .pv-bar{top:80px;border-radius:22px}
+ .pv-g{grid-template-columns:1fr;gap:28px}
+ .pv-c,.pv-c:nth-child(n){grid-column:1/-1}
+ .pv-c .pv-m{border-radius:14px!important}
+ .pv-c .pv-cap span{font-size:clamp(24px,7vw,34px)}
+ .pv-s{height:clamp(320px,52vh,460px);margin-bottom:40px}
+ .pv-s .pv-t,.pv-fr,.pv-ghost{top:42%}
+ .pv-fr{width:calc(var(--sw) + 28px)}
+ .pv-cap2{font-size:17px;width:calc(100% - 32px);bottom:9%}
+ .pv-big{display:none}
+ .cs-in{padding-top:6px}
+ .cs h2{font-size:clamp(40px,12vw,84px);margin-top:12px}
+ .cs-row{gap:22px}
+ .cs-row p{font-size:clamp(16px,4.4vw,20px)}
+ .cs dl{gap:10px 18px;font-size:15px}
+ .cs .order{height:56px;font-size:22px}
+ .cs-g{gap:10px;margin-top:28px}
+ .cs-next{padding:56px var(--pad)}
+ .cs-next .t{font-size:clamp(40px,12vw,80px)}
+ .oven .btn{font-size:clamp(24px,7vw,30px)!important}
+ .oven .foot{font-size:16px!important}
+}
+
+/* ---------- ≤480: phones (down to 320) ---------- */
+@media (max-width:480px){
+ :root{--pad:16px}
+ .nav{left:8px;right:8px;top:8px}
+ .nav-r{gap:8px}
+ .pv-bar{top:74px;margin-top:88px;gap:6px;padding:4px 4px 4px 8px}
+ .pv-f{font-size:14px}
+ .pv-f button{padding:0 8px}
+ .pv-f button sup{display:none}
+ .pv-v button{padding:0 6px}
+ .pv-c .pv-m .bd{font-size:13px;padding:7px 10px 6px;right:10px;top:10px}
+ .pv-c .pv-cap{padding-top:10px}
+ .pv-s{height:clamp(300px,48vh,400px)}
+ .pv-ghost{font-size:clamp(70px,26vw,120px);-webkit-text-stroke-width:1px}
+ .pv-hint{font-size:10px;letter-spacing:.1em;white-space:nowrap}
+ .cs-bar{gap:6px}
+ .cs-bar .cnt{font-size:20px}
+ .cs-bar button{width:44px;height:44px;font-size:18px}
+ .cs dl{grid-template-columns:1fr;gap:2px}
+ .cs dd{margin-bottom:10px}
+ .cs-g{grid-template-columns:1fr}
+ .cs-g .zoom{aspect-ratio:4/3}
+ .cs-lab{font-size:13px;padding:7px 12px}
+ .oven{padding-top:24px!important}
+ .oven p{font-size:16px!important}
+ .oven .btn img{width:26px;height:26px}
+ .oven .foot{font-size:15px!important;gap:8px}
+}
+
+/* very narrow phones: keep huge display words inside the grid */
+@media (max-width:360px){
+ .cs h2,.cs-next .t{overflow-wrap:anywhere;hyphens:auto}
+ .oven h2{font-size:40px!important}
+ .pv-f button{padding:0 6px;font-size:13px}
+}
+
+/* ---------- everywhere, invisible on desktop ---------- */
+[inert]{pointer-events:none}
+a,button,[role=button],label,summary{-webkit-tap-highlight-color:transparent}
+
+/* ---------- input: coarse pointers get fat targets ---------- */
+@media (pointer:coarse){
+ .b-lang,.pv-f button,.pv-v button,.cs-bar button,.sh-x,.sh-tabs button,.sh-radio header button,
+ .ckm .soc a,.ckm .lg a,.oven .foot nav a{min-width:44px;min-height:44px}
+ .ckm .lg a{display:inline-flex;align-items:center}
+ .sh-ch span{min-height:48px}
+ .sh-radio header button{width:44px;height:44px}
+ /* hover effects never stick after a tap */
+ .pv-g:has(.pv-c:hover) .pv-c:not(:hover){opacity:1!important;filter:none!important}
+ .pv-c .pv-m .tk,.pv-c .pv-m .no{display:none}
+ .pv-c:hover .pv-m .bd{background:#FFF4E5;transform:none}
+ .pv-c:hover .pv-cap span{color:inherit}
+ .pv-cur,.ckc,.peek{display:none!important}
+ /* gestures: horizontal swipe on the slider, vertical scroll elsewhere */
+ .pv-s{touch-action:pan-y}
+ .cs,.ckm,.sh-legal .body,.sh-brief .in{overscroll-behavior:contain}
+}
+
+/* ---------- ≤1024: layout, type, safe areas ---------- */
+@media (max-width:1024px){
+ /* cards respond to their container, not to the screen */
+ .pv-wrap{container:works/inline-size}
+ @container works (max-width:559px){ .pv-g{grid-template-columns:1fr!important} .pv-c,.pv-c:nth-child(n){grid-column:1/-1!important} }
+ @container works (min-width:560px){ .pv-g{grid-template-columns:repeat(12,1fr)} .pv-c,.pv-c:nth-child(n){grid-column:span 6!important} }
+ .pv-m img{width:100%;height:100%}
+
+ /* filter strip: a horizontal ribbon with snap and fading edges */
+ .pv-f{scroll-snap-type:x proximity;scroll-padding-inline:12px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+ .pv-f button{scroll-snap-align:center}
+ .pv-bar{flex-wrap:nowrap!important;max-width:calc(100% - 2 * var(--pad));box-sizing:border-box;height:56px}
+ .pv-f{flex:1 1 auto}
+ .pv-bar{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}            /* lighter blur on mobile GPUs */
+ .pv-s{height:clamp(320px,58vh,560px);height:clamp(320px,58svh,560px)}
+
+ /* type: balance display lines, never let a long RU word push the grid */
+ .oven h2,.cs h2,.cs-next .t,.pv-cap span,.ckm nav a,.sh-legal h3{text-wrap:balance;overflow-wrap:anywhere}
+ .sh-brief h2{text-wrap:balance;overflow-wrap:normal;hyphens:manual;max-width:none}
+ .oven p,.cs-row p,.sh-brief .lead,.sh-legal p{text-wrap:pretty;hyphens:auto}
+ .pv-cap span{hyphens:auto}
+
+ /* case: a full-screen sheet with a grabber; a little top radius while it is dragged */
+ .cs{height:100vh;height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
+ .cs-bar{padding-top:calc(10px + env(safe-area-inset-top))}
+ .cs-bar::before{content:"";position:absolute;left:50%;top:calc(4px + env(safe-area-inset-top));width:40px;height:4px;margin-left:-20px;border-radius:4px;background:rgba(255,244,229,.25)}
+ .cs[style*="translate"]{border-radius:20px 20px 0 0}
+ .cs-in{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
+
+ /* nav + dock respect notches and the home indicator */
+ .nav{top:calc(8px + env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right))}
+ .ckd.ck-hide{transform:translate3d(-50%,calc(100% + 24px + env(safe-area-inset-bottom)),0)!important}
+ .ckm{padding-left:max(22px,env(safe-area-inset-left));padding-right:max(22px,env(safe-area-inset-right))}
+ .ckm nav a{font-size:clamp(44px,15vw,96px)}
+ .ckm nav a>span{will-change:auto}
+
+ /* Cursed Radio: a compact bar parked just above the dock */
+ .sh-radio{left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));width:auto;margin-left:0;padding:8px;border-radius:18px;
+  bottom:calc(80px + env(safe-area-inset-bottom))}
+ .sh-radio header{padding:0 2px 8px;gap:10px}
+ .sh-radio .rec{width:32px;height:32px}.sh-radio .rec::after{inset:10px}
+ .sh-radio b{font-size:18px}
+ .sh-radio iframe{height:80px}
+
+ /* toasts: under the notch, never over the dock */
+ .sh-toast{top:calc(12px + env(safe-area-inset-top));max-width:calc(100% - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));touch-action:pan-x}
+
+ /* brief: the keyboard never covers the field being typed into */
+ .sh-brief{width:100%}
+ .sh-brief .in{padding-bottom:calc(40px + env(safe-area-inset-bottom) + var(--kb,0px));scroll-padding-bottom:calc(24px + var(--kb,0px))}
+ .sh-f input,.sh-f textarea{font-size:max(16px,1em)}                              /* iOS would zoom below 16px */
+
+ /* legal: reads as a bottom sheet with its own scroll */
+ .sh-legal{top:calc(10px + env(safe-area-inset-top));border-radius:22px 22px 0 0}
+ .sh-legal .doc{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+
+ /* heavy effects get lighter */
+ .ckd{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+ .pv-c .pv-m{will-change:auto}
+}
+
+/* below-the-fold sections skip rendering until they are near */
+@media (max-width:1024px){
+ .oven{content-visibility:auto;contain-intrinsic-size:auto 720px}
+}
+
+/* ---------- low-end / save-data / reduced motion: flat and calm ---------- */
+html.ck-flat .pv-s .pv-sl{filter:none!important;box-shadow:none}
+html.ck-flat .pv-s .pv-sl::after{display:none}
+html.ck-flat .pv-ghost{display:none}
+html.ck-low .ckg,html.ck-rm .ckg{display:none}
+html.ck-low .pv-bar,html.ck-low .ckd{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(17,11,9,.96)}
+
+/* ---------- phone landscape (≈360px tall): nothing cut, everything scrolls ---------- */
+@media (max-height:500px) and (orientation:landscape){
+ .nav{height:52px}
+ .pv-bar{top:64px;margin-top:76px}
+ .pv-s{height:calc(100svh - 120px);min-height:240px}
+ .pv-cap2{bottom:2%}
+ .pv-hint{display:none}
+ .cs-g .full{aspect-ratio:21/9}
+ .cs h2{font-size:clamp(36px,8vw,64px)}
+ .ckm{padding-top:calc(70px + env(safe-area-inset-top));overflow-y:auto}
+ .ckm nav{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}
+ .ckm nav a{font-size:clamp(36px,9vh,56px)}
+ .ckd{bottom:calc(6px + env(safe-area-inset-bottom))}
+ .ckd button,.ckd a{height:44px}
+ .sh-radio{bottom:calc(60px + env(safe-area-inset-bottom))}
+}
+
+/* ---------- case sheet below 1100px: the work comes right after its title, story and facts after it ---------- */
+@media (max-width:1099px){
+ .cs-in{display:flex;flex-direction:column}
+ .cs-info{display:contents}
+ .cs-info>.cs-lab{order:1;align-self:flex-start}
+ .cs-info>h2{order:2}
+ .cs-g{order:3;margin-top:22px}
+ .cs-info>.cs-row{order:4}
+ .cs-info>.cs-next{order:5}
+}
+
+/* ---------- 321–360: the dock must fit between the screen edges ---------- */
+@media (max-width:360px){
+ .ckd{gap:4px;padding:5px;max-width:calc(100vw - 16px)}
+ .ckd button,.ckd a{height:48px;padding:0 14px;font-size:14px}
+ .ckd .m{width:48px}
+ .ckd .g{padding:0 16px}
+}
+@media (max-width:1024px){
+ html{overflow-x:clip}
+ .nav .logo{display:inline-flex;align-items:center;min-height:44px}
+}
+@media (pointer:coarse) and (min-width:1000px){ .nav-l a{display:inline-flex;align-items:center;min-height:44px} }
+@media (max-height:500px) and (orientation:landscape){
+ .pv-bar{padding:2px 6px 2px 12px;height:50px}
+ .pv-f button,.pv-v button{min-height:44px}
+}
+
+/* ---------- Galaxy Fold and other ≤300px screens ---------- */
+@media (max-width:300px){
+ :root{--pad:12px}
+ .nav .logo img{width:100px}
+ .ckd .g{padding:0 14px;font-size:14px}
+ .ckd .r span{display:none}
+ .pv-v{display:none}                      /* view toggle goes; the grid is the readable view at 280px */
+ .pv-c .pv-m .bd{font-size:12px}
+ .cs h2,.oven h2{font-size:34px!important}
+ .ckm nav a{font-size:40px}
+ #soul-h,#bake-h{font-size:38px!important;white-space:normal}
+ .ckd button,.ckd a{padding:0 12px}
+}
+
+/* the work grid is drawn by script: hold its place so the footer does not jump up and back on first paint (CLS) */
+.pv-g:empty{min-height:120vh}
+
+/* About footer: in its stacked (column) layout the paragraph's 300px flex-basis became 300px of empty HEIGHT,
+   pushing the legal links under the dock */
+@media (max-width:1024px){ .foot p{flex:0 0 auto} }
