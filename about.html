@@ -297,6 +297,36 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:480px){.plan .cta a:first-child{flex:1}.price-h h2{font-size:clamp(48px,15vw,72px)}}
 @media (prefers-reduced-motion:reduce){.rules details[open] p{animation:none}}
 </style>
+<style>
+/* ── What I bake: a printed menu card (services with fixed prices), then the subscriptions ── */
+.menu-card{position:relative;margin-top:clamp(8px,1vw,16px);padding:clamp(24px,3.4vw,64px);border-radius:clamp(20px,1.8vw,28px);background:#FFF4E5;color:#110B09;box-shadow:0 30px 60px -20px rgba(17,11,9,.45)}
+.menu-card::before{content:"";position:absolute;inset:10px;border:1.5px dashed rgba(17,11,9,.2);border-radius:clamp(14px,1.4vw,22px);pointer-events:none}
+.menu-top{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 32px;padding-bottom:clamp(18px,2vw,28px);margin-bottom:clamp(20px,2.4vw,36px);border-bottom:2px solid #110B09}
+.menu-top b{font:400 clamp(30px,2.6vw,48px)/1 Anton,Impact,sans-serif;transform:skewX(-12deg);transform-origin:0 100%;display:inline-block}
+.menu-top span{font:600 14px/1.4 Onest,sans-serif;max-width:52ch}
+.courses{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,72px)}
+.course h3{display:flex;align-items:baseline;gap:12px;font:400 clamp(30px,2.6vw,46px)/1 Anton,Impact,sans-serif;transform:skewX(-12deg);transform-origin:0 100%}
+.course h3 small{font:700 13px/1 Onest,sans-serif;letter-spacing:.12em;color:#B01E0C;transform:skewX(12deg)}
+.course>p{margin:10px 0 6px;font:500 clamp(15px,1.05vw,17px)/1.45 Onest,sans-serif}
+.dish{display:block;padding:16px 0;border-bottom:1px solid rgba(17,11,9,.14);color:inherit;text-decoration:none;border-radius:10px;transition:background .25s,padding .35s cubic-bezier(.16,1,.3,1)}
+.dish:last-child{border-bottom:0}
+.dish .row{display:flex;align-items:baseline;gap:10px}
+.dish .nm{font:700 clamp(17px,1.25vw,21px)/1.2 Onest,sans-serif}
+.dish .dots{flex:1;min-width:24px;border-bottom:2px dotted rgba(17,11,9,.45);transform:translateY(-5px)}
+.dish .pr{font:400 clamp(26px,2vw,36px)/1 Anton,Impact,sans-serif;transform:skewX(-12deg);white-space:nowrap}
+.dish .pr i{font:600 12px/1 Onest,sans-serif;font-style:normal;margin-right:4px;vertical-align:middle;transform:skewX(12deg);display:inline-block}
+.dish .in{margin-top:6px;font:500 15px/1.45 Onest,sans-serif;color:#3a2f2b}
+.dish .tm{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 10px;border-radius:99px;background:rgba(17,11,9,.07);font:700 12px/1 Onest,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.dish .go{margin-left:8px;font:700 13px/1 Onest,sans-serif;color:#B01E0C;opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .35s cubic-bezier(.16,1,.3,1)}
+@media (hover:hover){.dish:hover{background:rgba(17,11,9,.05);padding-left:12px;padding-right:12px}.dish:hover .go{opacity:1;transform:none}}
+.dish:focus-visible{outline:3px solid #110B09;outline-offset:2px}
+.menu-foot{position:relative;margin-top:clamp(18px,2vw,28px);padding-top:16px;border-top:2px solid #110B09;display:flex;flex-wrap:wrap;gap:8px 24px;font:600 14px/1.4 Onest,sans-serif}
+.sub-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 40px;margin:clamp(48px,6vw,96px) 0 clamp(18px,2vw,28px)}
+.sub-h h3{font:400 clamp(44px,5vw,96px)/.9 Anton,Impact,sans-serif;transform:skewX(-12deg);transform-origin:0 100%;color:#FFF4E5}
+.sub-h p{max-width:46ch;font:600 clamp(17px,1.3vw,22px)/1.3 Onest,sans-serif;color:#110B09}
+@media (max-width:899px){.courses{grid-template-columns:1fr}.course h3{flex-direction:column;align-items:flex-start;gap:8px}.course h3 small{order:-1}}
+@media (max-width:480px){.dish .pr{font-size:26px}.menu-card::before{inset:6px}}
+</style>
 <link rel="stylesheet" href="css/mobile.css?v=20261207b">
 <link rel="stylesheet" href="css/a11y.css?v=20261207b">
 </head>
@@ -339,7 +369,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   </ol>
  </section>
  <section class="price" id="price" aria-labelledby="price-h">
-  <div class="price-h"><h2 class="ant" id="price-h" data-i="pr-h">PRICES</h2><p data-i="pr-p">A monthly subscription instead of a quote for every piece. One task at a time, each one ready in 2–3 business days. Pause whenever you like.</p></div>
+  <div class="price-h"><h2 class="ant" id="price-h" data-i="pr-h">WHAT I BAKE</h2><p data-i="pr-p">Every dish on the menu has a fixed price and a cooking time. Pick one, or take the subscription below.</p></div>
+  <div class="menu-card">
+   <div class="menu-top"><b data-i="m-h">À LA CARTE</b><span data-i="m-s">One project, one fixed price. Everything below is done by me personally, from the first sketch to the final files.</span></div>
+   <div class="courses">
+    <div class="course"><h3><span data-i="c1h">ON STAGE</span><small data-i="c1k">01 · BANDS & LABELS</small></h3><p data-i="c1p">Logos, sigils, covers, merch and sites for bands, artists and labels: the dark, the loud and the pretty.</p><a class="dish" href="index.html#brief" data-brief="artists"><span class="row"><span class="nm" data-i="d1n">Band logo</span><span class="dots" aria-hidden="true"></span><span class="pr" data-i="d1p" data-html>€390</span></span><span class="in" data-i="d1i">Hand-drawn wordmark in your genre’s language, two directions, vector files ready for merch and print.</span><span class="tm" data-i="d1t">⏱ 7–10 days</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="index.html#brief" data-brief="artists"><span class="row"><span class="nm" data-i="d2n">Logo + sigil</span><span class="dots" aria-hidden="true"></span><span class="pr" data-i="d2p" data-html>€590</span></span><span class="in" data-i="d2i">Wordmark plus a symbol or monogram for avatars, patches and stage backdrops.</span><span class="tm" data-i="d2t">⏱ 10–14 days</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="index.html#brief" data-brief="artists"><span class="row"><span class="nm" data-i="d3n">Single cover</span><span class="dots" aria-hidden="true"></span><span class="pr" data-i="d3p" data-html>€290</span></span><span class="in" data-i="d3i">One artwork, plus versions for streaming, stories and posts.</span><span class="tm" data-i="d3t">⏱ 5–7 days</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="index.html#brief" data-brief="artists"><span class="row"><span class="nm" data-i="d4n">Album pack</span><span class="dots" aria-hidden="true"></span><span class="pr" data-i="d4p" data-html>€690</span></span><span class="in" data-i="d4i">Front and back covers, CD or vinyl layout, three promo visuals.</span><span class="tm" data-i="d4t">⏱ 2–3 weeks</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="index.html#brief" data-brief="artists"><span class="row"><span class="nm" data-i="d5n">Merch drop</span><span class="dots" aria-hidden="true"></span><span class="pr" data-i="d5p" data-html>€450</span></span><span class="in" data-i="d5i">Three print-ready designs: tee, hoodie, patch. Mockups included.</span><span class="tm" data-i="d5t">⏱ 7–10 days</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="index.html#brief" data-brief="artists"><span class="row"><span class="nm" data-i="d6n">Band website</span><span class="dots" aria-hidden="true"></span><span class="pr" data-i="d6p" data-html>€990</span></span><span class="in" data-i="d6i">One-page site with releases, tour dates and links, designed, built and launched.</span><span class="tm" data-i="d6t">⏱ 2–3 weeks</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a></div>
+    <div class="course"><h3><span data-i="c2h">IN BUSINESS</span><small data-i="c2k">02 · BRANDS & PRODUCTS</small></h3><p data-i="c2p">Identity, websites and product interfaces. By day I design marketplace apps, so this is home turf too.</p><a class="dish" href="index.html#brief" data-brief="brands"><span class="row"><span class="nm" data-i="e1n">Brand identity</span><span class="dots" aria-hidden="true"></span><span class="pr" data-i="e1p" data-html>€1,490</span></span><span class="in" data-i="e1i">Logo suite, colours, type, a short guide and ten launch assets.</span><span class="tm" data-i="e1t">⏱ 3–4 weeks</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="index.html#brief" data-brief="brands"><span class="row"><span class="nm" data-i="e2n">Landing page</span><span class="dots" aria-hidden="true"></span><span class="pr" data-i="e2p" data-html>€1,290</span></span><span class="in" data-i="e2i">Up to 8 sections, designed and built responsive, launched on your domain.</span><span class="tm" data-i="e2t">⏱ 2–3 weeks</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="index.html#brief" data-brief="brands"><span class="row"><span class="nm" data-i="e3n">Multi-page website</span><span class="dots" aria-hidden="true"></span><span class="pr" data-i="e3p" data-html><i>from</i>€2,900</span></span><span class="in" data-i="e3i">5–8 pages, design and build, a simple admin to edit content yourself.</span><span class="tm" data-i="e3t">⏱ 4–6 weeks</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="index.html#brief" data-brief="brands"><span class="row"><span class="nm" data-i="e4n">Product UI / app</span><span class="dots" aria-hidden="true"></span><span class="pr" data-i="e4p" data-html><i>from</i>€3,400</span></span><span class="in" data-i="e4i">UX flows, UI kit and up to 15 screens with a clickable prototype.</span><span class="tm" data-i="e4t">⏱ 4–6 weeks</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="index.html#brief" data-brief="brands"><span class="row"><span class="nm" data-i="e5n">UX audit</span><span class="dots" aria-hidden="true"></span><span class="pr" data-i="e5p" data-html>€490</span></span><span class="in" data-i="e5i">A review of your site or app with a prioritised list of fixes.</span><span class="tm" data-i="e5t">⏱ 1 week</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a></div>
+   </div>
+   <div class="menu-foot"><span data-i="m-f1">Prices in euros, before VAT.</span><span data-i="m-f2">50% to start, 50% on delivery.</span><span data-i="m-f3">Two rounds of revisions in every dish.</span><span data-i="m-f4">Bigger or unusual? Send a brief and I’ll quote it.</span></div>
+  </div>
+  <div class="sub-h"><h3 data-i="sub-h">ALL YOU CAN EAT</h3><p data-i="sub-p">Need design every week? A monthly plan pays off from about four tasks a month. One task at a time, pause whenever you like.</p></div>
   <div class="plans">
    <article class="plan" aria-labelledby="pl1-h">
     <span class="tag mute" data-i="pl1-tag">Bands · artists · labels</span>
@@ -410,7 +449,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <script>{const z=()=>{const w=document.documentElement.clientWidth;document.body.style.zoom=w>1920?(w/1920).toFixed(4):''};z();addEventListener('resize',z)}</script>
 <script src="js/lenis.min.js?v=20261207a"></script>
-<script src="js/fx.js?v=20261207b"></script>
+<script src="js/fx.js?v=20261207c"></script>
 <script src="js/sb.js?v=20261207a"></script>
 <script src="js/shell.js?v=20261207b"></script>
 <script src="js/mobile.js?v=20261207b" defer></script>
@@ -430,7 +469,23 @@ const RU = {
  's4h':'Файлы и запуск','s4p':'Все нужные форматы, короткий гайд и помощь при запуске.','s4t':'Финальная неделя',
  'oven-h':'ПЕЧЬ ГОРИТ.','oven-p':'Одна группа, один лейбл, один бренд за раз. Расскажи, что готовим.','b-go':'ЗАКАЗАТЬ',
  'copy':'© 2026 cookiekiller® · Испечено, пока горят небеса','l1':'Конфиденциальность','l2':'Cookies','l3':'Условия',
- 'pr-h':'ЦЕНЫ','pr-p':'Месячная подписка вместо сметы на каждую мелочь. Одна задача за раз, каждая готова за 2–3 рабочих дня. Пауза — когда захочешь.',
+ 'pr-h':'ЧТО Я ПЕКУ','pr-p':'У каждого блюда в меню фиксированная цена и время приготовления. Выбирай одно или бери подписку ниже.',
+ 'm-h':'МЕНЮ','m-s':'Один проект, одна фиксированная цена. Всё ниже я делаю лично — от первого эскиза до финальных файлов.',
+ 'c1h':'НА СЦЕНЕ','c1k':'01 · ГРУППЫ И ЛЕЙБЛЫ','c1p':'Логотипы, сигилы, обложки, мерч и сайты для групп, артистов и лейблов: мрачное, громкое и красивое.',
+ 'c2h':'В БИЗНЕСЕ','c2k':'02 · БРЕНДЫ И ПРОДУКТЫ','c2p':'Айдентика, сайты и интерфейсы продуктов. Днём я проектирую маркетплейсы, так что это тоже моя территория.',
+ 'm-f1':'Цены в евро, без НДС.','m-f2':'50% на старте, 50% при сдаче.','m-f3':'Два круга правок в каждом блюде.','m-f4':'Больше или необычнее? Отправь бриф — посчитаю.','d-go':'Заказать →',
+ 'sub-h':'ВСЁ ВКЛЮЧЕНО','sub-p':'Нужен дизайн каждую неделю? Подписка окупается примерно с четырёх задач в месяц. Одна задача за раз, пауза — когда захочешь.',
+ 'd1n':'Логотип группы','d1i':'Рисованный леттеринг на языке твоего жанра, два направления, векторные файлы под мерч и печать.','d1t':'⏱ 7–10 дней','d1p':'390 €',
+ 'd2n':'Логотип + сигил','d2i':'Леттеринг плюс символ или монограмма для аватарок, патчей и задников сцены.','d2t':'⏱ 10–14 дней','d2p':'590 €',
+ 'd3n':'Обложка сингла','d3i':'Одна обложка и версии для стримингов, сторис и постов.','d3t':'⏱ 5–7 дней','d3p':'290 €',
+ 'd4n':'Альбомный пакет','d4i':'Передняя и задняя обложки, макет CD или винила, три промо-визуала.','d4t':'⏱ 2–3 недели','d4p':'690 €',
+ 'd5n':'Мерч-дроп','d5i':'Три дизайна под печать: футболка, худи, патч. С мокапами.','d5t':'⏱ 7–10 дней','d5p':'450 €',
+ 'd6n':'Сайт группы','d6i':'Одностраничный сайт с релизами, датами тура и ссылками: дизайн, вёрстка и запуск.','d6t':'⏱ 2–3 недели','d6p':'990 €',
+ 'e1n':'Айдентика бренда','e1i':'Набор логотипов, цвета, шрифты, краткий гайд и десять стартовых материалов.','e1t':'⏱ 3–4 недели','e1p':'1 490 €',
+ 'e2n':'Лендинг','e2i':'До 8 блоков: дизайн, адаптивная вёрстка и запуск на твоём домене.','e2t':'⏱ 2–3 недели','e2p':'1 290 €',
+ 'e3n':'Многостраничный сайт','e3i':'5–8 страниц: дизайн и вёрстка, простая админка, чтобы править контент самому.','e3t':'⏱ 4–6 недель','e3p':'<i>от</i>2 900 €',
+ 'e4n':'Интерфейс продукта','e4i':'UX-сценарии, UI-кит и до 15 экранов с кликабельным прототипом.','e4t':'⏱ 4–6 недель','e4p':'<i>от</i>3 400 €',
+ 'e5n':'UX-аудит','e5i':'Разбор сайта или приложения со списком правок по приоритету.','e5t':'⏱ 1 неделя','e5p':'490 €',
  'pl1-tag':'Группы · артисты · лейблы','pl1-for':'Всё, чем питается релизный цикл: логотипы, обложки, мерч, афиши и соцсети.',
  'pl-a':'Безлимит задач и правок в месяц','pl-b':'Одна задача за раз','pl-c':'Готово за 2–3 рабочих дня *','pl1-d':'Асинхронно в Telegram',
  'pl-terms':'Все условия','pl1-cost':'1 490 €','pl2-cost':'2 490 €','pl-mo':'/ месяц','pl-go':'Узнать подробнее',

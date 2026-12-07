@@ -294,7 +294,7 @@ document.querySelectorAll('.b-radio').forEach(b => {
  };
  // the page sets its saved language while loading: that is not a switch, so nothing scrambles (no layout shift on arrival)
  const t0 = performance.now();
- new MutationObserver(() => { if (html.lang !== prev) { prev = html.lang; if (performance.now() - t0 > 1500 || !(window.CKDevice && CKDevice.narrow)) run(); } }).observe(html, {attributes: true, attributeFilter: ['lang']});
+ new MutationObserver(() => { if (html.lang !== prev) { prev = html.lang; if (performance.now() - t0 > 1500) run(); } }).observe(html, {attributes: true, attributeFilter: ['lang']});
 })();
 
 
