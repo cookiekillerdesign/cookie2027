@@ -121,7 +121,7 @@ html.ck-rise main,html.ck-rise .oven{transition:transform 1.25s cubic-bezier(.16
 @media (hover:hover){.nav-l a:hover{color:#80F566}}
 .nav-l a{position:relative;isolation:isolate}
 /* Click/current (61:922): black text on a hand-sprayed red blob, 63×28 centred on the label */
-.nav-l a::before{content:"";position:absolute;left:50%;top:50%;z-index:-1;width:calc(100% + 22px);height:28px;translate:-50% -50%;background:url(../img/nav-click.svg) center/100% 100% no-repeat;opacity:0;scale:.4 .6;rotate:-8deg;transition:opacity .15s,scale .35s cubic-bezier(.34,1.8,.64,1),rotate .35s}
+.nav-l a::before{content:"";position:absolute;left:50%;top:50%;z-index:-1;width:calc(100% + 40px);height:34px;translate:-50% -50%;background:url(../img/nav-click.svg) center/100% 100% no-repeat;opacity:0;scale:.4 .6;rotate:-8deg;transition:opacity .15s,scale .35s cubic-bezier(.34,1.8,.64,1),rotate .35s}
 .nav-l a:active,.nav-l a[aria-current=page]{color:#110B09}
 .nav-l a:active::before,.nav-l a[aria-current=page]::before{opacity:1;scale:1;rotate:0deg}
 .nav-l a:focus-visible:not([aria-current]){color:#80F566}
