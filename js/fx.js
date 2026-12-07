@@ -13,9 +13,11 @@
  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
  const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+ // the oven door is ~30% quicker on touch/narrow screens so navigation never waits much past 600ms
+ const DUR = () => (window.CKDevice && (CKDevice.touch || CKDevice.narrow)) ? .68 : 1;
  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
  const ru = () => (doc.lang || '').startsWith('ru');
- const NAMES = {index:['HOME', 'ГЛАВНАЯ'], about:['ABOUT', 'ОБО МНЕ'], work:['WORK', 'РАБОТЫ'], contact:['CONTACTS', 'КОНТАКТЫ']};
+ const NAMES = {index:['HOME', 'ГЛАВНАЯ'], about:['ABOUT', 'ОБО МНЕ'], work:['WORK', 'РАБОТЫ'], labels:['LABELS', 'ЛЕЙБЛАМ'], contact:['CONTACTS', 'КОНТАКТЫ']};
  const nameOf = href => { const m = new URL(href, location.href).pathname.match(/([\w-]+)\.html$/); const k = m ? m[1] : 'index'; return (NAMES[k] || NAMES.index)[ru() ? 1 : 0]; };
 
  /* ---------- transition overlay: the oven door ---------- */
@@ -38,7 +40,7 @@
   if (label === '@logo') tagB.innerHTML = '<img class="lg" src="img/logo.svg" alt="cookiekiller®" width="177" height="52">'; else tagB.textContent = label;
   ov.className = 'ckt on';
   if (RM) { heatP.setAttribute('d', 'M0 0H100V100H0Z'); inkP.setAttribute('d', 'M0 0H100V100H0Z'); word(0, 1, 0); return Promise.resolve(); }
-  return run(900, t => {
+  return run(900 * DUR(), t => {
    const th = ease(Math.min(1, t / .82)), tk = ease(Math.max(0, (t - .1) / .9));
    heatP.setAttribute('d', rising(100 - 100 * th, Math.sin(Math.PI * th) * 22));
    inkP.setAttribute('d', rising(100 - 100 * tk, Math.sin(Math.PI * tk) * 26));
@@ -61,7 +63,7 @@
   word(0, 1, 0);
   doc.classList.add('ck-rise');
   requestAnimationFrame(() => doc.classList.remove('ck-in'));
-  return run(1150, t => {
+  return run(1150 * DUR(), t => {
    const tw = Math.min(1, t / .45); word(-130 * ease(tw), 1 - tw, 5 * tw);
    const tk = ease(Math.max(0, (t - .12) / .88)), th = ease(Math.max(0, (t - .2) / .8));
    inkP.setAttribute('d', leaving(100 - 100 * tk, Math.sin(Math.PI * tk) * 24));
@@ -150,7 +152,7 @@
 
  /* ---------- MOBILE: dock + menu + tap feedback ---------- */
  const MQ = matchMedia('(max-width:999px)');
- const L = {menu:['Menu','Меню'], go:['Let’s Work','Заказать'], home:['Home','Главная'], work:['Work','Работы'], about:['About','Обо мне'], contacts:['Contacts','Контакты'], radio:['Radio','Радио']};
+ const L = {menu:['Menu','Меню'], go:['Let’s Work','Заказать'], home:['Home','Главная'], work:['Work','Работы'], about:['About','Обо мне'], labels:['For labels','Лейблам'], contacts:['Contacts','Контакты'], radio:['Radio','Радио']};
  const T = k => L[k][ru() ? 1 : 0];
  const here = (location.pathname.match(/([\w-]+)\.html$/) || [, 'index'])[1];
  const pageRadio = document.querySelector('[data-radio]');
@@ -162,7 +164,7 @@
  const menu = document.createElement('div');
  menu.className = 'ckm'; menu.id = 'ckm'; menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-modal', 'true'); menu.setAttribute('aria-label', T('menu'));
  const item = (href, k, i, n) => `<a href="${href}" style="--i:${i}"${here === n ? ' aria-current="page"' : ''}><span>${T(k)}</span><small>0${i + 1}</small></a>`;
- menu.innerHTML = `<nav>${item('index.html', 'home', 0, 'index')}${item('work.html', 'work', 1, 'work')}${item('about.html', 'about', 2, 'about')}${item('contact.html', 'contacts', 3, 'contact')}</nav>
+ menu.innerHTML = `<nav>${item('index.html', 'home', 0, 'index')}${item('work.html', 'work', 1, 'work')}${item('about.html', 'about', 2, 'about')}${item('labels.html', 'labels', 3, 'labels')}${item('contact.html', 'contacts', 4, 'contact')}</nav>
   <div class="foot"><div class="soc"><a href="https://t.me/cookiekiller_design" target="_blank" rel="noopener">Telegram</a><a href="https://instagram.com/cookiekiller" target="_blank" rel="noopener">Instagram</a></div>
   <div class="lg"><a href="index.html#privacy">Privacy · GDPR</a><a href="index.html#cookies">Cookies</a><a href="index.html#terms">Terms</a></div></div>`;
  document.body.append(menu, dock);
@@ -202,12 +204,12 @@
  // labels follow the language switch
  new MutationObserver(() => {
   mBtn.setAttribute('aria-label', T('menu')); gBtn.textContent = T('go') + ' '; if (rBtn) rBtn.querySelector('span').textContent = T('radio');
-  menu.querySelectorAll('nav a').forEach((a, i) => { a.querySelector('span').textContent = T(['home', 'work', 'about', 'contacts'][i]); });
+  menu.querySelectorAll('nav a').forEach((a, i) => { a.querySelector('span').textContent = T(['home', 'work', 'about', 'labels', 'contacts'][i]); });
  }).observe(doc, {attributes:true, attributeFilter:['lang']});
  // tap feedback: a quick squish and a tick of haptics where the phone supports it
  if (!RM) {
   document.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') return; const t = e.target.closest('a,button,label,.tk,.step'); if (!t) return;
-   t.classList.add('ck-tap', 'ck-press'); navigator.vibrate && navigator.vibrate(6); }, {passive:true});
+   t.classList.add('ck-tap', 'ck-press'); navigator.vibrate && t.matches('a,button') && navigator.vibrate(6); }, {passive:true});
   const up = () => document.querySelectorAll('.ck-press').forEach(t => { t.classList.remove('ck-press'); setTimeout(() => t.classList.remove('ck-tap'), 500); });
   addEventListener('pointerup', up, {passive:true}); addEventListener('pointercancel', up, {passive:true});
  }
@@ -266,6 +268,8 @@ document.querySelectorAll('.b-radio').forEach(b => {
   document.querySelectorAll('[data-i]').forEach(el => {
    const r = el.getBoundingClientRect();
    if (!r.width || r.bottom < 0 || r.top > innerHeight) return;
+   // running text re-wraps while letters scramble and pushes everything below it (layout shift): it fades in instead
+   if (el.textContent.length > 48 && window.CKDevice && CKDevice.narrow) { el.animate([{opacity: 0}, {opacity: 1}], {duration: 450, easing: 'ease-out'}); return; }
    (el.children.length ? el.querySelectorAll('*') : [el]).forEach(n => {
     if (!n.children.length && n.textContent.trim() && n.textContent.length < 140 && !n.closest('svg')) out.push(n);
    });
@@ -288,5 +292,22 @@ document.querySelectorAll('.b-radio').forEach(b => {
   });
   html.classList.remove('lang-swap'); void html.offsetWidth; html.classList.add('lang-swap');
  };
- new MutationObserver(() => { if (html.lang !== prev) { prev = html.lang; run(); } }).observe(html, {attributes: true, attributeFilter: ['lang']});
+ // the page sets its saved language while loading: that is not a switch, so nothing scrambles (no layout shift on arrival)
+ const t0 = performance.now();
+ new MutationObserver(() => { if (html.lang !== prev) { prev = html.lang; if (performance.now() - t0 > 1500) run(); } }).observe(html, {attributes: true, attributeFilter: ['lang']});
+})();
+
+
+/* Language button: shows both languages, the current one lit ("EN / RU"), instead of only the one it switches to.
+   Pages still own the click and the aria-label; this only redraws the face whenever <html lang> or the button changes. */
+(() => {
+ const draw = () => document.querySelectorAll('.b-lang').forEach(b => {
+  const ru = (document.documentElement.lang || '').startsWith('ru');
+  const want = `<span class="lg${ru ? '' : ' on'}">EN</span><i aria-hidden="true">/</i><span class="lg${ru ? ' on' : ''}">RU</span>`;
+  if (b.innerHTML !== want) b.innerHTML = want;
+ });
+ const mo = new MutationObserver(draw);
+ document.querySelectorAll('.b-lang').forEach(b => mo.observe(b, {childList: true}));
+ new MutationObserver(draw).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+ draw(); addEventListener('DOMContentLoaded', draw); setTimeout(draw, 0);
 })();

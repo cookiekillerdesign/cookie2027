@@ -198,3 +198,6 @@
  .sh-brief .sh-vh{position:static!important;width:auto;height:auto;overflow:visible;clip-path:none;margin:0 70px 26px 0!important;font:400 clamp(50px,15vw,80px)/.86 Anton,Impact,sans-serif;text-transform:uppercase;transform:skewX(-12deg);transform-origin:0 100%}
 }
 .sh-brief .in.sh-form{background:#110B09}   /* full-width page: the form panel must be opaque */
+
+/* brief: links inside the error line */
+.sh-err a{color:inherit;text-decoration:underline;text-underline-offset:3px}

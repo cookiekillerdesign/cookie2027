@@ -65,9 +65,9 @@
    <h2 id="sh-bh" class="sh-vh">${t('h').replace(/<[^>]+>/g, '')}</h2>
    ${q('who', 0, num(1) + t('who'))}${q('what', 1, num(2) + t('what'), true, t('whatS'))}${q('when', 2, num(3) + t('when'))}${q('budget', 3, num(4) + t('bud'))}
    <fieldset class="sh-q sh-q-f" style="--d:7"><legend>${num(5)}${R ? 'Подробности' : 'The details'}</legend>
-   <label class="sh-f" style="--d:7"><textarea name="about" rows="3">${esc(keep.about || '')}</textarea><span>${t('about')}</span></label>
-   <label class="sh-f" style="--d:8"><input name="name" autocomplete="name" value="${esc(keep.name || '')}"><span>${t('name')}</span></label>
-   <label class="sh-f" style="--d:9"><input name="contact" autocomplete="email" value="${esc(keep.contact || '')}"><span>${t('contact')}</span></label></fieldset>
+   <label class="sh-f" style="--d:7"><textarea name="about" rows="3" enterkeyhint="enter" autocapitalize="sentences">${esc(keep.about || '')}</textarea><span>${t('about')}</span></label>
+   <label class="sh-f" style="--d:8"><input name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" value="${esc(keep.name || '')}"><span>${t('name')}</span></label>
+   <label class="sh-f" style="--d:9"><input name="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" value="${esc(keep.contact || '')}"><span>${t('contact')}</span></label></fieldset>
    <p class="sh-err" role="alert" style="--d:10"></p>
    <div class="sh-send" style="--d:11"><button class="sh-btn go" type="submit"><span>${t('send')} →</span></button><button class="sh-btn tg" type="button" data-sh-copy aria-label="${t('copy')}"><span class="l">${t('copy')}</span><span class="s">Telegram</span>${TG_SVG}</button></div>
   </form>
@@ -105,6 +105,7 @@
  const lockOff = () => { if (!$('.ckm.open,.menu.open,.cs.open')) body.classList.remove('lock'); };   // a case sheet underneath keeps the page locked
  const closeMenus = () => { const m = $('.menu.open'); if (m) $('#burger')?.click(); const k = $('.ckm.open'); if (k) $('.ckd .m')?.click(); };
  const openBrief = who => {
+  who = {artist: 'artists', label: 'artists', labels: 'artists', brand: 'brands', product: 'brands'}[who] || who;   // ?type=artist works as well as artists
   if (current === brief) return; closeAll(true); closeMenus();
   lastFocus = document.activeElement; current = brief;
   buildBrief();
@@ -137,7 +138,7 @@
   if (was === brief) { brief.classList.remove('ready'); scrim.classList.remove('on'); pour(false).then(() => { if (current !== brief) brief.classList.remove('open'); }); }
   if (was === legal) legal.classList.remove('open');
   lockOff();
-  if (/^#(brief|privacy|cookies|terms)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+  if (/^#(brief|privacy|cookies|terms)(\?.*)?$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
   if (!quiet && lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
  };
 
@@ -174,7 +175,13 @@
   const btn = $('.sh-btn.go', brief); btn.disabled = true;
   CK_SB.brief({ who: String(f.get('who') || ''), what: f.getAll('what').map(String), when: String(f.get('when') || ''), budget: String(f.get('budget') || ''),
    about: String(f.get('about') || '').slice(0, 4000), name: String(f.get('name')).trim().slice(0, 120), contact: String(f.get('contact')).trim().slice(0, 200), lang: ru() ? 'ru' : 'en' })
-   .then(ok => { btn.disabled = false; if (ok) { $('.sh-done p', brief).textContent = ru() ? 'Бриф уже у меня. Отвечу в течение 48 часов. Хочешь быстрее — пиши в Telegram.' : 'The brief is in my inbox. I answer within 48 hours. Faster? Ping me on Telegram.'; baked(); } else mail(); });
+   .then(ok => { btn.disabled = false; if (ok) { $('.sh-done p', brief).textContent = ru() ? 'Бриф уже у меня. Отвечу в течение 48 часов. Хочешь быстрее — пиши в Telegram.' : 'The brief is in my inbox. I answer within 48 hours. Faster? Ping me on Telegram.'; baked(); } else {
+     // never a fake success: say it failed, keep everything typed, offer mail and Telegram
+     const href = `mailto:${MAIL}?subject=${encodeURIComponent(`Brief — ${what} — ${f.get('name')}`)}&body=${encodeURIComponent(text)}`;
+     $('.sh-err', brief).innerHTML = (ru() ? 'Бриф не отправился. Отправь его почтой или в Telegram — всё, что ты ввёл, сохранено. ' : 'The brief didn’t go through. Send it by email or Telegram — nothing you typed is lost. ')
+      + `<a href="${esc(href)}">${ru() ? 'Отправить почтой' : 'Send by email'}</a> · <a href="${TG}" target="_blank" rel="noopener">Telegram</a>`;
+     navigator.vibrate && navigator.vibrate([10, 40, 10]);
+    } });
  });
  brief.addEventListener('click', async e => {
   if (!e.target.closest('[data-sh-copy]')) return;
@@ -194,7 +201,7 @@
  const setRadio = on => {
   radioOn = on;
   if (!radio.firstChild) buildRadio();
-  if (on && !$('iframe', radio)) { $('.slot', radio).innerHTML = '<iframe title="Cursed Radio — Spotify playlist" src="https://open.spotify.com/embed/playlist/37i9dQZF1EQpgT26jgbgRI?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>'; radio.dataset.loaded = '1'; }
+  if (on && !$('iframe', radio)) { $('.slot', radio).innerHTML = '<iframe title="Cursed Radio — Spotify playlist" src="https://open.spotify.com/embed/playlist/37i9dQZF1EQpgT26jgbgRI?utm_source=generator&theme=0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>'; radio.dataset.loaded = '1'; }
   radio.classList.toggle('on', on); radio.setAttribute('aria-hidden', !on);
   $$('[data-radio]').forEach(b => b.setAttribute('aria-pressed', on));
  };
@@ -213,7 +220,8 @@
   const l = e.target.closest('[data-legal]'); if (l) { e.preventDefault(); e.stopPropagation(); openLegal(l.dataset.legal); return; }
   const a = e.target.closest('a[href*="#"]');
   if (a) { const u = new URL(a.href, location.href); const h = u.hash.slice(1);
-   if (u.origin === location.origin && /^(brief|privacy|cookies|terms)$/.test(h)) { e.preventDefault(); e.stopPropagation(); h === 'brief' ? openBrief() : openLegal(h); } }
+   const key = h.split('?')[0];
+   if (u.origin === location.origin && /^(brief|privacy|cookies|terms)$/.test(key)) { e.preventDefault(); e.stopPropagation(); key === 'brief' ? openBrief(new URLSearchParams(h.split('?')[1] || '').get('type') || undefined) : openLegal(key); } }
  }, true);
  addEventListener('keydown', e => {
   if (e.key === 'Escape' && current) { e.stopPropagation(); closeAll(); return; }
@@ -228,7 +236,8 @@
  new MutationObserver(() => { if (current === brief) buildBrief(); if (current === legal) openLegal($('[aria-selected=true]', legal).dataset.tab); if (radio.firstChild) { const l = radio.dataset.loaded; const ifr = $('iframe', radio); buildRadio(); if (ifr) $('.slot', radio).append(ifr); } })
   .observe(doc, {attributes:true, attributeFilter:['lang']});
  // deep links: /#brief, /about.html#terms …
- const route = () => { const h = location.hash.slice(1); if (h === 'brief') openBrief(); else if (/^(privacy|cookies|terms)$/.test(h)) openLegal(h); };
+ // deep links: #brief, #brief?type=artists|brands (pre-selects who it is for), #privacy, #cookies, #terms
+ const route = () => { const [h, q] = location.hash.slice(1).split('?'); if (h === 'brief') openBrief(new URLSearchParams(q || '').get('type') || undefined); else if (/^(privacy|cookies|terms)$/.test(h)) openLegal(h); };
  addEventListener('hashchange', route);
  window.Shell = {openBrief, openLegal, setRadio, toast, closeAll, route};
  // pages with an intro call Shell.route() when it ends; others route now
