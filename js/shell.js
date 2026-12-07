@@ -105,6 +105,7 @@
  const lockOff = () => { if (!$('.ckm.open,.menu.open,.cs.open')) body.classList.remove('lock'); };   // a case sheet underneath keeps the page locked
  const closeMenus = () => { const m = $('.menu.open'); if (m) $('#burger')?.click(); const k = $('.ckm.open'); if (k) $('.ckd .m')?.click(); };
  const openBrief = who => {
+  who = {artist: 'artists', label: 'artists', labels: 'artists', brand: 'brands', product: 'brands'}[who] || who;   // ?type=artist works as well as artists
   if (current === brief) return; closeAll(true); closeMenus();
   lastFocus = document.activeElement; current = brief;
   buildBrief();
@@ -137,7 +138,7 @@
   if (was === brief) { brief.classList.remove('ready'); scrim.classList.remove('on'); pour(false).then(() => { if (current !== brief) brief.classList.remove('open'); }); }
   if (was === legal) legal.classList.remove('open');
   lockOff();
-  if (/^#(brief|privacy|cookies|terms)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+  if (/^#(brief|privacy|cookies|terms)(\?.*)?$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
   if (!quiet && lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
  };
 
@@ -200,7 +201,7 @@
  const setRadio = on => {
   radioOn = on;
   if (!radio.firstChild) buildRadio();
-  if (on && !$('iframe', radio)) { $('.slot', radio).innerHTML = '<iframe title="Cursed Radio — Spotify playlist" src="https://open.spotify.com/embed/playlist/37i9dQZF1EQpgT26jgbgRI?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>'; radio.dataset.loaded = '1'; }
+  if (on && !$('iframe', radio)) { $('.slot', radio).innerHTML = '<iframe title="Cursed Radio — Spotify playlist" src="https://open.spotify.com/embed/playlist/37i9dQZF1EQpgT26jgbgRI?utm_source=generator&theme=0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>'; radio.dataset.loaded = '1'; }
   radio.classList.toggle('on', on); radio.setAttribute('aria-hidden', !on);
   $$('[data-radio]').forEach(b => b.setAttribute('aria-pressed', on));
  };
@@ -219,7 +220,8 @@
   const l = e.target.closest('[data-legal]'); if (l) { e.preventDefault(); e.stopPropagation(); openLegal(l.dataset.legal); return; }
   const a = e.target.closest('a[href*="#"]');
   if (a) { const u = new URL(a.href, location.href); const h = u.hash.slice(1);
-   if (u.origin === location.origin && /^(brief|privacy|cookies|terms)$/.test(h)) { e.preventDefault(); e.stopPropagation(); h === 'brief' ? openBrief() : openLegal(h); } }
+   const key = h.split('?')[0];
+   if (u.origin === location.origin && /^(brief|privacy|cookies|terms)$/.test(key)) { e.preventDefault(); e.stopPropagation(); key === 'brief' ? openBrief(new URLSearchParams(h.split('?')[1] || '').get('type') || undefined) : openLegal(key); } }
  }, true);
  addEventListener('keydown', e => {
   if (e.key === 'Escape' && current) { e.stopPropagation(); closeAll(); return; }
@@ -234,7 +236,8 @@
  new MutationObserver(() => { if (current === brief) buildBrief(); if (current === legal) openLegal($('[aria-selected=true]', legal).dataset.tab); if (radio.firstChild) { const l = radio.dataset.loaded; const ifr = $('iframe', radio); buildRadio(); if (ifr) $('.slot', radio).append(ifr); } })
   .observe(doc, {attributes:true, attributeFilter:['lang']});
  // deep links: /#brief, /about.html#terms …
- const route = () => { const h = location.hash.slice(1); if (h === 'brief') openBrief(); else if (/^(privacy|cookies|terms)$/.test(h)) openLegal(h); };
+ // deep links: #brief, #brief?type=artists|brands (pre-selects who it is for), #privacy, #cookies, #terms
+ const route = () => { const [h, q] = location.hash.slice(1).split('?'); if (h === 'brief') openBrief(new URLSearchParams(q || '').get('type') || undefined); else if (/^(privacy|cookies|terms)$/.test(h)) openLegal(h); };
  addEventListener('hashchange', route);
  window.Shell = {openBrief, openLegal, setRadio, toast, closeAll, route};
  // pages with an intro call Shell.route() when it ends; others route now
