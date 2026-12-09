@@ -208,7 +208,7 @@
  new MutationObserver(() => dock.classList.toggle('hid', document.body.classList.contains('lock') && !menuOn)).observe(document.body, {attributes:true, attributeFilter:['class']});
  // top bar: away while scrolling down past the first screen, back when scrolling up
  const topNav = document.getElementById('nav');
- if (topNav && document.documentElement.scrollHeight > innerHeight * 1.5) { let ny = scrollY; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - ny) < 6) return; topNav.classList.toggle('ck-away', y > ny && y > 160); ny = y; }, {passive:true}); }
+ if (topNav && document.documentElement.scrollHeight > innerHeight * 1.5) { let ny = scrollY; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - ny) < 6) return; const away = y > ny && y > 160; topNav.classList.toggle('ck-away', away); document.documentElement.classList.toggle('ck-nav-away', away); ny = y; }, {passive:true}); }
  let dockY = scrollY;
  addEventListener('scroll', () => { const y = scrollY; dock.classList.toggle('tuck', y > dockY + 2 && y > 200); dockY = y; }, {passive:true});
  // labels follow the language switch
