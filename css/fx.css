@@ -252,3 +252,5 @@ html.ck-dock .ckm-b:active{transform:scale(.88)}
 .oven .btn,.oven .btn span{color:#FFF4E5!important}
 /* one footer line everywhere: HUNGRY FOR MORE? with MORE? in orange */
 .oven h2 em{font-style:normal;color:#F58634}
+/* desktop: every page is already in the header, so the phone menu button (and its overlay) has no job there */
+@media (min-width:1000px){ html.ck-dock .ckm-b,html.ck-dock .ckm,html.ck-dock .ckm-x{display:none!important} }
