@@ -185,7 +185,8 @@
   if (!mx) { mx = document.createElement('button'); mx.type = 'button'; mx.className = 'ckm-x'; mx.setAttribute('aria-label', 'Close menu'); mx.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'; mx.addEventListener('click', () => { setMenu(false); mBtn.focus(); }); menu.append(mx); }
   Object.assign(mx.style, {left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px'});
   document.body.classList.toggle('lock', on || !!document.querySelector('.sheet.open,.drawer.open'));
-  if (on) setTimeout(() => menu.querySelector('a').focus({preventScroll:true}), 300);
+  // keyboard users land on the first link; on touch the panel itself takes focus, so no focus ring paints over "Home"
+  if (on) setTimeout(() => { if (matchMedia('(hover:hover) and (pointer:fine)').matches) menu.querySelector('a').focus({preventScroll:true}); else { menu.tabIndex = -1; menu.focus({preventScroll:true, focusVisible:false}); } }, 300);
  };
  mBtn.addEventListener('click', () => setMenu(!menuOn));
  menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });

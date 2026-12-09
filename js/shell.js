@@ -77,7 +77,7 @@
  const filled = () => $$('.sh-f', brief).forEach(f => f.classList.toggle('filled', !!$('input,textarea', f).value.trim()));
  const heat = () => {
   const f = new FormData($('form', brief)); const n = ['who', 'what', 'when', 'budget'].filter(k => f.getAll(k).length).length + ['name', 'contact'].filter(k => String(f.get(k) || '').trim()).length;
-  const h = n / 6; $('.sh-heat', brief).style.setProperty('--h', h.toFixed(3)); $('.sh-heat b', brief).textContent = Math.round(h * 666) + '°';
+  const h = n / 6; $('.sh-heat', brief).style.setProperty('--h', h.toFixed(3)); brief.style.setProperty('--h', h.toFixed(3)); brief.dataset.n = n; $('.sh-heat b', brief).textContent = Math.round(h * 666) + '°';
   const R = ru(), L = (n, v) => { const o = OPTS[n].find(o => o[0] === v); return o ? (R ? o[2] : o[1]) : v; };
   const rows = [[R ? 'Для кого' : 'For', f.getAll('who').map(v => L('who', v))], [R ? 'Блюдо' : 'Dish', f.getAll('what').map(v => L('what', v))], [R ? 'Срок' : 'When', f.getAll('when').map(v => L('when', v))], [R ? 'Бюджет' : 'Budget', f.getAll('budget').map(v => L('budget', v))], [R ? 'Кто' : 'Name', [String(f.get('name') || '').trim()].filter(Boolean)]];
   const ul = $('.sh-tk-l', brief);
