@@ -232,9 +232,40 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 
 @media(max-width:999px){.foot nav a{display:inline-flex;align-items:center;min-height:40px}}
+/* ── contacts with character: stickers on the hero, each card carries its giant brand mark,
+   cards tilt toward the pointer, the brief card reads as a real CTA, a live Chișinău clock ── */
+.ct{overflow-x:clip}
+.ct-stk{position:absolute;right:var(--pad);top:clamp(120px,12vw,190px);width:clamp(200px,24vw,420px);height:clamp(180px,20vw,340px);pointer-events:none}
+.ct-stk img{position:absolute;height:auto;filter:drop-shadow(0 4px 0 rgba(17,11,9,.12));animation:ctIn .6s cubic-bezier(.34,1.56,.64,1) both}
+.ct-stk .a{right:8%;top:0;width:46%;rotate:12deg;animation-delay:.45s}
+.ct-stk .b{left:0;bottom:0;width:88%;rotate:-7deg;animation-delay:.65s}
+@keyframes ctIn{from{opacity:0;scale:2;rotate:-25deg}}
+.ct-c{min-height:300px}
+.ct-c::before{content:"";position:absolute;right:-8%;bottom:-14%;z-index:-1;width:62%;aspect-ratio:1;background:currentColor;opacity:.16;
+ -webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat;transition:transform .7s cubic-bezier(.16,1,.3,1),opacity .4s;rotate:-12deg}
+.ct-c.tg{--ico:url(img/ab/telegram-logo-fill.svg)}.ct-c.ig{--ico:url(img/ab/instagram-logo-fill.svg)}
+.ct-c.ml::before{content:"@";-webkit-mask:none;mask:none;background:none;opacity:.12;font:400 clamp(180px,16vw,300px)/.8 Anton,Impact,sans-serif;width:auto;aspect-ratio:auto;right:-2%;bottom:-6%}
+.ct-c:hover::before{transform:scale(1.12) rotate(14deg);opacity:.28}
+.ct-c:hover{transform:translateY(-8px) rotate(-1.2deg)}
+.ct-c.ig:hover{transform:translateY(-8px) rotate(1.2deg)}
+.ct-c span{opacity:.9}
+.ct-brief{position:relative;overflow:hidden}
+.ct-brief>div{display:flex;flex-direction:column;gap:10px}
+.ct-brief b{display:block}
+.ct-brief em{width:76px;height:76px;font-size:30px;box-shadow:0 10px 24px -8px rgba(244,45,22,.7)}
+.ct-info{backdrop-filter:blur(6px)}
+@media (max-width:900px){
+ .ct-stk{position:relative;right:auto;top:auto;width:100%;height:120px;margin:22px 0 -6px}
+ .ct-stk .a{right:6%;width:28%}.ct-stk .b{width:62%}
+ .ct-c{min-height:190px}
+ .ct-c::before{width:48%}
+ .ct-brief{flex-direction:column;align-items:flex-start}
+ .ct-brief em{align-self:flex-end;width:60px;height:60px}
+}
+@media (prefers-reduced-motion:reduce){.ct-stk img{animation:none}}
 </style>
-<link rel="stylesheet" href="css/fx.css?v=20261209q">
-<link rel="stylesheet" href="css/shell.css?v=20261209q">
+<link rel="stylesheet" href="css/fx.css?v=20261209r">
+<link rel="stylesheet" href="css/shell.css?v=20261209r">
 <script>try{if(sessionStorage.getItem('ck-t'))document.documentElement.classList.add('ck-in')}catch(e){}</script>
 <style>/* Figma 48:4591: Anton is Regular only — no faux bold; buttons sit edge to edge */
 .oven .foot,.oven .foot *,.oven .btn,.oven .btn span,.oven h2{font-weight:400!important}
@@ -273,13 +304,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ct-info dd{margin:0;font:400 clamp(22px,1.8vw,32px)/1 Anton,Impact,sans-serif;text-transform:uppercase}
 .ct-info .live::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:#80F566;box-shadow:0 0 12px #80F566;vertical-align:4px;animation:ctB 1.4s steps(2) infinite}
 @keyframes ctB{50%{opacity:.25}}
-.ct [data-rv]{opacity:0;transform:translateY(30px);transition:opacity .8s,transform 1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--d,0) * 80ms)}
-.ct [data-rv].in{opacity:1;transform:none}
+.ct [data-rv]{opacity:0;translate:0 30px;transition:opacity .8s,translate 1s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s;transition-delay:calc(var(--d,0) * 80ms)}
+.ct [data-rv].in{opacity:1;translate:none}   /* translate, so skewed titles and card hovers keep their own transform */
 @media (max-width:900px){.ct-g{grid-template-columns:1fr}.ct-c{min-height:170px}.ct-b{grid-template-columns:1fr}.ct-brief{padding:24px}}
 @media (prefers-reduced-motion:reduce){.ct [data-rv]{opacity:1;transform:none}}
 </style>
-<link rel="stylesheet" href="css/mobile.css?v=20261209q">
-<link rel="stylesheet" href="css/a11y.css?v=20261209q">
+<link rel="stylesheet" href="css/mobile.css?v=20261209r">
+<link rel="stylesheet" href="css/a11y.css?v=20261209r">
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -299,6 +330,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <main id="main">
  <section class="ct" aria-labelledby="ct-h">
   <h1 id="ct-h" data-rv><span data-i="ct-a">GOT A BAND</span> <em data-i="ct-b">OR A BRAND?</em></h1>
+  <div class="ct-stk" aria-hidden="true"><img class="a" src="img/ab/st-drip.webp" alt="" width="216" height="202"><img class="b" src="img/ab/tag-poisoned.webp" alt="" width="361" height="142"></div>
   <p class="ct-lead" data-rv style="--d:1" data-i="ct-lead">Write the way you like. I answer every message within 48 hours — usually much faster.</p>
   <div class="ct-g">
    <a class="ct-c tg" data-rv style="--d:2" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener"><small data-i="ct-tg">Fastest</small><div><b>Telegram</b><span>@cookiekiller_design</span></div><i aria-hidden="true">↗</i></a>
@@ -311,7 +343,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div><dt data-i="ct-s">Status</dt><dd class="live" data-i="ct-sv">Taking orders</dd></div>
     <div><dt data-i="ct-r">Reply</dt><dd data-i="ct-rv">≤ 48 hours</dd></div>
     <div><dt data-i="ct-w">Based in</dt><dd data-i="ct-wv">Chișinău</dd></div>
-    <div><dt data-i="ct-t">Time zone</dt><dd>UTC+2</dd></div>
+    <div><dt data-i="ct-t">My time now</dt><dd id="ct-clock">UTC+2</dd></div>
    </dl>
   </div>
  </section>
@@ -348,7 +380,7 @@ const RU = {
  'skip':'К содержимому','n-work':'Работы','n-about':'Обо мне','n-labels':'Лейблам','n-contact':'Контакты','go':'Заказать',
  'ct-a':'ЕСТЬ ГРУППА','ct-b':'ИЛИ БРЕНД?','ct-lead':'Пиши как удобно. Отвечаю на каждое сообщение в течение 48 часов — обычно гораздо быстрее.',
  'ct-tg':'Быстрее всего','ct-ig':'Процесс и новинки','ct-ml':'Для документов','ct-br':'Заполнить бриф','ct-brp':'Шесть коротких ответов вместо длинного письма. Объём, сроки и цену получишь за два дня.',
- 'ct-s':'Статус','ct-sv':'Принимаю заказы','ct-r':'Ответ','ct-rv':'≤ 48 часов','ct-w':'Где','ct-wv':'Кишинёв','ct-t':'Часовой пояс',
+ 'ct-s':'Статус','ct-sv':'Принимаю заказы','ct-r':'Ответ','ct-rv':'≤ 48 часов','ct-w':'Где','ct-wv':'Кишинёв','ct-t':'У меня сейчас',
  'oven-h':'ПЕЧЬ ГОРИТ.','oven-p':'Одна группа, один лейбл, один бренд за раз. Расскажи, что готовим.','b-go':'ЗАКАЗАТЬ',
  'copy':'© 2026 cookiekiller® · Испечено, пока горят небеса','l1':'Конфиденциальность','l2':'Cookies','l3':'Условия'
 };
@@ -365,6 +397,12 @@ apply();
 const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold: .15});
 $$('[data-rv]').forEach(el => io.observe(el));
 }
+</script>
+<script>
+/* live clock for Chișinău, so "my time now" is true at a glance */
+(() => { const el = document.getElementById('ct-clock'); if (!el || !window.Intl) return;
+ const f = new Intl.DateTimeFormat('en-GB', {hour:'2-digit', minute:'2-digit', timeZone:'Europe/Chisinau'});
+ const tick = () => { el.textContent = f.format(new Date()); }; tick(); setInterval(tick, 15000); })();
 </script>
 </body>
 </html>
