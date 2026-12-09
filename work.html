@@ -392,6 +392,12 @@ addEventListener('DOMContentLoaded',()=>{
 </style>
 <link rel="stylesheet" href="css/mobile.css?v=20261207d">
 <link rel="stylesheet" href="css/a11y.css?v=20261207b">
+<style>
+/* case gallery: uploaded slides keep their own proportions — nothing cropped, nothing overlapping */
+.cs-g>figure.gal{aspect-ratio:auto!important;height:auto!important}
+.cs-g>figure.gal>img{position:static!important;display:block;width:100%;height:auto!important;object-fit:contain}
+.cs-g>figure.zoom>img{transform:scale(1.8);transform-origin:var(--o)}
+</style>
 </head>
 <body>
 <a class="skip" href="#main" data-i="skip">Skip to content</a>
@@ -548,13 +554,15 @@ const fillCase = (i, swap) => {
    <dl><dt>${ru ? 'Что' : 'What'}</dt><dd>${esc(ru ? w.kr : w.k)}</dd><dt>${ru ? 'Раздел' : 'Course'}</dt><dd>${F[ru ? 1 : 0]}</dd><dt>${ru ? 'Студия' : 'Studio'}</dt><dd>cookiekiller®</dd><dt>${ru ? 'Испечено' : 'Baked in'}</dt><dd>${ru ? 'Кишинёв' : 'Chișinău'}</dd></dl></div>
   <button class="cs-next" type="button" data-cs="1"><img src="${thumb(nx)}" alt="" loading="lazy"><span class="l">${ru ? 'Следующее блюдо' : 'Next on the menu'}</span><span class="t">${esc(nx.t)} <i>→</i></span></button></div>
   <div class="cs-g" data-lenis-prevent><figure class="full"><img id="cs-img" src="${full(w)}" alt="${esc(w.t)}" width="1600" height="900"></figure>
-   ${c.map(o => `<figure class="zoom"><img src="${full(w)}" alt="" style="--o:${o}" loading="lazy" decoding="async"></figure>`).join('')}</div>`;
+   ${(w.gallery && w.gallery.length)
+     ? w.gallery.map((u, k) => `<figure class="gal"><img src="${esc(u)}" alt="${esc(w.t)} — ${k + 2}" loading="lazy" decoding="async"></figure>`).join('')   /* every uploaded slide, uncropped */
+     : c.map(o => `<figure class="zoom"><img src="${full(w)}" alt="" style="--o:${o}" loading="lazy" decoding="async"></figure>`).join('')}</div>`;
  if (swap) { csIn.classList.remove('swap'); void csIn.offsetWidth; csIn.classList.add('swap'); }
  cs.scrollTop = 0; const i0 = $(".cs-info", cs); if (i0) i0.scrollTop = 0; const g0 = $(".cs-g", cs); if (g0) { g0.scrollTop = 0; g0.addEventListener('scroll', drift, {passive:true}); }
  requestAnimationFrame(() => $$('.cs-g figure', cs).forEach((f, k) => setTimeout(() => f.classList.add('in'), RM ? 0 : 120 + k * 120)));
 };
 // close-ups drift inside their frames as the sheet scrolls
-function drift() { if (RM) return; const vh = innerHeight; $$('.cs-g .zoom img', cs).forEach(im => { const r = im.parentElement.getBoundingClientRect(); im.style.setProperty('--py', ((r.top + r.height / 2 - vh / 2) * -.12).toFixed(1) + 'px'); }); }
+function drift() { if (RM) return; const vh = innerHeight; $$('.cs-g .zoom img', cs).forEach(im => { const r = im.parentElement.getBoundingClientRect(); im.style.setProperty('--py', Math.max(-40, Math.min(40, (r.top + r.height / 2 - vh / 2) * -.06)).toFixed(1) + 'px'); /* clamped: a big drift exposed the frame edges */ }); }
 cs.addEventListener('scroll', drift, {passive:true});
 const flyFrom = (fromEl, toEl, back) => new Promise(res => {
  if (RM || !fromEl || !toEl) return res();
