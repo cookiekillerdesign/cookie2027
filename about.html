@@ -209,7 +209,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes bob{to{transform:translate3d(0,-8px,0) rotate(3deg)}}
 /* steps: dealt from alternating sides like cards, then rest stacked */
 .js .step{--p:0;opacity:calc(var(--p) * 1.6);transform:translate3d(calc(var(--fx,-80px) * 2.2 * (1 - var(--p))),calc(140px * (1 - var(--p))),0) rotate(calc(var(--fr,-6deg) * 1.6 * (1 - var(--p)))) scale(calc(.86 + .14 * var(--p)));transition:none;will-change:transform}
-.step:nth-child(even){--fx:80px;--fr:6deg}
+.step:nth-child(even){--fx:80px}
+.step{--fr:0deg}   /* cards slide in straight: no tilt */
 
 .bake-h h2{transition:clip-path .9s var(--e-io)}
 .js .bake-h h2{clip-path:inset(0 100% 0 0)}
