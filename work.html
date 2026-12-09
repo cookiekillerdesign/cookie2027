@@ -756,7 +756,7 @@ const openCase = (id, card) => {
  if (matchMedia('(max-width:700px)').matches) view = 'g';   // phones: grid only (no toggle there)
  const L = () => LANG === 'ru';
  /* two kitchens: artists & labels / brands & products (field `a`) */
- const FL = () => [['artists', L() ? 'Артисты и лейблы' : 'Artists & labels', L() ? 'Артисты' : 'Artists'], ['brands', L() ? 'Бренды и продукты' : 'Brands & products', L() ? 'Бренды' : 'Brands'], ['all', L() ? 'Всё' : 'All', L() ? 'Всё' : 'All']];
+ const FL = () => [['all', L() ? 'Всё' : 'All', L() ? 'Всё' : 'All'], ['artists', L() ? 'Артисты и лейблы' : 'Artists & labels', L() ? 'Артисты' : 'Artists'], ['brands', L() ? 'Бренды и продукты' : 'Brands & products', L() ? 'Бренды' : 'Brands']];
  const TL = () => [['any', L() ? 'Любые' : 'Any type', L() ? 'Все' : 'Any'], ['logo', L() ? 'Логотипы' : 'Logos', L() ? 'Лого' : 'Logos'], ['art', L() ? 'Арт и обложки' : 'Artwork', L() ? 'Арт' : 'Art'], ['web', L() ? 'Сайты' : 'Websites', L() ? 'Сайты' : 'Web']];
  let ftype = 'any';
  const drawBar = () => {
