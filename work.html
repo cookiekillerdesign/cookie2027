@@ -504,6 +504,21 @@ addEventListener('DOMContentLoaded',()=>{
  .pv-ty button[aria-pressed=true]{background:#80F566}
  .pv-ty button sup{font-size:10px;position:static}
 }
+/* desktop: one calm row of three tracks — audience · type · view — same height, same pill language as the phone */
+@media (min-width:701px){
+ .pv-bar{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:8px!important;width:max-content!important;max-width:calc(100% - 48px);height:auto!important;padding:6px!important;border-radius:99px!important}
+ .pv-f,.pv-ty,.pv-v{-webkit-mask-image:none!important;mask-image:none!important;overflow:visible!important;display:flex!important;align-items:center;gap:2px!important;height:44px;padding:4px!important;border-radius:99px;background:rgba(255,244,229,.07);flex:none;order:0!important;flex-basis:auto!important}
+ .pv-f button,.pv-ty button{height:36px;min-height:0!important;padding:0 16px!important;border:0!important;border-radius:99px;background:none;display:inline-flex;align-items:center;gap:6px;font:600 14px/1 Onest,sans-serif!important;color:rgba(255,244,229,.72)!important;text-decoration:none!important;white-space:nowrap}
+ .pv-ty button:hover,.pv-f button:hover{color:#FFF4E5!important}
+ .pv-f button[aria-pressed=true]{color:#110B09!important}
+ .pv-ty button[aria-pressed=true]{background:#80F566!important;color:#110B09!important}
+ .pv-f button sup,.pv-ty button sup{position:static;vertical-align:baseline;font:600 11px/1 Onest,sans-serif;opacity:.55;top:0}
+ .pv-ind{top:4px;bottom:4px}
+ .pv-v button{width:36px;height:36px;padding:0!important;border-radius:99px;display:grid!important;place-items:center;color:rgba(255,244,229,.65)!important;text-decoration:none!important;transition:background .25s,color .25s}
+ .pv-v button[aria-pressed=true]{background:#FFF4E5;color:#110B09!important}
+ .pv-v svg{width:20px;height:15px}
+}
+@media (min-width:701px) and (max-width:1100px){ .pv-bar{flex-wrap:wrap!important;justify-content:center;border-radius:28px!important;width:auto!important} }
 </style>
 <style>
 /* ── icon buttons, done properly: SVG glyphs, optically centred, one size system ── */
