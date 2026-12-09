@@ -171,7 +171,7 @@ const pageOf = path => (path.match(/\/([\w-]+?)(?:\.html)?\/?$/) || [, 'index'])
  menu.className = 'ckm'; menu.id = 'ckm'; menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-modal', 'true'); menu.setAttribute('aria-label', T('menu'));
  const item = (href, k, i, n) => `<a href="${href}" style="--i:${i}"${here === n ? ' aria-current="page"' : ''}><span>${T(k)}</span><small>0${i + 1}</small></a>`;
  menu.innerHTML = `<nav>${item('/', 'home', 0, 'index')}${item('/work', 'work', 1, 'work')}${item('/about', 'about', 2, 'about')}${item('/labels', 'labels', 3, 'labels')}${item('/contact', 'contacts', 4, 'contact')}</nav>
-  <div class="foot"><div class="soc"><a href="https://t.me/cookiekiller_design" target="_blank" rel="noopener">Telegram</a><a href="https://instagram.com/cookiekiller" target="_blank" rel="noopener">Instagram</a></div>
+  <div class="foot"><div class="soc"><a href="https://t.me/cookiekiller_design" target="_blank" rel="noopener">Telegram</a><a href="https://instagram.com/cookiekiller.design" target="_blank" rel="noopener">Instagram</a></div>
   <div class="lg"><a href="/#privacy">Privacy · GDPR</a><a href="/#cookies">Cookies</a><a href="/#terms">Terms</a></div></div>`;
  document.body.append(menu, dock);
  doc.classList.add('ck-dock');
