@@ -234,6 +234,35 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 
 @media(max-width:999px){.foot nav a{display:inline-flex;align-items:center;min-height:40px}}
+/* ── "what I bake", v2: two loud course cards (cream stage, black business), each dish a full-width row with a
+   giant price; hovering a row fills it red and slides in an order arrow ── */
+.price-h p{color:#FFF4E5!important}
+.menu-card{background:none!important;box-shadow:none!important;padding:0!important;color:inherit}
+.menu-card::before{display:none}
+.menu-top{border:0!important;padding:0!important;margin:0 0 14px!important;color:#FFF4E5}
+.menu-top b{display:none!important}
+.menu-top span{font:500 clamp(15px,1.1vw,18px)/1.4 Onest,sans-serif!important;opacity:.9}
+.courses{gap:14px!important}
+.course{padding:clamp(22px,2.4vw,36px);border-radius:28px;background:#FFF4E5;color:#110B09;box-shadow:0 26px 50px -30px rgba(17,11,9,.8)}
+.course+.course{background:#110B09;color:#FFF4E5}
+.course h3{margin:0 0 10px;font-size:clamp(40px,3.4vw,64px)!important;flex-wrap:wrap}
+.course h3 small{padding:7px 11px;border-radius:99px;background:#F42D16;color:#FFF4E5!important;letter-spacing:.1em!important;font-size:11px!important}
+.course+.course h3 small{background:#80F566;color:#110B09!important}
+.dish{position:relative;display:grid!important;grid-template-columns:1fr auto auto;gap:4px 18px;align-items:center;padding:18px 16px!important;margin:0 -16px;border-bottom:1px solid currentColor!important;border-color:rgba(127,127,127,.22)!important;border-radius:16px;transition:background .3s,color .3s!important}
+.dish .row{display:contents!important}
+.dish .dots{display:none!important}
+.dish .nm{grid-column:1;font-size:clamp(18px,1.35vw,22px)!important}
+.dish .pr{grid-column:2;grid-row:1 / span 2;font-size:clamp(40px,3.4vw,60px)!important;display:flex;align-items:baseline;gap:6px}
+.dish .pr i{font-size:13px!important;opacity:.7}
+.dish .in{grid-column:1;margin:0!important;color:inherit!important;opacity:.7;font-size:14px!important}
+.dish .go{grid-column:3;grid-row:1 / span 2;display:grid;place-items:center;width:0;height:48px;margin:0!important;border-radius:50%;background:#FFF4E5;color:#110B09!important;font-size:0!important;opacity:0;overflow:hidden;transform:none!important;transition:width .35s cubic-bezier(.16,1,.3,1),opacity .25s!important}
+.dish .go::before{content:"→";font:700 20px/1 Onest,sans-serif}
+@media (hover:hover){
+ .dish:hover{background:#F42D16!important;color:#FFF4E5;padding-left:16px!important;padding-right:16px!important}
+ .dish:hover .go{opacity:1;width:48px}
+}
+@media (max-width:899px){.dish .pr{font-size:34px!important}.course h3{font-size:40px!important}}
+.menu-foot{color:#FFF4E5!important;border-color:rgba(255,244,229,.35)!important}
 </style>
 <link rel="stylesheet" href="css/fx.css?v=20261209r">
 <link rel="stylesheet" href="css/shell.css?v=20261209r">
