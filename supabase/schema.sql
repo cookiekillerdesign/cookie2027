@@ -118,3 +118,16 @@ create policy "work images admin delete" on storage.objects
 do $$ begin
   alter publication supabase_realtime add table public.briefs;
 exception when duplicate_object then null; when undefined_object then null; end $$;
+
+-- ── Site settings: Cursed Radio playlist, legal texts … (key → JSON) ──
+create table if not exists public.settings (
+  key        text primary key,
+  value      jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+alter table public.settings enable row level security;
+drop policy if exists "settings public read" on public.settings;
+create policy "settings public read" on public.settings for select using (true);
+drop policy if exists "settings admin write" on public.settings;
+create policy "settings admin write" on public.settings
+  for all using (public.is_admin()) with check (public.is_admin());

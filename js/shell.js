@@ -116,12 +116,16 @@
  };
  const openLegal = key => {
   const show = () => {
-   if (!window.CK_LEGAL || !window.CK_LEGAL[key]) return;
+   /* admin-edited text wins (settings.legal[key].en/ru); js/legal.js is the built-in fallback */
+   const L = window.CK_SB && CK_SB.settings && CK_SB.settings.cached(), ed = L && L.legal && L.legal[key];
+   const html = ed && ((ru() && ed.ru) || ed.en);
+   if (html) { window.CK_LEGAL = window.CK_LEGAL || {}; window.CK_LEGAL['@' + key] = html; }
+   if (!window.CK_LEGAL || !(window.CK_LEGAL['@' + key] || window.CK_LEGAL[key])) return;
    if (current !== legal) { closeAll(true); closeMenus(); lastFocus = document.activeElement; current = legal; }
    const tabs = ['privacy', 'cookies', 'terms'];
    legal.innerHTML = `<header><div class="sh-tabs" role="tablist">${tabs.map((k, i) => `<button type="button" role="tab" aria-selected="${k === key}" data-tab="${k}">${t('tabs')[i]}</button>`).join('')}<i></i></div>
     <button class="sh-x" type="button" data-sh-close aria-label="${t('close')}">✕</button><span class="prog"></span></header>
-    <div class="body"><article class="doc">${window.CK_LEGAL[key]}${ru() && t('ruNote') ? `<p class="note">${t('ruNote')}</p>` : ''}</article></div>`;
+    <div class="body"><article class="doc">${window.CK_LEGAL['@' + key] || window.CK_LEGAL[key]}${ru() && t('ruNote') ? `<p class="note">${t('ruNote')}</p>` : ''}</article></div>`;
    $$('.doc>*', legal).forEach((el, i) => el.style.setProperty('--i', Math.min(i, 14)));
    const sel = $('[aria-selected=true]', legal), pill = $('.sh-tabs i', legal);
    pill.style.width = sel.offsetWidth + 'px'; pill.style.transform = `translateX(${sel.offsetLeft}px)`;
@@ -197,11 +201,14 @@
  const buildRadio = () => {
   radio.innerHTML = `<header><span class="rec" aria-hidden="true"></span><div><b>${t('radio')}</b><small>${t('onAir')}</small></div><span class="sh-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button type="button" data-radio-close aria-label="${t('close')}">✕</button></header><div class="slot">${radio.dataset.loaded ? $('.slot', radio)?.innerHTML || '' : ''}</div>`;
  };
+ /* playlist comes from the admin (settings.radio.playlist), falls back to the house mix */
+ const radioId = () => { const v = window.CK_SB && CK_SB.settings && CK_SB.settings.cached(); const id = v && v.radio && v.radio.playlist;
+  return /^[A-Za-z0-9]{10,40}$/.test(id || '') ? id : '37i9dQZF1EQpgT26jgbgRI'; };
  let radioOn = false;
  const setRadio = on => {
   radioOn = on;
   if (!radio.firstChild) buildRadio();
-  if (on && !$('iframe', radio)) { $('.slot', radio).innerHTML = '<iframe title="Cursed Radio — Spotify playlist" src="https://open.spotify.com/embed/playlist/37i9dQZF1EQpgT26jgbgRI?utm_source=generator&theme=0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>'; radio.dataset.loaded = '1'; }
+  if (on && !$('iframe', radio)) { $('.slot', radio).innerHTML = '<iframe title="Cursed Radio — Spotify playlist" src="https://open.spotify.com/embed/playlist/' + radioId() + '?utm_source=generator&theme=0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>'; radio.dataset.loaded = '1'; }
   radio.classList.toggle('on', on); radio.setAttribute('aria-hidden', !on);
   $$('[data-radio]').forEach(b => b.setAttribute('aria-pressed', on));
  };

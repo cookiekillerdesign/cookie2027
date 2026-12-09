@@ -27,6 +27,19 @@ window.CK_SB = {
    return data.map(w => ({ id: w.id, a: w.a, f: w.f, t: w.t, k: w.k, kr: w.kr, d: w.d, dr: w.dr, src: w.img_url, srcS: w.thumb_url || w.img_url, gallery: w.gallery || [], link: w.link, year: w.year }));
   } catch (e) { return null; }
  };
+ /* site settings (radio playlist, legal texts …) as {key: value}; cached so pages never wait on the network */
+ C.settings = (() => { let mem = null;
+  try { mem = JSON.parse(localStorage.getItem('ck-set') || 'null'); } catch (e) {}
+  let fresh = null;
+  const load = () => fresh || (fresh = (async () => {
+   try { const sb = await C.client(); if (!sb) return mem;
+    const { data, error } = await sb.from('settings').select('key,value'); if (error || !data) return mem;
+    const o = Object.fromEntries(data.map(r => [r.key, r.value])); mem = o;
+    try { localStorage.setItem('ck-set', JSON.stringify(o)); } catch (e) {}
+    return o; } catch (e) { return mem; } })());
+  if (C.on) (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => load(), {timeout: 3000});   // refresh quietly after the page settles
+  return { cached: () => mem, get: load };
+ })();
  /* a brief from the site; resolves true/false, never throws */
  C.brief = async b => {
   try {

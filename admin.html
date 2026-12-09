@@ -132,6 +132,17 @@ main{padding:clamp(20px,3vw,40px)}
  .row2{grid-template-columns:1fr}
  .top .who span{display:none}
 }
+.sset{display:grid;gap:18px}
+.scard{padding:22px;border-radius:18px;background:var(--ink2);border:1px solid var(--line)}
+.scard h3{margin:0 0 4px;font-size:20px}
+.hint{color:var(--mute);font-size:14px;margin:10px 0 0}
+.s-prev iframe{width:100%;height:152px;border:0;border-radius:12px;margin-top:12px}
+.s-ed{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#s-legal{min-height:460px;font:13px/1.5 ui-monospace,Menlo,monospace}
+.s-doc{max-height:480px;overflow:auto;padding:16px 18px;border-radius:12px;border:1px solid var(--line);background:#FFF4E5;color:#110B09;font-size:14px;line-height:1.5}
+.s-doc h3{margin:0 0 8px}.s-doc h4{margin:16px 0 6px}.s-doc table{width:100%;border-collapse:collapse;font-size:12px}.s-doc td,.s-doc th{border:1px solid #0002;padding:4px}
+.seg button[aria-pressed=true]{background:var(--green);color:#110B09}
+@media(max-width:900px){.s-ed{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -140,6 +151,7 @@ main{padding:clamp(20px,3vw,40px)}
  <div class="tabs hide" id="tabs" role="tablist">
   <button role="tab" data-tab="works" aria-selected="true">Меню</button>
   <button role="tab" data-tab="briefs" aria-selected="false">Брифы<span class="cnt hide" id="cnt"></span></button>
+  <button role="tab" data-tab="site" aria-selected="false">Сайт</button>
  </div>
  <div class="who hide" id="who"><span id="who-e"></span><button class="btn sm ghost" id="out">Выйти</button></div>
 </div>
@@ -185,6 +197,28 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
   <div class="head"><h1 class="ant">Брифы <em>в печи</em></h1><div class="seg" id="b-flt"></div></div>
   <div class="inbox"><div class="bl" id="b-list"></div><article class="bd" id="b-det"><p style="color:var(--mute)">Выбери бриф слева.</p></article></div>
  </section>
+ <!-- SITE SETTINGS -->
+ <section id="p-site" class="hide">
+  <div class="head"><h1 class="ant">Настройки <em>сайта</em></h1><button class="btn go" id="s-save">Сохранить всё</button></div>
+  <div class="sset">
+   <div class="scard">
+    <h3>Cursed Radio</h3>
+    <label class="fld"><span>Плейлист Spotify — ссылка или ID</span><input id="s-pl" placeholder="https://open.spotify.com/playlist/…" autocomplete="off"></label>
+    <p class="hint" id="s-pl-h"></p>
+    <div class="s-prev" id="s-pl-prev"></div>
+   </div>
+   <div class="scard">
+    <h3>Юридические тексты</h3>
+    <div class="seg" id="s-doc"><button data-k="privacy" aria-pressed="true">Privacy</button><button data-k="cookies" aria-pressed="false">Cookies</button><button data-k="terms" aria-pressed="false">Terms</button></div>
+    <div class="seg" id="s-lang" style="margin-top:8px"><button data-l="en" aria-pressed="true">EN</button><button data-l="ru" aria-pressed="false">RU</button></div>
+    <div class="s-ed">
+     <label class="fld"><span>HTML · заголовки &lt;h3&gt;/&lt;h4&gt;, абзацы &lt;p&gt;, списки &lt;ul&gt;&lt;li&gt;</span><textarea id="s-legal" spellcheck="false"></textarea></label>
+     <div class="fld"><span>Превью</span><article class="s-doc" id="s-legal-prev"></article></div>
+    </div>
+    <p class="hint">Пустой RU — на русской версии показывается EN. <button class="btn sm ghost" id="s-date" type="button">Обновить дату «Last updated» на сегодня</button></p>
+   </div>
+  </div>
+ </section>
 </main>
 
 <!-- work editor -->
@@ -216,7 +250,7 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
 </aside>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="js/sb.js?v=20261207a"></script>
+<script src="js/sb.js?v=20261209s"></script>
 <script>
 'use strict';
 (async () => {
@@ -238,7 +272,7 @@ const boot = async () => {
  const { data: isAdmin } = await sb.rpc('is_admin');
  if (!isAdmin) { $('#noadmin-sql').textContent = `insert into public.admins (user_id)\nvalues ('${session.user.id}');`; show('v-noadmin'); return; }
  show('v-app'); $('#tabs').classList.remove('hide');
- await Promise.all([loadWorks(), loadBriefs()]);
+ await Promise.all([loadWorks(), loadBriefs(), loadSite()]);
 };
 $('#f-login').addEventListener('submit', async e => {
  e.preventDefault(); const f = new FormData(e.target), m = $('#login-msg'); m.textContent = '';
@@ -250,8 +284,41 @@ $('#out').addEventListener('click', async () => { await sb.auth.signOut(); boot(
 $('#noadmin-retry').addEventListener('click', boot);
 $$('#tabs [data-tab]').forEach(b => b.addEventListener('click', () => {
  $$('#tabs [data-tab]').forEach(x => x.setAttribute('aria-selected', x === b));
- $('#p-works').classList.toggle('hide', b.dataset.tab !== 'works'); $('#p-briefs').classList.toggle('hide', b.dataset.tab !== 'briefs');
+ ['works', 'briefs', 'site'].forEach(k => $('#p-' + k).classList.toggle('hide', b.dataset.tab !== k));
 }));
+
+
+/* ---------- site settings: radio playlist + legal texts ---------- */
+let site = {radio: {}, legal: {}}, doc = 'privacy', lng = 'en', builtIn = null;
+const plId = v => { v = String(v || '').trim(); const m = v.match(/playlist[/:]([A-Za-z0-9]{10,40})/); return m ? m[1] : (/^[A-Za-z0-9]{10,40}$/.test(v) ? v : ''); };
+const drawPl = () => { const id = plId($('#s-pl').value);
+ $('#s-pl-h').textContent = $('#s-pl').value.trim() && !id ? 'Не похоже на ссылку на плейлист Spotify.' : (id ? 'ID: ' + id : 'Пусто — играет плейлист по умолчанию.');
+ $('#s-pl-prev').innerHTML = id ? `<iframe src="https://open.spotify.com/embed/playlist/${id}?theme=0" loading="lazy" allow="encrypted-media"></iframe>` : ''; };
+const legalText = () => ((site.legal[doc] || {})[lng]) ?? (lng === 'en' && builtIn ? builtIn[doc] : '') ?? '';
+const drawLegal = () => { $('#s-legal').value = legalText() || ''; $('#s-legal-prev').innerHTML = $('#s-legal').value;
+ $$('#s-doc button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === doc)); $$('#s-lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lng)); };
+const keepLegal = () => { (site.legal[doc] = site.legal[doc] || {})[lng] = $('#s-legal').value; };
+const loadSite = async () => {
+ if (!builtIn) builtIn = await new Promise(r => { const sc = document.createElement('script'); sc.src = 'js/legal.js?v=' + Date.now(); sc.onload = () => r(window.CK_LEGAL || {}); sc.onerror = () => r({}); document.head.append(sc); });
+ const { data, error } = await sb.from('settings').select('key,value');
+ if (error) { toast(error.code === '42P01' || /settings/.test(error.message) ? 'Таблица settings ещё не создана — запусти SQL из supabase/schema.sql' : error.message, true); return; }
+ data.forEach(r => { site[r.key] = r.value || {}; }); site.radio = site.radio || {}; site.legal = site.legal || {};
+ $('#s-pl').value = site.radio.playlist || ''; drawPl(); drawLegal();
+};
+$('#s-pl').addEventListener('input', drawPl);
+$('#s-legal').addEventListener('input', () => { $('#s-legal-prev').innerHTML = $('#s-legal').value; keepLegal(); });
+$('#s-doc').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; keepLegal(); doc = b.dataset.k; drawLegal(); });
+$('#s-lang').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; keepLegal(); lng = b.dataset.l; drawLegal(); });
+$('#s-date').addEventListener('click', () => { const d = new Date(), M = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+ const today = lng === 'ru' ? d.toLocaleDateString('ru-RU', {day:'numeric', month:'long', year:'numeric'}) : `${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}`;
+ const t = $('#s-legal'); t.value = t.value.replace(/(Last updated:|Обновлено:)\s*[^<]+/, (m, a) => `${a} ${today}`); t.dispatchEvent(new Event('input')); });
+$('#s-save').addEventListener('click', async () => {
+ const id = plId($('#s-pl').value); if ($('#s-pl').value.trim() && !id) { toast('Проверь ссылку на плейлист', true); return; }
+ keepLegal(); site.radio = { playlist: id };
+ const now = new Date().toISOString();
+ const { error } = await sb.from('settings').upsert([{ key: 'radio', value: site.radio, updated_at: now }, { key: 'legal', value: site.legal, updated_at: now }]);
+ toast(error ? error.message : 'Сохранено — на сайте обновится при следующем открытии страницы', !!error);
+});
 
 /* ---------- works ---------- */
 let works = [], wf = 'all';
