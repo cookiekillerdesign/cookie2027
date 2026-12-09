@@ -237,8 +237,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pre .hero p.sub{opacity:0;transform:translate3d(0,24px,0)}
 .hero p.sub{transition:opacity .9s .8s,transform 1s .8s var(--e-out)}
 .pre .tk{opacity:0;transform:translate3d(0,40px,0) rotate(-12deg) scale(1.4)}
-.tk{transition:opacity .25s,transform .7s var(--e-pop)}
-.tix .tk:nth-child(1){transition-delay:1s}.tix .tk:nth-child(2){transition-delay:1.12s}
+.tk{transition:opacity .2s,transform .5s var(--e-pop)}
+.tix .tk:nth-child(1){transition-delay:.3s}.tix .tk:nth-child(2){transition-delay:.38s}   /* tickets land right after the title, no waiting */
 .go .tix .tk{transition-delay:0s;transition-duration:.25s,.5s}
 .pre .nav{transform:translate3d(0,-140%,0)}
 .nav{transition:transform .9s .2s var(--e-out)}
@@ -276,6 +276,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  .tk b{flex:1;font-size:26px!important;line-height:1!important;white-space:nowrap}
  .tk b::after{display:inline}
  .tk small{writing-mode:horizontal-tb;transform:none}
+}
+/* loader caption sits right under the digits, on the same axis: the degree sign is taken out of the flow
+   so the number centres on its digits, and the caption is placed from the number's own size */
+#ld .num i{position:absolute;left:100%;top:0}
+#ld .bar{top:calc(50% + min(23.9vw,50vh) * .5 + 4px)!important;bottom:auto!important;padding:0!important}
+#ld .bar b{font-size:clamp(24px,2.6vw,46px)!important;letter-spacing:.02em}
+@media(max-width:600px){
+ #ld .bar{top:calc(47% + 17vw + 2px)!important}
+ #ld .bar b{font-size:24px!important}
 }
 </style>
 <link rel="stylesheet" href="css/fx.css?v=20261209r">
