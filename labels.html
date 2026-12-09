@@ -639,6 +639,7 @@ $$('[data-rv]').forEach(el => io.observe(el));
  const rows = [...kit.querySelectorAll('.kr')], st = [...kit.querySelectorAll('.ks')], bar = kit.querySelector('.kbar i');
  let k = 0, t = null, user = false; const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
  const show = n => { k = n; rows.forEach((r, i) => r.setAttribute('aria-selected', i === n)); st.forEach((s, i) => s.toggleAttribute('data-on', i === n));
+  const rail = rows[0].parentNode; if (rail.scrollWidth > rail.clientWidth + 4) rail.scrollTo({left: rows[n].offsetLeft - rows[0].offsetLeft, behavior: RM ? 'auto' : 'smooth'});
   kit.classList.remove('run'); void bar.offsetWidth; if (!user && !RM) kit.classList.add('run'); };
  const tick = () => { if (!user) show((k + 1) % rows.length); };
  rows.forEach((r, i) => { r.addEventListener('click', () => { user = true; clearInterval(t); show(i); });
@@ -646,5 +647,20 @@ $$('[data-rv]').forEach(el => io.observe(el));
  new IntersectionObserver(([e]) => { clearInterval(t); if (e.isIntersecting && !user && !RM) { show(k); t = setInterval(tick, 4000); } }, {threshold: .3}).observe(kit);
 })();
 </script>
+<style>
+/* phone kit: compact stage on top, deliverables as a swipeable chip rail under it */
+@media (max-width:900px){
+ .kstage{aspect-ratio:5/4.4;border-radius:22px}
+ .ks{padding:28px 28px 40px}
+ .ks .pv.gd,.ks .pv.ph{max-height:88%}
+ .krows{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:0 calc(-1 * var(--pad,20px));padding:2px var(--pad,20px) 4px;scrollbar-width:none;-webkit-mask-image:none;mask-image:none}
+ .krows::-webkit-scrollbar{display:none}
+ .kr{flex:none;width:auto;grid-template-columns:auto auto;gap:10px;padding:11px 16px 11px 12px;border-radius:99px;scroll-snap-align:start;background:rgba(17,11,9,.22)}
+ .kr:hover{transform:none}
+ .kr i,.kr small,.kr[aria-selected=true] small{display:none}
+ .kr b{font-size:20px;white-space:nowrap}
+ .kr em{font-size:11px;padding:5px 7px}
+}
+</style>
 </body>
 </html>

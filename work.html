@@ -755,7 +755,7 @@ const fillCase = (i, swap) => {
   <div class="cs-row"><div><p>${esc(ru ? w.dr : w.d)}</p><a class="order" href="#brief" data-brief><span>${ru ? 'ХОЧУ ТАКОЕ' : 'ORDER LIKE THIS'} →</span></a></div>
    <dl><dt>${ru ? 'Что' : 'What'}</dt><dd>${esc(ru ? w.kr : w.k)}</dd><dt>${ru ? 'Раздел' : 'Course'}</dt><dd>${F[ru ? 1 : 0]}</dd><dt>${ru ? 'Студия' : 'Studio'}</dt><dd>cookiekiller®</dd><dt>${ru ? 'Испечено' : 'Baked in'}</dt><dd>${ru ? 'Кишинёв' : 'Chișinău'}</dd></dl></div>
   <button class="cs-next nx2" type="button" data-cs="1"><span class="nx-tx"><span class="l">${ru ? 'Следующее блюдо' : 'Next on the menu'}</span><span class="t">${esc(nx.t)}</span><span class="k">${esc(ru ? nx.kr : nx.k)}</span></span><span class="nx-im"><img src="${thumb(nx)}" alt="" loading="lazy"><i aria-hidden="true">→</i></span></button></div>
-  <div class="cs-g" data-lenis-prevent><figure class="full"><img id="cs-img" src="${full(w)}" alt="${esc(w.t)}" width="1600" height="900"></figure>
+  <div class="cs-g" data-lenis-prevent>${(w.gallery && w.gallery.length) ? '' : `<figure class="full"><img id="cs-img" src="${full(w)}" alt="${esc(w.t)}" width="1600" height="900"></figure>`}
    ${(w.gallery && w.gallery.length)
      ? w.gallery.map((u, k) => `<figure class="gal"><img src="${esc(u)}" alt="${esc(w.t)} — ${k + 2}" loading="lazy" decoding="async"></figure>`).join('')   /* every uploaded slide, uncropped */
      : c.map(o => `<figure class="zoom"><img src="${full(w)}" alt="" style="--o:${o}" loading="lazy" decoding="async"></figure>`).join('')}</div>`;
@@ -1029,5 +1029,18 @@ const deep = location.hash.slice(1); if (WORKS.some(w => w.id === deep)) setTime
  st.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50 && !lb.classList.contains('zoom')) dx < 0 ? show(i + 1, 1) : show(i - 1, -1); });
 })();
 </script>
+<style>
+/* phone case sheet: compact bar, slides full-bleed on the dark like a feed, no red strip, no stray focus ring */
+@media (max-width:1099px){
+ .cs-bar{padding-top:calc(14px + env(safe-area-inset-top))!important;padding-bottom:6px!important;gap:8px!important}
+ .cs-bar button{width:44px!important;height:44px!important}
+ .cs-bar button:focus{outline:none!important;box-shadow:none!important}
+ .cs-in{padding-top:0!important}
+ .cs-info>h2{font-size:clamp(44px,13vw,72px)!important;line-height:.9!important;margin-top:12px}
+ .cs-g{background:none!important;margin:22px calc(-1 * var(--pad)) 0!important;padding:0!important;gap:4px!important}
+ .cs-g>figure{border-radius:0!important}
+ .cs-g>figure::after{display:none}
+}
+</style>
 </body>
 </html>
