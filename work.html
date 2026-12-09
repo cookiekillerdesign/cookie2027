@@ -398,6 +398,38 @@ addEventListener('DOMContentLoaded',()=>{
 .cs-g>figure.gal>img{position:static!important;display:block;width:100%;height:auto!important;object-fit:contain}
 .cs-g>figure.zoom>img{transform:scale(1.8);transform-origin:var(--o)}
 </style>
+<style>
+/* ── Lightbox: any slide in a case opens full-screen; arrows, keys, swipe, thumbnails ── */
+.cs-g>figure{cursor:zoom-in}
+.cs-g>figure::after{content:"⤢";position:absolute;right:14px;top:14px;z-index:2;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(17,11,9,.65);color:#FFF4E5;font-size:18px;opacity:0;transform:scale(.7);transition:opacity .3s,transform .4s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+.cs-g>figure:hover::after{opacity:1;transform:none}
+.lb{position:fixed;inset:0;z-index:9500;display:grid;grid-template-rows:auto 1fr auto;background:rgba(10,6,5,.96);color:#FFF4E5;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.lb.on{opacity:1;visibility:visible;transition:opacity .35s}
+.lb-top{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,3vw,40px)}
+.lb-n{font:400 28px/1 Anton,Impact,sans-serif;transform:skewX(-12deg)}
+.lb-n b{font-weight:400;color:#F58634}
+.lb-t{font:600 15px/1.2 Onest,sans-serif;opacity:.7;max-width:50vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-x,.lb-a{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,244,229,.25);background:rgba(17,11,9,.5);color:#FFF4E5;font-size:22px;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .4s cubic-bezier(.34,1.56,.64,1)}
+.lb-x:hover{background:#FFF4E5;color:#110B09;transform:rotate(90deg)}
+.lb-st{position:relative;overflow:hidden;touch-action:pan-y}
+.lb-st img{position:absolute;inset:0;margin:auto;max-width:calc(100% - clamp(32px,12vw,200px));max-height:100%;object-fit:contain;border-radius:12px;box-shadow:0 40px 100px -30px #000;user-select:none;-webkit-user-drag:none;transition:transform .6s cubic-bezier(.16,1,.3,1),opacity .4s}
+.lb-st img.out-l{transform:translateX(-14vw) scale(.92);opacity:0}.lb-st img.out-r{transform:translateX(14vw) scale(.92);opacity:0}
+.lb-st img.in-l{transform:translateX(14vw) scale(.92);opacity:0;transition:none}.lb-st img.in-r{transform:translateX(-14vw) scale(.92);opacity:0;transition:none}
+.lb.zoom .lb-st img{cursor:zoom-out;transform:scale(1.9);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.lb-st img{cursor:zoom-in}
+.lb-a{position:absolute;top:50%;z-index:2;translate:0 -50%;width:64px;height:64px;font-size:26px}
+.lb-a.p{left:clamp(10px,2vw,30px)}.lb-a.n{right:clamp(10px,2vw,30px)}
+.lb-a:hover{background:#80F566;border-color:#80F566;color:#110B09;transform:scale(1.08)}
+.lb-a.p:hover{transform:scale(1.08) translateX(-3px)}.lb-a.n:hover{transform:scale(1.08) translateX(3px)}
+.lb-a:disabled{opacity:.25;pointer-events:none}
+.lb-th{display:flex;gap:8px;justify-content:center;padding:16px clamp(16px,3vw,40px) 20px;overflow-x:auto;scrollbar-width:none}
+.lb-th button{flex:none;width:78px;aspect-ratio:16/9;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#1a1210;cursor:pointer;opacity:.45;transition:opacity .25s,border-color .25s,transform .3s}
+.lb-th button:hover{opacity:.85;transform:translateY(-2px)}
+.lb-th button[aria-current=true]{opacity:1;border-color:#80F566}
+.lb-th img{width:100%;height:100%;object-fit:cover}
+@media (max-width:700px){.lb-a{width:46px;height:46px;font-size:20px}.lb-st img{max-width:100%}.lb-th button{width:56px}.lb-t{display:none}}
+@media (prefers-reduced-motion:reduce){.lb-st img{transition:none!important}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main" data-i="skip">Skip to content</a>
@@ -720,6 +752,61 @@ addEventListener('keydown', e => {
 renderGrid(); applyLang(); observe();
 const deep = location.hash.slice(1); if (WORKS.some(w => w.id === deep)) setTimeout(() => openCase(deep, $(`.card[data-case="${deep}"]`)), window.CK && CK.arrived ? 1300 : 400);
 }
+</script>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Gallery" aria-hidden="true" data-lenis-prevent>
+ <div class="lb-top"><span class="lb-n" id="lb-n"></span><span class="lb-t" id="lb-t"></span><button class="lb-x" type="button" id="lb-x" aria-label="Close">✕</button></div>
+ <div class="lb-st" id="lb-st"><button class="lb-a p" type="button" id="lb-p" aria-label="Previous">←</button><button class="lb-a n" type="button" id="lb-nx" aria-label="Next">→</button></div>
+ <div class="lb-th" id="lb-th" role="tablist"></div>
+</div>
+<script>
+(() => {
+ const lb = document.getElementById('lb'), st = document.getElementById('lb-st'), th = document.getElementById('lb-th'), cs = document.getElementById('cs');
+ if (!lb || !cs) return;
+ let list = [], i = 0, title = '', img = null, back = null;
+ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const show = (k, dir) => {
+  if (k < 0 || k >= list.length) return;
+  const old = img; i = k; lb.classList.remove('zoom');
+  img = new Image(); img.src = list[i]; img.alt = `${title} — ${i + 1}`; img.draggable = false;
+  if (old && dir && !RM) { img.className = dir > 0 ? 'in-l' : 'in-r'; st.append(img); old.className = dir > 0 ? 'out-l' : 'out-r'; setTimeout(() => old.remove(), 600); requestAnimationFrame(() => requestAnimationFrame(() => img.className = '')); }
+  else { old && old.remove(); st.append(img); }
+  document.getElementById('lb-n').innerHTML = `${String(i + 1).padStart(2, '0')} <b>/</b> ${String(list.length).padStart(2, '0')}`;
+  document.getElementById('lb-p').disabled = i === 0; document.getElementById('lb-nx').disabled = i === list.length - 1;
+  [...th.children].forEach((b, n) => b.setAttribute('aria-current', n === i));
+  th.children[i] && th.children[i].scrollIntoView({block: 'nearest', inline: 'center', behavior: RM ? 'auto' : 'smooth'});
+  if (list[i + 1]) new Image().src = list[i + 1];   // warm the next slide
+ };
+ const open = (srcs, k, name) => {
+  list = srcs; title = name; back = document.activeElement;
+  document.getElementById('lb-t').textContent = name;
+  th.innerHTML = list.map((u, n) => `<button type="button" role="tab" aria-label="${n + 1}"><img src="${u}" alt="" loading="lazy"></button>`).join('');
+  th.style.display = list.length > 1 ? '' : 'none';
+  document.getElementById('lb-p').style.display = document.getElementById('lb-nx').style.display = list.length > 1 ? '' : 'none';
+  lb.classList.add('on'); lb.setAttribute('aria-hidden', 'false'); show(k); document.getElementById('lb-x').focus({preventScroll: true});
+ };
+ const close = () => { lb.classList.remove('on', 'zoom'); lb.setAttribute('aria-hidden', 'true'); back && back.focus && back.focus({preventScroll: true}); };
+ cs.addEventListener('click', e => {
+  const f = e.target.closest('.cs-g > figure'); if (!f) return;
+  const figs = [...f.parentElement.children], srcs = figs.map(x => x.querySelector('img').currentSrc || x.querySelector('img').src);
+  /* close-up crops repeat the cover: the gallery shows distinct images only */
+  const uniq = [...new Set(srcs)];
+  open(uniq, Math.max(0, uniq.indexOf(srcs[figs.indexOf(f)])), (document.getElementById('cs-h') || {}).textContent || '');
+ });
+ document.getElementById('lb-x').addEventListener('click', close);
+ document.getElementById('lb-p').addEventListener('click', () => show(i - 1, -1));
+ document.getElementById('lb-nx').addEventListener('click', () => show(i + 1, 1));
+ th.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const k = [...th.children].indexOf(b); show(k, k > i ? 1 : -1); } });
+ st.addEventListener('click', e => { if (e.target === img) lb.classList.toggle('zoom'); else if (e.target === st) close(); });
+ /* keys first, before the case sheet's own ←/→ */
+ addEventListener('keydown', e => {
+  if (!lb.classList.contains('on')) return;
+  if (e.key === 'Escape') { close(); } else if (e.key === 'ArrowRight') show(i + 1, 1); else if (e.key === 'ArrowLeft') show(i - 1, -1); else return;
+  e.preventDefault(); e.stopImmediatePropagation();
+ }, true);
+ let x0 = null;
+ st.addEventListener('pointerdown', e => { x0 = e.clientX; });
+ st.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50 && !lb.classList.contains('zoom')) dx < 0 ? show(i + 1, 1) : show(i - 1, -1); });
+})();
 </script>
 </body>
 </html>
