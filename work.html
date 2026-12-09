@@ -430,6 +430,33 @@ addEventListener('DOMContentLoaded',()=>{
 @media (max-width:700px){.lb-a{width:46px;height:46px;font-size:20px}.lb-st img{max-width:100%}.lb-th button{width:56px}.lb-t{display:none}}
 @media (prefers-reduced-motion:reduce){.lb-st img{transition:none!important}}
 </style>
+<style>
+/* ── load polish: images fade in when they arrive; redrawn cards appear instantly ── */
+.pv-c .pv-m{background:#1a1210 linear-gradient(100deg,transparent 30%,rgba(255,244,229,.06) 50%,transparent 70%) 0 0/200% 100%;animation:pvShim 1.4s linear infinite}
+.pv-c .pv-m:has(img.ld){animation:none}
+.pv-c .pv-m img{opacity:0;transition:opacity .6s,scale 1.6s cubic-bezier(.16,1,.3,1)}
+.pv-c .pv-m img.ld{opacity:1}
+@keyframes pvShim{to{background-position:-200% 0}}
+.pv-c.now,.pv-c.now *{transition:none!important}
+
+/* ── phones: a swipeable deck instead of a shrunken desktop grid ── */
+@media (max-width:800px){
+ .pv-g{display:block!important;width:auto!important;margin:0 0 60px!important;padding:0 16px}
+ .pv-c,.pv-c:nth-child(n){position:sticky;top:calc(96px + var(--k,0) * 0px);display:block;margin:0 0 18px;grid-column:auto}
+ .pv-c .pv-m{aspect-ratio:4/5!important;height:auto!important;border-radius:22px!important;box-shadow:0 -18px 40px -20px rgba(17,11,9,.55)}
+ .pv-c .pv-m::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 45%,rgba(17,11,9,.85));pointer-events:none}
+ .pv-c .pv-cap{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;padding:0!important}
+ .pv-c .pv-cap span{font-size:clamp(34px,10vw,48px)!important;line-height:.95!important;color:#FFF4E5}
+ .pv-c .pv-cap span::before{display:none}
+ .pv-c .pv-m .no{opacity:1!important;transform:skewX(-12deg)!important;font-size:44px!important}
+ .pv-c .pv-m .tk{display:none}
+ .pv-c .pv-m .bd{top:18px;right:16px}
+ .pv-g:has(.pv-c:hover) .pv-c:not(:hover){opacity:1;filter:none}
+ .pv-c:not(.in){transform:translateY(40px)!important}
+ .pv-c:active .pv-m{transform:scale(.98)!important;transition:transform .2s!important}
+}
+@media (hover:none){.pv-g:has(.pv-c:hover) .pv-c:not(:hover){opacity:1!important;filter:none!important}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main" data-i="skip">Skip to content</a>
@@ -638,9 +665,15 @@ const openCase = (id, card) => {
   const sm = window.CKDevice && CKDevice.narrow;
   track.innerHTML = list.map(w => `<div class="pv-sl" data-id="${esc(w.id)}"><img src="${sm ? thumb(w) : full(w)}" width="800" height="500" alt="${esc(w.t)}" loading="lazy" decoding="async" draggable="false"></div>`).join('');
   pos = target = Math.min(target, list.length - 1); setCap(true);
-  $$('.pv-c', g).forEach(c => io.observe(c));
+  $$('.pv-c', g).forEach(c => {
+   if (seen.has(c.dataset.id)) { c.classList.add('in', 'now'); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.remove('now'))); }
+   else io.observe(c);
+   const im = c.querySelector('img'), done = () => im.classList.add('ld');
+   im.complete && im.naturalWidth ? done() : (im.addEventListener('load', done, {once: true}), im.addEventListener('error', done, {once: true}));
+  });
  };
- const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), {rootMargin: '0px 0px -8% 0px'});
+ const seen = new Set();
+ const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); seen.add(x.target.dataset.id); io.unobserve(x.target); } }), {rootMargin: '0px 0px -8% 0px'});
  const setView = v => {
   view = v; try { localStorage.setItem('ck-view', v); } catch (e) {}
   g.classList.toggle('pv-hide', v !== 'g'); sl.classList.toggle('pv-hide', v !== 's'); drawBar();
@@ -718,10 +751,20 @@ const openCase = (id, card) => {
  }, {passive: true});
  addEventListener('pointerdown', () => cur.classList.add('down')); addEventListener('pointerup', () => cur.classList.remove('down'));
  document.addEventListener('pointerleave', () => cur.classList.remove('on'));
+ try { const c = JSON.parse(localStorage.getItem('ck-works') || 'null'); if (Array.isArray(c) && c.length) WORKS.splice(0, WORKS.length, ...c); } catch (e) {}
  { const q = new URLSearchParams(location.search).get('for'); if (q === 'artists' || q === 'brands') filter = q; }
  drawBar(); draw(); setView(view); requestAnimationFrame(tick);
  /* live menu from Supabase (when configured): swap the built-in list in place and redraw */
- window.CK_SB && CK_SB.on && CK_SB.works().then(ws => { if (!ws) return; WORKS.splice(0, WORKS.length, ...ws.map(x => ({...x, a: x.a || 'artists'}))); drawBar(); draw(); });
+ if (window.CK_SB && CK_SB.on) {
+  const sig = ws => JSON.stringify(ws.map(w => [w.id, w.a, w.t, w.k, w.kr, w.src, w.srcS, (w.gallery || []).length]));
+  CK_SB.works().then(ws => {
+   if (!ws) return;
+   ws = ws.map(x => ({...x, a: x.a || 'artists'}));
+   try { localStorage.setItem('ck-works', JSON.stringify(ws)); } catch (e) {}
+   if (sig(ws) === sig(WORKS)) return;            /* same menu: no redraw, no flash */
+   WORKS.splice(0, WORKS.length, ...ws); drawBar(); draw();
+  });
+ }
  new MutationObserver(() => { drawBar(); draw(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
 }
 
