@@ -229,3 +229,20 @@ html.ck-dock .ckm-b:active{transform:scale(.88)}
 .ckd .l{order:-1}   /* language is secondary: it sits first, left of Radio and Let's Work */
 .sh-legal .upd{margin:-4px 0 18px;font-size:12px;opacity:.55;letter-spacing:.04em}
 .ckm:focus{outline:none}
+
+/* ── one footer on every page (phones): the Work page's oven footer is the reference. Anton foot line centred,
+   legal links in Anton caps with soft slashes, buttons full width — and their label + icon in cream, not black ── */
+@media (max-width:900px){
+ .oven{gap:0!important}.oven-c{padding-bottom:0!important}
+ .oven .btns{display:flex!important;flex-direction:column;align-items:stretch;gap:12px!important;width:100%}
+ .oven .btn{justify-content:center;width:100%;color:#FFF4E5!important;font-size:28px!important}
+ .oven .btn span{color:#FFF4E5!important}
+ .oven .btn img{width:28px!important;height:28px!important;filter:brightness(0) invert(.96)!important}
+ .oven .btn.tg{background:#279FDB!important}
+ .oven .btn.ig{background:linear-gradient(90deg,#FF00FB,#FF5666 52.6%,#FF9000)!important}
+ .oven .foot{display:flex!important;flex-direction:column!important;align-items:center!important;gap:14px!important;margin-top:40px!important;padding:0!important;border:0!important;text-align:center!important;font:400 18px/1.15 Anton,Impact,sans-serif!important;color:#FFF4E5!important;opacity:1!important}
+ .oven .foot p,.oven .foot span,.oven .foot a,.oven .foot nav{font:inherit!important;letter-spacing:0!important;color:inherit!important;opacity:1!important;margin:0}
+ .oven .foot nav{display:flex!important;flex-wrap:wrap;justify-content:center;gap:4px 12px!important;text-transform:uppercase;opacity:.75}
+ .oven .foot nav a{min-height:40px;display:inline-flex;align-items:center}
+ .oven .foot nav i{font-style:normal;opacity:.3;display:inline-flex;align-items:center}
+}

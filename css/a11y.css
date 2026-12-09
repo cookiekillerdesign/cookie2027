@@ -20,7 +20,7 @@
 
 /* ---------- filled buttons: dark text ---------- */
 .b-go,.btn.go,.btn.tg,.btn.ig,.oven .btn.ig,.cs .order,.sh-btn.go,.sh-btn.tg,.ckd .g{color:#110B09!important}
-.oven .btn img,.btn img{filter:brightness(0)!important}               /* icons follow the text */
+.oven .btn img,.btn img{filter:brightness(0) invert(.96)!important}   /* icons follow the text: cream on the coloured buttons */
 .sh-btn.tg svg,.ckd .g::after{color:#110B09}
 
 /* ---------- About ---------- */

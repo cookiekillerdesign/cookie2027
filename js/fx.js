@@ -332,3 +332,7 @@ document.querySelectorAll('.b-radio').forEach(b => {
  };
  'requestIdleCallback' in window ? requestIdleCallback(go, {timeout: 4000}) : setTimeout(go, 2500);
 })();
+/* every page's oven footer reveals its buttons via .in — set it here once, so no page can forget (About sets it too) */
+(() => { const o = document.getElementById('oven'); if (!o) return;
+ if (!('IntersectionObserver' in window)) { o.classList.add('in'); return; }
+ const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { o.classList.add('in'); io.disconnect(); } }, {threshold: .15}); io.observe(o); })();

@@ -233,8 +233,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 @media(max-width:999px){.foot nav a{display:inline-flex;align-items:center;min-height:40px}}
 </style>
-<link rel="stylesheet" href="css/fx.css?v=20261207b">
-<link rel="stylesheet" href="css/shell.css?v=20261207b">
+<link rel="stylesheet" href="css/fx.css?v=20261209m">
+<link rel="stylesheet" href="css/shell.css?v=20261209m">
 <script>try{if(sessionStorage.getItem('ck-t'))document.documentElement.classList.add('ck-in')}catch(e){}</script>
 <style>/* Figma 48:4591: Anton is Regular only — no faux bold; buttons sit edge to edge */
 .oven .foot,.oven .foot *,.oven .btn,.oven .btn span,.oven h2{font-weight:400!important}
@@ -310,8 +310,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:640px){.pil{grid-template-columns:1fr}.pil article{min-height:0}.wyg{grid-template-columns:1fr 1fr}.wyg figure:nth-child(n){grid-column:auto}.wyg figure:nth-child(1),.wyg figure:nth-child(5){grid-column:1/-1}.wyg figure:nth-child(1) .pv{max-width:240px}.lb-pr{grid-template-columns:1fr}.lb-pr a{border-right:0;border-bottom:1px dashed rgba(17,11,9,.25)}.lb-cta a,.lb-cta button{flex:1 1 auto;justify-content:center;padding:0 18px;white-space:nowrap;font-size:16px}}
 @media (prefers-reduced-motion:reduce){.lb [data-rv]{opacity:1;transform:none}}
 </style>
-<link rel="stylesheet" href="css/mobile.css?v=20261207d">
-<link rel="stylesheet" href="css/a11y.css?v=20261207b">
+<link rel="stylesheet" href="css/mobile.css?v=20261209m">
+<link rel="stylesheet" href="css/a11y.css?v=20261209m">
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -424,12 +424,6 @@ apply();
 const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold: .15});
 $$('[data-rv]').forEach(el => io.observe(el));
 }
-</script>
-<script>
-/* the oven footer's buttons wait for .in (shared CSS with About); this page never set it, so they stayed invisible */
-(() => { const o = document.getElementById('oven'); if (!o) return;
- if (!('IntersectionObserver' in window)) { o.classList.add('in'); return; }
- const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { o.classList.add('in'); io.disconnect(); } }), {threshold: .2}); io.observe(o); })();
 </script>
 </body>
 </html>
