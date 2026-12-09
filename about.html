@@ -437,8 +437,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <footer class="oven" id="oven" aria-labelledby="oven-h">
  <img class="ice" id="ice" src="img/tex-icecream.webp" alt="" width="847" height="1540" aria-hidden="true" loading="lazy">
  <div class="oven-c">
-  <h2 class="ant" id="oven-h" data-i="oven-h">THE OVEN IS ON.</h2>
-  <p data-i="oven-p">One band, one label, one brand at a time. Tell me what you're cooking.</p>
+  <h2 class="ant" id="oven-h"><span data-i="ov-a">HUNGRY FOR</span> <em data-i="ov-b">MORE?</em></h2>
+  <p data-i="oven-p">Your band, label or brand could be next on the menu.</p>
   <div class="btns">
    <a data-magnet class="btn go" href="index.html#brief"><span data-i="b-go">LET’S WORK</span></a>
    <a data-magnet class="btn tg" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener"><span>telegram</span><img src="img/ab/telegram-logo-fill.svg" alt="" width="36" height="36"></a>
@@ -471,7 +471,7 @@ const RU = {
  's2h':'Направления','s2p':'Два-три пути с референсами и эскизами. Выбираешь один или смешиваем.','s2t':'Неделя 1',
  's3h':'Выпекание','s3p':'Выбранный путь, сделанный как следует. Два круга правок включены.','s3t':'Недели 2–3',
  's4h':'Файлы и запуск','s4p':'Все нужные форматы, короткий гайд и помощь при запуске.','s4t':'Финальная неделя',
- 'oven-h':'ПЕЧЬ ГОРИТ.','oven-p':'Одна группа, один лейбл, один бренд за раз. Расскажи, что готовим.','b-go':'ЗАКАЗАТЬ',
+ 'ov-a':'ГОЛОДЕН','ov-b':'ЕЩЁ?','oven-p':'Твоя группа, лейбл или бренд может стать следующим блюдом в меню.','b-go':'ЗАКАЗАТЬ',
  'copy':'© 2026 cookiekiller® · Испечено, пока горят небеса','l1':'Конфиденциальность','l2':'Cookies','l3':'Условия',
  'pr-h':'ЧТО Я ПЕКУ','pr-p':'Выбирай блюдо или бери подписку ниже.',
  'm-h':'МЕНЮ',
@@ -520,7 +520,7 @@ const words = el => {
 const apply = () => {
  document.documentElement.lang = LANG;
  $$('[data-i]').forEach(el => { const v = LANG === 'ru' && RU[el.dataset.i] ? RU[el.dataset.i] : EN[el.dataset.i]; if ('html' in el.dataset) el.innerHTML = v; else el.textContent = v; });
- letters($('#soul-h')); letters($('#oven-h')); words($('#soul-p'));
+ letters($('#soul-h')); words($('#soul-p'));
  const b = $('#lang'); b.textContent = LANG === 'ru' ? 'EN' : 'RU'; b.setAttribute('aria-label', LANG === 'ru' ? 'Switch to English' : 'Переключить на русский');
  document.title = LANG === 'ru' ? 'Обо мне — cookiekiller®' : 'About — cookiekiller®';
 };

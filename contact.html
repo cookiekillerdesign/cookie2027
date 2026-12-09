@@ -351,8 +351,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <footer class="oven" id="oven" aria-labelledby="oven-h">
  <img class="ice" id="ice" src="img/tex-icecream.webp" alt="" width="847" height="1540" aria-hidden="true" loading="lazy">
  <div class="oven-c">
-  <h2 class="ant" id="oven-h" data-i="oven-h">THE OVEN IS ON.</h2>
-  <p data-i="oven-p">One band, one label, one brand at a time. Tell me what you're cooking.</p>
+  <h2 class="ant" id="oven-h"><span data-i="ov-a">HUNGRY FOR</span> <em data-i="ov-b">MORE?</em></h2>
+  <p data-i="oven-p">Your band, label or brand could be next on the menu.</p>
   <div class="btns">
    <a data-magnet class="btn go" href="index.html#brief"><span data-i="b-go">LET’S WORK</span></a>
    <a data-magnet class="btn tg" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener"><span>telegram</span><img src="img/ab/telegram-logo-fill.svg" alt="" width="36" height="36"></a>
@@ -380,7 +380,7 @@ const RU = {
  'ct-a':'ЕСТЬ ГРУППА','ct-b':'ИЛИ БРЕНД?','ct-lead':'Пиши как удобно. Отвечаю на каждое сообщение в течение 48 часов — обычно гораздо быстрее.',
  'ct-tg':'Быстрее всего','ct-ig':'Процесс и новинки','ct-ml':'Для документов','ct-br':'Заполнить бриф','ct-brp':'Шесть коротких ответов вместо длинного письма. Объём, сроки и цену получишь за два дня.',
  'ct-s':'Статус','ct-sv':'Принимаю заказы','ct-r':'Ответ','ct-rv':'≤ 48 часов','ct-w':'Где','ct-wv':'Кишинёв','ct-t':'У меня сейчас',
- 'oven-h':'ПЕЧЬ ГОРИТ.','oven-p':'Одна группа, один лейбл, один бренд за раз. Расскажи, что готовим.','b-go':'ЗАКАЗАТЬ',
+ 'ov-a':'ГОЛОДЕН','ov-b':'ЕЩЁ?','oven-p':'Твоя группа, лейбл или бренд может стать следующим блюдом в меню.','b-go':'ЗАКАЗАТЬ',
  'copy':'© 2026 cookiekiller® · Испечено, пока горят небеса','l1':'Конфиденциальность','l2':'Cookies','l3':'Условия'
 };
 const EN = {}; $$('[data-i]').forEach(el => { EN[el.dataset.i] = el.textContent; });

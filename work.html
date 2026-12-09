@@ -567,8 +567,14 @@ addEventListener('DOMContentLoaded',()=>{
 @media (prefers-reduced-motion:reduce){.cs,.cs.open{transform:none;transition:opacity .15s linear,visibility 0s!important}}
 /* case sheet: slides sit on the site's red, so every frame's edge reads clearly; no counters */
 .cs-bar .cnt{display:none}
-.cs-g{background:#F42D16;padding:clamp(10px,1.2vw,18px)!important;border-radius:24px;gap:clamp(10px,1.2vw,16px)!important}
+.cs-g{background:#F42D16;padding:clamp(12px,1.4vw,20px) var(--pad)!important;margin-left:calc(-1 * var(--pad))!important;margin-right:calc(-1 * var(--pad))!important;border-radius:0;gap:clamp(12px,1.4vw,20px)!important}
 .cs-g>figure{border-radius:14px}
+/* desktop: the red runs as one column from the very top of the sheet to the very bottom, flush with the left edge */
+@media (min-width:1100px){
+ .cs-in{padding-top:0!important}
+ .cs-bar{background:none!important;pointer-events:none}.cs-bar>*{pointer-events:auto}
+ .cs-g{margin:calc(-1 * var(--cs-top,80px)) 0 0 calc(-1 * var(--pad))!important;height:100svh!important;padding:calc(var(--cs-top,80px) + 12px) clamp(16px,1.6vw,26px) 40px var(--pad)!important}
+}
 </style>
 </head>
 <body>

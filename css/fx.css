@@ -250,3 +250,5 @@ html.ck-dock .ckm-b:active{transform:scale(.88)}
 @media (max-width:900px){ .oven{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important} .oven .ice{width:150vw!important;max-width:none!important;left:8vw!important;top:-14vw!important;opacity:.2!important} }
 /* all sizes: footer button labels and icons in cream */
 .oven .btn,.oven .btn span{color:#FFF4E5!important}
+/* one footer line everywhere: HUNGRY FOR MORE? with MORE? in orange */
+.oven h2 em{font-style:normal;color:#F58634}
