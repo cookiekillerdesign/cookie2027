@@ -523,6 +523,15 @@ addEventListener('DOMContentLoaded',()=>{
  .cs-bar .cnt{height:44px}
 }
 </style>
+<style>
+/* case sheet: crisp open/close — a short rise and fade, content ready inside */
+.cs{clip-path:none!important;transform:translate3d(0,8%,0);opacity:0;visibility:hidden;transition:transform .32s cubic-bezier(.4,0,1,1),opacity .24s linear,visibility 0s .32s!important;will-change:transform,opacity}
+.cs.open{transform:none;opacity:1;visibility:visible;transition:transform .46s cubic-bezier(.16,1,.3,1),opacity .22s linear!important}
+.cs .cs-g figure,.cs .cs-g figure.in{opacity:1!important;transform:none!important;transition:none!important}
+.cs-in.swap{animation:csSwap .38s cubic-bezier(.16,1,.3,1)}
+@keyframes csSwap{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){.cs,.cs.open{transform:none;transition:opacity .15s linear,visibility 0s!important}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main" data-i="skip">Skip to content</a>
@@ -707,9 +716,8 @@ const openCase = (id, card) => {
  fillCase(csIdx);
  cs.classList.add('open'); document.body.classList.add('lock');
  history.replaceState(null, '', '#' + WORKS[csIdx].id);
- const img = $('#cs-img'); img.style.visibility = 'hidden';
- // the sheet wipes up first, then the piece flies from the card into its place
- setTimeout(() => flyFrom(card && $('img', card), img).then(() => { img.style.visibility = ''; $('.x', cs).focus({preventScroll:true}); }), RM ? 0 : 380);
+ /* one clean move: the sheet rises with its content already in place — no flying copy, no staggered pop-ins */
+ setTimeout(() => $('.x', cs).focus({preventScroll:true}), 420);
 };
 /* ================= Piven-style grid + curved slider ================= */
 {
