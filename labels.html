@@ -289,7 +289,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mn .mc header span{font-size:15px}
 .mc.c4 ul{grid-template-columns:1fr!important;gap:8px!important;font-size:14px!important;border-top:1.5px dashed rgba(255,244,229,.3)!important;padding-top:14px!important}
 .mc.c4 .ds u{text-decoration:none;color:#F65B43;font-weight:700}
-.mc.c4 .badge{position:static!important;align-self:flex-start;rotate:-2deg!important;margin:-4px 0 -4px!important;padding:7px 12px!important}
+.mc.c4 .badge{position:absolute!important;top:10px!important;right:12px!important;rotate:4deg!important;margin:0!important;padding:8px 11px!important;font-size:10px!important}   /* sits where the other cards keep their sticker, so every row lines up */
+.mc.c4 header{min-height:44px}
+.mc.c4 .pr u{color:#F65B43;opacity:1}
 .mc.c4 .go{min-width:0!important;align-self:stretch!important}
 @media (max-width:1200px){.mn{grid-template-columns:1fr 1fr!important}}
 @media (max-width:1200px){.mn .mc .pr b,.mc.c4 .pr b{font-size:clamp(56px,8vw,90px)!important}}
@@ -298,6 +300,46 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .lb-smile{width:clamp(90px,8vw,130px);height:auto;margin-left:clamp(10px,2vw,40px);rotate:-10deg;filter:drop-shadow(0 4px 0 rgba(17,11,9,.12));animation:lbIn .6s .8s cubic-bezier(.34,1.56,.64,1) both}
 @media (min-width:901px){.lb-stk .b{display:none}}   /* the smiley lives under the copy, next to the buttons */
 @media (max-width:900px){.lb-smile{display:none}}
+/* how it works, louder: a giant outlined number behind each card, the takeaway as a slanted stamp, cards lift on hover */
+.pil article{position:relative;overflow:hidden;isolation:isolate;min-height:380px!important;transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s;box-shadow:0 20px 40px -26px rgba(17,11,9,.7)}
+.pil article:hover{transform:translateY(-6px) rotate(-.6deg)}
+.pil article:nth-child(even):hover{transform:translateY(-6px) rotate(.6deg)}
+.pil .n{position:absolute;right:-.04em;bottom:-.2em;z-index:-1;font:400 clamp(160px,15vw,260px)/1 Anton,Impact,sans-serif!important;color:transparent;-webkit-text-stroke:2px #110B09;opacity:.22!important;transform:skewX(-12deg);transition:transform .7s cubic-bezier(.16,1,.3,1),opacity .4s}
+.pil article:hover .n{transform:skewX(-12deg) translate(-6%,-4%);opacity:.3!important}
+.pil h3{font-size:clamp(36px,2.9vw,54px)!important}
+.pil p{opacity:.85}
+.pil b{align-self:flex-start;padding:10px 16px;border-radius:12px;border:2px solid currentColor;font:400 clamp(20px,1.5vw,26px)/1 Anton,Impact,sans-serif!important;text-transform:uppercase;transform:rotate(-3deg) skewX(-8deg);background:rgba(255,255,255,.08)}
+.pil article:nth-child(1) .n{-webkit-text-stroke-color:#FFF4E5}
+.pil article:nth-child(1) b{background:#F65B43;border-color:#F65B43;color:#FFF4E5}
+@media (max-width:640px){.pil article{min-height:300px!important}}
+/* what you get v3: 3-column bento of full-bleed tiles, caption over a soft gradient — one rhythm, no floating mockups */
+.wyg{grid-template-columns:repeat(3,1fr)!important;grid-auto-rows:clamp(240px,20vw,330px)!important;gap:12px!important}
+.wyg figure{height:auto!important;padding:0!important;border-radius:22px!important;background:#110B09}
+.wyg figure::before{display:none}
+.wyg figure:nth-child(5){grid-column:1 / span 2!important;grid-row:1!important}
+.wyg figure:nth-child(1){grid-column:3!important;grid-row:1!important}
+.wyg figure:nth-child(2){grid-column:1!important;grid-row:2!important}.wyg figure:nth-child(3){grid-column:2!important;grid-row:2!important}.wyg figure:nth-child(4){grid-column:3!important;grid-row:2!important}
+.wyg .pv{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important;border:0!important;border-radius:0!important;box-shadow:none!important;flex:none!important}
+.wyg .pv img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.wyg .pv.gd{flex-direction:row;flex-wrap:wrap;align-content:flex-start;gap:14px 5%;padding:26px!important}
+.wyg .pv.gd .t{width:100%}.wyg .pv.gd .sw{width:70%}.wyg .pv.gd .ty{width:100%;font-size:clamp(48px,4vw,72px)}.wyg .pv.gd .ln,.wyg .pv.gd .mk{display:none}
+.wyg .pv.mr{background:#FFF4E5!important}
+.wyg .pv.mr svg{width:62%;height:auto}
+.wyg .pv.ph .ui,.wyg .pv.ph .bar{display:none}
+.wyg figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;margin:0!important;padding:60px 20px 18px!important;border:0!important;background:linear-gradient(transparent,rgba(17,11,9,.92) 70%)}
+.wyg figure:hover{transform:translateY(-4px)}
+.wyg figure:hover .pv{transform:scale(1.04)!important}
+.wyg figure:nth-child(1) figcaption,.wyg figure:nth-child(4) figcaption{background:none}
+.wyg figure:nth-child(1) figcaption b,.wyg figure:nth-child(4) figcaption b{color:#110B09}
+.wyg figure:nth-child(1) figcaption span,.wyg figure:nth-child(4) figcaption span{color:rgba(17,11,9,.7)!important}
+.wyg .pv.mr svg{width:46%;margin-top:-14%}
+@media (max-width:640px){
+ .wyg{grid-template-columns:1fr 1fr!important;grid-auto-rows:220px!important}
+ .wyg figure:nth-child(n){grid-column:auto!important;grid-row:auto!important;height:auto!important}
+ .wyg figure:nth-child(5){grid-column:1/-1!important;grid-row:1!important}
+ .wyg figure:nth-child(1),.wyg figure:nth-child(4){grid-column:1/-1!important}
+ .wyg figcaption{padding:50px 14px 14px!important}.wyg figcaption span{display:none!important}
+}
 </style>
 <link rel="stylesheet" href="css/fx.css?v=20261209r">
 <link rel="stylesheet" href="css/shell.css?v=20261209r">
@@ -462,10 +504,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="lb-h2"><h2 data-rv data-i="g-h">WHAT YOU GET</h2><p data-rv style="--d:1" data-i="g-p">Real files, ready for every platform. Here is what a typical artist package looks like.</p></div>
   <div class="wyg">
    <figure data-rv><div class="pv gd" aria-hidden="true"><span class="t">BRAND<br>GUIDE</span><span class="sw"><i style="background:#F42D16"></i><i style="background:#110B09"></i><i style="background:#80F566"></i><i style="background:#F58634"></i></span><span class="ty">Aa</span><span class="ln"><i></i><i></i><i></i></span><span class="mk"><i></i><i></i><i></i></span></div><figcaption><b data-i="f1">Guidelines</b><span data-i="f1s">Logo, colours, type and rules in one PDF.</span></figcaption></figure>
-   <figure data-rv style="--d:1"><div class="pv ph" aria-hidden="true"><img class="cv" src="work/05s.webp" alt="" loading="lazy" decoding="async"><span class="ui">Spotify Canvas<i></i></span></div><figcaption><b data-i="f2">Spotify Canvas</b><span data-i="f2s">8-second vertical loop for every track.</span></figcaption></figure>
-   <figure data-rv style="--d:2"><div class="pv ph" aria-hidden="true"><span class="bar"><i></i><i></i><i></i></span><img src="work/09s.webp" alt="" loading="lazy" decoding="async" style="object-position:30% 50%"></div><figcaption><b data-i="f3">Stories</b><span data-i="f3s">Announce, countdown and release-day set.</span></figcaption></figure>
+   <figure data-rv style="--d:1"><div class="pv ph" aria-hidden="true"><img class="cv" src="work/05s.webp" alt="" decoding="async"><span class="ui">Spotify Canvas<i></i></span></div><figcaption><b data-i="f2">Spotify Canvas</b><span data-i="f2s">8-second vertical loop for every track.</span></figcaption></figure>
+   <figure data-rv style="--d:2"><div class="pv ph" aria-hidden="true"><span class="bar"><i></i><i></i><i></i></span><img src="work/09s.webp" alt="" decoding="async" style="object-position:30% 50%"></div><figcaption><b data-i="f3">Stories</b><span data-i="f3s">Announce, countdown and release-day set.</span></figcaption></figure>
    <figure data-rv style="--d:3"><div class="pv mr" aria-hidden="true"><svg viewBox="0 0 200 200" aria-hidden="true"><path fill="#110B09" stroke="#FFF4E5" stroke-opacity=".25" d="M70 28 40 40 14 74l26 18 12-12v100h96V80l12 12 26-18-26-34-30-12c-4 14-16 22-30 22S74 42 70 28Z"/><text x="100" y="112" text-anchor="middle" fill="#F42D16" font-family="Anton,Impact,sans-serif" font-size="26" transform="skewX(-12) translate(22 0)">ROSTER</text><text x="100" y="134" text-anchor="middle" fill="#FFF4E5" font-family="Onest,sans-serif" font-weight="700" font-size="9" letter-spacing="3">TOUR · 2027</text></svg></div><figcaption><b data-i="f4">Merch</b><span data-i="f4s">Print-ready tees, hoodies and patches.</span></figcaption></figure>
-   <figure data-rv style="--d:4"><div class="pv br" aria-hidden="true"><img src="work/dora.webp" alt="" loading="lazy" decoding="async"></div><figcaption><b data-i="f5">Landing / fan hub</b><span data-i="f5s">Release page or artist site, designed, built and launched.</span></figcaption></figure>
+   <figure data-rv style="--d:4"><div class="pv br" aria-hidden="true"><img src="work/dora.webp" alt="" decoding="async"></div><figcaption><b data-i="f5">Landing / fan hub</b><span data-i="f5s">Release page or artist site, designed, built and launched.</span></figcaption></figure>
   </div>
 
   <div class="lb-h2"><h2 data-rv data-i="r-h">PRICES</h2><p data-rv style="--d:1" data-i="r-p">Starting points. The final price depends on the brief.</p></div>
@@ -484,7 +526,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <a class="go" href="#brief?type=artists" data-brief="artists"><span data-i="r-go">Order this</span><s>→</s></a></article>
    <article class="mc c4"><div class="badge" data-i="r4b">Best for labels</div>
     <header><em>04</em><span data-i="r4">Label retainer</span></header>
-    <p class="pr"><i data-i="from">from</i><b data-i="r4n">€1,500</b></p><p class="ds"><u data-i="r4m">/ month</u> · <span data-i="r4s">One task at a time, pause anytime.</span></p>
+    <p class="pr"><i data-i="from">from</i><b data-i="r4n">€1,500</b><u data-i="r4m">/ month</u></p><p class="ds" data-i="r4s">One task at a time, pause anytime.</p>
      <ul data-i="r4f" data-html><li>Whole roster, one designer</li><li>One task at a time, 2–3 days each</li><li>Unlimited revisions in a brief</li><li>Pause or cancel anytime</li></ul>
     <a class="go" href="#brief?type=artists" data-brief="artists"><span data-i="r4go">Start the retainer</span><s>→</s></a></article>
   </div>
