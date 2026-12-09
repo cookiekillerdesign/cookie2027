@@ -1,3 +1,5 @@
+/* page key from a path: clean URLs (/work) and legacy ones (/work.html) */
+const pageOf = path => (path.match(/\/([\w-]+?)(?:\.html)?\/?$/) || [, 'index'])[1];
 /* =====================================================================
    cookiekiller® — shared motion layer. Load after js/lenis.min.js, at the end of <body>.
    window.CK = { lenis, cover(href), close(label), reveal(), arrived }
@@ -18,7 +20,6 @@
  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
  const ru = () => (doc.lang || '').startsWith('ru');
  const NAMES = {index:['HOME', 'ГЛАВНАЯ'], about:['ABOUT', 'ОБО МНЕ'], work:['WORK', 'РАБОТЫ'], labels:['LABELS', 'ЛЕЙБЛАМ'], contact:['CONTACTS', 'КОНТАКТЫ']};
- const pageOf = path => (path.match(/\/([\w-]+?)(?:\.html)?\/?$/) || [, 'index'])[1];   // clean URLs (/work) and legacy ones (/work.html)
  const nameOf = href => { const m = [, pageOf(new URL(href, location.href).pathname)]; const k = m ? m[1] : 'index'; return (NAMES[k] || NAMES.index)[ru() ? 1 : 0]; };
 
  /* ---------- transition overlay: the oven door ---------- */
