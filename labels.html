@@ -425,5 +425,11 @@ const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting
 $$('[data-rv]').forEach(el => io.observe(el));
 }
 </script>
+<script>
+/* the oven footer's buttons wait for .in (shared CSS with About); this page never set it, so they stayed invisible */
+(() => { const o = document.getElementById('oven'); if (!o) return;
+ if (!('IntersectionObserver' in window)) { o.classList.add('in'); return; }
+ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { o.classList.add('in'); io.disconnect(); } }), {threshold: .2}); io.observe(o); })();
+</script>
 </body>
 </html>
