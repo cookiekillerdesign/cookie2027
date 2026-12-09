@@ -529,12 +529,22 @@ if ((CKx && CKx.arrived) || RM || !CKx) {
 /* ── Home → Menu: keep scrolling past the hero and the oven floor rises; at full pull the door shuts onto Work ── */
 .pull{position:fixed;left:0;right:0;bottom:0;z-index:60;height:calc(var(--pp,0) * 46vh);pointer-events:none;color:#FFF4E5}
 .pull svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;display:block}
-.pull .pw{position:absolute;left:50%;bottom:calc(var(--pp,0) * 12vh);translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:calc(var(--pp,0) * 2.2);white-space:nowrap}
-.pull .pw b{font:400 clamp(44px,calc(4vw + var(--pp,0) * 5vw),150px)/.9 Anton,Impact,sans-serif;transform:skewX(-12deg);letter-spacing:.01em}
-.pull .pw .pull-s{font:600 15px/1.2 Onest,sans-serif;opacity:.8;margin-top:-2px}
-.pull .pw small{font:600 12px/1 Onest,sans-serif;letter-spacing:.24em;opacity:.7}
-.pull .pw i{display:block;width:min(260px,50vw);height:3px;border-radius:3px;background:rgba(255,244,229,.2);overflow:hidden}
-.pull .pw i::after{content:"";display:block;height:100%;width:calc(var(--pp,0) * 100%);background:#80F566}
+.pull .pw{position:absolute;left:50%;bottom:calc(16px + var(--pp,0) * 11vh);translate:-50% calc((1 - min(1, var(--pp,0) * 2.4)) * 40px);display:flex;flex-direction:column;align-items:center;gap:14px;opacity:min(1, calc(var(--pp,0) * 3));white-space:nowrap}
+/* three real covers fan out of the floor like a hand of cards — a peek at what's behind the door */
+.pull .fan{position:relative;width:240px;height:120px;margin-bottom:16px}
+.pull .fan img{position:absolute;left:50%;bottom:0;width:104px;aspect-ratio:16/10;object-fit:cover;border-radius:10px;border:2px solid #FFF4E5;box-shadow:0 14px 30px rgba(0,0,0,.55);transform-origin:50% 140%;
+ translate:-50% calc((1 - var(--pp,0)) * 70px);transition:none}
+.pull .fan img:nth-child(1){rotate:calc(var(--pp,0) * -16deg);translate:calc(-50% - var(--pp,0) * 70px) calc((1 - var(--pp,0)) * 70px + 10px)}
+.pull .fan img:nth-child(2){z-index:2;width:118px}
+.pull .fan img:nth-child(3){rotate:calc(var(--pp,0) * 16deg);translate:calc(-50% + var(--pp,0) * 70px) calc((1 - var(--pp,0)) * 70px + 10px)}
+.pull .pw small{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:#80F566;color:#110B09;font:700 12px/1 Onest,sans-serif;letter-spacing:.14em}
+.pull .pw small::before{content:"";width:7px;height:7px;border-radius:50%;background:#110B09;animation:pullDot 1s ease-in-out infinite}
+@keyframes pullDot{50%{opacity:.25}}
+.pull .pw b{position:relative;font:400 clamp(64px,calc(9vw + var(--pp,0) * 5vw),170px)/.86 Anton,Impact,sans-serif;transform:skewX(-10deg);letter-spacing:.01em;color:transparent;-webkit-text-stroke:2px #FFF4E5;
+ background:linear-gradient(90deg,#FFF4E5 calc(var(--pp,0) * 100%),transparent 0) no-repeat;-webkit-background-clip:text;background-clip:text}
+.pull .pw .pull-s{font:600 16px/1.3 Onest,sans-serif;color:#FFF4E5;text-align:center;white-space:normal;max-width:300px}
+.pull .pw i{display:none}
+@media (prefers-reduced-motion:reduce){.pull .pw small::before{animation:none}}
 .hint{position:fixed;left:50%;bottom:22px;z-index:59;translate:-50% 0;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:99px;background:rgba(17,11,9,.55);backdrop-filter:blur(8px);color:#FFF4E5;font:600 13px/1 Onest,sans-serif;letter-spacing:.04em;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
 body.go .hint{opacity:calc(1 - var(--pp,0) * 4);transform:none}
 .hint span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#80F566;color:#110B09;font-size:13px;animation:hintB 1.6s ease-in-out infinite}
@@ -543,7 +553,7 @@ body.go .hint{opacity:calc(1 - var(--pp,0) * 4);transform:none}
 @media (max-width:1180px){.hint{display:none}}   /* touch: the dock owns the bottom edge; the pull still works */
 @media (prefers-reduced-motion:reduce){.hint span{animation:none}}
 </style>
-<div class="pull" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path id="pullp" fill="#110B09" d=""/></svg><div class="pw"><small id="pull-k">NEXT PAGE · KEEP SCROLLING</small><b id="pull-t">WORK →</b><span class="pull-s" id="pull-s">Portfolio · logos, artwork, websites</span><i></i></div></div>
+<div class="pull" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path id="pullp" fill="#110B09" d=""/></svg><div class="pw"><span class="fan"><img src="work/05s.webp" alt="" loading="lazy" decoding="async"><img src="work/01s.webp" alt="" loading="lazy" decoding="async"><img src="work/02s.webp" alt="" loading="lazy" decoding="async"></span><small id="pull-k">KEEP SCROLLING</small><b id="pull-t">WORK</b><span class="pull-s" id="pull-s">Portfolio · logos, artwork, websites</span><i></i></div></div>
 <script>
 (() => {
  const root = document.documentElement, path = document.getElementById('pullp'), RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -570,7 +580,7 @@ body.go .hint{opacity:calc(1 - var(--pp,0) * 4);transform:none}
   requestAnimationFrame(tick);
  };
  /* say exactly where the pull leads, in the page language */
- const pl = () => { const r = (document.documentElement.lang || '').startsWith('ru'); document.getElementById('pull-k').textContent = r ? 'СЛЕДУЮЩАЯ СТРАНИЦА · ЛИСТАЙ ДАЛЬШЕ' : 'NEXT PAGE · KEEP SCROLLING'; document.getElementById('pull-t').textContent = r ? 'РАБОТЫ →' : 'WORK →'; document.getElementById('pull-s').textContent = r ? 'Портфолио · логотипы, арт, сайты' : 'Portfolio · logos, artwork, websites'; };
+ const pl = () => { const r = (document.documentElement.lang || '').startsWith('ru'); document.getElementById('pull-k').textContent = r ? 'ЛИСТАЙ ДАЛЬШЕ' : 'KEEP SCROLLING'; document.getElementById('pull-t').textContent = r ? 'РАБОТЫ' : 'WORK'; document.getElementById('pull-s').textContent = r ? 'Портфолио · логотипы, арт, сайты' : 'Portfolio · logos, artwork, websites'; };
  pl(); new MutationObserver(pl).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
  requestAnimationFrame(tick);
  addEventListener('pageshow', e => { if (e.persisted) { gone = false; pull = shown = 0; } });
