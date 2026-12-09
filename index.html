@@ -259,6 +259,23 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
 }
+/* tickets in the house style: punched stubs, Anton slanted label, an arrow that leaves on hover */
+.tk{border-radius:16px;padding:14px 16px 14px 20px!important;min-height:76px!important;
+ -webkit-mask:radial-gradient(circle 9px at calc(100% - 38px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at calc(100% - 38px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+         mask:radial-gradient(circle 9px at calc(100% - 38px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at calc(100% - 38px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+ transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.tk .tk-in{width:100%;justify-content:space-between;gap:14px}
+.tk b{display:inline-flex;align-items:center;gap:10px;font:400 clamp(22px,2vw,30px)/.95 Anton,Impact,sans-serif!important;text-transform:uppercase;letter-spacing:.01em;transform:skewX(-10deg);transform-origin:0 100%}
+.tk b::after{content:"→";font-family:Onest,sans-serif;font-weight:700;font-size:.7em;transform:skewX(10deg);transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.tk:hover{transform:translateY(-4px)}
+.tk:hover b::after{transform:skewX(10deg) translateX(6px)}
+.tk i{height:44px!important;opacity:.4}
+.tk small{writing-mode:vertical-rl;transform:rotate(180deg);font:700 8px/1 Onest,sans-serif!important;letter-spacing:.16em}
+.tk::after{display:none}
+@media (max-width:700px){ .tk{min-height:68px!important;padding:12px 12px 12px 16px!important;
+ -webkit-mask:radial-gradient(circle 8px at calc(100% - 30px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 8px at calc(100% - 30px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+         mask:radial-gradient(circle 8px at calc(100% - 30px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 8px at calc(100% - 30px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+ .tk b{font-size:clamp(19px,5.4vw,24px)!important;line-height:.95!important}.tk b::after{display:none} }
 </style>
 <link rel="stylesheet" href="css/fx.css?v=20261209r">
 <link rel="stylesheet" href="css/shell.css?v=20261209r">
