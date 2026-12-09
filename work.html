@@ -497,7 +497,8 @@ addEventListener('DOMContentLoaded',()=>{
  .pv-bar{grid-template-columns:1fr auto!important;padding:6px!important;gap:6px!important;height:auto!important;border-radius:24px!important}
  .pv-f{-webkit-mask-image:none!important;mask-image:none!important;display:grid!important;grid-template-columns:repeat(3,1fr);overflow:visible!important;padding:4px!important;gap:0!important;border-radius:99px}
  .pv-f button{flex:none!important;min-width:0!important;min-height:40px!important;padding:0 4px!important;font:600 14px/1 Onest,sans-serif!important;letter-spacing:0}
- .pv-v{gap:2px}
+ .pv-v{display:none!important}   /* on phones the slider renders as the same stacked deck as the grid, so the toggle did nothing visible: gone */
+ .pv-bar{grid-template-columns:1fr!important}
  .pv-ty{display:grid!important;grid-template-columns:repeat(var(--n,4),1fr);gap:4px!important;padding:4px!important;border-radius:99px;background:rgba(255,244,229,.06);overflow:visible!important}
  .pv-ty button{min-width:0;min-height:36px;padding:0 4px!important;border:0!important;font:600 13px/1 Onest,sans-serif!important;display:inline-flex;align-items:center;justify-content:center;gap:3px}
  .pv-ty button[aria-pressed=true]{background:#80F566}
@@ -737,6 +738,7 @@ const openCase = (id, card) => {
  const g = $('#pv-g'), sl = $('#pv-s'), track = $('#pv-t'), cap = $('#pv-cap2'), fbox = $('#pv-f');
  let view = 'g', filter = 'all', list = WORKS.slice(), pos = 0, target = 0, vel = 0;
  try { view = localStorage.getItem('ck-view') === 's' ? 's' : 'g'; } catch (e) {}
+ if (matchMedia('(max-width:700px)').matches) view = 'g';   // phones: grid only (no toggle there)
  const L = () => LANG === 'ru';
  /* two kitchens: artists & labels / brands & products (field `a`) */
  const FL = () => [['artists', L() ? 'Артисты и лейблы' : 'Artists & labels', L() ? 'Артисты' : 'Artists'], ['brands', L() ? 'Бренды и продукты' : 'Brands & products', L() ? 'Бренды' : 'Brands'], ['all', L() ? 'Всё' : 'All', L() ? 'Всё' : 'All']];
