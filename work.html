@@ -442,7 +442,7 @@ addEventListener('DOMContentLoaded',()=>{
 /* ── phones: a swipeable deck instead of a shrunken desktop grid ── */
 @media (max-width:800px){
  .pv-g{display:block!important;width:auto!important;margin:0 0 60px!important;padding:0 16px}
- .pv-c,.pv-c:nth-child(n){position:sticky;top:calc(96px + var(--k,0) * 0px);display:block;margin:0 0 18px;grid-column:auto}
+ .pv-c,.pv-c:nth-child(n){position:sticky;top:var(--deck-top,200px);display:block;margin:0 0 18px;grid-column:auto}
  .pv-c .pv-m{aspect-ratio:16/9!important;height:auto!important;border-radius:22px!important;box-shadow:0 -18px 40px -20px rgba(17,11,9,.55)}
  .pv-c .pv-m::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 45%,rgba(17,11,9,.85));pointer-events:none}
  .pv-c .pv-cap{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;padding:0!important}
@@ -466,6 +466,30 @@ addEventListener('DOMContentLoaded',()=>{
 .pv-c.in{opacity:1;transform:none!important;transition:opacity .45s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .6s cubic-bezier(.2,.8,.2,1) var(--d,0s)!important}
 .pv-c .pv-cap,.pv-c.in .pv-cap{opacity:1!important;transform:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){.pv-c:not(.in){opacity:1;transform:none!important}}
+</style>
+<style>
+/* ── two-level filter: a segmented switch for the kitchen, chips for the kind of work ── */
+.pv-bar{flex-wrap:wrap;row-gap:10px;max-width:calc(100% - 24px);border-radius:28px!important;padding:10px 12px!important}
+.pv-f{position:relative;gap:0!important;padding:4px;border-radius:99px;background:rgba(255,244,229,.08)}
+.pv-f button{position:relative;z-index:1;padding:10px 18px!important;border-radius:99px;font:600 15px/1 Onest,sans-serif;white-space:nowrap;color:rgba(255,244,229,.65)!important;transition:color .3s}
+.pv-f button[aria-pressed=true]{color:#110B09!important;text-decoration:none!important}
+.pv-f button sup{opacity:.6}
+.pv-ind{position:absolute;left:0;top:4px;bottom:4px;z-index:0;border-radius:99px;background:#FFF4E5;transition:transform .5s cubic-bezier(.34,1.3,.64,1),width .5s cubic-bezier(.34,1.3,.64,1);pointer-events:none}
+.pv-f button::after,.pv-f button::before{display:none!important}
+.pv-ty{order:3;flex-basis:100%;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.pv-ty button{padding:8px 14px;border:1px solid rgba(255,244,229,.22);border-radius:99px;background:none;color:rgba(255,244,229,.7);font:600 13px/1 Onest,sans-serif;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.pv-ty button:hover{border-color:#FFF4E5;color:#FFF4E5}
+.pv-ty button[aria-pressed=true]{background:#80F566;border-color:#80F566;color:#110B09}
+.pv-ty button sup{font-size:.7em;opacity:.65}
+@media (max-width:700px){
+ .pv-bar{height:auto!important;max-height:none!important;overflow:visible!important;width:calc(100% - 24px)!important;display:grid!important;grid-template-columns:1fr auto;gap:8px!important;padding:8px!important;border-radius:22px!important}
+ .pv-f{grid-column:1;min-width:0;display:flex}
+ .pv-f button{flex:1 1 auto;min-height:36px!important;padding:0 10px!important;font-size:12px;letter-spacing:-.01em}
+ .pv-f button sup{display:none}
+ .pv-v{grid-column:2;align-self:center}
+ .pv-ty{grid-column:1/-1;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding:2px}
+ .pv-ty button{flex:none}
+}
 </style>
 </head>
 <body>
@@ -491,7 +515,7 @@ addEventListener('DOMContentLoaded',()=>{
   </div>
  </section>
  <div class="grid" id="grid"></div>
-<div class="pv-bar" id="pv-bar"><div class="pv-f" id="pv-f" role="group" aria-label="Filter"></div>
+<div class="pv-bar" id="pv-bar"><div class="pv-f" id="pv-f" role="group" aria-label="Who it is for"></div><div class="pv-ty" id="pv-ty" role="group" aria-label="Type of work"></div>
  <div class="pv-v" role="group" aria-label="View"><button type="button" data-v="s" aria-pressed="false" aria-label="Slider"><svg viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="2" width="10" height="12" rx="1"/><path d="M3 4v8M19 4v8M1 6v4M21 6v4"/></svg></button><button type="button" data-v="g" aria-pressed="true" aria-label="Grid"><svg viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="1" width="9" height="6" rx="1"/><rect x="12" y="1" width="9" height="6" rx="1"/><rect x="1" y="9" width="9" height="6" rx="1"/><rect x="12" y="9" width="9" height="6" rx="1"/></svg></button></div></div>
  <div class="pv-wrap"><div class="pv-g" id="pv-g"></div></div>
  <div class="pv-cur" id="pv-cur" aria-hidden="true"><span>OPEN</span></div>
@@ -662,14 +686,23 @@ const openCase = (id, card) => {
  try { view = localStorage.getItem('ck-view') === 's' ? 's' : 'g'; } catch (e) {}
  const L = () => LANG === 'ru';
  /* two kitchens: artists & labels / brands & products (field `a`) */
- const FL = () => [['all', L() ? 'Всё' : 'All'], ['artists', L() ? 'Артисты и лейблы' : 'Artists & labels'], ['brands', L() ? 'Бренды и продукты' : 'Brands & products']];
+ const FL = () => [['artists', L() ? 'Артисты и лейблы' : 'Artists & labels'], ['brands', L() ? 'Бренды и продукты' : 'Brands & products'], ['all', L() ? 'Всё' : 'All']];
+ const TL = () => [['any', L() ? 'Любые' : 'Any type'], ['logo', L() ? 'Логотипы' : 'Logos'], ['art', L() ? 'Арт и обложки' : 'Artwork'], ['web', L() ? 'Сайты' : 'Websites']];
+ let ftype = 'any';
  const drawBar = () => {
-  fbox.innerHTML = FL().map(([k, n]) => `<button type="button" data-f="${k}" aria-pressed="${k === filter}">${n}<sup>${k === 'all' ? WORKS.length : WORKS.filter(w => w.a === k).length}</sup></button>`).join('');
+  /* level 1 — who it's for; level 2 — what kind of work, counted inside the chosen kitchen */
+  fbox.innerHTML = FL().map(([k, n]) => `<button type="button" data-f="${k}" aria-pressed="${k === filter}">${n}<sup>${k === 'all' ? WORKS.length : WORKS.filter(w => w.a === k).length}</sup></button>`).join('') + '<i class="pv-ind" aria-hidden="true"></i>';
+  const inA = WORKS.filter(w => filter === 'all' || w.a === filter), cnt = t => inA.filter(w => w.f === t).length;
+  if (ftype !== 'any' && !cnt(ftype)) ftype = 'any';
+  $('#pv-ty').innerHTML = TL().filter(([k]) => k === 'any' || cnt(k)).map(([k, n]) => `<button type="button" data-t="${k}" aria-pressed="${k === ftype}">${n} <sup>${k === 'any' ? inA.length : cnt(k)}</sup></button>`).join('');
+  requestAnimationFrame(() => { const on = fbox.querySelector('[aria-pressed=true]'), ind = fbox.querySelector('.pv-ind'); if (on && ind) { ind.style.width = on.offsetWidth + 'px'; ind.style.transform = `translateX(${on.offsetLeft}px)`; } });
+  { const bar = document.getElementById('pv-bar'); requestAnimationFrame(() => { const r = bar.getBoundingClientRect(); document.documentElement.style.setProperty('--deck-top', Math.round(parseFloat(getComputedStyle(bar).top) + r.height + 10) + 'px'); }); }   /* the phone deck sticks just under the filter */
+  try { const u = new URL(location.href); filter === 'all' ? u.searchParams.delete('for') : u.searchParams.set('for', filter); ftype === 'any' ? u.searchParams.delete('type') : u.searchParams.set('type', ftype); history.replaceState(history.state, '', u); } catch (e) {}
   $$('.pv-v button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === view));
   $('.pv-hint').textContent = (window.CKDevice && CKDevice.touch) ? (L() ? 'Листай пальцем' : 'Swipe') : (L() ? 'Колесо · тяни · ← →' : 'Scroll · drag · ← →');
  };
  const draw = () => {
-  list = WORKS.filter(w => filter === 'all' || w.a === filter);
+  list = WORKS.filter(w => (filter === 'all' || w.a === filter) && (ftype === 'any' || w.f === ftype));
   g.innerHTML = list.map((w, k) => `<a class="pv-c" href="#${esc(w.id)}" data-id="${esc(w.id)}" style="--d:${(k % 2) * .06}s"><div class="pv-m"><img src="${thumb(w)}" alt="${esc(w.t)}" width="800" height="450" ${k < 4 ? 'fetchpriority="high"' : ''} decoding="async"></div><div class="pv-cap"><span>${esc(w.t)}</span><small>${esc(L() ? w.kr : w.k)}</small><i>↘</i></div></a>`).join('');
   // phones and tablets get the light thumbnails in the slider; the full piece loads only when a case opens
   const sm = window.CKDevice && CKDevice.narrow;
@@ -691,6 +724,7 @@ const openCase = (id, card) => {
   if (!RM) { const el = v === 'g' ? g : sl; el.animate([{opacity: 0, filter: 'blur(14px)', transform: 'translateY(30px) scale(.97)'}, {opacity: 1, filter: 'blur(0)', transform: 'none'}], {duration: 900, easing: 'cubic-bezier(.16,1,.3,1)'}); if (v === 's') { pos = target - 6; } }
   if (v === 's') { CK.lenis && CK.lenis.scrollTo(0, {duration: .8}); }
  };
+ $('#pv-ty').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b || b.dataset.t === ftype) return; ftype = b.dataset.t; target = 0; drawBar(); draw(); g.animate([{opacity: 0, transform: 'translateY(16px)'}, {opacity: 1, transform: 'none'}], {duration: 450, easing: 'cubic-bezier(.2,.8,.2,1)'}); });
  fbox.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b || b.dataset.f === filter) return; filter = b.dataset.f; target = 0;
   // phones/tablets: a native View Transition where supported; desktop keeps its own animation untouched
   if (window.CKDevice && CKDevice.narrow && !RM && document.startViewTransition) { document.startViewTransition(() => { drawBar(); draw(); $$('.pv-c', g).forEach(c => c.classList.add('in')); }); return; }
@@ -763,7 +797,7 @@ const openCase = (id, card) => {
  addEventListener('pointerdown', () => cur.classList.add('down')); addEventListener('pointerup', () => cur.classList.remove('down'));
  document.addEventListener('pointerleave', () => cur.classList.remove('on'));
  try { const c = JSON.parse(localStorage.getItem('ck-works') || 'null'); if (Array.isArray(c) && c.length) WORKS.splice(0, WORKS.length, ...c); } catch (e) {}
- { const q = new URLSearchParams(location.search).get('for'); if (q === 'artists' || q === 'brands') filter = q; }
+ { const q = new URLSearchParams(location.search); if (['artists', 'brands', 'all'].includes(q.get('for'))) filter = q.get('for'); if (['logo', 'art', 'web'].includes(q.get('type'))) ftype = q.get('type'); }
  drawBar(); draw(); setView(view); requestAnimationFrame(tick);
  /* live menu from Supabase (when configured): swap the built-in list in place and redraw */
  if (window.CK_SB && CK_SB.on) {

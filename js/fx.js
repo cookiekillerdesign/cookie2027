@@ -23,7 +23,7 @@
  /* ---------- transition overlay: the oven door ---------- */
  const ov = document.createElement('div');
  ov.className = 'ckt'; ov.setAttribute('aria-hidden', 'true');
- ov.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="h" fill="#F58634" d="M0 0H100V100H0Z"/><path class="k" fill="#110B09" d="M0 0H100V100H0Z"/></svg><div class="w"><b></b><small>COOKIEKILLER® · 666°</small></div>';
+ ov.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="h" fill="#F58634" d="M0 0H100V100H0Z"/><path class="k" fill="#060404" d="M0 0H100V100H0Z"/></svg><div class="w"><b></b><small>COOKIEKILLER® · 666°</small></div>';
  document.body.append(ov);
  const tagB = ov.querySelector('b'), heatP = ov.querySelector('.h'), inkP = ov.querySelector('.k');
  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;          // in-out cubic

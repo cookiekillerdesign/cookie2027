@@ -25,8 +25,8 @@ html.lenis,html.lenis body{height:auto}
 .ckt .w small{position:absolute;left:50%;bottom:clamp(26px,6vh,60px);transform:translateX(-50%);font:600 12px/1 Onest,system-ui,sans-serif;letter-spacing:.24em;color:#FFF4E5;opacity:calc(var(--wo,0) * .5);white-space:nowrap}
 html.ck-in .ckt{visibility:visible}
 /* arriving: paint the closed door from the very first frame, before fx.js has built it — no flash of the bare page */
-html.ck-in{background:#110B09}
-html.ck-in:not(.ck-ready) body::after{content:"";position:fixed;inset:0;z-index:2147483646;background:#110B09}
+html.ck-in{background:#060404}
+html.ck-in:not(.ck-ready) body::after{content:"";position:fixed;inset:0;z-index:2147483646;background:#060404}
 html.ck-in .ckt .w b{--wy:0%;--wo:1}
 /* the page itself rises into place behind the lifting slats */
 html.ck-in main,html.ck-in .oven{transform:translate3d(0,10vh,0) scale(.96);opacity:.3}
