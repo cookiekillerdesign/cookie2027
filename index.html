@@ -371,7 +371,7 @@ const lays = $$('.lay'), me = $('#me'), cur = $('#cur');
    shows inside; moving leaves a short burning trail that slowly heals. Every layer is finally cut to the
    person's silhouette (destination-in with the photo), so nothing spills onto the red background. */
 {
- const cv = $('#mex'), cx = cv.getContext('2d'), goth = new Image(), base = me;
+ const cv = $('#mex'), cx = cv.getContext('2d'), BLUR = (() => { cx.filter = 'blur(1px)'; const ok = cx.filter === 'blur(1px)'; cx.filter = 'none'; return ok; })(), goth = new Image(), base = me;
  let ok = 0, rad = 0, last = -1e9, flare = 0, lastFrame = 0;
  const P = {x:.5, y:.35, tx:.5, ty:.35}, trail = [];
  let mask = null, tmp = null, tmpx = null;
@@ -425,21 +425,27 @@ const lays = $$('.lay'), me = $('#me'), cur = $('#cur');
   const holePath = holes(t), soot = Math.max(...trail.map(h => h.r)), fl = .8 + .2 * Math.sin(t * 17) * Math.sin(t * 7.3);
   cx.lineJoin = 'round';
   // 1 · scorch the photo round the burn (source-atop: only on the photo's own pixels)
-  cx.save(); cx.globalCompositeOperation = 'source-atop'; cx.filter = `blur(${(soot * .12).toFixed(1)}px)`;
-  cx.strokeStyle = 'rgba(40,12,2,.75)'; cx.lineWidth = soot * .34; cx.stroke(holePath);
-  cx.strokeStyle = 'rgba(120,40,5,.35)'; cx.lineWidth = soot * .7; cx.stroke(holePath); cx.restore();
+  //   Safari has no canvas filter: without blur these wide strokes become hard translucent rings, so there the
+  //   scorch is a soft shadow only (shadowBlur works everywhere) and the wide outer ring is skipped.
+  cx.save(); cx.globalCompositeOperation = 'source-atop';
+  if (BLUR) { cx.filter = `blur(${(soot * .12).toFixed(1)}px)`; cx.strokeStyle = 'rgba(40,12,2,.75)'; cx.lineWidth = soot * .34; cx.stroke(holePath);
+   cx.strokeStyle = 'rgba(120,40,5,.35)'; cx.lineWidth = soot * .7; cx.stroke(holePath); }
+  else { cx.shadowColor = 'rgba(40,12,2,.85)'; cx.shadowBlur = soot * .25; cx.strokeStyle = 'rgba(40,12,2,.55)'; cx.lineWidth = soot * .12; cx.stroke(holePath); }
+  cx.restore();
   // 2 · burn the hole right through it: nothing of the normal photo is left inside
   cx.save(); cx.globalCompositeOperation = 'destination-out'; cx.fill(holePath); cx.restore();
   // 3 · the goth Cookie fills the hole, darkened by heat towards the edge; where he has no pixels, the hole stays empty
   const g = tmp, gx = tmpx; gx.clearRect(0, 0, W, H);
-  gx.save(); gx.clip(holePath); gx.drawImage(goth, 0, 0, W, H); gx.globalCompositeOperation = 'source-atop'; gx.filter = `blur(${(soot * .12).toFixed(1)}px)`;
-  gx.strokeStyle = 'rgba(70,10,0,.7)'; gx.lineWidth = soot * .35; gx.stroke(holePath); gx.restore();
+  gx.save(); gx.clip(holePath); gx.drawImage(goth, 0, 0, W, H); gx.globalCompositeOperation = 'source-atop';
+  if (BLUR) { gx.filter = `blur(${(soot * .12).toFixed(1)}px)`; gx.strokeStyle = 'rgba(70,10,0,.7)'; gx.lineWidth = soot * .35; }
+  else { gx.shadowColor = 'rgba(70,10,0,.9)'; gx.shadowBlur = soot * .2; gx.strokeStyle = 'rgba(70,10,0,.5)'; gx.lineWidth = soot * .1; }
+  gx.stroke(holePath); gx.restore();
   cx.drawImage(g, 0, 0);
   // 4 · the burning edge, drawn apart and cut to both silhouettes, then laid on top
   gx.save(); gx.clearRect(0, 0, W, H); gx.lineJoin = 'round';
-  gx.filter = `blur(${(soot * .09).toFixed(1)}px)`; gx.strokeStyle = `rgba(255,80,10,${.75 * fl})`; gx.lineWidth = soot * .2; gx.stroke(holePath);
-  gx.filter = `blur(${(soot * .025).toFixed(1)}px)`; gx.strokeStyle = `rgba(255,150,40,${.95 * fl})`; gx.lineWidth = soot * .09; gx.stroke(holePath);
-  gx.filter = 'none'; gx.strokeStyle = `rgba(255,236,170,${fl})`; gx.lineWidth = Math.max(1.5, soot * .035); gx.stroke(holePath);
+  if (BLUR) { gx.filter = `blur(${(soot * .09).toFixed(1)}px)`; gx.strokeStyle = `rgba(255,80,10,${.75 * fl})`; gx.lineWidth = soot * .2; gx.stroke(holePath);
+   gx.filter = `blur(${(soot * .025).toFixed(1)}px)`; gx.strokeStyle = `rgba(255,150,40,${.95 * fl})`; gx.lineWidth = soot * .09; gx.stroke(holePath); gx.filter = 'none'; }
+  else { gx.shadowColor = `rgba(255,80,10,${fl})`; gx.shadowBlur = soot * .18; gx.strokeStyle = `rgba(255,150,40,${.9 * fl})`; gx.lineWidth = soot * .06; gx.stroke(holePath); gx.shadowBlur = 0; } gx.strokeStyle = `rgba(255,236,170,${fl})`; gx.lineWidth = Math.max(1.5, soot * .035); gx.stroke(holePath);
   if (mask) { gx.globalCompositeOperation = 'destination-in'; gx.drawImage(mask, 0, 0); }
   gx.restore();
   cx.save(); cx.globalCompositeOperation = 'lighter'; cx.drawImage(g, 0, 0); cx.restore();
