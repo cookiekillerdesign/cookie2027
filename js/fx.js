@@ -158,9 +158,13 @@
  const pageRadio = document.querySelector('[data-radio]');
  const dock = document.createElement('div');
  dock.className = 'ckd'; dock.setAttribute('role', 'toolbar'); dock.setAttribute('aria-label', 'Quick actions');
- dock.innerHTML = `<button class="m" type="button" aria-expanded="false" aria-controls="ckm" aria-label="${T('menu')}"><i></i></button>`
-  + (pageRadio ? `<button class="r" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5c.4 2.6-1 4-2.3 5.4C6.4 8.4 5 9.9 5 12.4a5 5 0 0 0 10 0c0-1.9-.9-3.2-1.9-4.3.1 1.3-.4 2.4-1.4 2.9.4-2.3-.4-4.6-1.7-6.3-.3-1.1 0-2.2 0-3.2Z"/></svg><span>${T('radio')}</span></button>` : '')
-  + `<a class="g" href="index.html#brief">${T('go')} </a>`;
+ const pageLang = document.querySelector('.nav .b-lang');
+ dock.innerHTML = (pageRadio ? `<button class="r" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5c.4 2.6-1 4-2.3 5.4C6.4 8.4 5 9.9 5 12.4a5 5 0 0 0 10 0c0-1.9-.9-3.2-1.9-4.3.1 1.3-.4 2.4-1.4 2.9.4-2.3-.4-4.6-1.7-6.3-.3-1.1 0-2.2 0-3.2Z"/></svg><span>${T('radio')}</span></button>` : '')
+  + `<a class="g" href="index.html#brief">${T('go')} </a>`
+  + (pageLang ? `<button class="l" type="button" aria-label="Language"><span class="a">EN</span><span class="b">RU</span></button>` : '');
+ /* the menu button lives in the header now (white, top-right); the language switch moved down into the dock */
+ const mHead = document.createElement('button'); mHead.className = 'm ckm-b'; mHead.type = 'button'; mHead.setAttribute('aria-expanded', 'false'); mHead.setAttribute('aria-controls', 'ckm'); mHead.setAttribute('aria-label', T('menu')); mHead.innerHTML = '<i></i>';
+ (document.querySelector('.nav .nav-r') || document.querySelector('.nav') || document.body).append(mHead);
  const menu = document.createElement('div');
  menu.className = 'ckm'; menu.id = 'ckm'; menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-modal', 'true'); menu.setAttribute('aria-label', T('menu'));
  const item = (href, k, i, n) => `<a href="${href}" style="--i:${i}"${here === n ? ' aria-current="page"' : ''}><span>${T(k)}</span><small>0${i + 1}</small></a>`;
@@ -169,12 +173,17 @@
   <div class="lg"><a href="index.html#privacy">Privacy · GDPR</a><a href="index.html#cookies">Cookies</a><a href="index.html#terms">Terms</a></div></div>`;
  document.body.append(menu, dock);
  doc.classList.add('ck-dock');
- const mBtn = dock.querySelector('.m'), rBtn = dock.querySelector('.r'), gBtn = dock.querySelector('.g');
+ const mBtn = mHead, rBtn = dock.querySelector('.r'), gBtn = dock.querySelector('.g'), lBtn = dock.querySelector('.l');
+ if (lBtn) { const sync = () => lBtn.dataset.on = ru() ? 'ru' : 'en'; sync(); lBtn.addEventListener('click', () => pageLang.click()); new MutationObserver(sync).observe(doc, {attributes: true, attributeFilter: ['lang']}); }
  let menuOn = false;
  const setMenu = on => {
   menuOn = on; const r = mBtn.getBoundingClientRect();
   menu.style.setProperty('--ox', `${r.left + r.width / 2}px`); menu.style.setProperty('--oy', `${r.top + r.height / 2}px`);
   menu.classList.toggle('open', on); mBtn.setAttribute('aria-expanded', on);
+  /* the header can sit in another stacking context, so the menu carries its own close icon right over the header one */
+  let mx = menu.querySelector('.ckm-x');
+  if (!mx) { mx = document.createElement('button'); mx.type = 'button'; mx.className = 'ckm-x'; mx.setAttribute('aria-label', 'Close menu'); mx.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'; mx.addEventListener('click', () => { setMenu(false); mBtn.focus(); }); menu.append(mx); }
+  Object.assign(mx.style, {left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px'});
   document.body.classList.toggle('lock', on || !!document.querySelector('.sheet.open,.drawer.open'));
   if (on) setTimeout(() => menu.querySelector('a').focus({preventScroll:true}), 300);
  };

@@ -491,6 +491,38 @@ addEventListener('DOMContentLoaded',()=>{
  .pv-ty button{flex:none}
 }
 </style>
+<style>
+/* ── icon buttons, done properly: SVG glyphs, optically centred, one size system ── */
+.cs-bar button,.lb-x,.lb-a{display:grid!important;place-items:center;padding:0!important;line-height:0!important;font-size:0!important}
+.cs-bar button svg,.lb-x svg,.lb-a svg{width:22px;height:22px;display:block}
+.cs-bar{align-items:center!important}
+.cs-bar .cnt{display:flex;align-items:center;height:48px;line-height:1}
+.cs-bar button{width:48px!important;height:48px!important}
+.cs-bar .x svg{width:20px;height:20px}
+/* lightbox: opaque stage; arrows sit with the counter under the image, never over it */
+.lb{background:#060404!important;grid-template-rows:auto 1fr auto auto!important}
+.lb-top{min-height:76px;align-items:center}
+.lb-t{font:600 15px/1.2 Onest,sans-serif}
+.lb-x{width:48px!important;height:48px!important;margin-left:auto;border-radius:50%;background:#FFF4E5!important;color:#110B09!important;border:0!important}
+.lb-x:hover{transform:rotate(90deg)}
+.lb-x svg{width:20px;height:20px}
+.lb-st img{max-width:calc(100% - clamp(24px,6vw,120px))!important;border-radius:14px}
+.lb-nav{display:flex;align-items:center;justify-content:center;gap:16px;padding:14px 16px 4px}
+.lb-a{position:static!important;translate:none!important;width:52px!important;height:52px!important;border-radius:50%;border:1.5px solid rgba(255,244,229,.28)!important;background:none!important;color:#FFF4E5!important}
+.lb-a:hover{background:#80F566!important;border-color:#80F566!important;color:#110B09!important}
+.lb-a:active{transform:scale(.9)!important}
+.lb-n{min-width:96px;text-align:center;font:400 26px/1 Anton,Impact,sans-serif;transform:skewX(-12deg)}
+@media (max-width:700px){
+ .lb-top{min-height:64px;padding:10px 14px!important}
+ .lb-x{width:44px!important;height:44px!important}
+ .lb-a{width:48px!important;height:48px!important}
+ .lb-n{font-size:22px;min-width:84px}
+ .lb-st img{max-width:calc(100% - 16px)!important;border-radius:10px}
+ .lb-th{padding:12px 14px calc(14px + env(safe-area-inset-bottom))!important}
+ .cs-bar button{width:44px!important;height:44px!important}
+ .cs-bar .cnt{height:44px}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main" data-i="skip">Skip to content</a>
@@ -536,7 +568,7 @@ addEventListener('DOMContentLoaded',()=>{
 
 <div class="cs" id="cs" role="dialog" aria-modal="true" aria-labelledby="cs-h" data-lenis-prevent>
  <div class="cs-bar"><span class="cnt"><b id="cs-n">01</b> / <span id="cs-t">12</span></span><span class="sp"></span>
-  <button type="button" data-cs="-1" aria-label="Previous case">←</button><button type="button" data-cs="1" aria-label="Next case">→</button><button class="x" type="button" data-cs-close aria-label="Close">✕</button></div>
+  <button type="button" data-cs="-1" aria-label="Previous case"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-cs="1" aria-label="Next case"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="x" type="button" data-cs-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
  <div class="cs-in" id="cs-in"></div>
 </div>
 <div class="peek" id="peek" aria-hidden="true"><span data-i="peek">OPEN →</span></div>
@@ -842,8 +874,9 @@ const deep = location.hash.slice(1); if (WORKS.some(w => w.id === deep)) setTime
 }
 </script>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Gallery" aria-hidden="true" data-lenis-prevent>
- <div class="lb-top"><span class="lb-n" id="lb-n"></span><span class="lb-t" id="lb-t"></span><button class="lb-x" type="button" id="lb-x" aria-label="Close">✕</button></div>
- <div class="lb-st" id="lb-st"><button class="lb-a p" type="button" id="lb-p" aria-label="Previous">←</button><button class="lb-a n" type="button" id="lb-nx" aria-label="Next">→</button></div>
+ <div class="lb-top"><span class="lb-t" id="lb-t"></span><button class="lb-x ic" type="button" id="lb-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+ <div class="lb-st" id="lb-st"></div>
+ <div class="lb-nav"><button class="lb-a ic" type="button" id="lb-p" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="lb-n" id="lb-n"></span><button class="lb-a ic" type="button" id="lb-nx" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
  <div class="lb-th" id="lb-th" role="tablist"></div>
 </div>
 <script>
@@ -869,7 +902,7 @@ const deep = location.hash.slice(1); if (WORKS.some(w => w.id === deep)) setTime
   document.getElementById('lb-t').textContent = name;
   th.innerHTML = list.map((u, n) => `<button type="button" role="tab" aria-label="${n + 1}"><img src="${u}" alt="" loading="lazy"></button>`).join('');
   th.style.display = list.length > 1 ? '' : 'none';
-  document.getElementById('lb-p').style.display = document.getElementById('lb-nx').style.display = list.length > 1 ? '' : 'none';
+  document.querySelector('.lb-nav').style.display = list.length > 1 ? '' : 'none';
   lb.classList.add('on'); lb.setAttribute('aria-hidden', 'false'); show(k); document.getElementById('lb-x').focus({preventScroll: true});
  };
  const close = () => { lb.classList.remove('on', 'zoom'); lb.setAttribute('aria-hidden', 'true'); back && back.focus && back.focus({preventScroll: true}); };
