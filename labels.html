@@ -313,7 +313,56 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pv.br::before{content:"";position:absolute;left:8px;top:-17px;width:44px;height:9px;background:radial-gradient(circle,#F42D16 3.5px,transparent 4px) 0 0/15px 9px repeat-x}
 .pv.br img{width:100%;height:100%;object-fit:cover;object-position:top}
 @media (prefers-reduced-motion:reduce){.pv.ph .cv{animation:none}}
-/* prices strip */
+/* ── prices, the menu: four loud cards — giant slanted price, what's in it, an order button; the retainer is the headliner ── */
+.mn{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:clamp(18px,2vw,28px)}
+.mc{position:relative;display:flex;flex-direction:column;gap:14px;padding:clamp(20px,2vw,30px);border-radius:26px;overflow:hidden;isolation:isolate;
+ transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s;box-shadow:0 20px 40px -26px rgba(17,11,9,.7)}
+.mc:hover{transform:translateY(-6px);box-shadow:0 30px 60px -26px rgba(17,11,9,.8)}
+.mc.c1{background:#FFF4E5;color:#110B09}.mc.c2{background:#F58634;color:#110B09}.mc.c3{background:#80F566;color:#110B09}
+.mc header{display:flex;align-items:center;gap:10px}
+.mc header em{font:700 12px/1 Onest,sans-serif;font-style:normal;padding:6px 9px;border-radius:99px;border:1.5px solid currentColor;opacity:.75}
+.mc header span{font:700 16px/1.2 Onest,sans-serif;flex:1}
+.mc header img{width:64px;height:64px;margin:-10px -6px -10px 0;rotate:8deg;transition:rotate .6s cubic-bezier(.34,1.56,.64,1)}
+.mc:hover header img{rotate:-6deg;scale:1.08}
+.mc .pr{display:flex;align-items:baseline;gap:8px;margin:6px 0 0}
+.mc .pr i{font:italic 700 16px/1 Onest,sans-serif}
+.mc .pr b{font:400 clamp(64px,6.4vw,112px)/.82 Anton,Impact,sans-serif;transform:skewX(-12deg);transform-origin:0 100%;letter-spacing:-.01em;white-space:nowrap}
+.mc .pr u{white-space:nowrap;text-decoration:none;font:700 16px/1 Onest,sans-serif;opacity:.7}
+.mc .ds{margin:0;font:500 15px/1.4 Onest,sans-serif;opacity:.8}
+.mc ul{list-style:none;margin:0;padding:14px 0 0;border-top:1.5px dashed currentColor;display:grid;gap:8px;font:600 14px/1.3 Onest,sans-serif}
+.mc ul li{display:flex;gap:9px;align-items:flex-start}
+.mc ul li::before{content:"✓";flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#110B09;color:#FFF4E5;font-size:10px;margin-top:1px}
+.mc .go{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:0 10px 0 22px;border-radius:99px;background:#110B09;color:#FFF4E5;text-decoration:none;
+ font:400 22px/1 Anton,Impact,sans-serif;text-transform:uppercase;transition:background .25s,color .25s}
+.mc .go span{display:inline-block;transform:skewX(-10deg)}
+.mc .go s{text-decoration:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#FFF4E5;color:#110B09;font:700 18px/1 Onest,sans-serif;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.mc .go:hover{background:#F42D16}.mc .go:hover s{transform:translateX(4px) rotate(-30deg)}
+/* the headliner */
+.mc.c4{grid-column:1/-1;background:#110B09;color:#FFF4E5;padding-top:clamp(26px,3vw,40px)}
+.mc.c4 .c4-r{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,70px);align-items:end}
+.mc.c4 .pr b{font-size:clamp(84px,10vw,180px);color:#F65B43}
+.mc.c4 ul{border-top:0;padding:0;grid-template-columns:1fr 1fr;gap:12px 24px;font-size:16px}
+.mc.c4 ul li::before{background:#80F566;color:#110B09}
+.mc.c4 .go{background:#F65B43;align-self:flex-start;min-width:min(100%,360px)}
+.mc.c4 .go:hover{background:#80F566;color:#110B09}
+.mc.c4 .badge{position:absolute;right:clamp(16px,2vw,28px);top:clamp(16px,2vw,28px);padding:9px 14px;border-radius:99px;background:#80F566;color:#110B09;font:800 12px/1 Onest,sans-serif;letter-spacing:.1em;text-transform:uppercase;rotate:4deg}
+.mc.c4 .tape{margin:4px calc(clamp(20px,2vw,30px) * -1);padding:10px 0;background:#F42D16;color:#FFF4E5;overflow:hidden;white-space:nowrap;rotate:-1.2deg}
+.mc.c4 .tape span{display:inline-block;font:400 20px/1 Anton,Impact,sans-serif;letter-spacing:.04em;animation:mnTape 22s linear infinite}
+@keyframes mnTape{to{transform:translateX(-50%)}}
+@media (max-width:900px){
+ .mn{grid-template-columns:1fr;gap:12px}
+ .mc{gap:12px}
+ .mc .pr b{font-size:clamp(64px,19vw,96px)}
+ .mc.c4{order:-1}
+ .mc.c4 .c4-r{grid-template-columns:1fr;gap:14px}
+ .mc.c4 .pr b{font-size:clamp(76px,23vw,120px)}
+ .mc.c4 ul{grid-template-columns:1fr}
+ .mc.c4 .badge{position:static;align-self:flex-start;rotate:-2deg;margin-bottom:-2px}
+ .mc.c4 .pr{flex-wrap:wrap;row-gap:4px}
+ .mc header img{width:54px;height:54px}
+}
+@media (prefers-reduced-motion:reduce){.mc.c4 .tape span{animation:none}}
+/* prices strip (old) */
 .lb-pr{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(18px,2vw,28px);border-radius:24px;background:#FFF4E5;color:#110B09;overflow:hidden}
 .lb-pr a{display:flex;flex-direction:column;gap:6px;padding:clamp(20px,2vw,30px);border-right:1px dashed rgba(17,11,9,.25);color:inherit;transition:background .25s}
 .lb-pr a:last-child{border-right:0}.lb-pr a:hover{background:rgba(17,11,9,.06)}
@@ -371,11 +420,25 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   </div>
 
   <div class="lb-h2"><h2 data-rv data-i="r-h">PRICES</h2><p data-rv style="--d:1" data-i="r-p">Starting points. The final price depends on the brief.</p></div>
-  <div class="lb-pr" data-rv>
-   <a href="about.html#price"><span data-i="r1">Release kit</span><b data-i="r1p" data-html><i>from</i>€800</b><small data-i="r1s">Cover, promo visuals, social pack and merch for one release.</small></a>
-   <a href="about.html#price"><span data-i="r2">Artist identity</span><b data-i="r2p" data-html><i>from</i>€2,500</b><small data-i="r2s">Logo, sigil, type, colours and a guide.</small></a>
-   <a href="about.html#price"><span data-i="r3">Artist website / fan hub</span><b data-i="r3p" data-html><i>from</i>€3,000</b><small data-i="r3s">Releases, tours, merch and members-only drops.</small></a>
-   <a href="about.html#rules"><span data-i="r4">Label retainer</span><b data-i="r4p" data-html><i>from</i>€1,500</b><small data-i="r4s">Per month. One task at a time, pause anytime.</small></a>
+  <div class="mn" data-rv>
+   <article class="mc c1"><header><em>01</em><span data-i="r1">Release kit</span><img src="img/ab/ic-bake.webp" alt="" width="160" height="160" loading="lazy"></header>
+    <p class="pr"><i data-i="from">from</i><b data-i="r1n">€800</b></p><p class="ds" data-i="r1s">Cover, promo visuals, social pack and merch for one release.</p>
+    <ul data-i="r1f" data-html><li>Cover art</li><li>Promo visuals</li><li>Social pack</li><li>Merch print</li></ul>
+    <a class="go" href="#brief?type=artists" data-brief="artists"><span data-i="r-go">Order this</span><s>→</s></a></article>
+   <article class="mc c2"><header><em>02</em><span data-i="r2">Artist identity</span><img src="img/ab/ic-dir.webp" alt="" width="160" height="160" loading="lazy"></header>
+    <p class="pr"><i data-i="from">from</i><b data-i="r2n">€2,500</b></p><p class="ds" data-i="r2s">Logo, sigil, type, colours and a guide.</p>
+    <ul data-i="r2f" data-html><li>Logo &amp; sigil</li><li>Type &amp; colours</li><li>Guideline PDF</li><li>Source files</li></ul>
+    <a class="go" href="#brief?type=artists" data-brief="artists"><span data-i="r-go">Order this</span><s>→</s></a></article>
+   <article class="mc c3"><header><em>03</em><span data-i="r3">Artist website / fan hub</span><img src="img/ab/ic-files.webp" alt="" width="160" height="160" loading="lazy"></header>
+    <p class="pr"><i data-i="from">from</i><b data-i="r3n">€3,000</b></p><p class="ds" data-i="r3s">Releases, tours, merch and members-only drops.</p>
+    <ul data-i="r3f" data-html><li>Design &amp; build</li><li>Tours &amp; releases</li><li>Merch store</li><li>Launch &amp; hosting</li></ul>
+    <a class="go" href="#brief?type=artists" data-brief="artists"><span data-i="r-go">Order this</span><s>→</s></a></article>
+   <article class="mc c4"><div class="badge" data-i="r4b">Best for labels</div>
+    <header><em>04</em><span data-i="r4">Label retainer</span></header>
+    <div class="c4-r"><p class="pr"><i data-i="from">from</i><b data-i="r4n">€1,500</b><u data-i="r4m">/ month</u></p>
+     <ul data-i="r4f" data-html><li>Whole roster, one designer</li><li>One task at a time, 2–3 days each</li><li>Unlimited revisions in a brief</li><li>Pause or cancel anytime</li></ul></div>
+    <div class="tape" aria-hidden="true"><span>ONE TASK AT A TIME ✦ PAUSE ANYTIME ✦ ONE TASK AT A TIME ✦ PAUSE ANYTIME ✦ ONE TASK AT A TIME ✦ PAUSE ANYTIME ✦ </span></div>
+    <a class="go" href="#brief?type=artists" data-brief="artists"><span data-i="r4go">Start the retainer</span><s>→</s></a></article>
   </div>
  </section>
 </main>
@@ -426,6 +489,12 @@ const RU = {
  'r2':'Айдентика артиста','r2p':'<i>от</i>2 500 €','r2s':'Логотип, сигил, шрифты, цвета и гайд.',
  'r3':'Сайт артиста / фан-хаб','r3p':'<i>от</i>3 000 €','r3s':'Релизы, туры, мерч и закрытые дропы.',
  'r4':'Ретейнер для лейбла','r4p':'<i>от</i>1 500 €','r4s':'В месяц. Одна задача за раз, пауза когда угодно.',
+ 'from':'от','r-go':'Заказать','r4go':'Начать ретейнер','r4b':'Лучше для лейблов','r4m':'/ месяц',
+ 'r1n':'800 €','r2n':'2 500 €','r3n':'3 000 €','r4n':'1 500 €',
+ 'r1f':'<li>Обложка</li><li>Промо-визуалы</li><li>Пакет для соцсетей</li><li>Мерч под печать</li>',
+ 'r2f':'<li>Логотип и сигил</li><li>Шрифты и цвета</li><li>Гайдлайн в PDF</li><li>Исходники</li>',
+ 'r3f':'<li>Дизайн и вёрстка</li><li>Туры и релизы</li><li>Магазин мерча</li><li>Запуск и хостинг</li>',
+ 'r4f':'<li>Весь ростер — один дизайнер</li><li>Одна задача за раз, 2–3 дня на каждую</li><li>Правки без лимита в рамках брифа</li><li>Пауза или отмена когда угодно</li>',
  'oven-h':'ПЕЧЬ ГОРИТ.','oven-p':'Одна группа, один лейбл, один бренд за раз. Расскажи, что готовим.','b-go':'ЗАКАЗАТЬ',
  'copy':'© 2026 cookiekiller® · Испечено, пока горят небеса','l1':'Конфиденциальность','l2':'Cookies','l3':'Условия'
 };
