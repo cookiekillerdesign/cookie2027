@@ -226,3 +226,22 @@
  .sh-form .sh-send .sh-btn.tg{flex:none}
  .sh-form .sh-send .sh-btn.tg .l{display:none}
 }
+
+/* ── brief fields & headings, made solid: filled rounded fields with the label living inside them,
+   a green focus ring instead of a hairline; question titles in the display face, like the rest of the site ── */
+.sh-q-f .sh-f{margin-top:10px!important}
+.sh-f input,.sh-f textarea{min-height:60px;padding:28px 16px 10px!important;border:1.5px solid rgba(255,244,229,.14)!important;border-radius:16px!important;background:rgba(255,244,229,.06)!important;font:500 17px/1.35 Onest,system-ui,sans-serif;transition:border-color .25s,background .25s,box-shadow .25s}
+.sh-f textarea{min-height:132px;resize:none}
+.sh-f>span{left:17px!important;top:20px!important;font:500 16px/1.2 Onest,system-ui,sans-serif!important;opacity:.5;right:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-f:focus-within>span,.sh-f.filled>span{transform:translateY(-11px) scale(.74)!important;opacity:.75!important;color:#80F566}
+.sh-f.filled:not(:focus-within)>span{color:inherit}
+.sh-f:focus-within input,.sh-f:focus-within textarea{border-color:#80F566!important;background:rgba(255,244,229,.08)!important;box-shadow:0 0 0 4px rgba(128,245,102,.14)}
+.sh-f::after{display:none!important}
+.sh-f.bad input{border-color:#FF5A4A!important;box-shadow:0 0 0 4px rgba(255,90,74,.14)}
+.sh-q legend{font:400 26px/1 Anton,Impact,sans-serif!important;text-transform:uppercase!important;letter-spacing:.01em!important}
+.sh-q legend .sh-n{font:700 12px/1 Onest,system-ui,sans-serif!important;letter-spacing:0}
+.sh-form .sh-btn,.sh-form .sh-btn span{color:#FFF4E5!important}
+.sh-form .sh-btn svg{fill:currentColor;color:#FFF4E5}
+.sh-f:has(textarea)>span{white-space:normal;line-height:1.3!important}
+.sh-f:has(textarea):focus-within>span,.sh-f.filled:has(textarea)>span{white-space:nowrap}
+.sh-form .sh-btn svg *{fill:#FFF4E5!important}
