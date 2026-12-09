@@ -575,6 +575,19 @@ addEventListener('DOMContentLoaded',()=>{
  .cs-bar{background:none!important;pointer-events:none}.cs-bar>*{pointer-events:auto}
  .cs-g{margin:calc(-1 * var(--cs-top,80px)) 0 0 calc(-1 * var(--pad))!important;height:100svh!important;padding:calc(var(--cs-top,80px) + 12px) clamp(16px,1.6vw,26px) 40px var(--pad)!important}
 }
+/* next case: a crisp ticket — name on the left, the real cover on the right, round arrow on the cover */
+.cs-next.nx2{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:18px;padding:14px 14px 14px 24px!important;margin:auto 0 0!important;width:100%!important;border-radius:22px;background:#F42D16;color:#FFF4E5;text-align:left;overflow:hidden;border:0;cursor:pointer;transition:transform .45s cubic-bezier(.16,1,.3,1),background .3s}
+.cs-next.nx2::after{display:none}
+.cs-next.nx2:hover{transform:translateY(-4px);background:#F65B43}
+.nx2 .nx-tx{display:flex;flex-direction:column;gap:8px;min-width:0}
+.nx2 .l{font:700 11px/1 Onest,sans-serif!important;letter-spacing:.16em;text-transform:uppercase;opacity:.85!important;color:#110B09}
+.nx2 .t{margin:0!important;font:400 clamp(30px,2.4vw,46px)/.92 Anton,Impact,sans-serif!important;text-transform:uppercase;transform:skewX(-12deg);transform-origin:0 100%;overflow-wrap:anywhere}
+.nx2 .k{font:600 13px/1.2 Onest,sans-serif;color:#110B09;opacity:.75}
+.nx2 .nx-im{position:relative;display:block;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#110B09}
+.nx2 .nx-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1!important;transform:none;transition:transform .8s cubic-bezier(.16,1,.3,1)!important}
+.cs-next.nx2:hover .nx-im img{transform:scale(1.07)}
+.nx2 .nx-im i{position:absolute;right:10px;bottom:10px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#FFF4E5;color:#110B09;font:700 20px/1 Onest,sans-serif;font-style:normal;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.cs-next.nx2:hover .nx-im i{transform:rotate(-35deg) scale(1.08)}
 </style>
 </head>
 <body>
@@ -730,7 +743,7 @@ const fillCase = (i, swap) => {
   <h2 id="cs-h">${esc(w.t)}</h2>
   <div class="cs-row"><div><p>${esc(ru ? w.dr : w.d)}</p><a class="order" href="#brief" data-brief><span>${ru ? 'ХОЧУ ТАКОЕ' : 'ORDER LIKE THIS'} →</span></a></div>
    <dl><dt>${ru ? 'Что' : 'What'}</dt><dd>${esc(ru ? w.kr : w.k)}</dd><dt>${ru ? 'Раздел' : 'Course'}</dt><dd>${F[ru ? 1 : 0]}</dd><dt>${ru ? 'Студия' : 'Studio'}</dt><dd>cookiekiller®</dd><dt>${ru ? 'Испечено' : 'Baked in'}</dt><dd>${ru ? 'Кишинёв' : 'Chișinău'}</dd></dl></div>
-  <button class="cs-next" type="button" data-cs="1"><img src="${thumb(nx)}" alt="" loading="lazy"><span class="l">${ru ? 'Следующее блюдо' : 'Next on the menu'}</span><span class="t">${esc(nx.t)} <i>→</i></span></button></div>
+  <button class="cs-next nx2" type="button" data-cs="1"><span class="nx-tx"><span class="l">${ru ? 'Следующее блюдо' : 'Next on the menu'}</span><span class="t">${esc(nx.t)}</span><span class="k">${esc(ru ? nx.kr : nx.k)}</span></span><span class="nx-im"><img src="${thumb(nx)}" alt="" loading="lazy"><i aria-hidden="true">→</i></span></button></div>
   <div class="cs-g" data-lenis-prevent><figure class="full"><img id="cs-img" src="${full(w)}" alt="${esc(w.t)}" width="1600" height="900"></figure>
    ${(w.gallery && w.gallery.length)
      ? w.gallery.map((u, k) => `<figure class="gal"><img src="${esc(u)}" alt="${esc(w.t)} — ${k + 2}" loading="lazy" decoding="async"></figure>`).join('')   /* every uploaded slide, uncropped */

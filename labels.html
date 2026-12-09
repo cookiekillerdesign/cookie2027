@@ -294,6 +294,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:1200px){.mn{grid-template-columns:1fr 1fr!important}}
 @media (max-width:1200px){.mn .mc .pr b,.mc.c4 .pr b{font-size:clamp(56px,8vw,90px)!important}}
 @media (max-width:900px){.mn{grid-template-columns:1fr!important}.mn .mc .pr b,.mc.c4 .pr b{font-size:clamp(64px,19vw,96px)!important}}
+.lb-cta{align-items:center}
+.lb-smile{width:clamp(90px,8vw,130px);height:auto;margin-left:clamp(10px,2vw,40px);rotate:-10deg;filter:drop-shadow(0 4px 0 rgba(17,11,9,.12));animation:lbIn .6s .8s cubic-bezier(.34,1.56,.64,1) both}
+@media (min-width:901px){.lb-stk .b{display:none}}   /* the smiley lives under the copy, next to the buttons */
+@media (max-width:900px){.lb-smile{display:none}}
 </style>
 <link rel="stylesheet" href="css/fx.css?v=20261209r">
 <link rel="stylesheet" href="css/shell.css?v=20261209r">
@@ -444,7 +448,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <span class="lb-k" data-rv data-i="k">For labels &amp; management</span>
   <h1 id="lb-h" data-rv style="--d:1"><span data-i="h-a">YOUR ROSTER,</span> <em data-i="h-b">ONE OVEN.</em></h1>
   <p class="lb-lead" data-rv style="--d:2" data-i="lead">A design partner on retainer: a visual system for every artist, release kits on schedule, and fan hubs that go live with the drop. Dark, loud or pop: the look fits the artist, not my taste.</p>
-  <div class="lb-cta" data-rv style="--d:3"><button class="p" type="button" data-brief="artists" data-i="c1">Fill the brief →</button><a class="s" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener" data-i="c2">Write in Telegram</a></div>
+  <div class="lb-cta" data-rv style="--d:3"><button class="p" type="button" data-brief="artists" data-i="c1">Fill the brief →</button><a class="s" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener" data-i="c2">Write in Telegram</a><img class="lb-smile" src="img/ab/st-star.webp" alt="" width="168" height="168" aria-hidden="true"></div>
   <div class="lb-stk" aria-hidden="true"><img class="a" src="img/ab/tag-bakery.webp" alt="" width="361" height="142" loading="lazy"><img class="b" src="img/ab/st-star.webp" alt="" width="168" height="168" loading="lazy"></div>
 
   <div class="lb-h2"><h2 data-rv data-i="w-h">HOW IT WORKS</h2><p data-rv style="--d:1" data-i="w-p">Built for teams that release every month, not once a year.</p></div>
