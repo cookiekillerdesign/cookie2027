@@ -588,6 +588,17 @@ addEventListener('DOMContentLoaded',()=>{
 .cs-next.nx2:hover .nx-im img{transform:scale(1.07)}
 .nx2 .nx-im i{position:absolute;right:10px;bottom:10px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#FFF4E5;color:#110B09;font:700 20px/1 Onest,sans-serif;font-style:normal;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
 .cs-next.nx2:hover .nx-im i{transform:rotate(-35deg) scale(1.08)}
+/* next case v2: the next cover fills the whole card, the name sits on it big; hover pushes into the cover */
+.cs-next.nx2{position:relative;display:block!important;min-height:clamp(200px,16vw,280px);padding:0!important;background:#110B09!important;border-radius:24px;isolation:isolate}
+.nx2 .nx-im{position:absolute!important;inset:0;aspect-ratio:auto!important;border-radius:0!important;z-index:-1}
+.nx2 .nx-im::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(17,11,9,.92) 20%,rgba(17,11,9,.35) 65%,rgba(244,45,22,.25))}
+.nx2 .nx-im i{z-index:2;right:18px!important;bottom:18px!important;width:56px!important;height:56px!important;background:#F42D16!important;color:#FFF4E5!important}
+.nx2 .nx-tx{position:relative;height:100%;min-height:inherit;justify-content:flex-end;padding:22px 90px 22px 24px;gap:10px!important}
+.nx2 .l{align-self:flex-start;padding:7px 11px;border-radius:99px;background:#80F566;color:#110B09!important;opacity:1!important;margin-bottom:auto}
+.nx2 .t{font-size:clamp(38px,3.4vw,64px)!important;color:#FFF4E5}
+.nx2 .k{color:#FFF4E5!important;opacity:.7!important}
+.cs-next.nx2:hover{background:#110B09!important}
+.cs-next.nx2:hover .nx-im img{transform:scale(1.1)}
 </style>
 </head>
 <body>
