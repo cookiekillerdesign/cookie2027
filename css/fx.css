@@ -246,3 +246,5 @@ html.ck-dock .ckm-b:active{transform:scale(.88)}
  .oven .foot nav a{min-height:40px;display:inline-flex;align-items:center}
  .oven .foot nav i{font-style:normal;opacity:.3;display:inline-flex;align-items:center}
 }
+/* phones: the ice-cream illustration behind the footer, big enough to read as a drawing, not a smudge */
+@media (max-width:900px){ .oven{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important} .oven .ice{width:150vw!important;max-width:none!important;left:8vw!important;top:-14vw!important;opacity:.2!important} }
