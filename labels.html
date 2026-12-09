@@ -301,16 +301,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (min-width:901px){.lb-stk .b{display:none}}   /* the smiley lives under the copy, next to the buttons */
 @media (max-width:1200px){.lb-smile{right:7vw;width:clamp(110px,13vw,160px)}}
 @media (max-width:900px){.lb-smile{display:none}}
-/* how it works, calm and even: number tag, title, text, and the takeaway on a clean divider line — no stamps, no tilt */
-.pil article{min-height:340px!important;transition:transform .45s cubic-bezier(.16,1,.3,1)}
-.pil article:hover{transform:translateY(-4px)}
-.pil .n{align-self:flex-start;padding:5px 10px;border-radius:99px;border:1.5px solid currentColor;font:700 12px/1 Onest,sans-serif!important;transform:none!important;opacity:.6!important}
-.pil h3{font-size:clamp(30px,2.4vw,44px)!important;min-height:2em;display:flex;align-items:flex-end}
-.pil p{opacity:.8}
-.pil b{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;border-top:1.5px solid currentColor;font:400 clamp(20px,1.5vw,26px)/1.05 Anton,Impact,sans-serif!important;text-transform:uppercase}
-.pil b::after{content:"→";font:700 18px/1 Onest,sans-serif}
-.pil article:nth-child(1) b{color:#F65B43}
-@media (max-width:640px){.pil article{min-height:0!important}.pil h3{min-height:0}}
+
 /* what you get v3: 3-column bento of full-bleed tiles, caption over a soft gradient — one rhythm, no floating mockups */
 .wyg{grid-template-columns:repeat(3,1fr)!important;grid-auto-rows:clamp(240px,20vw,330px)!important;gap:12px!important}
 .wyg figure{height:auto!important;padding:0!important;border-radius:22px!important;background:#110B09}
@@ -534,7 +525,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
   <div class="lb-h2"><h2 data-rv data-i="w-h">HOW IT WORKS</h2><p data-rv style="--d:1" data-i="w-p">Built for teams that release every month, not once a year.</p></div>
   <div class="pil">
-   <article data-rv><span class="n">01</span><h3 data-i="p1h">Retainer</h3><p data-i="p1p">A flat monthly fee instead of a quote for every cover. Tasks queue up, one at a time; pause or cancel whenever you like.</p><b data-i="p1b">From €1,500 / month</b></article>
+   <article data-rv><span class="n">01</span><h3 data-i="p1h">Retainer</h3><p data-i="p1p">A flat monthly fee instead of a quote for every cover. Tasks queue up, one at a time; pause or cancel whenever you like.</p><b data-i="p1b">From €990 / month</b></article>
    <article data-rv style="--d:1"><span class="n">02</span><h3 data-i="p2h">Speed</h3><p data-i="p2p">2–3 business days per task. Release assets are ready before the release, not the week after.</p><b data-i="p2b">2–3 business days</b></article>
    <article data-rv style="--d:2"><span class="n">03</span><h3 data-i="p3h">Roster brand systems</h3><p data-i="p3p">Each artist gets an identity of their own that still reads as part of your label family: shared rules, separate voices.</p><b data-i="p3b">One system, many artists</b></article>
    <article data-rv style="--d:3"><span class="n">04</span><h3 data-i="p4h">Release templates</h3><p data-i="p4p">Covers, Canvas, stories, ads and merch built as templates your team can reuse for every single and tour.</p><b data-i="p4b">Made once, used all year</b></article>
@@ -546,20 +537,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="lb-h2"><h2 data-rv data-i="r-h">PRICES</h2><p data-rv style="--d:1" data-i="r-p">Starting points. The final price depends on the brief.</p></div>
   <div class="mn" data-rv>
    <article class="mc c1"><header><em>01</em><span data-i="r1">Release kit</span><img src="img/s-wink.webp" alt="" width="160" height="160" loading="lazy"></header>
-    <p class="pr"><i data-i="from">from</i><b data-i="r1n">€800</b></p><p class="ds" data-i="r1s">Cover, promo visuals, social pack and merch for one release.</p>
+    <p class="pr"><i data-i="from">from</i><b data-i="r1n">€450</b></p><p class="ds" data-i="r1s">Cover, promo visuals, social pack and merch for one release.</p>
     <ul data-i="r1f" data-html><li>Cover art</li><li>Promo visuals</li><li>Social pack</li><li>Merch print</li></ul>
     <a class="go" href="#brief?type=artists" data-brief="artists"><span data-i="r-go">Order this</span><s>→</s></a></article>
    <article class="mc c2"><header><em>02</em><span data-i="r2">Artist identity</span><img src="img/ab/st-drip.webp" alt="" width="160" height="160" loading="lazy"></header>
-    <p class="pr"><i data-i="from">from</i><b data-i="r2n">€2,500</b></p><p class="ds" data-i="r2s">Logo, sigil, type, colours and a guide.</p>
+    <p class="pr"><i data-i="from">from</i><b data-i="r2n">€1,490</b></p><p class="ds" data-i="r2s">Logo, sigil, type, colours and a guide.</p>
     <ul data-i="r2f" data-html><li>Logo &amp; sigil</li><li>Type &amp; colours</li><li>Guideline PDF</li><li>Source files</li></ul>
     <a class="go" href="#brief?type=artists" data-brief="artists"><span data-i="r-go">Order this</span><s>→</s></a></article>
    <article class="mc c3"><header><em>03</em><span data-i="r3">Artist website / fan hub</span><img src="img/ab/ic-files.webp" alt="" width="160" height="160" loading="lazy"></header>
-    <p class="pr"><i data-i="from">from</i><b data-i="r3n">€3,000</b></p><p class="ds" data-i="r3s">Releases, tours, merch and members-only drops.</p>
+    <p class="pr"><i data-i="from">from</i><b data-i="r3n">€1,900</b></p><p class="ds" data-i="r3s">Releases, tours, merch and members-only drops.</p>
     <ul data-i="r3f" data-html><li>Design &amp; build</li><li>Tours &amp; releases</li><li>Merch store</li><li>Launch &amp; hosting</li></ul>
     <a class="go" href="#brief?type=artists" data-brief="artists"><span data-i="r-go">Order this</span><s>→</s></a></article>
    <article class="mc c4"><div class="badge" data-i="r4b">Best for labels</div>
     <header><em>04</em><span data-i="r4">Label retainer</span></header>
-    <p class="pr"><i data-i="from">from</i><b data-i="r4n">€1,500</b><u data-i="r4m">/ month</u></p><p class="ds" data-i="r4s">One task at a time, pause anytime.</p>
+    <p class="pr"><i data-i="from">from</i><b data-i="r4n">€990</b><u data-i="r4m">/ month</u></p><p class="ds" data-i="r4s">One task at a time, pause anytime.</p>
      <ul data-i="r4f" data-html><li>Whole roster, one designer</li><li>One task at a time, 2–3 days each</li><li>Unlimited revisions in a brief</li><li>Pause or cancel anytime</li></ul>
     <a class="go" href="#brief?type=artists" data-brief="artists"><span data-i="r4go">Start the retainer</span><s>→</s></a></article>
   </div>
@@ -599,7 +590,7 @@ const RU = {
  'lead':'Дизайн-партнёр на ретейнере: визуальная система для каждого артиста, релизные киты по графику и фан-хабы, которые запускаются вместе с релизом. Мрачно, громко или поп — стиль подбирается под артиста, а не под мой вкус.',
  'c1':'Заполнить бриф →','c2':'Написать в Telegram',
  'w-h':'КАК ЭТО РАБОТАЕТ','w-p':'Для команд, которые выпускают релизы каждый месяц, а не раз в год.',
- 'p1h':'Ретейнер','p1p':'Фиксированная оплата в месяц вместо сметы на каждую обложку. Задачи идут по очереди, по одной; пауза или отмена — когда угодно.','p1b':'От 1 500 € в месяц',
+ 'p1h':'Ретейнер','p1p':'Фиксированная оплата в месяц вместо сметы на каждую обложку. Задачи идут по очереди, по одной; пауза или отмена — когда угодно.','p1b':'От 990 € в месяц',
  'p2h':'Скорость','p2p':'2–3 рабочих дня на задачу. Материалы к релизу готовы до релиза, а не через неделю после.','p2b':'2–3 рабочих дня',
  'p3h':'Бренд-системы для ростера','p3p':'У каждого артиста своя айдентика, и при этом видно, что он из семьи вашего лейбла: общие правила, разные голоса.','p3b':'Одна система, много артистов',
  'p4h':'Релизные шаблоны','p4p':'Обложки, Canvas, сторис, реклама и мерч в виде шаблонов, которые команда использует для каждого сингла и тура.','p4b':'Сделано один раз, работает весь год',
@@ -608,12 +599,12 @@ const RU = {
  'f3':'Сторис','f3s':'Анонс, обратный отсчёт и набор на день релиза.','f4':'Мерч','f4s':'Футболки, худи и патчи, готовые к печати.',
  'f6':'Логотип и сигил','f6s':'Рукописный логотип и символ, который работает и на аватарке 16px, и на 6-метровом бэкдропе.','f7':'Обложки','f7s':'Обложки синглов, EP и альбомов со всеми кропами для площадок и соцсетей.','f5':'Лендинг / фан-хаб','f5s':'Страница релиза или сайт артиста: дизайн, вёрстка и запуск.',
  'r-h':'ЦЕНЫ','r-p':'Стартовые цены. Итог зависит от брифа.',
- 'r1':'Релизный кит','r1p':'<i>от</i>800 €','r1s':'Обложка, промо-визуалы, пакет для соцсетей и мерч к одному релизу.',
- 'r2':'Айдентика артиста','r2p':'<i>от</i>2 500 €','r2s':'Логотип, сигил, шрифты, цвета и гайд.',
- 'r3':'Сайт артиста / фан-хаб','r3p':'<i>от</i>3 000 €','r3s':'Релизы, туры, мерч и закрытые дропы.',
- 'r4':'Ретейнер для лейбла','r4p':'<i>от</i>1 500 €','r4s':'В месяц. Одна задача за раз, пауза когда угодно.',
+ 'r1':'Релизный кит','r1p':'<i>от</i>450 €','r1s':'Обложка, промо-визуалы, пакет для соцсетей и мерч к одному релизу.',
+ 'r2':'Айдентика артиста','r2p':'<i>от</i>1 490 €','r2s':'Логотип, сигил, шрифты, цвета и гайд.',
+ 'r3':'Сайт артиста / фан-хаб','r3p':'<i>от</i>1 900 €','r3s':'Релизы, туры, мерч и закрытые дропы.',
+ 'r4':'Ретейнер для лейбла','r4p':'<i>от</i>990 €','r4s':'В месяц. Одна задача за раз, пауза когда угодно.',
  'from':'от','r-go':'Заказать','r4go':'Начать ретейнер','r4b':'Лучше для лейблов','r4m':'/ месяц',
- 'r1n':'800 €','r2n':'2 500 €','r3n':'3 000 €','r4n':'1 500 €',
+ 'r1n':'450 €','r2n':'1 490 €','r3n':'1 900 €','r4n':'990 €',
  'r1f':'<li>Обложка</li><li>Промо-визуалы</li><li>Пакет для соцсетей</li><li>Мерч под печать</li>',
  'r2f':'<li>Логотип и сигил</li><li>Шрифты и цвета</li><li>Гайдлайн в PDF</li><li>Исходники</li>',
  'r3f':'<li>Дизайн и вёрстка</li><li>Туры и релизы</li><li>Магазин мерча</li><li>Запуск и хостинг</li>',
