@@ -457,6 +457,16 @@ addEventListener('DOMContentLoaded',()=>{
 }
 @media (hover:none){.pv-g:has(.pv-c:hover) .pv-c:not(:hover){opacity:1!important;filter:none!important}}
 </style>
+<style>
+/* crisp entrance: short, no clip/3D, images already decoded */
+.pv-c .pv-m{clip-path:none!important}
+.pv-c .pv-m img,.pv-c.in .pv-m img{scale:1.04!important;transition:opacity .35s,scale .8s cubic-bezier(.2,.8,.2,1)!important}
+.pv-c.in:hover .pv-m img{scale:1.12!important}
+.pv-c:not(.in){opacity:0;transform:translateY(24px)!important}
+.pv-c.in{opacity:1;transform:none!important;transition:opacity .45s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .6s cubic-bezier(.2,.8,.2,1) var(--d,0s)!important}
+.pv-c .pv-cap,.pv-c.in .pv-cap{opacity:1!important;transform:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.pv-c:not(.in){opacity:1;transform:none!important}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main" data-i="skip">Skip to content</a>
@@ -660,20 +670,21 @@ const openCase = (id, card) => {
  };
  const draw = () => {
   list = WORKS.filter(w => filter === 'all' || w.a === filter);
-  g.innerHTML = list.map((w, k) => `<a class="pv-c" href="#${esc(w.id)}" data-id="${esc(w.id)}" style="--d:${(k % 2) * .12}s"><div class="pv-m"><img src="${thumb(w)}" alt="${esc(w.t)}" width="800" height="450" ${k < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div><div class="pv-cap"><span>${esc(w.t)}</span><small>${esc(L() ? w.kr : w.k)}</small><i>↘</i></div></a>`).join('');
+  g.innerHTML = list.map((w, k) => `<a class="pv-c" href="#${esc(w.id)}" data-id="${esc(w.id)}" style="--d:${(k % 2) * .06}s"><div class="pv-m"><img src="${thumb(w)}" alt="${esc(w.t)}" width="800" height="450" ${k < 4 ? 'fetchpriority="high"' : ''} decoding="async"></div><div class="pv-cap"><span>${esc(w.t)}</span><small>${esc(L() ? w.kr : w.k)}</small><i>↘</i></div></a>`).join('');
   // phones and tablets get the light thumbnails in the slider; the full piece loads only when a case opens
   const sm = window.CKDevice && CKDevice.narrow;
   track.innerHTML = list.map(w => `<div class="pv-sl" data-id="${esc(w.id)}"><img src="${sm ? thumb(w) : full(w)}" width="800" height="500" alt="${esc(w.t)}" loading="lazy" decoding="async" draggable="false"></div>`).join('');
   pos = target = Math.min(target, list.length - 1); setCap(true);
   $$('.pv-c', g).forEach(c => {
    if (seen.has(c.dataset.id)) { c.classList.add('in', 'now'); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.remove('now'))); }
+   else if (arrived && c.getBoundingClientRect().top < innerHeight) { seen.add(c.dataset.id); c.classList.add('in', 'now'); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.remove('now'))); }   /* the door opens onto a finished grid */
    else io.observe(c);
    const im = c.querySelector('img'), done = () => im.classList.add('ld');
    im.complete && im.naturalWidth ? done() : (im.addEventListener('load', done, {once: true}), im.addEventListener('error', done, {once: true}));
   });
  };
- const seen = new Set();
- const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); seen.add(x.target.dataset.id); io.unobserve(x.target); } }), {rootMargin: '0px 0px -8% 0px'});
+ const seen = new Set(), arrived = document.documentElement.classList.contains('ck-in');
+ const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); seen.add(x.target.dataset.id); io.unobserve(x.target); } }), {rootMargin: '0px 0px 12% 0px'});
  const setView = v => {
   view = v; try { localStorage.setItem('ck-view', v); } catch (e) {}
   g.classList.toggle('pv-hide', v !== 'g'); sl.classList.toggle('pv-hide', v !== 's'); drawBar();

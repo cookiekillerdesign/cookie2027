@@ -311,3 +311,14 @@ document.querySelectorAll('.b-radio').forEach(b => {
  new MutationObserver(draw).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
  draw(); addEventListener('DOMContentLoaded', draw); setTimeout(draw, 0);
 })();
+
+
+/* Warm the portfolio: on any other page, once idle, fetch work.html and its thumbnails so the jump to Work is instant. */
+(() => {
+ if (/work\.html$/.test(location.pathname) || navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''))) return;
+ const go = () => {
+  const l = document.createElement('link'); l.rel = 'prefetch'; l.href = 'work.html'; document.head.append(l);
+  ['01','02','03','04','05','06','07','08','09','10','11'].map(n => `work/${n}s.webp`).concat('work/dora.webp').forEach((u, i) => setTimeout(() => { const im = new Image(); im.decoding = 'async'; im.src = u; }, i * 60));
+ };
+ 'requestIdleCallback' in window ? requestIdleCallback(go, {timeout: 4000}) : setTimeout(go, 2500);
+})();
