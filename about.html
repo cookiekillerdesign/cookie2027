@@ -180,7 +180,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  html.js .step{opacity:1;transform:none;will-change:auto}
  .step,.step:nth-child(n){position:sticky;top:calc(88px + var(--n) * 14px);width:100%;margin:0!important}
  .step:nth-child(1){--n:0}.step:nth-child(2){--n:1}.step:nth-child(3){--n:2}.step:nth-child(4){--n:3}
- .step>.card{transform-origin:50% 0;scale:calc(1 - var(--q,0) * .07);filter:brightness(calc(1 - var(--q,0) * .3));transition:none;box-shadow:0 -10px 30px rgba(17,11,9,.22)}
+ .step>.card{scale:none!important;filter:none!important;transition:none;box-shadow:0 -10px 30px rgba(17,11,9,.22)}   /* covered cards keep their size: no squash under the deck */
  .step .ic{width:96px;height:96px}
  .bake{padding-bottom:40px}
  .btns{flex-direction:column;align-items:stretch;width:100%;max-width:420px;margin:0 auto}
