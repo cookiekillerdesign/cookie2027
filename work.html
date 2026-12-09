@@ -490,6 +490,19 @@ addEventListener('DOMContentLoaded',()=>{
  .pv-ty{grid-column:1/-1;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding:2px}
  .pv-ty button{flex:none}
 }
+/* phone: one clean control panel — equal 3-way switch + equal 4-way type row, short labels, nothing clipped */
+.pv-f .sh,.pv-ty .sh{display:none}
+@media (max-width:700px){
+ .pv-f .lg,.pv-ty .lg{display:none}.pv-f .sh,.pv-ty .sh{display:inline}
+ .pv-bar{grid-template-columns:1fr auto!important;padding:6px!important;gap:6px!important;height:auto!important;border-radius:24px!important}
+ .pv-f{-webkit-mask-image:none!important;mask-image:none!important;display:grid!important;grid-template-columns:repeat(3,1fr);overflow:visible!important;padding:4px!important;gap:0!important;border-radius:99px}
+ .pv-f button{flex:none!important;min-width:0!important;min-height:40px!important;padding:0 4px!important;font:600 14px/1 Onest,sans-serif!important;letter-spacing:0}
+ .pv-v{gap:2px}
+ .pv-ty{display:grid!important;grid-template-columns:repeat(var(--n,4),1fr);gap:4px!important;padding:4px!important;border-radius:99px;background:rgba(255,244,229,.06);overflow:visible!important}
+ .pv-ty button{min-width:0;min-height:36px;padding:0 4px!important;border:0!important;font:600 13px/1 Onest,sans-serif!important;display:inline-flex;align-items:center;justify-content:center;gap:3px}
+ .pv-ty button[aria-pressed=true]{background:#80F566}
+ .pv-ty button sup{font-size:10px;position:static}
+}
 </style>
 <style>
 /* ── icon buttons, done properly: SVG glyphs, optically centred, one size system ── */
@@ -726,15 +739,16 @@ const openCase = (id, card) => {
  try { view = localStorage.getItem('ck-view') === 's' ? 's' : 'g'; } catch (e) {}
  const L = () => LANG === 'ru';
  /* two kitchens: artists & labels / brands & products (field `a`) */
- const FL = () => [['artists', L() ? 'Артисты и лейблы' : 'Artists & labels'], ['brands', L() ? 'Бренды и продукты' : 'Brands & products'], ['all', L() ? 'Всё' : 'All']];
- const TL = () => [['any', L() ? 'Любые' : 'Any type'], ['logo', L() ? 'Логотипы' : 'Logos'], ['art', L() ? 'Арт и обложки' : 'Artwork'], ['web', L() ? 'Сайты' : 'Websites']];
+ const FL = () => [['artists', L() ? 'Артисты и лейблы' : 'Artists & labels', L() ? 'Артисты' : 'Artists'], ['brands', L() ? 'Бренды и продукты' : 'Brands & products', L() ? 'Бренды' : 'Brands'], ['all', L() ? 'Всё' : 'All', L() ? 'Всё' : 'All']];
+ const TL = () => [['any', L() ? 'Любые' : 'Any type', L() ? 'Все' : 'Any'], ['logo', L() ? 'Логотипы' : 'Logos', L() ? 'Лого' : 'Logos'], ['art', L() ? 'Арт и обложки' : 'Artwork', L() ? 'Арт' : 'Art'], ['web', L() ? 'Сайты' : 'Websites', L() ? 'Сайты' : 'Web']];
  let ftype = 'any';
  const drawBar = () => {
   /* level 1 — who it's for; level 2 — what kind of work, counted inside the chosen kitchen */
-  fbox.innerHTML = FL().map(([k, n]) => `<button type="button" data-f="${k}" aria-pressed="${k === filter}">${n}<sup>${k === 'all' ? WORKS.length : WORKS.filter(w => w.a === k).length}</sup></button>`).join('') + '<i class="pv-ind" aria-hidden="true"></i>';
+  fbox.innerHTML = FL().map(([k, n, sh]) => `<button type="button" data-f="${k}" aria-pressed="${k === filter}" aria-label="${n}"><span class="lg">${n}</span><span class="sh" aria-hidden="true">${sh}</span><sup>${k === 'all' ? WORKS.length : WORKS.filter(w => w.a === k).length}</sup></button>`).join('') + '<i class="pv-ind" aria-hidden="true"></i>';
   const inA = WORKS.filter(w => filter === 'all' || w.a === filter), cnt = t => inA.filter(w => w.f === t).length;
   if (ftype !== 'any' && !cnt(ftype)) ftype = 'any';
-  $('#pv-ty').innerHTML = TL().filter(([k]) => k === 'any' || cnt(k)).map(([k, n]) => `<button type="button" data-t="${k}" aria-pressed="${k === ftype}">${n} <sup>${k === 'any' ? inA.length : cnt(k)}</sup></button>`).join('');
+  { const ty = $('#pv-ty'); ty.style.setProperty('--n', TL().filter(([k]) => k === 'any' || cnt(k)).length); }
+  $('#pv-ty').innerHTML = TL().filter(([k]) => k === 'any' || cnt(k)).map(([k, n, sh]) => `<button type="button" data-t="${k}" aria-pressed="${k === ftype}" aria-label="${n}"><span class="lg">${n}</span><span class="sh" aria-hidden="true">${sh}</span><sup>${k === 'any' ? inA.length : cnt(k)}</sup></button>`).join('');
   requestAnimationFrame(() => { const on = fbox.querySelector('[aria-pressed=true]'), ind = fbox.querySelector('.pv-ind'); if (on && ind) { ind.style.width = on.offsetWidth + 'px'; ind.style.transform = `translateX(${on.offsetLeft}px)`; } });
   { const bar = document.getElementById('pv-bar'); requestAnimationFrame(() => { const r = bar.getBoundingClientRect(); document.documentElement.style.setProperty('--deck-top', Math.round(parseFloat(getComputedStyle(bar).top) + r.height + 10) + 'px'); }); }   /* the phone deck sticks just under the filter */
   try { const u = new URL(location.href); filter === 'all' ? u.searchParams.delete('for') : u.searchParams.set('for', filter); ftype === 'any' ? u.searchParams.delete('type') : u.searchParams.set('type', ftype); history.replaceState(history.state, '', u); } catch (e) {}

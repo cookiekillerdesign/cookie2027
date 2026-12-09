@@ -227,3 +227,4 @@ html.ck-dock .ckm-b:active{transform:scale(.88)}
 .ckm.open .ckm-x{opacity:1;transform:none}
 
 .ckd .l{order:-1}   /* language is secondary: it sits first, left of Radio and Let's Work */
+.sh-legal .upd{margin:-4px 0 18px;font-size:12px;opacity:.55;letter-spacing:.04em}

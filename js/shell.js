@@ -13,7 +13,7 @@
  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
  const ru = () => (doc.lang || '').startsWith('ru');
- const MAIL = 'hello@cookiekiller.online', TG = 'https://t.me/cookiekiller_design';
+ const MAIL = 'cookiekiller.design@gmail.com', TG = 'https://t.me/cookiekiller_design';
 
  /* ---------- words ---------- */
  const W = {
