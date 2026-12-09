@@ -240,9 +240,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .lb-stk{position:absolute;right:clamp(12px,6vw,120px);top:clamp(60px,8vw,160px);width:clamp(150px,22vw,380px);pointer-events:none}
 .lb-stk img{position:absolute;width:100%;height:auto;filter:drop-shadow(0 4px 0 rgba(17,11,9,.12));animation:lbIn .6s cubic-bezier(.34,1.56,.64,1) both}
 .lb-stk .a{top:0;right:0;width:100%;rotate:9deg;animation-delay:.5s}
-.lb-stk .b{top:clamp(80px,9vw,170px);right:24%;width:62%;rotate:-8deg;animation-delay:.7s}
+.lb-stk .b{top:clamp(300px,28vw,520px);right:-6%;width:46%;rotate:-8deg;animation-delay:.7s}   /* far from the tag: one sticker per corner */
 @keyframes lbIn{from{opacity:0;scale:2;rotate:-20deg}}
-.lb-cta .s{background:transparent!important;color:#FFF4E5!important;box-shadow:inset 0 0 0 2px #FFF4E5}
+.lb-cta .s{background:#279FDB!important;color:#FFF4E5!important;box-shadow:none}   /* Telegram looks like Telegram everywhere on the site (footer, brief) */
+.lb-cta .s::after{content:"";width:20px;height:20px;background:#FFF4E5;-webkit-mask:url(img/ab/telegram-logo-fill.svg) center/contain no-repeat;mask:url(img/ab/telegram-logo-fill.svg) center/contain no-repeat}
 @media (max-width:900px){
  .lb-stk{position:relative;right:auto;top:auto;width:100%;height:130px;margin-top:26px}
  .lb-stk .a{right:auto;left:0;width:56%;top:20px}
@@ -399,7 +400,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <span class="lb-k" data-rv data-i="k">For labels &amp; management</span>
   <h1 id="lb-h" data-rv style="--d:1"><span data-i="h-a">YOUR ROSTER,</span> <em data-i="h-b">ONE OVEN.</em></h1>
   <p class="lb-lead" data-rv style="--d:2" data-i="lead">A design partner on retainer: a visual system for every artist, release kits on schedule, and fan hubs that go live with the drop. Dark, loud or pop: the look fits the artist, not my taste.</p>
-  <div class="lb-cta" data-rv style="--d:3"><button class="p" type="button" data-brief="artists" data-i="c1">Fill the brief →</button><a class="s" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener" data-i="c2">Write in Telegram ↗</a></div>
+  <div class="lb-cta" data-rv style="--d:3"><button class="p" type="button" data-brief="artists" data-i="c1">Fill the brief →</button><a class="s" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener" data-i="c2">Write in Telegram</a></div>
   <div class="lb-stk" aria-hidden="true"><img class="a" src="img/ab/tag-bakery.webp" alt="" width="361" height="142" loading="lazy"><img class="b" src="img/ab/st-star.webp" alt="" width="168" height="168" loading="lazy"></div>
 
   <div class="lb-h2"><h2 data-rv data-i="w-h">HOW IT WORKS</h2><p data-rv style="--d:1" data-i="w-p">Built for teams that release every month, not once a year.</p></div>
@@ -474,7 +475,7 @@ const RU = {
  'skip':'К содержимому','n-work':'Работы','n-about':'Обо мне','n-labels':'Лейблам','n-contact':'Контакты','go':'Заказать',
  'k':'Лейблам и менеджменту','h-a':'ВЕСЬ РОСТЕР —','h-b':'В ОДНОЙ ПЕЧИ.',
  'lead':'Дизайн-партнёр на ретейнере: визуальная система для каждого артиста, релизные киты по графику и фан-хабы, которые запускаются вместе с релизом. Мрачно, громко или поп — стиль подбирается под артиста, а не под мой вкус.',
- 'c1':'Заполнить бриф →','c2':'Написать в Telegram ↗',
+ 'c1':'Заполнить бриф →','c2':'Написать в Telegram',
  'w-h':'КАК ЭТО РАБОТАЕТ','w-p':'Для команд, которые выпускают релизы каждый месяц, а не раз в год.',
  'p1h':'Ретейнер','p1p':'Фиксированная оплата в месяц вместо сметы на каждую обложку. Задачи идут по очереди, по одной; пауза или отмена — когда угодно.','p1b':'От 1 500 € в месяц',
  'p2h':'Скорость','p2p':'2–3 рабочих дня на задачу. Материалы к релизу готовы до релиза, а не через неделю после.','p2b':'2–3 рабочих дня',
