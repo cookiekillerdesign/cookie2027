@@ -357,9 +357,8 @@ main .top,#grid,.show,.all-h,.sw-hud{display:none!important}
 /* C — BENTO: rhythmic mixed sizes, hover spotlights one dish and dims the rest; a ticker strip slides in */
 .pv-g{width:min(1400px,calc(100% - 2*var(--pad,24px)));grid-template-columns:repeat(12,1fr);gap:20px}
 .pv-c{grid-column:span 6;transition:opacity .5s,filter .5s!important}
-.pv-c:nth-child(6n+1){grid-column:span 7}.pv-c:nth-child(6n+2){grid-column:span 5}
-.pv-c:nth-child(6n+3){grid-column:span 5}.pv-c:nth-child(6n+4){grid-column:span 7}
-.pv-c:nth-child(6n+5),.pv-c:nth-child(6n+6){grid-column:span 6}
+.pv-c[data-s="7"]{grid-column:span 7}.pv-c[data-s="5"]{grid-column:span 5}.pv-c[data-s="6"]{grid-column:span 6}   /* bento rhythm set by visible order (filtered cards are hidden, not removed) */
+.pv-c[hidden]{display:none!important}
 .pv-c .pv-m{aspect-ratio:16/9;height:auto;border-radius:18px!important}
 /* type of work as a badge on the image */
 .pv-c .pv-m .bd{position:absolute;right:16px;top:16px;z-index:2;padding:9px 16px 8px;border-radius:99px;background:#FFF4E5;color:#110B09;font:400 17px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;box-shadow:0 6px 20px -6px rgba(17,11,9,.5);transition:background .35s,color .35s,transform .5s cubic-bezier(.34,1.56,.64,1)}
@@ -767,45 +766,67 @@ const openCase = (id, card) => {
  let ftype = 'any';
  const drawBar = () => {
   /* level 1 — who it's for; level 2 — what kind of work, counted inside the chosen kitchen */
-  fbox.innerHTML = FL().map(([k, n, sh]) => `<button type="button" data-f="${k}" aria-pressed="${k === filter}" aria-label="${n}"><span class="lg">${n}</span><span class="sh" aria-hidden="true">${sh}</span><sup>${k === 'all' ? WORKS.length : WORKS.filter(w => w.a === k).length}</sup></button>`).join('') + '<i class="pv-ind" aria-hidden="true"></i>';
+  /* the audience switch is built once per language/data, then only re-pressed — so its pill glides instead of jumping */
+  const fk = document.documentElement.lang + WORKS.map(w => w.a).join();
+  if (fbox.dataset.k === fk) $$('[data-f]', fbox).forEach(b => b.setAttribute('aria-pressed', b.dataset.f === filter));
+  else { fbox.dataset.k = fk;
+  fbox.innerHTML = FL().map(([k, n, sh]) => `<button type="button" data-f="${k}" aria-pressed="${k === filter}" aria-label="${n}"><span class="lg">${n}</span><span class="sh" aria-hidden="true">${sh}</span><sup>${k === 'all' ? WORKS.length : WORKS.filter(w => w.a === k).length}</sup></button>`).join('') + '<i class="pv-ind" aria-hidden="true"></i>'; }
   const inA = WORKS.filter(w => filter === 'all' || w.a === filter), cnt = t => inA.filter(w => w.f === t).length;
   if (ftype !== 'any' && !cnt(ftype)) ftype = 'any';
   { const ty = $('#pv-ty'); ty.style.setProperty('--n', TL().filter(([k]) => k === 'any' || cnt(k)).length); }
   $('#pv-ty').innerHTML = TL().filter(([k]) => k === 'any' || cnt(k)).map(([k, n, sh]) => `<button type="button" data-t="${k}" aria-pressed="${k === ftype}" aria-label="${n}"><span class="lg">${n}</span><span class="sh" aria-hidden="true">${sh}</span><sup>${k === 'any' ? inA.length : cnt(k)}</sup></button>`).join('');
   requestAnimationFrame(() => { const on = fbox.querySelector('[aria-pressed=true]'), ind = fbox.querySelector('.pv-ind'); if (on && ind) { ind.style.width = on.offsetWidth + 'px'; ind.style.transform = `translateX(${on.offsetLeft}px)`; } });
-  { const bar = document.getElementById('pv-bar'); requestAnimationFrame(() => { const r = bar.getBoundingClientRect(); document.documentElement.style.setProperty('--deck-top', Math.round(parseFloat(getComputedStyle(bar).top) + r.height + 10) + 'px'); }); }   /* the phone deck sticks just under the filter */
   try { const u = new URL(location.href); filter === 'all' ? u.searchParams.delete('for') : u.searchParams.set('for', filter); ftype === 'any' ? u.searchParams.delete('type') : u.searchParams.set('type', ftype); history.replaceState(history.state, '', u); } catch (e) {}
   $$('.pv-v button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === view));
   $('.pv-hint').textContent = (window.CKDevice && CKDevice.touch) ? (L() ? 'Листай пальцем' : 'Swipe') : (L() ? 'Колесо · тяни · ← →' : 'Scroll · drag · ← →');
  };
- const draw = () => {
-  list = WORKS.filter(w => (filter === 'all' || w.a === filter) && (ftype === 'any' || w.f === ftype));
-  g.innerHTML = list.map((w, k) => `<a class="pv-c" href="#${esc(w.id)}" data-id="${esc(w.id)}" style="--d:${(k % 2) * .06}s"><div class="pv-m"><img src="${thumb(w)}" alt="${esc(w.t)}" width="800" height="450" ${k < 4 ? 'fetchpriority="high"' : ''} decoding="async"></div><div class="pv-cap"><span>${esc(w.t)}</span><small>${esc(L() ? w.kr : w.k)}</small><i>↘</i></div></a>`).join('');
+ /* Filtering never rebuilds the grid: every card is built once (and again only when the works or the language
+    change), a filter just hides/shows cards and re-deals the bento spans — no re-created <img>, no re-decode,
+    no flash. The slider's full-size images are built only when the slider is actually opened. */
+ let built = '', trackFor = '';
+ const sig = () => document.documentElement.lang + '|' + WORKS.map(w => [w.id, w.t, w.k, w.kr, thumb(w)].join('~')).join('|');
+ const wire = c => {
+  if (seen.has(c.dataset.id)) c.classList.add('in');
+  else if (arrived && c.getBoundingClientRect().top < innerHeight) { seen.add(c.dataset.id); c.classList.add('in', 'now'); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.remove('now'))); }   /* the door opens onto a finished grid */
+  else io.observe(c);
+  const im = c.querySelector('img'), done = () => im.classList.add('ld');
+  im.complete && im.naturalWidth ? done() : (im.addEventListener('load', done, {once: true}), im.addEventListener('error', done, {once: true}));
+ };
+ const buildTrack = () => {
+  const k = list.map(w => w.id).join() + built; if (k === trackFor) return; trackFor = k;
   // phones and tablets get the light thumbnails in the slider; the full piece loads only when a case opens
   const sm = window.CKDevice && CKDevice.narrow;
   track.innerHTML = list.map(w => `<div class="pv-sl" data-id="${esc(w.id)}"><img src="${sm ? thumb(w) : full(w)}" width="800" height="500" alt="${esc(w.t)}" loading="lazy" decoding="async" draggable="false"></div>`).join('');
-  pos = target = Math.min(target, list.length - 1); setCap(true);
-  $$('.pv-c', g).forEach(c => {
-   if (seen.has(c.dataset.id)) { c.classList.add('in', 'now'); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.remove('now'))); }
-   else if (arrived && c.getBoundingClientRect().top < innerHeight) { seen.add(c.dataset.id); c.classList.add('in', 'now'); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.remove('now'))); }   /* the door opens onto a finished grid */
-   else io.observe(c);
-   const im = c.querySelector('img'), done = () => im.classList.add('ld');
-   im.complete && im.naturalWidth ? done() : (im.addEventListener('load', done, {once: true}), im.addEventListener('error', done, {once: true}));
-  });
+ };
+ const draw = () => {
+  list = WORKS.filter(w => (filter === 'all' || w.a === filter) && (ftype === 'any' || w.f === ftype));
+  const sg = sig(), fresh = sg !== built;
+  if (fresh) { built = sg;
+   g.innerHTML = WORKS.map((w, k) => `<a class="pv-c" href="#${esc(w.id)}" data-id="${esc(w.id)}"><div class="pv-m"><img src="${thumb(w)}" alt="${esc(w.t)}" width="800" height="450" ${k < 4 ? 'fetchpriority="high"' : ''} decoding="async"></div><div class="pv-cap"><span>${esc(w.t)}</span><small>${esc(L() ? w.kr : w.k)}</small><i>↘</i></div></a>`).join(''); }
+  const on = new Map(list.map((w, k) => [w.id, k])), SP = [7, 5, 5, 7, 6, 6];
+  $$('.pv-c', g).forEach(c => { const k = on.get(c.dataset.id), show = k !== undefined;
+   c.hidden = !show; if (show) { c.dataset.s = SP[k % 6]; c.style.setProperty('--d', (k % 2) * .06 + 's'); } });
+  if (fresh) $$('.pv-c', g).forEach(wire);
+  if (view === 's') buildTrack();
+  pos = target = Math.max(0, Math.min(target, list.length - 1)); setCap(true);
  };
  const seen = new Set(), arrived = document.documentElement.classList.contains('ck-in');
  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); seen.add(x.target.dataset.id); io.unobserve(x.target); } }), {rootMargin: '0px 0px 12% 0px'});
  const setView = v => {
   view = v; try { localStorage.setItem('ck-view', v); } catch (e) {}
-  g.classList.toggle('pv-hide', v !== 'g'); sl.classList.toggle('pv-hide', v !== 's'); drawBar();
+  if (v === 's') { buildTrack(); setCap(true); }
+ g.classList.toggle('pv-hide', v !== 'g'); sl.classList.toggle('pv-hide', v !== 's'); drawBar();
   if (!RM) { const el = v === 'g' ? g : sl; el.animate([{opacity: 0, filter: 'blur(14px)', transform: 'translateY(30px) scale(.97)'}, {opacity: 1, filter: 'blur(0)', transform: 'none'}], {duration: 900, easing: 'cubic-bezier(.16,1,.3,1)'}); if (v === 's') { pos = target - 6; } }
   if (v === 's') { CK.lenis && CK.lenis.scrollTo(0, {duration: .8}); }
  };
- $('#pv-ty').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b || b.dataset.t === ftype) return; ftype = b.dataset.t; target = 0; drawBar(); draw(); g.animate([{opacity: 0, transform: 'translateY(16px)'}, {opacity: 1, transform: 'none'}], {duration: 450, easing: 'cubic-bezier(.2,.8,.2,1)'}); });
+ /* after a filter change deep in the list, bring the top of the results back under the filter */
+ const toTop = () => { const bar = document.getElementById('pv-bar'), off = bar.getBoundingClientRect().bottom + 12, y = g.getBoundingClientRect().top;
+  if (y < off - 2 && view === 'g') { const to = scrollY + y - off; CK.lenis ? CK.lenis.scrollTo(to, {duration: .6}) : scrollTo({top: to, behavior: RM ? 'auto' : 'smooth'}); } };
+ $('#pv-ty').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b || b.dataset.t === ftype) return; ftype = b.dataset.t; target = 0; drawBar(); draw(); toTop(); g.animate([{opacity: 0, transform: 'translateY(16px)'}, {opacity: 1, transform: 'none'}], {duration: 450, easing: 'cubic-bezier(.2,.8,.2,1)'}); });
  fbox.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b || b.dataset.f === filter) return; filter = b.dataset.f; target = 0;
   // phones/tablets: a native View Transition where supported; desktop keeps its own animation untouched
-  if (window.CKDevice && CKDevice.narrow && !RM && document.startViewTransition) { document.startViewTransition(() => { drawBar(); draw(); $$('.pv-c', g).forEach(c => c.classList.add('in')); }); return; }
-  drawBar(); g.animate([{opacity: 0, transform: 'translateY(20px)'}, {opacity: 1, transform: 'none'}], {duration: 600, easing: 'cubic-bezier(.16,1,.3,1)'}); draw(); });
+  if (window.CKDevice && CKDevice.narrow && !RM && document.startViewTransition) { document.startViewTransition(() => { drawBar(); draw(); $$('.pv-c', g).forEach(c => c.classList.add('in')); }); toTop(); return; }
+  drawBar(); g.animate([{opacity: 0, transform: 'translateY(20px)'}, {opacity: 1, transform: 'none'}], {duration: 600, easing: 'cubic-bezier(.16,1,.3,1)'}); draw(); toTop(); });
  $('.pv-v').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) setView(b.dataset.v); });
  g.addEventListener('click', e => { const c = e.target.closest('.pv-c'); if (!c || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return; e.preventDefault(); openCase(c.dataset.id, c.querySelector('.pv-m')); });   // modified clicks keep the browser's own new-tab / new-window
  /* grid: each card's image folds back at the top edge as it leaves, like paper curling over a roller */
