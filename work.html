@@ -565,6 +565,10 @@ addEventListener('DOMContentLoaded',()=>{
 .cs-in.swap{animation:csSwap .38s cubic-bezier(.16,1,.3,1)}
 @keyframes csSwap{from{opacity:0;transform:translateY(12px)}}
 @media (prefers-reduced-motion:reduce){.cs,.cs.open{transform:none;transition:opacity .15s linear,visibility 0s!important}}
+/* case sheet: slides sit on the site's red, so every frame's edge reads clearly; no counters */
+.cs-bar .cnt{display:none}
+.cs-g{background:#F42D16;padding:clamp(10px,1.2vw,18px)!important;border-radius:24px;gap:clamp(10px,1.2vw,16px)!important}
+.cs-g>figure{border-radius:14px}
 </style>
 </head>
 <body>
@@ -716,7 +720,7 @@ const fillCase = (i, swap) => {
  const w = WORKS[i], nx = WORKS[(i + 1) % WORKS.length], c = CROPS[i % CROPS.length], ru = LANG === 'ru';
  $('#cs-n').textContent = String(i + 1).padStart(2, '0'); $('#cs-t').textContent = String(WORKS.length).padStart(2, '0');
  const F = {logo:['Logo', 'Логотип'], art:['Artwork', 'Арт'], web:['Website', 'Сайт']}[w.f] || ['Work', 'Работа'];
- csIn.innerHTML = `<div class="cs-info" data-lenis-prevent><span class="cs-lab">N°${String(i + 1).padStart(2, '0')} · ${esc(ru ? w.kr : w.k)}</span>
+ csIn.innerHTML = `<div class="cs-info" data-lenis-prevent><span class="cs-lab">${esc(ru ? w.kr : w.k)}</span>
   <h2 id="cs-h">${esc(w.t)}</h2>
   <div class="cs-row"><div><p>${esc(ru ? w.dr : w.d)}</p><a class="order" href="#brief" data-brief><span>${ru ? 'ХОЧУ ТАКОЕ' : 'ORDER LIKE THIS'} →</span></a></div>
    <dl><dt>${ru ? 'Что' : 'What'}</dt><dd>${esc(ru ? w.kr : w.k)}</dd><dt>${ru ? 'Раздел' : 'Course'}</dt><dd>${F[ru ? 1 : 0]}</dd><dt>${ru ? 'Студия' : 'Studio'}</dt><dd>cookiekiller®</dd><dt>${ru ? 'Испечено' : 'Baked in'}</dt><dd>${ru ? 'Кишинёв' : 'Chișinău'}</dd></dl></div>
