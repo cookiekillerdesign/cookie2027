@@ -205,7 +205,7 @@ html.lang-swap body::before{content:"";position:fixed;left:0;right:0;top:0;heigh
 
 /* ── phones: white menu icon in the header, language switch in the dock ── */
 .ckm-b{display:none}
-html.ck-dock .nav .b-lang{display:none!important}
+@media (max-width:999px){html.ck-dock .nav .b-lang{display:none!important}}
 html.ck-dock .ckm-b{display:inline-grid;place-items:center;width:48px;height:48px;margin-left:auto;padding:0;border:0;border-radius:50%;background:none;color:#FFF4E5;cursor:pointer;-webkit-tap-highlight-color:transparent}
 html.ck-dock .ckm-b i,html.ck-dock .ckm-b i::before,html.ck-dock .ckm-b i::after{display:block;width:24px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .2s}
 html.ck-dock .ckm-b i{position:relative}
