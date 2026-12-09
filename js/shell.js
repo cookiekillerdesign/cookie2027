@@ -71,7 +71,9 @@
    <p class="sh-err" role="alert" style="--d:10"></p>
    <div class="sh-send" style="--d:11"><button class="sh-btn go" type="submit"><span>${t('send')} →</span></button><button class="sh-btn tg" type="button" data-sh-copy aria-label="${t('copy')}"><span class="l">${t('copy')}</span><span class="s">Telegram</span>${TG_SVG}</button></div>
   </form>
-  <div class="sh-done" role="status"><div class="st">${t('baked')}</div><p>${t('done')}</p><div class="sh-send"><a class="sh-btn tg" href="${TG}" target="_blank" rel="noopener"><span>${t('tg')}</span>${TG_SVG}</a></div></div>`;
+  <div class="sh-done" role="status"><div class="sh-done-in"><div class="st">${t('baked')}</div><p>${t('done')}</p>
+   <ol class="sh-next">${(ru() ? ['Читаю бриф сегодня', 'Отвечаю с объёмом, сроками и ценой — до 48 часов', 'Начинаем печь после «да»'] : ['I read the brief today', 'You get scope, timeline and price within 48 hours', 'We start baking after your “yes”']).map((x, i) => `<li><b>0${i + 1}</b><span>${x}</span></li>`).join('')}</ol>
+   <div class="sh-send"><a class="sh-btn tg" href="${TG}" target="_blank" rel="noopener"><span>${t('tg')}</span>${TG_SVG}</a><button type="button" class="sh-btn ghost" data-sh-close>${ru() ? 'Вернуться на сайт' : 'Back to the site'}</button></div></div></div>`;
   heat(); filled();
  };
  const filled = () => $$('.sh-f', brief).forEach(f => f.classList.toggle('filled', !!$('input,textarea', f).value.trim()));

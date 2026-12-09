@@ -256,3 +256,19 @@
  .sh-form .sh-btn.tg::after{content:"";width:28px;height:28px;flex:none;background:#FFF4E5;-webkit-mask:url(../img/ab/telegram-logo-fill.svg) center/contain no-repeat;mask:url(../img/ab/telegram-logo-fill.svg) center/contain no-repeat}
  .sh-brief .in.sh-form{padding-bottom:calc(170px + env(safe-area-inset-bottom) + var(--kb,0px))!important}
 }
+
+/* ── brief sent: a proper finish — stamp, three next steps, two clear actions ── */
+.sh-done{overflow:hidden}
+.sh-done-in{position:relative;z-index:2;display:grid;justify-items:center;gap:22px;width:min(100%,560px)}
+.sh-done .st{font-size:clamp(72px,11vw,140px)!important}
+.sh-done p{max-width:38ch!important;font-size:18px!important}
+.sh-next{list-style:none;margin:0;padding:0;display:grid;gap:8px;width:100%;opacity:0;transform:translateY(16px);transition:opacity .5s .65s,transform .7s cubic-bezier(.16,1,.3,1) .65s}
+.sh-done.on .sh-next{opacity:1;transform:none}
+.sh-next li{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:rgba(255,244,229,.06);border:1px solid rgba(255,244,229,.1);text-align:left;font:600 15px/1.35 Onest,system-ui,sans-serif}
+.sh-next b{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#80F566;color:#110B09;font:800 12px/1 Onest,sans-serif}
+.sh-done .sh-send{position:static!important;background:none!important;padding:0!important;flex-direction:row!important;flex-wrap:wrap;gap:10px!important;width:100%}
+.sh-done .sh-send .sh-btn{flex:1 1 200px;height:58px;justify-content:center;color:#FFF4E5!important}
+.sh-done .sh-btn.tg{background:#279FDB!important}
+.sh-done .sh-btn.ghost{background:transparent!important;box-shadow:inset 0 0 0 2px rgba(255,244,229,.3);font:600 16px/1 Onest,system-ui,sans-serif!important}
+.sh-done .sh-btn.ghost:hover{box-shadow:inset 0 0 0 2px #FFF4E5}
+.sh-rain{z-index:1;pointer-events:none!important}
