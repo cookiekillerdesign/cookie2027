@@ -257,18 +257,46 @@
  .sh-brief .in.sh-form{padding-bottom:calc(170px + env(safe-area-inset-bottom) + var(--kb,0px))!important}
 }
 
-/* ── brief sent: a proper finish — stamp, three next steps, two clear actions ── */
-.sh-done{overflow:hidden}
-.sh-done-in{position:relative;z-index:2;display:grid;justify-items:center;gap:22px;width:min(100%,560px)}
-.sh-done .st{font-size:clamp(72px,11vw,140px)!important}
-.sh-done p{max-width:38ch!important;font-size:18px!important}
-.sh-next{list-style:none;margin:0;padding:0;display:grid;gap:8px;width:100%;opacity:0;transform:translateY(16px);transition:opacity .5s .65s,transform .7s cubic-bezier(.16,1,.3,1) .65s}
-.sh-done.on .sh-next{opacity:1;transform:none}
-.sh-next li{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:rgba(255,244,229,.06);border:1px solid rgba(255,244,229,.1);text-align:left;font:600 15px/1.35 Onest,system-ui,sans-serif}
-.sh-next b{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#80F566;color:#110B09;font:800 12px/1 Onest,sans-serif}
-.sh-done .sh-send{position:static!important;background:none!important;padding:0!important;flex-direction:row!important;flex-wrap:wrap;gap:10px!important;width:100%}
-.sh-done .sh-send .sh-btn{flex:1 1 200px;height:58px;justify-content:center;color:#FFF4E5!important}
+/* ── brief sent: an oven receipt prints out, BAKED. gets stamped on it ── */
+.sh-done{overflow:hidden;overflow-y:auto;place-items:start center;align-content:safe center;padding:clamp(28px,5vw,56px) 20px}
+.sh-done-in{position:relative;z-index:2;display:grid;justify-items:center;gap:20px;width:min(100%,440px)}
+.rc-wrap{position:relative;width:100%;padding-top:12px}
+.rc-slot{position:absolute;top:0;left:-14px;right:-14px;height:24px;border-radius:12px;background:#000;box-shadow:inset 0 6px 10px rgba(255,255,255,.06),0 0 0 2px rgba(255,244,229,.12);z-index:2}
+.rc-slot::after{content:"";position:absolute;left:18px;right:18px;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:#000;box-shadow:0 1px 0 rgba(255,244,229,.1)}
+.rc-clip{position:relative;overflow:hidden;padding:0 6px 24px;margin:0 -6px}
+.rc{--p:#FFF4E5;position:relative;color:#110B09;background:var(--p);padding:30px 24px 34px;font:500 13px/1.4 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.02em;
+ -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from 135deg at top,#000 90deg,#0000 0) bottom/16px 10px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from 135deg at top,#000 90deg,#0000 0) bottom/16px 10px repeat-x;
+ transform:translateY(-102%);background-image:repeating-linear-gradient(0deg,rgba(17,11,9,.025) 0 1px,transparent 1px 3px)}
+.sh-done.on .rc{animation:rcPrint 1.5s steps(14,end) .15s forwards}
+@keyframes rcPrint{to{transform:none}}
+.rc-h{display:grid;justify-items:center;gap:2px;padding-bottom:14px;border-bottom:2px dashed rgba(17,11,9,.35)}
+.rc-h b{font:400 30px/1 Anton,Impact,sans-serif;text-transform:none;letter-spacing:0}
+.rc-h span{font-size:11px;opacity:.6}
+.rc-no{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 10px}
+.rc-no span{opacity:.6}.rc-no b{font:400 22px/1 Anton,Impact,sans-serif;color:#F42D16;letter-spacing:.02em}
+.rc-dl{margin:0;display:grid;gap:6px;padding-bottom:14px;border-bottom:2px dashed rgba(17,11,9,.35)}
+.rc-dl div{display:flex;gap:10px}.rc-dl dt{opacity:.55;flex:none}
+.rc-dl div::after{content:none}
+.rc-dl dd{margin:0 0 0 auto;text-align:right;font-weight:700;word-break:break-word}
+.rc-dl dt::after{content:"";display:inline-block}
+.sh-next{list-style:none;margin:0;padding:14px 0;display:grid;gap:10px;border-bottom:2px dashed rgba(17,11,9,.35);opacity:1!important;transform:none!important}
+.sh-next li{display:flex;align-items:center;gap:12px;padding:0!important;background:none!important;border:0!important;font:inherit!important;text-align:left}
+.sh-next b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#110B09;color:#80F566;font:700 11px/1 Onest,sans-serif}
+.rc-bar{height:54px;margin:16px 0 8px;background:repeating-linear-gradient(90deg,#110B09 0 2px,transparent 2px 4px,#110B09 4px 7px,transparent 7px 9px,#110B09 9px 10px,transparent 10px 14px,#110B09 14px 17px,transparent 17px 18px)}
+.rc-ty{text-align:center;font-size:10px;opacity:.55}
+.rc .st{position:absolute;right:-18px;bottom:96px;font:400 clamp(56px,13vw,84px)/.85 Anton,Impact,sans-serif!important;color:#110B09;background:#80F566;padding:6px 16px 10px;border-radius:16px;box-shadow:6px 6px 0 #F58634;pointer-events:none;transform:rotate(-14deg) scale(3.2);opacity:0}
+.sh-done.on .rc .st{animation:rcStamp .5s cubic-bezier(.2,1.6,.4,1) 1.85s forwards}
+@keyframes rcStamp{0%{opacity:0;transform:rotate(-14deg) scale(3.2)}40%{opacity:1}100%{opacity:1;transform:rotate(-9deg) scale(1)}}
+.sh-done.on .rc-wrap{animation:rcThud .4s ease-out 2.05s}
+@keyframes rcThud{30%{transform:translateY(5px) rotate(.4deg)}}
+.sh-done p{max-width:36ch!important;font-size:16px!important;transition-delay:2.3s!important}
+.sh-done .sh-send{position:static!important;background:none!important;padding:0!important;flex-direction:row!important;flex-wrap:wrap;gap:10px!important;width:100%;transition-delay:2.5s!important}
+.sh-done .sh-send .sh-btn{flex:1 1 190px;height:58px;justify-content:center;color:#FFF4E5!important}
 .sh-done .sh-btn.tg{background:#279FDB!important}
+.sh-done .sh-btn.tg svg{fill:currentColor}
 .sh-done .sh-btn.ghost{background:transparent!important;box-shadow:inset 0 0 0 2px rgba(255,244,229,.3);font:600 16px/1 Onest,system-ui,sans-serif!important}
 .sh-done .sh-btn.ghost:hover{box-shadow:inset 0 0 0 2px #FFF4E5}
 .sh-rain{z-index:1;pointer-events:none!important}
+@media (prefers-reduced-motion:reduce){.rc{transform:none}.sh-done.on .rc,.sh-done.on .rc .st,.sh-done.on .rc-wrap{animation:none}.rc .st{opacity:1;transform:rotate(-9deg)}}
+.sh-done{z-index:40}
+.rc .st{right:14px;bottom:30px}

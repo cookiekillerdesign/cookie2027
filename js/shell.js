@@ -71,8 +71,16 @@
    <p class="sh-err" role="alert" style="--d:10"></p>
    <div class="sh-send" style="--d:11"><button class="sh-btn go" type="submit"><span>${t('send')} →</span></button><button class="sh-btn tg" type="button" data-sh-copy aria-label="${t('copy')}"><span class="l">${t('copy')}</span><span class="s">Telegram</span>${TG_SVG}</button></div>
   </form>
-  <div class="sh-done" role="status"><div class="sh-done-in"><div class="st">${t('baked')}</div><p>${t('done')}</p>
-   <ol class="sh-next">${(ru() ? ['Читаю бриф сегодня', 'Отвечаю с объёмом, сроками и ценой — до 48 часов', 'Начинаем печь после «да»'] : ['I read the brief today', 'You get scope, timeline and price within 48 hours', 'We start baking after your “yes”']).map((x, i) => `<li><b>0${i + 1}</b><span>${x}</span></li>`).join('')}</ol>
+  <div class="sh-done" role="status"><div class="sh-done-in">
+   <div class="rc-wrap"><div class="rc-slot" aria-hidden="true"></div><div class="rc-clip"><article class="rc">
+    <header class="rc-h"><b>cookiekiller®</b><span>${ru() ? 'пекарня дизайна · Кишинёв' : 'design bakery · Chișinău'}</span></header>
+    <div class="rc-no"><span>${ru() ? 'заказ' : 'order'}</span><b data-rc="no">#CK-0000</b></div>
+    <dl class="rc-dl" data-rc="rows"></dl>
+    <ol class="sh-next">${(ru() ? ['Читаю бриф сегодня', 'Объём, сроки и цена — до 48 ч', 'Печём после твоего «да»'] : ['I read the brief today', 'Scope, timeline & price — within 48h', 'We bake after your “yes”']).map((x, i) => `<li><b>0${i + 1}</b><span>${x}</span></li>`).join('')}</ol>
+    <div class="rc-bar" aria-hidden="true"></div><div class="rc-ty">${ru() ? 'спасибо, что выбрал печь, а не скуку' : 'thanks for choosing the oven over boring'}</div>
+    <div class="st">${t('baked')}</div>
+   </article></div></div>
+   <p>${t('done')}</p>
    <div class="sh-send"><a class="sh-btn tg" href="${TG}" target="_blank" rel="noopener"><span>${t('tg')}</span>${TG_SVG}</a><button type="button" class="sh-btn ghost" data-sh-close>${ru() ? 'Вернуться на сайт' : 'Back to the site'}</button></div></div></div>`;
   heat(); filled();
  };
@@ -167,7 +175,11 @@
    im.style.cssText = `left:${Math.random() * 90}%;--w:${50 + Math.random() * 70}px;--t:${1.6 + Math.random() * 1.4}s;--dl:${Math.random() * .6}s;--x:${(Math.random() - .5) * 160}px;--r:${(Math.random() - .5) * 720}deg`;
    box.append(im); setTimeout(() => im.remove(), 4000); }
  };
- const baked = () => { const d = $('.sh-done', brief); d.classList.add('on'); rain(); navigator.vibrate && navigator.vibrate([12, 60, 24]); setTimeout(() => $('.sh-btn', d).focus({preventScroll:true}), 700); };
+ const baked = f => { const d = $('.sh-done', brief);
+  if (f) { const now = new Date(), p2 = n => String(n).padStart(2, '0');
+   $('[data-rc=no]', d).textContent = `#CK-${p2(now.getDate())}${p2(now.getMonth() + 1)}-${String(Math.floor(Math.random() * 900) + 100)}`;
+   const rows = [[ru() ? 'Клиент' : 'Client', f.get('name')], [ru() ? 'Что печём' : 'Baking', f.getAll('what').join(' + ')], [ru() ? 'Когда' : 'When', f.get('when')], [ru() ? 'Бюджет' : 'Budget', f.get('budget')], [ru() ? 'Время' : 'Time', `${p2(now.getDate())}.${p2(now.getMonth() + 1)}.${now.getFullYear()} ${p2(now.getHours())}:${p2(now.getMinutes())}`]];
+   $('[data-rc=rows]', d).innerHTML = rows.filter(r => String(r[1] || '').trim()).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(String(v).trim().slice(0, 80))}</dd></div>`).join(''); } d.classList.add('on'); rain(); navigator.vibrate && navigator.vibrate([12, 60, 24]); setTimeout(() => $('.sh-btn', d).focus({preventScroll:true}), 700); };
  brief.addEventListener('change', heat);
  const recheck = () => { if (!$('.sh-err', brief).textContent) return; const {f} = briefText(); const ok = f.getAll('what').length && String(f.get('name') || '').trim() && String(f.get('contact') || '').trim(); if (ok) { $('.sh-err', brief).textContent = ''; $$('.sh-f.bad', brief).forEach(x => x.classList.remove('bad')); } };
  brief.addEventListener('input', () => { heat(); filled(); recheck(); });
@@ -175,13 +187,13 @@
  brief.addEventListener('submit', e => {
   e.preventDefault(); if (!valid()) return;
   const {f, text, what} = briefText();
-  const mail = () => { location.href = `mailto:${MAIL}?subject=${encodeURIComponent(`Brief — ${what} — ${f.get('name')}`)}&body=${encodeURIComponent(text)}`; baked(); };
+  const mail = () => { location.href = `mailto:${MAIL}?subject=${encodeURIComponent(`Brief — ${what} — ${f.get('name')}`)}&body=${encodeURIComponent(text)}`; baked(f); };
   if (!(window.CK_SB && CK_SB.on)) return mail();
   /* Supabase configured: the brief goes straight to the admin inbox; mail stays as the fallback */
   const btn = $('.sh-btn.go', brief); btn.disabled = true;
   CK_SB.brief({ who: String(f.get('who') || ''), what: f.getAll('what').map(String), when: String(f.get('when') || ''), budget: String(f.get('budget') || ''),
    about: String(f.get('about') || '').slice(0, 4000), name: String(f.get('name')).trim().slice(0, 120), contact: String(f.get('contact')).trim().slice(0, 200), lang: ru() ? 'ru' : 'en' })
-   .then(ok => { btn.disabled = false; if (ok) { $('.sh-done p', brief).textContent = ru() ? 'Бриф уже у меня. Отвечу в течение 48 часов. Хочешь быстрее — пиши в Telegram.' : 'The brief is in my inbox. I answer within 48 hours. Faster? Ping me on Telegram.'; baked(); } else {
+   .then(ok => { btn.disabled = false; if (ok) { $('.sh-done p', brief).textContent = ru() ? 'Бриф уже у меня. Отвечу в течение 48 часов. Хочешь быстрее — пиши в Telegram.' : 'The brief is in my inbox. I answer within 48 hours. Faster? Ping me on Telegram.'; baked(f); } else {
      // never a fake success: say it failed, keep everything typed, offer mail and Telegram
      const href = `mailto:${MAIL}?subject=${encodeURIComponent(`Brief — ${what} — ${f.get('name')}`)}&body=${encodeURIComponent(text)}`;
      $('.sh-err', brief).innerHTML = (ru() ? 'Бриф не отправился. Отправь его почтой или в Telegram — всё, что ты ввёл, сохранено. ' : 'The brief didn’t go through. Send it by email or Telegram — nothing you typed is lost. ')
