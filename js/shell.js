@@ -17,11 +17,11 @@
 
  /* ---------- words ---------- */
  const W = {
-  en:{h:'Order a <em>batch</em>', lead:'Six quick answers. The brief lands in my inbox — I answer within 48 hours.', who:'Who is it for?', what:'What do you need?', whatS:'pick any', when:'How soon?', bud:'Budget',
+  en:{h:'Order a <em>batch</em>', lead:'Five quick answers. The brief lands in my inbox — I answer within 48 hours.', who:'Who is it for?', what:'What do you need?', whatS:'pick any', when:'How soon?', bud:'Budget',
    about:'Tell me about it — name, genre or niche, links, references', name:'Your name', contact:'Email or Telegram', send:'Send the brief', tg:'Telegram', copy:'Copy for Telegram',
    need:'Pick what you need and leave your name and a contact.', baked:'BAKED.', done:'Your mail app opened with the brief. Press send there — and it’s in the oven. Rather chat?', copied:'Brief copied — paste it into the chat.', clip:'Clipboard is blocked — use “Send the brief”.',
    tabs:['Privacy · GDPR', 'Cookies', 'Terms'], ruNote:'', radio:'Cursed Radio', onAir:'ON AIR · SPOTIFY', close:'Close', heat:'Heat'},
-  ru:{h:'Заказать <em>партию</em>', lead:'Шесть быстрых ответов. Бриф придёт мне на почту — отвечу в течение 48 часов.', who:'Для кого?', what:'Что нужно?', whatS:'можно несколько', when:'Как скоро?', bud:'Бюджет',
+  ru:{h:'Заказать <em>партию</em>', lead:'Пять быстрых ответов. Бриф придёт мне на почту — отвечу в течение 48 часов.', who:'Для кого?', what:'Что нужно?', whatS:'можно несколько', when:'Как скоро?', bud:'Бюджет',
    about:'Расскажи подробнее — название, жанр или ниша, ссылки, референсы', name:'Как тебя зовут', contact:'Почта или Telegram', send:'Отправить бриф', tg:'Telegram', copy:'Скопировать для Telegram',
    need:'Выбери, что нужно, и оставь имя и контакт.', baked:'ИСПЕЧЕНО.', done:'Открылась почта с брифом. Нажми «отправить» — и он в печи. Удобнее в чате?', copied:'Бриф скопирован — вставь его в чат.', clip:'Буфер обмена недоступен — нажми «Отправить бриф».',
    tabs:['Конфиденциальность', 'Cookies', 'Условия'], ruNote:'Русская версия готовится; действует английский текст.', radio:'Cursed Radio', onAir:'В ЭФИРЕ · SPOTIFY', close:'Закрыть', heat:'Жар'},
