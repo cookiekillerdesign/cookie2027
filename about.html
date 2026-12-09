@@ -525,6 +525,11 @@ const apply = () => {
  document.title = LANG === 'ru' ? 'Обо мне — cookiekiller®' : 'About — cookiekiller®';
 };
 $('#lang').addEventListener('click', () => { LANG = LANG === 'ru' ? 'en' : 'ru'; try { localStorage.setItem('ck6-lang', LANG); } catch (e) {} apply(); });
+/* prices from the admin (settings.pricing = {key: {en, ru}}) override the built-in ones; fresh values re-render once */
+const prices = () => { const o = window.CK_SB && CK_SB.settings && (CK_SB.settings.cached() || {}).pricing; if (!o) return false;
+ Object.entries(o).forEach(([k, v]) => { if (v && v.en) EN[k] = v.en; if (v && v.ru) RU[k] = v.ru; }); return true; };
+prices();
+if (window.CK_SB && CK_SB.settings) CK_SB.settings.get().then(() => { if (prices()) apply(); });
 apply();
 
 

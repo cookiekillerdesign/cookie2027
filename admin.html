@@ -268,6 +268,17 @@ button.stat:hover{border-color:var(--line2);transform:translateY(-2px)}
 .savebar.on{transform:none;opacity:1;pointer-events:auto}
 .savebar .btn.go{height:36px}
 
+.ptab{display:grid;gap:6px;margin-top:10px}
+.ptab .pg{margin:14px 0 2px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.ptab .pr{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 1fr;gap:10px;align-items:center;padding:8px 8px 8px 14px;border-radius:14px;background:var(--ink);border:1px solid var(--line)}
+.ptab .pr b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ptab .pr b small{display:block;font-weight:500;font-size:12px;color:var(--faint)}
+.ptab .pr label{position:relative;display:block}
+.ptab .pr label span{position:absolute;left:12px;top:50%;translate:0 -50%;font-size:11px;font-weight:800;color:var(--faint);pointer-events:none}
+.ptab .pr input{width:100%;height:42px;padding:0 12px 0 40px;border-radius:11px;border:1px solid var(--line2);background:var(--ink2);outline:none;font-weight:700;transition:border-color .2s,box-shadow .2s}
+.ptab .pr input:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(128,245,102,.12)}
+.ptab .pr input.ch{border-color:var(--orange)}
+@media(max-width:900px){.ptab .pr{grid-template-columns:1fr 1fr}.ptab .pr b{grid-column:1/-1}}
 /* ── confirm dialog + toast ── */
 .dlg{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:rgba(5,3,2,.6);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
 .dlg.on{opacity:1;visibility:visible;transition:opacity .2s}
@@ -399,6 +410,7 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
      <div class="box"><h3>Быстро</h3><div class="quick">
       <button data-new><svg><use href="#i-plus"/></svg><span>Добавить работу<small>Обложка, тексты, галерея</small></span><kbd>N</kbd></button>
       <button data-go="site"><svg><use href="#i-music"/></svg><span>Сменить плейлист радио<small>Cursed Radio на всех страницах</small></span></button>
+      <button data-go="site" data-price><svg><use href="#i-doc"/></svg><span>Цены<small>About и For labels</small></span></button>
       <button data-go="site" data-legal><svg><use href="#i-doc"/></svg><span>Юридические тексты<small>Privacy, Cookies, Terms</small></span></button>
       <a href="index.html" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg><span>Открыть сайт<small>в новой вкладке</small></span></a>
      </div></div>
@@ -437,6 +449,10 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
       <label class="fld"><span>Ссылка или ID плейлиста</span><input id="s-pl" placeholder="https://open.spotify.com/playlist/…" autocomplete="off"></label>
       <p class="hint" id="s-pl-h"></p>
       <div class="s-prev" id="s-pl-prev"></div>
+     </div>
+     <div class="scard" id="s-price-card">
+      <header><h3>Цены<small>Меняется только сумма — «from / от» и оформление остаются. Пустое поле — встроенная цена.</small></h3></header>
+      <div class="ptab" id="s-prices"><p class="hint">Загружаю цены со страниц…</p></div>
      </div>
      <div class="scard" id="s-legal-card">
       <header><h3>Юридические тексты<small>Пустой RU — на русской версии показывается EN</small></h3><span class="sp"></span>
@@ -556,7 +572,7 @@ const setTab = (k, quiet) => {
 addEventListener('hashchange', () => { const k = location.hash.slice(1); if (k !== tab && !$('#v-app').classList.contains('hide')) setTab(k); });
 document.addEventListener('click', e => {
  const t = e.target.closest('[data-tab]'); if (t) { setTab(t.dataset.tab); return; }
- const g = e.target.closest('[data-go]'); if (g) { if (g.dataset.bf) { bf = g.dataset.bf; drawBriefs(); } setTab(g.dataset.go); if (g.hasAttribute('data-legal')) setTimeout(() => $('#s-legal-card').scrollIntoView({ behavior: 'smooth' }), 60); return; }
+ const g = e.target.closest('[data-go]'); if (g) { if (g.dataset.bf) { bf = g.dataset.bf; drawBriefs(); } setTab(g.dataset.go); const to = g.hasAttribute('data-legal') ? '#s-legal-card' : g.hasAttribute('data-price') ? '#s-price-card' : ''; if (to) setTimeout(() => $(to).scrollIntoView({ behavior: 'smooth' }), 60); return; }
  if (e.target.closest('[data-new]')) openWork(null);
 });
 addEventListener('keydown', e => {
@@ -594,9 +610,9 @@ const keepLegal = () => { (site.legal[doc] = site.legal[doc] || {})[lng] = $('#s
 const loadSite = async () => {
  if (!builtIn) builtIn = await new Promise(r => { const sc = document.createElement('script'); sc.src = 'js/legal.js?v=' + Date.now(); sc.onload = () => r(window.CK_LEGAL || {}); sc.onerror = () => r({}); document.head.append(sc); });
  const { data, error } = await sb.from('settings').select('key,value');
- if (error) { $('#s-pl-h').textContent = 'Таблица settings ещё не создана — запусти SQL из supabase/schema.sql в Supabase.'; $('#s-pl-h').classList.add('bad'); drawLegal(); return; }
+ if (error) { loadPrices(); $('#s-pl-h').textContent = 'Таблица settings ещё не создана — запусти SQL из supabase/schema.sql в Supabase.'; $('#s-pl-h').classList.add('bad'); drawLegal(); return; }
  data.forEach(r => { site[r.key] = r.value || {}; }); site.radio = site.radio || {}; site.legal = site.legal || {};
- $('#s-pl').value = site.radio.playlist || ''; drawPl(); drawLegal(); markSite(false);
+ $('#s-pl').value = site.radio.playlist || ''; drawPl(); drawLegal(); markSite(false); loadPrices();
 };
 $('#s-pl').addEventListener('input', () => { drawPl(); markSite(true); });
 $('#s-legal').addEventListener('input', () => { $('#s-legal-prev').innerHTML = $('#s-legal').value; keepLegal(); markSite(true); });
@@ -607,13 +623,45 @@ $('#s-date').addEventListener('click', () => { const d = new Date(), M = ['Janua
  const t = $('#s-legal'), before = t.value; t.value = t.value.replace(/(Last updated:|Обновлено:)\s*[^<]+/, (m, a) => `${a} ${today}`);
  if (t.value === before) return toast('Не нашёл строку «Last updated» в этом тексте', true);
  t.dispatchEvent(new Event('input')); toast('Дата обновлена — не забудь сохранить'); });
+
+/* ---------- prices: discovered from the live pages, only the amount is editable ---------- */
+const AMT = /€\s?[\d][\d\s.,  ]*\+?|[\d][\d\s.,  ]*\s?€\+?/;
+const PAGES = [['about.html', 'About · меню и подписки'], ['labels.html', 'For labels · цены']];
+let priceRows = [];
+const PNAME = { 'pl1-cost': 'Подписка The Batch · в месяц', 'pl2-cost': 'Подписка The Full Oven · в месяц', 'r4n': 'Label retainer · в месяц', 'p1b': 'Retainer · строка в «How it works»' };
+const loadPrices = async () => {
+ const box = $('#s-prices'); priceRows = [];
+ for (const [url, title] of PAGES) {
+  const src = await fetch(url + '?v=' + Date.now()).then(r => r.text()).catch(() => ''); if (!src) continue;
+  const doc = new DOMParser().parseFromString(src, 'text/html'), ru = k => { const m = src.match(new RegExp(`'${k.replace(/[-]/g, '\\-')}'\\s*:\\s*'([^']*)'`)); return m ? m[1] : ''; };
+  const seen = new Set();
+  doc.querySelectorAll('[data-i]').forEach(el => {
+   const k = el.dataset.i, en = el.innerHTML.trim(); if (seen.has(k) || !AMT.test(el.textContent) || el.textContent.length > 40) return; seen.add(k);
+   const box2 = el.closest('a,article,.plan,li,div'), nm = box2 && [...box2.querySelectorAll('[data-i]')].find(x => x !== el && !AMT.test(x.textContent) && x.textContent.trim().length < 60);
+   priceRows.push({ page: title, k, en, ru: ru(k), name: PNAME[k] || (nm ? nm.textContent.trim() : k) });
+  });
+ }
+ const cur = site.pricing || {}, amt = v => ((v || '').replace(/<[^>]+>/g, '').match(AMT) || [''])[0].trim();
+ let last = '';
+ box.innerHTML = priceRows.length ? priceRows.map((r, i) => (r.page !== last ? `<div class="pg">${esc(last = r.page)}</div>` : '') + `<div class="pr" data-i="${i}"><b>${esc(r.name)}<small>${esc(r.en.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())}</small></b>
+  <label><span>EN</span><input data-l="en" value="${esc(amt((cur[r.k] || {}).en || r.en))}" placeholder="${esc(amt(r.en))}"></label>
+  <label><span>RU</span><input data-l="ru" value="${esc(amt((cur[r.k] || {}).ru || r.ru))}" placeholder="${esc(amt(r.ru))}"></label></div>`).join('')
+  : '<p class="hint bad">Не нашёл цен на страницах.</p>';
+};
+$('#s-prices').addEventListener('input', e => { if (e.target.matches('input')) { e.target.classList.add('ch'); markSite(true); } });
+const collectPrices = () => { const out = {};
+ $$('#s-prices .pr').forEach(row => { const r = priceRows[+row.dataset.i], o = {};
+  ['en', 'ru'].forEach(l => { const v = $(`input[data-l="${l}"]`, row).value.trim(), base = l === 'en' ? r.en : r.ru;
+   if (v && base && v !== ((base.replace(/<[^>]+>/g, '').match(AMT) || [''])[0].trim())) o[l] = base.replace(AMT, v); });
+  if (o.en || o.ru) out[r.k] = o; });
+ return out; };
 const saveSite = async () => {
  const id = plId($('#s-pl').value); if ($('#s-pl').value.trim() && !id) { toast('Проверь ссылку на плейлист', true); return; }
- keepLegal(); site.radio = { playlist: id };
+ keepLegal(); site.radio = { playlist: id }; site.pricing = collectPrices();
  const now = new Date().toISOString(), b = $('#s-save'); b.disabled = true;
- const { error } = await sb.from('settings').upsert([{ key: 'radio', value: site.radio, updated_at: now }, { key: 'legal', value: site.legal, updated_at: now }]);
+ const { error } = await sb.from('settings').upsert([{ key: 'radio', value: site.radio, updated_at: now }, { key: 'legal', value: site.legal, updated_at: now }, { key: 'pricing', value: site.pricing, updated_at: now }]);
  b.disabled = false; if (error) return toast(error.message, true);
- markSite(false); toast('Сохранено — сайт подхватит при следующем открытии');
+ markSite(false); $$('#s-prices input.ch').forEach(i => i.classList.remove('ch')); toast('Сохранено — сайт подхватит при следующем открытии');
 };
 $('#s-save').addEventListener('click', saveSite); $('#s-save2').addEventListener('click', saveSite);
 addEventListener('beforeunload', e => { if (siteDirty || dirty) { e.preventDefault(); e.returnValue = ''; } });
