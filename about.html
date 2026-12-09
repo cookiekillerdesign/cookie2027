@@ -592,7 +592,9 @@ const onScroll = () => {
  queued = false;
  const y = scrollY, dy = y - lastY; lastY = y;
  if (!RM) {
-  bgv.style.transform = `translate3d(0,${(-y * .3).toFixed(1)}px,0)`;
+  /* stays on screen all the way down: a gentle drift inside its own 10vh overscan, never scrolled away */
+  const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  bgv.style.transform = `translate3d(0,${(-Math.min(1, y / max) * innerHeight * .1).toFixed(1)}px,0)`;
   const r = oven.getBoundingClientRect();
   if (r.top < innerHeight) ice.style.transform = `rotate(${(-15.95 + (innerHeight - r.top) * .02).toFixed(2)}deg)`;
  }
