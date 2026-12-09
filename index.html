@@ -424,21 +424,14 @@ const lays = $$('.lay'), me = $('#me'), cur = $('#cur');
   if (!trail.length) return;
   const holePath = holes(t), soot = Math.max(...trail.map(h => h.r)), fl = .8 + .2 * Math.sin(t * 17) * Math.sin(t * 7.3);
   cx.lineJoin = 'round';
-  // 1 · scorch the photo round the burn (source-atop: only on the photo's own pixels)
-  //   Safari has no canvas filter: without blur these wide strokes become hard translucent rings, so there the
-  //   scorch is a soft shadow only (shadowBlur works everywhere) and the wide outer ring is skipped.
-  cx.save(); cx.globalCompositeOperation = 'source-atop';
-  if (BLUR) { cx.filter = `blur(${(soot * .12).toFixed(1)}px)`; cx.strokeStyle = 'rgba(40,12,2,.75)'; cx.lineWidth = soot * .34; cx.stroke(holePath);
-   cx.strokeStyle = 'rgba(120,40,5,.35)'; cx.lineWidth = soot * .7; cx.stroke(holePath); }
-  else { cx.shadowColor = 'rgba(40,12,2,.85)'; cx.shadowBlur = soot * .25; cx.strokeStyle = 'rgba(40,12,2,.55)'; cx.lineWidth = soot * .12; cx.stroke(holePath); }
-  cx.restore();
+  // 1 · no scorch halo outside the hole: on phones it read as a dirty translucent stain, so the photo stays clean
   // 2 · burn the hole right through it: nothing of the normal photo is left inside
   cx.save(); cx.globalCompositeOperation = 'destination-out'; cx.fill(holePath); cx.restore();
   // 3 · the goth Cookie fills the hole, darkened by heat towards the edge; where he has no pixels, the hole stays empty
   const g = tmp, gx = tmpx; gx.clearRect(0, 0, W, H);
   gx.save(); gx.clip(holePath); gx.drawImage(goth, 0, 0, W, H); gx.globalCompositeOperation = 'source-atop';
   if (BLUR) { gx.filter = `blur(${(soot * .12).toFixed(1)}px)`; gx.strokeStyle = 'rgba(70,10,0,.7)'; gx.lineWidth = soot * .35; }
-  else { gx.shadowColor = 'rgba(70,10,0,.9)'; gx.shadowBlur = soot * .2; gx.strokeStyle = 'rgba(70,10,0,.5)'; gx.lineWidth = soot * .1; }
+  else { gx.strokeStyle = 'rgba(70,10,0,.5)'; gx.lineWidth = soot * .1; }
   gx.stroke(holePath); gx.restore();
   cx.drawImage(g, 0, 0);
   // 4 · the burning edge, drawn apart and cut to both silhouettes, then laid on top
