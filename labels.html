@@ -232,9 +232,26 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 
 @media(max-width:999px){.foot nav a{display:inline-flex;align-items:center;min-height:40px}}
+/* in the About voice: cream lead on red, slanted display titles, a couple of stickers slapped on the hero */
+.lb{position:relative}
+.lb-lead{color:#FFF4E5!important;font-size:clamp(19px,1.6vw,26px)!important}
+.lb-h2 p{color:#FFF4E5!important;opacity:.9}
+.lb-k{transform:rotate(-2deg)}
+.lb-stk{position:absolute;right:clamp(12px,6vw,120px);top:clamp(60px,8vw,160px);width:clamp(150px,22vw,380px);pointer-events:none}
+.lb-stk img{position:absolute;width:100%;height:auto;filter:drop-shadow(0 4px 0 rgba(17,11,9,.12));animation:lbIn .6s cubic-bezier(.34,1.56,.64,1) both}
+.lb-stk .a{top:0;right:0;width:100%;rotate:9deg;animation-delay:.5s}
+.lb-stk .b{top:clamp(80px,9vw,170px);right:24%;width:62%;rotate:-8deg;animation-delay:.7s}
+@keyframes lbIn{from{opacity:0;scale:2;rotate:-20deg}}
+.lb-cta .s{background:transparent!important;color:#FFF4E5!important;box-shadow:inset 0 0 0 2px #FFF4E5}
+@media (max-width:900px){
+ .lb-stk{position:relative;right:auto;top:auto;width:100%;height:130px;margin-top:26px}
+ .lb-stk .a{right:auto;left:0;width:56%;top:20px}
+ .lb-stk .b{right:4%;top:0;width:34%}
+}
+@media (prefers-reduced-motion:reduce){.lb-stk img{animation:none}}
 </style>
-<link rel="stylesheet" href="css/fx.css?v=20261209p">
-<link rel="stylesheet" href="css/shell.css?v=20261209p">
+<link rel="stylesheet" href="css/fx.css?v=20261209q">
+<link rel="stylesheet" href="css/shell.css?v=20261209q">
 <script>try{if(sessionStorage.getItem('ck-t'))document.documentElement.classList.add('ck-in')}catch(e){}</script>
 <style>/* Figma 48:4591: Anton is Regular only — no faux bold; buttons sit edge to edge */
 .oven .foot,.oven .foot *,.oven .btn,.oven .btn span,.oven h2{font-weight:400!important}
@@ -304,14 +321,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .lb-pr b{font:400 clamp(30px,2.6vw,46px)/1 Anton,Impact,sans-serif;transform:skewX(-12deg);transform-origin:0 100%;font-weight:400}
 .lb-pr b i{font:600 13px/1 Onest,sans-serif;font-style:normal;margin-right:6px}
 .lb-pr small{font:500 14px/1.35 Onest,sans-serif;color:#3a2f2b}
-.lb [data-rv]{opacity:0;transform:translateY(30px);transition:opacity .8s,transform 1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--d,0) * 80ms)}
-.lb [data-rv].in{opacity:1;transform:none}
+.lb [data-rv]{opacity:0;translate:0 30px;transition:opacity .8s,translate 1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--d,0) * 80ms)}
+.lb [data-rv].in{opacity:1;translate:none}   /* translate, not transform: the skewed display titles keep their slant */
 @media (max-width:1100px){.pil{grid-template-columns:1fr 1fr}.wyg{grid-template-columns:repeat(6,1fr)}.wyg figure:nth-child(1){grid-column:span 2}.wyg figure:nth-child(2),.wyg figure:nth-child(3){grid-column:span 2}.wyg figure:nth-child(4){grid-column:span 2}.wyg figure:nth-child(5){grid-column:span 4}.lb-pr{grid-template-columns:1fr 1fr}.lb-pr a:nth-child(2){border-right:0}.lb-pr a:nth-child(-n+2){border-bottom:1px dashed rgba(17,11,9,.25)}}
 @media (max-width:640px){.pil{grid-template-columns:1fr}.pil article{min-height:0}.wyg{grid-template-columns:1fr 1fr}.wyg figure:nth-child(n){grid-column:auto}.wyg figure:nth-child(1),.wyg figure:nth-child(5){grid-column:1/-1}.wyg figure:nth-child(1) .pv{max-width:240px}.lb-pr{grid-template-columns:1fr}.lb-pr a{border-right:0;border-bottom:1px dashed rgba(17,11,9,.25)}.lb-cta a,.lb-cta button{flex:1 1 auto;justify-content:center;padding:0 18px;white-space:nowrap;font-size:16px}}
 @media (prefers-reduced-motion:reduce){.lb [data-rv]{opacity:1;transform:none}}
 </style>
-<link rel="stylesheet" href="css/mobile.css?v=20261209p">
-<link rel="stylesheet" href="css/a11y.css?v=20261209p">
+<link rel="stylesheet" href="css/mobile.css?v=20261209q">
+<link rel="stylesheet" href="css/a11y.css?v=20261209q">
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -334,6 +351,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <h1 id="lb-h" data-rv style="--d:1"><span data-i="h-a">YOUR ROSTER,</span> <em data-i="h-b">ONE OVEN.</em></h1>
   <p class="lb-lead" data-rv style="--d:2" data-i="lead">A design partner on retainer: a visual system for every artist, release kits on schedule, and fan hubs that go live with the drop. Dark, loud or pop: the look fits the artist, not my taste.</p>
   <div class="lb-cta" data-rv style="--d:3"><button class="p" type="button" data-brief="artists" data-i="c1">Fill the brief →</button><a class="s" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener" data-i="c2">Write in Telegram ↗</a></div>
+  <div class="lb-stk" aria-hidden="true"><img class="a" src="img/ab/tag-bakery.webp" alt="" width="361" height="142" loading="lazy"><img class="b" src="img/ab/st-star.webp" alt="" width="168" height="168" loading="lazy"></div>
 
   <div class="lb-h2"><h2 data-rv data-i="w-h">HOW IT WORKS</h2><p data-rv style="--d:1" data-i="w-p">Built for teams that release every month, not once a year.</p></div>
   <div class="pil">
