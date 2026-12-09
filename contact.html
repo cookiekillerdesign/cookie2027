@@ -262,6 +262,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  .ct-brief em{align-self:flex-end;width:60px;height:60px}
 }
 @media (prefers-reduced-motion:reduce){.ct-stk img{animation:none}}
+/* slant each line on its own baseline, so both lines start on the same left edge as the text below */
+.ct h1{transform:none!important}
+.ct h1>span,.ct h1>em{display:block;transform:skewX(-12deg) scaleY(.98);transform-origin:0 100%}
 </style>
 <link rel="stylesheet" href="css/fx.css?v=20261209r">
 <link rel="stylesheet" href="css/shell.css?v=20261209r">

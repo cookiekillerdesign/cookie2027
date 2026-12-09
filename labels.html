@@ -370,6 +370,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  .kr small{display:none}.kr[aria-selected=true] small{display:block}
  .kr b{font-size:clamp(22px,1.7vw,30px)}
 }
+/* slant each line on its own baseline, so both lines start on the same left edge as the text below */
+.lb h1{transform:none!important}
+.lb h1>span,.lb h1>em{display:block;transform:skewX(-12deg) scaleY(.98);transform-origin:0 100%}
 </style>
 <link rel="stylesheet" href="css/fx.css?v=20261209r">
 <link rel="stylesheet" href="css/shell.css?v=20261209r">
