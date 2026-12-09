@@ -18,7 +18,8 @@
  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
  const ru = () => (doc.lang || '').startsWith('ru');
  const NAMES = {index:['HOME', 'ГЛАВНАЯ'], about:['ABOUT', 'ОБО МНЕ'], work:['WORK', 'РАБОТЫ'], labels:['LABELS', 'ЛЕЙБЛАМ'], contact:['CONTACTS', 'КОНТАКТЫ']};
- const nameOf = href => { const m = new URL(href, location.href).pathname.match(/([\w-]+)\.html$/); const k = m ? m[1] : 'index'; return (NAMES[k] || NAMES.index)[ru() ? 1 : 0]; };
+ const pageOf = path => (path.match(/\/([\w-]+?)(?:\.html)?\/?$/) || [, 'index'])[1];   // clean URLs (/work) and legacy ones (/work.html)
+ const nameOf = href => { const m = [, pageOf(new URL(href, location.href).pathname)]; const k = m ? m[1] : 'index'; return (NAMES[k] || NAMES.index)[ru() ? 1 : 0]; };
 
  /* ---------- transition overlay: the oven door ---------- */
  const ov = document.createElement('div');
@@ -83,7 +84,7 @@
   if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const a = e.target.closest('a[href]'); if (!a || a.target || a.hasAttribute('download') || a.closest('[data-no-ck]')) return;
   const url = new URL(a.href, location.href);
-  if (url.origin !== location.origin || !/(\.html|\/)$/.test(url.pathname)) return;
+  if (url.origin !== location.origin || !/^\/([\w-]+(\.html)?)?$/.test(url.pathname)) return;
   if (url.pathname === location.pathname) return;           // same page: hashes are handled by the page
   e.preventDefault(); cover(url.href);
  });
@@ -154,13 +155,13 @@
  const MQ = matchMedia('(max-width:999px)');
  const L = {menu:['Menu','Меню'], go:['Let’s Work','Заказать'], home:['Home','Главная'], work:['Work','Работы'], about:['About','Обо мне'], labels:['For labels','Лейблам'], contacts:['Contacts','Контакты'], radio:['Radio','Радио']};
  const T = k => L[k][ru() ? 1 : 0];
- const here = (location.pathname.match(/([\w-]+)\.html$/) || [, 'index'])[1];
+ const here = pageOf(location.pathname);
  const pageRadio = document.querySelector('[data-radio]');
  const dock = document.createElement('div');
  dock.className = 'ckd'; dock.setAttribute('role', 'toolbar'); dock.setAttribute('aria-label', 'Quick actions');
  const pageLang = document.querySelector('.nav .b-lang');
  dock.innerHTML = (pageRadio ? `<button class="r" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5c.4 2.6-1 4-2.3 5.4C6.4 8.4 5 9.9 5 12.4a5 5 0 0 0 10 0c0-1.9-.9-3.2-1.9-4.3.1 1.3-.4 2.4-1.4 2.9.4-2.3-.4-4.6-1.7-6.3-.3-1.1 0-2.2 0-3.2Z"/></svg><span>${T('radio')}</span></button>` : '')
-  + `<a class="g" href="index.html#brief">${T('go')} </a>`
+  + `<a class="g" href="/#brief">${T('go')} </a>`
   + (pageLang ? `<button class="l" type="button" aria-label="Language"><span class="a">EN</span><span class="b">RU</span></button>` : '');
  /* the menu button lives in the header now (white, top-right); the language switch moved down into the dock */
  const mHead = document.createElement('button'); mHead.className = 'm ckm-b'; mHead.type = 'button'; mHead.setAttribute('aria-expanded', 'false'); mHead.setAttribute('aria-controls', 'ckm'); mHead.setAttribute('aria-label', T('menu')); mHead.innerHTML = '<i></i>';
@@ -168,9 +169,9 @@
  const menu = document.createElement('div');
  menu.className = 'ckm'; menu.id = 'ckm'; menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-modal', 'true'); menu.setAttribute('aria-label', T('menu'));
  const item = (href, k, i, n) => `<a href="${href}" style="--i:${i}"${here === n ? ' aria-current="page"' : ''}><span>${T(k)}</span><small>0${i + 1}</small></a>`;
- menu.innerHTML = `<nav>${item('index.html', 'home', 0, 'index')}${item('work.html', 'work', 1, 'work')}${item('about.html', 'about', 2, 'about')}${item('labels.html', 'labels', 3, 'labels')}${item('contact.html', 'contacts', 4, 'contact')}</nav>
+ menu.innerHTML = `<nav>${item('/', 'home', 0, 'index')}${item('/work', 'work', 1, 'work')}${item('/about', 'about', 2, 'about')}${item('/labels', 'labels', 3, 'labels')}${item('/contact', 'contacts', 4, 'contact')}</nav>
   <div class="foot"><div class="soc"><a href="https://t.me/cookiekiller_design" target="_blank" rel="noopener">Telegram</a><a href="https://instagram.com/cookiekiller" target="_blank" rel="noopener">Instagram</a></div>
-  <div class="lg"><a href="index.html#privacy">Privacy · GDPR</a><a href="index.html#cookies">Cookies</a><a href="index.html#terms">Terms</a></div></div>`;
+  <div class="lg"><a href="/#privacy">Privacy · GDPR</a><a href="/#cookies">Cookies</a><a href="/#terms">Terms</a></div></div>`;
  document.body.append(menu, dock);
  doc.classList.add('ck-dock');
  const mBtn = mHead, rBtn = dock.querySelector('.r'), gBtn = dock.querySelector('.g'), lBtn = dock.querySelector('.l');
@@ -325,9 +326,9 @@ document.querySelectorAll('.b-radio').forEach(b => {
 
 /* Warm the portfolio: on any other page, once idle, fetch work.html and its thumbnails so the jump to Work is instant. */
 (() => {
- if (/work\.html$/.test(location.pathname) || navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''))) return;
+ if (pageOf(location.pathname) === 'work' || navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''))) return;
  const go = () => {
-  const l = document.createElement('link'); l.rel = 'prefetch'; l.href = 'work.html'; document.head.append(l);
+  const l = document.createElement('link'); l.rel = 'prefetch'; l.href = '/work'; document.head.append(l);
   ['01','02','03','04','05','06','07','08','09','10','11'].map(n => `work/${n}s.webp`).concat('work/dora.webp').forEach((u, i) => setTimeout(() => { const im = new Image(); im.decoding = 'async'; im.src = u; }, i * 60));
  };
  'requestIdleCallback' in window ? requestIdleCallback(go, {timeout: 4000}) : setTimeout(go, 2500);

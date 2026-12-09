@@ -380,7 +380,7 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
 
 <div class="app hide" id="v-app">
  <aside class="side">
-  <a class="brand" href="index.html" target="_blank" rel="noopener" title="Открыть сайт"><img src="img/logo.svg" alt="cookiekiller®" width="120" height="35"><span>KITCHEN</span></a>
+  <a class="brand" href="/" target="_blank" rel="noopener" title="Открыть сайт"><img src="img/logo.svg" alt="cookiekiller®" width="120" height="35"><span>KITCHEN</span></a>
   <nav class="nav" aria-label="Разделы">
    <button data-tab="home" aria-current="page"><svg><use href="#i-home"/></svg>Обзор<kbd>1</kbd></button>
    <button data-tab="works"><svg><use href="#i-grid"/></svg>Работы<kbd>2</kbd></button>
@@ -393,7 +393,7 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
  </aside>
 
  <div>
-  <header class="mtop"><img src="img/logo.svg" alt="cookiekiller®" width="120" height="35"><span class="sp"></span><a class="btn sm ghost" href="index.html" target="_blank" rel="noopener">Сайт ↗</a><button class="btn sm ghost ic" data-out aria-label="Выйти"><svg><use href="#i-out"/></svg></button></header>
+  <header class="mtop"><img src="img/logo.svg" alt="cookiekiller®" width="120" height="35"><span class="sp"></span><a class="btn sm ghost" href="/" target="_blank" rel="noopener">Сайт ↗</a><button class="btn sm ghost ic" data-out aria-label="Выйти"><svg><use href="#i-out"/></svg></button></header>
 
   <main class="content">
    <!-- OVERVIEW -->
@@ -412,7 +412,7 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
       <button data-go="site"><svg><use href="#i-music"/></svg><span>Сменить плейлист радио<small>Cursed Radio на всех страницах</small></span></button>
       <button data-go="site" data-price><svg><use href="#i-doc"/></svg><span>Цены<small>About и For labels</small></span></button>
       <button data-go="site" data-legal><svg><use href="#i-doc"/></svg><span>Юридические тексты<small>Privacy, Cookies, Terms</small></span></button>
-      <a href="index.html" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg><span>Открыть сайт<small>в новой вкладке</small></span></a>
+      <a href="/" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg><span>Открыть сайт<small>в новой вкладке</small></span></a>
      </div></div>
     </div>
    </section>
@@ -626,7 +626,7 @@ $('#s-date').addEventListener('click', () => { const d = new Date(), M = ['Janua
 
 /* ---------- prices: discovered from the live pages, only the amount is editable ---------- */
 const AMT = /€\s?[\d][\d\s.,  ]*\+?|[\d][\d\s.,  ]*\s?€\+?/;
-const PAGES = [['about.html', 'About · меню и подписки'], ['labels.html', 'For labels · цены']];
+const PAGES = [['/about', 'About · меню и подписки'], ['/labels', 'For labels · цены']];
 let priceRows = [];
 const PNAME = { 'pl1-cost': 'Подписка The Batch · в месяц', 'pl2-cost': 'Подписка The Full Oven · в месяц', 'r4n': 'Label retainer · в месяц', 'p1b': 'Retainer · строка в «How it works»' };
 const loadPrices = async () => {
@@ -736,7 +736,7 @@ const openWork = w => {
  fw.elements.id.readOnly = !isNew; img = null; gal = [...(cur.gallery || [])];
  setDrop(cur.img_url); drawGal(); $('#w-pub').setAttribute('aria-pressed', !!cur.published); setLang('en'); counters();
  $('#dw-h').textContent = isNew ? 'Новая работа' : cur.t; $('#w-del').classList.toggle('hide', isNew); $('#w-msg').textContent = '';
- const v = $('#w-view'); v.classList.toggle('hide', isNew || !cur.published); v.href = `work.html#${encodeURIComponent(cur.id)}`;
+ const v = $('#w-view'); v.classList.toggle('hide', isNew || !cur.published); v.href = `/work#${encodeURIComponent(cur.id)}`;
  $('#w-prog').classList.add('hide'); setDirty(false);
  dw.classList.add('on'); $('#scrim').classList.add('on'); fw.scrollTop = 0; setTimeout(() => fw.elements.t.focus(), 320);
 };
