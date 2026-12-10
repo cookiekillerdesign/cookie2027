@@ -311,7 +311,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .vets a:hover{transform:translateY(-3px) rotate(-2deg)}
 /* how the subscription works */
 .rules{margin-top:clamp(18px,2vw,28px);padding:clamp(24px,2.6vw,44px);border-radius:clamp(20px,1.8vw,28px);background:#110B09;color:#FFF4E5;scroll-margin-top:110px}
-.rules h3{font:400 clamp(34px,3vw,56px)/1 Anton,Impact,sans-serif;transform:skewX(-12deg);transform-origin:0 100%;margin-bottom:12px}
+.rules h3{font:400 clamp(34px,3vw,56px)/1 Anton,Impact,sans-serif;margin-bottom:12px}
+/* skew each word, not the block: a wrapped title keeps every line flush left */
+.rules h3 .w{display:inline-block;transform:skewX(-12deg);transform-origin:0 100%}
 .rules details{border-top:1px solid rgba(255,244,229,.14)}
 .rules details:last-of-type{border-bottom:1px solid rgba(255,244,229,.14)}
 .rules summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px;padding:12px 0;cursor:pointer;list-style:none;font:700 clamp(17px,1.3vw,22px)/1.25 Onest,sans-serif}
@@ -620,6 +622,13 @@ addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimatio
   });
   c.addEventListener('pointerleave', () => { cancelAnimationFrame(raf); c.style.setProperty('--tx', '0deg'); c.style.setProperty('--ty', '0deg'); });
  });
+})();
+</script>
+<script>
+(() => { const h = document.getElementById('rules-h'); if (!h) return;
+ const split = () => { if (h.querySelector('.w')) return; const words = h.textContent.trim().split(/\s+/);
+  h.replaceChildren(...words.flatMap((w, i) => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; return i ? [' ', s] : [s]; })); };
+ split(); new MutationObserver(split).observe(h, {childList: true, characterData: true, subtree: true});
 })();
 </script>
 </body>
