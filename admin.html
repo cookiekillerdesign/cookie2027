@@ -454,6 +454,11 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
       <header><h3>Цены<small>Меняется только сумма — «from / от» и оформление остаются. Пустое поле — встроенная цена.</small></h3></header>
       <div class="ptab" id="s-prices"><p class="hint">Загружаю цены со страниц…</p></div>
      </div>
+     <div class="scard" id="s-proof-card">
+      <header><h3>Отзывы и цифры<small>Блок над футером на About и For labels. Пусто — блок не показывается. Только настоящие отзывы.</small></h3></header>
+      <label class="fld"><span>Цифры <em>по строке: число | подпись EN | подпись RU</em></span><textarea id="s-stats" rows="4" spellcheck="false" placeholder="40+ | releases designed | релизов оформлено&#10;12 | bands on the roster | групп в работе"></textarea></label>
+      <label class="fld"><span>Отзывы <em>по строке: отзыв EN | отзыв RU | имя | роль</em></span><textarea id="s-quotes" rows="5" placeholder="Best sigil we ever had. | Лучший сигил в нашей истории. | Dark Structure | band, Chișinău"></textarea></label>
+     </div>
      <div class="scard" id="s-legal-card">
       <header><h3>Юридические тексты<small>Пустой RU — на русской версии показывается EN</small></h3><span class="sp"></span>
        <div class="seg" id="s-doc"><button data-k="privacy" aria-pressed="true">Privacy</button><button data-k="cookies" aria-pressed="false">Cookies</button><button data-k="terms" aria-pressed="false">Terms</button></div>
@@ -513,7 +518,7 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
 
 <div class="dlg" id="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlg-h"><div><h4 id="dlg-h"></h4><p id="dlg-p"></p><footer><button class="btn" id="dlg-no">Отмена</button><button class="btn go" id="dlg-yes">Да</button></footer></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="js/sb.js?v=20261211a"></script>
+<script src="js/sb.js?v=20261211b"></script>
 <script>
 'use strict';
 (async () => {
@@ -612,9 +617,16 @@ const loadSite = async () => {
  const { data, error } = await sb.from('settings').select('key,value');
  if (error) { loadPrices(); $('#s-pl-h').textContent = 'Таблица settings ещё не создана — запусти SQL из supabase/schema.sql в Supabase.'; $('#s-pl-h').classList.add('bad'); drawLegal(); return; }
  data.forEach(r => { site[r.key] = r.value || {}; }); site.radio = site.radio || {}; site.legal = site.legal || {};
+ const pf = site.proof || {};
+ $('#s-stats').value = (pf.stats || []).map(x => [x.n, x.l, x.lr].map(v => v || '').join(' | ')).join('\n');
+ $('#s-quotes').value = (pf.quotes || []).map(x => [x.q, x.qr, x.who, x.role].map(v => v || '').join(' | ')).join('\n');
  $('#s-pl').value = site.radio.playlist || ''; drawPl(); drawLegal(); markSite(false); loadPrices();
 };
 $('#s-pl').addEventListener('input', () => { drawPl(); markSite(true); });
+['#s-stats', '#s-quotes'].forEach(q => $(q).addEventListener('input', () => markSite(true)));
+const rowsOf = id => $(id).value.split('\n').map(l => l.split('|').map(x => x.trim())).filter(p => p.some(Boolean));
+const collectProof = () => ({ stats: rowsOf('#s-stats').filter(p => p[0]).map(([n, l, lr]) => ({ n, l: l || '', lr: lr || '' })),
+ quotes: rowsOf('#s-quotes').filter(p => p[0] || p[1]).map(([q, qr, who, role]) => ({ q: q || '', qr: qr || '', who: who || '', role: role || '' })) });
 $('#s-legal').addEventListener('input', () => { $('#s-legal-prev').innerHTML = $('#s-legal').value; keepLegal(); markSite(true); });
 $('#s-doc').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; keepLegal(); doc = b.dataset.k; drawLegal(); });
 $('#s-lang').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; keepLegal(); lng = b.dataset.l; drawLegal(); });
@@ -657,9 +669,9 @@ const collectPrices = () => { const out = {};
  return out; };
 const saveSite = async () => {
  const id = plId($('#s-pl').value); if ($('#s-pl').value.trim() && !id) { toast('Проверь ссылку на плейлист', true); return; }
- keepLegal(); site.radio = { playlist: id }; site.pricing = collectPrices();
+ keepLegal(); site.radio = { playlist: id }; site.pricing = collectPrices(); site.proof = collectProof();
  const now = new Date().toISOString(), b = $('#s-save'); b.disabled = true;
- const { error } = await sb.from('settings').upsert([{ key: 'radio', value: site.radio, updated_at: now }, { key: 'legal', value: site.legal, updated_at: now }, { key: 'pricing', value: site.pricing, updated_at: now }]);
+ const { error } = await sb.from('settings').upsert([{ key: 'radio', value: site.radio, updated_at: now }, { key: 'legal', value: site.legal, updated_at: now }, { key: 'pricing', value: site.pricing, updated_at: now }, { key: 'proof', value: site.proof, updated_at: now }]);
  b.disabled = false; if (error) return toast(error.message, true);
  markSite(false); $$('#s-prices input.ch').forEach(i => i.classList.remove('ch')); toast('Сохранено — сайт подхватит при следующем открытии');
 };

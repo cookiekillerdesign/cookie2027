@@ -212,8 +212,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  .pv-c .pv-m{box-shadow:0 14px 30px -18px rgba(17,11,9,.6)!important}
 }
 </style>
-<link rel="stylesheet" href="css/fx.css?v=20261209s">
-<link rel="stylesheet" href="css/shell.css?v=20261211a">
+<link rel="stylesheet" href="css/fx.css?v=20261211b">
+<link rel="stylesheet" href="css/shell.css?v=20261211b">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('ck-t'))document.documentElement.classList.add('ck-in')}catch(e){}</script>
 <style>
 /* Case sheet, old layout: slides scroll down on the left, facts stay pinned on the right */
@@ -395,7 +395,7 @@ addEventListener('DOMContentLoaded',()=>{
 .pv-c:hover .pv-cap span{gap:.25em;color:#FFF4E5!important}
 .pv-c:hover .pv-cap span::before{width:.9em}
 </style>
-<link rel="stylesheet" href="css/mobile.css?v=20261211a">
+<link rel="stylesheet" href="css/mobile.css?v=20261211b">
 <link rel="stylesheet" href="css/a11y.css?v=20261209r">
 <style>
 /* case gallery: uploaded slides keep their own proportions — nothing cropped, nothing overlapping */
@@ -633,10 +633,10 @@ addEventListener('DOMContentLoaded',()=>{
 
 <header class="nav" id="nav">
  <a class="logo" href="/" aria-label="cookiekiller® — home"><img src="img/logo.svg" alt="cookiekiller® — Too Sweet For Salvation" width="177" height="52"></a>
- <nav class="nav-l" aria-label="Main"><a href="/work" aria-current="page" data-i="n-work">Work</a><a href="/about" data-i="n-about">About</a><a href="/labels" data-i="n-labels">For labels</a><a href="/contact" data-i="n-contact">Contacts</a></nav>
+ <nav class="nav-l" aria-label="Main"><a href="/work" aria-current="page" data-i="n-work">Work</a><a href="/about" data-i="n-about">About</a><a href="/about#price" data-i="n-prices">Prices</a><a href="/labels" data-i="n-labels">For labels</a><a href="/contact" data-i="n-contact">Contacts</a></nav>
  <div class="nav-r">
   <button class="b-lang" type="button" data-lang aria-label="Переключить на русский">RU</button>
-  <button class="b-radio" type="button" data-radio aria-pressed="false"><img src="img/ab/fire-fill.svg" alt="" width="20" height="20"><span>Cursed Radio</span></button>
+  <button class="b-radio" type="button" data-radio aria-pressed="false" aria-label="Cursed Radio"><img src="img/ab/fire-fill.svg" alt="" width="20" height="20"><span>Cursed Radio</span></button>
   <a class="b-go" href="#brief" data-brief data-i="go">Let’s Work</a>
  </div>
 </header>
@@ -677,9 +677,9 @@ addEventListener('DOMContentLoaded',()=>{
 <div class="peek" id="peek" aria-hidden="true"><span data-i="peek">OPEN →</span></div>
 
 <script src="js/lenis.min.js?v=20261207a"></script>
-<script src="js/fx.js?v=20261209v"></script>
-<script src="js/sb.js?v=20261211a"></script>
-<script src="js/shell.js?v=20261211a"></script>
+<script src="js/fx.js?v=20261211b"></script>
+<script src="js/sb.js?v=20261211b"></script>
+<script src="js/shell.js?v=20261211b"></script>
 <script src="js/mobile.js?v=20261207b" defer></script>
 <script>
 'use strict';
@@ -691,7 +691,7 @@ const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
 const WORKS = [{"id":"nomoremorse","t":"Nø Mø[RE]morse","k":"Band logo","kr":"Логотип группы","f":"logo","img":"01","d":"A sigil that reads as a wound in a grid: broken geometry around the brackets of RE.","dr":"Сигил, который читается как рана в сетке: сломанная геометрия вокруг скобок RE.","a":"artists"},{"id":"darkstructure","t":"Dark Structure","k":"Band logo + sigil","kr":"Логотип и сигил группы","f":"logo","img":"02","d":"Wordmark and winged sigil for a Chișinău black-metal band, drawn to drip.","dr":"Шрифтовой знак и крылатый сигил для кишинёвской блэк-метал группы — нарисованы, чтобы стекать.","a":"artists"},{"id":"dora","t":"Дора","k":"Artist website","kr":"Сайт артиста","f":"web","img":"dora","d":"Fan site built as a gift: eras of the artist, chrome lettering, soft pink sky.","dr":"Фан-сайт в подарок: эры артистки, хромовые буквы, мягкое розовое небо.","a":"artists"},{"id":"platonic","t":"Platonic","k":"Band logo","kr":"Логотип группы","f":"logo","img":"03","d":"Scratched hand lettering plus a stacked monogram for merch and avatars.","dr":"Процарапанный леттеринг и монограмма для мерча и аватарок.","a":"artists"},{"id":"covers","t":"Covers & artwork","k":"Release art","kr":"Арт для релизов","f":"art","img":"09","d":"Single and album covers: one mood per release, merch-ready files.","dr":"Обложки синглов и альбомов: одно настроение на релиз, файлы под мерч.","a":"artists"},{"id":"nomads","t":"Nomads Phenomenow","k":"Band logo","kr":"Логотип группы","f":"logo","img":"04","d":"A hooded figure that swallows its own name, in three lockups.","dr":"Фигура в капюшоне, проглатывающая собственное имя, в трёх вариантах.","a":"artists"},{"id":"unreadable","t":"Unreadable. As intended.","k":"Death-metal logo","kr":"Дэт-метал логотип","f":"logo","img":"05","d":"Thorned, symmetric, illegible on purpose: the genre asks for it.","dr":"Шипастый, симметричный и нарочно нечитаемый: жанр требует.","a":"artists"},{"id":"cagedchoice","t":"Caged Choice","k":"Band logo","kr":"Логотип группы","f":"logo","img":"06","d":"A fanged skull and a star in its jaw, with a clean wordmark for posters.","dr":"Клыкастый череп со звездой в пасти и чистый знак для афиш.","a":"artists"},{"id":"ravencage","t":"Ravencage","k":"Band logo","kr":"Логотип группы","f":"logo","img":"07","d":"A quiet serif wordmark with a raven on the perch.","dr":"Спокойный шрифтовой знак с вороном на жёрдочке.","a":"artists"},{"id":"lilly","t":"Lilly Alicante","k":"Artist logotype","kr":"Логотип артиста","f":"logo","img":"08","d":"Bouncy hand-cut letters for a pop artist.","dr":"Пружинистые вырезанные буквы для поп-артистки.","a":"artists"},{"id":"mcm","t":"Metal Community Moldova","k":"Community identity","kr":"Айдентика сообщества","f":"logo","img":"10","d":"A horned emblem for the local metal scene.","dr":"Рогатая эмблема для местной метал-сцены.","a":"artists"},{"id":"weapon","t":"Weapon Guide","k":"Logotype","kr":"Логотип","f":"logo","img":"11","d":"Blade-edged lettering for a gaming guide.","dr":"Леттеринг с лезвиями для игрового гайда.","a":"brands"}];
 
 /* ================= i18n ================= */
-const RU = {skip:'К содержимому', 'n-work':'Работы', 'n-about':'Обо мне','n-labels':'Лейблам', 'n-contact':'Контакты', go:'Заказать',
+const RU = {skip:'К содержимому', 'n-work':'Работы', 'n-about':'Обо мне','n-prices':'Цены','n-labels':'Лейблам', 'n-contact':'Контакты', go:'Заказать',
  lead:'Логотипы, сигилы, обложки и сайты — <b>каждый испечён для одной группы, лейбла или бренда.</b> Открой любой, чтобы рассмотреть.',
  'ov-a':'ГОЛОДЕН', 'ov-b':'ЕЩЁ?', 'ov-p':'Твоя группа, лейбл или бренд может стать следующим блюдом в меню.', l1:'Конфиденциальность', 'b-go':'ЗАКАЗАТЬ', motto:'Испечено, пока горят небеса', terms:'Условия',
  'cv-go':'ХОЧУ ТАКОЕ', peek:'СМОТРЕТЬ →'};
@@ -781,7 +781,7 @@ const fillCase = (i, swap) => {
  const F = {logo:['Logo', 'Логотип'], art:['Artwork', 'Арт'], web:['Website', 'Сайт']}[w.f] || ['Work', 'Работа'];
  csIn.innerHTML = `<div class="cs-info" data-lenis-prevent><span class="cs-lab">${esc(ru ? w.kr : w.k)}</span>
   <h2 id="cs-h">${esc(w.t)}</h2>
-  <div class="cs-row"><div><p>${esc(ru ? w.dr : w.d)}</p><a class="order" href="#brief" data-brief><span>${ru ? 'ХОЧУ ТАКОЕ' : 'ORDER LIKE THIS'} →</span></a></div>
+  <div class="cs-row"><div><p>${esc(ru ? w.dr : w.d)}</p><a class="order" href="#brief" data-brief><span>${ru ? 'ЗАКАЗАТЬ' : 'LET’S WORK'} →</span></a></div>
    <dl><dt>${ru ? 'Что' : 'What'}</dt><dd>${esc(ru ? w.kr : w.k)}</dd><dt>${ru ? 'Раздел' : 'Course'}</dt><dd>${F[ru ? 1 : 0]}</dd><dt>${ru ? 'Студия' : 'Studio'}</dt><dd>cookiekiller®</dd><dt>${ru ? 'Испечено' : 'Baked in'}</dt><dd>${ru ? 'Кишинёв' : 'Chișinău'}</dd></dl></div>
   ${story(w, ru)}
   <button class="cs-next nx3" type="button" data-cs="1" aria-label="${ru ? 'Следующий кейс' : 'Next case'}: ${esc(nx.t)}">

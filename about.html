@@ -264,8 +264,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:899px){.dish .pr{font-size:34px!important}.course h3{font-size:40px!important}}
 .menu-foot{color:#FFF4E5!important;border-color:rgba(255,244,229,.35)!important}
 </style>
-<link rel="stylesheet" href="css/fx.css?v=20261209s">
-<link rel="stylesheet" href="css/shell.css?v=20261211a">
+<link rel="stylesheet" href="css/fx.css?v=20261211b">
+<link rel="stylesheet" href="css/shell.css?v=20261211b">
 <script>try{if(sessionStorage.getItem('ck-t'))document.documentElement.classList.add('ck-in')}catch(e){}</script>
 <style>/* Figma 48:4591: Anton is Regular only — no faux bold; buttons sit edge to edge */
 .oven .foot,.oven .foot *,.oven .btn,.oven .btn span,.oven h2{font-weight:400!important}
@@ -362,7 +362,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:899px){.courses{grid-template-columns:1fr}.course h3{flex-direction:column;align-items:flex-start;gap:8px}.course h3 small{order:-1}}
 @media (max-width:480px){.dish .pr{font-size:26px}.menu-card::before{inset:6px}}
 </style>
-<link rel="stylesheet" href="css/mobile.css?v=20261211a">
+<link rel="stylesheet" href="css/mobile.css?v=20261211b">
 <link rel="stylesheet" href="css/a11y.css?v=20261209r">
 </head>
 <body>
@@ -372,10 +372,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <header class="nav" id="nav">
  <a class="logo" href="/" aria-label="cookiekiller® — home"><img src="img/logo.svg" alt="cookiekiller® — Too Sweet For Salvation" width="177" height="52"></a>
- <nav class="nav-l" aria-label="Main"><a href="/work" data-i="n-work">Work</a><a href="/about" aria-current="page" data-i="n-about">About</a><a href="/labels" data-i="n-labels">For labels</a><a href="/contact" data-i="n-contact">Contacts</a></nav>
+ <nav class="nav-l" aria-label="Main"><a href="/work" data-i="n-work">Work</a><a href="/about" aria-current="page" data-i="n-about">About</a><a href="/about#price" data-i="n-prices">Prices</a><a href="/labels" data-i="n-labels">For labels</a><a href="/contact" data-i="n-contact">Contacts</a></nav>
  <div class="nav-r">
   <button class="b-lang" type="button" id="lang" aria-label="Переключить на русский">RU</button>
-  <button class="b-radio" type="button" data-radio aria-pressed="false"><img src="img/ab/fire-fill.svg" alt="" width="20" height="20"><span>Cursed Radio</span></button>
+  <button class="b-radio" type="button" data-radio aria-pressed="false" aria-label="Cursed Radio"><img src="img/ab/fire-fill.svg" alt="" width="20" height="20"><span>Cursed Radio</span></button>
   <a class="b-go" href="/#brief" data-i="go">Let’s Work</a>
  </div>
 </header>
@@ -396,7 +396,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  <section class="bake" aria-labelledby="bake-h">
   <div class="bake-h" id="bakeh" data-skew><h2 class="ant" id="bake-h" data-i="bake-h">How it’s baked</h2><p data-i="bake-p">Four steps, no mystery. You always know what’s in the oven and when it comes out.</p></div>
   <ol class="steps">
-   <li class="step"><div class="card"><span class="ic"><img src="img/ab/ic-brief.webp" alt="" width="160" height="160"></span><div><h3 data-i="s1h">Brief with the demon</h3><p data-i="s1p">Five minutes of questions. I reply with a scope, timeline and price within two days.</p><span class="pill" data-i="s1t">Day 1-2</span></div></div></li>
+   <li class="step"><div class="card"><span class="ic"><img src="img/ab/ic-brief.webp" alt="" width="160" height="160"></span><div><h3 data-i="s1h">Brief with the demon</h3><p data-i="s1p">Five minutes of questions. I reply with a scope, timeline and price, usually within a day.</p><span class="pill" data-i="s1t">Day 1-2</span></div></div></li>
    <li class="step"><div class="card"><span class="ic"><img src="img/ab/ic-dir.webp" alt="" width="160" height="160"></span><div><h3 data-i="s2h">Directions</h3><p data-i="s2p">Two or three routes with references and rough sketches. You pick one, or we mix.</p><span class="pill" data-i="s2t">Week 1</span></div></div></li>
    <li class="step"><div class="card"><span class="ic"><img src="img/ab/ic-bake.webp" alt="" width="160" height="160"></span><div><h3 data-i="s3h">Baking</h3><p data-i="s3p">The chosen route, done properly. Two rounds of changes are included.</p><span class="pill" data-i="s3t">Weeks 2–3</span></div></div></li>
    <li class="step"><div class="card"><span class="ic"><img src="img/ab/ic-files.webp" alt="" width="160" height="160"></span><div><h3 data-i="s4h">Files and launch</h3><p data-i="s4p">Every format you’ll need, a short guide, and help when it goes live.</p><span class="pill" data-i="s4t">Final week</span></div></div></li>
@@ -407,9 +407,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="price-h"><h2 class="ant" id="price-h" data-i="pr-h">WHAT I BAKE</h2><p data-i="pr-p">Pick a dish, or take the subscription below.</p></div>
   <div class="menu-card">
    <div class="menu-top"><b data-i="m-h">À LA CARTE</b><span data-i="m-s">One project, one price. Done by me personally, from the first sketch to the final files.</span></div>
+   <div class="c-tabs" role="tablist" aria-label="Menu"><button type="button" role="tab" aria-selected="true" aria-controls="course-1" id="ct-1" data-i="c1h">ON STAGE</button><button type="button" role="tab" aria-selected="false" aria-controls="course-2" id="ct-2" data-i="c2h">IN BUSINESS</button></div>
    <div class="courses">
-    <div class="course"><h3><span data-i="c1h">ON STAGE</span></h3><a class="dish" href="/#brief" data-brief="artists"><span class="row"><span class="nm" data-i="a1n">Band logo</span><span class="pr" data-i="a1p" data-html><i>from</i>€200</span></span><span class="in" data-i="a1i">Hand-drawn wordmark, vector files for merch and print.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="artists"><span class="row"><span class="nm" data-i="a2n">Cover art</span><span class="pr" data-i="a2p" data-html><i>from</i>€120</span></span><span class="in" data-i="a2i">Single or EP cover with every crop for stores and socials.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="artists"><span class="row"><span class="nm" data-i="a3n">Gig poster</span><span class="pr" data-i="a3p" data-html><i>from</i>€90</span></span><span class="in" data-i="a3i">Concert or tour poster, print-ready, plus a story version.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="artists"><span class="row"><span class="nm" data-i="a4n">Merch design</span><span class="pr" data-i="a4p" data-html><i>from</i>€150</span></span><span class="in" data-i="a4i">T-shirt, hoodie or patch artwork, separated for print.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="artists"><span class="row"><span class="nm" data-i="a5n">Release kit</span><span class="pr" data-i="a5p" data-html><i>from</i>€450</span></span><span class="in" data-i="a5i">Cover art, promo visuals, social pack and merch for one release.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="artists"><span class="row"><span class="nm" data-i="a6n">Artist identity</span><span class="pr" data-i="a6p" data-html><i>from</i>€1,490</span></span><span class="in" data-i="a6i">Logo, sigil, type, colours and a guide that carries every release and tour.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="artists"><span class="row"><span class="nm" data-i="a7n">Artist website / fan hub</span><span class="pr" data-i="a7p" data-html><i>from</i>€1,900</span></span><span class="in" data-i="a7i">Releases, tours, merch and members-only drops in one place, designed, built and launched.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a></div>
-    <div class="course"><h3><span data-i="c2h">IN BUSINESS</span></h3><a class="dish" href="/#brief" data-brief="brands"><span class="row"><span class="nm" data-i="b1n">Logo</span><span class="pr" data-i="b1p" data-html><i>from</i>€200</span></span><span class="in" data-i="b1i">A logo with variations for every format.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="brands"><span class="row"><span class="nm" data-i="b2n">Social media kit</span><span class="pr" data-i="b2p" data-html><i>from</i>€250</span></span><span class="in" data-i="b2i">Post and story templates your team can fill in.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="brands"><span class="row"><span class="nm" data-i="b3n">Packaging / label</span><span class="pr" data-i="b3p" data-html><i>from</i>€390</span></span><span class="in" data-i="b3i">Label, box or bag design, ready for the printer.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="brands"><span class="row"><span class="nm" data-i="b4n">Landing page</span><span class="pr" data-i="b4p" data-html><i>from</i>€790</span></span><span class="in" data-i="b4i">Designed, built responsive and launched.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="brands"><span class="row"><span class="nm" data-i="b5n">Branding</span><span class="pr" data-i="b5p" data-html><i>from</i>€1,490</span></span><span class="in" data-i="b5i">Logo, colours, type, guidelines and launch assets.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="brands"><span class="row"><span class="nm" data-i="b6n">Multi-page website</span><span class="pr" data-i="b6p" data-html><i>from</i>€1,690</span></span><span class="in" data-i="b6i">Design, build and a simple admin to edit content.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="brands"><span class="row"><span class="nm" data-i="b7n">Digital product</span><span class="pr" data-i="b7p" data-html><i>from</i>€2,400</span></span><span class="in" data-i="b7i">Apps, dashboards and marketplaces: UX flows, UI kit and a clickable prototype.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a></div>
+    <div class="course" id="course-1" role="tabpanel" aria-labelledby="ct-1"><h3><span data-i="c1h">ON STAGE</span></h3><a class="dish" href="/#brief" data-brief="artists"><span class="row"><span class="nm" data-i="a1n">Band logo</span><span class="pr" data-i="a1p" data-html><i>from</i>€200</span></span><span class="in" data-i="a1i">Hand-drawn wordmark, vector files for merch and print.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="artists"><span class="row"><span class="nm" data-i="a2n">Cover art</span><span class="pr" data-i="a2p" data-html><i>from</i>€120</span></span><span class="in" data-i="a2i">Single or EP cover with every crop for stores and socials.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="artists"><span class="row"><span class="nm" data-i="a3n">Gig poster</span><span class="pr" data-i="a3p" data-html><i>from</i>€90</span></span><span class="in" data-i="a3i">Concert or tour poster, print-ready, plus a story version.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="artists"><span class="row"><span class="nm" data-i="a4n">Merch design</span><span class="pr" data-i="a4p" data-html><i>from</i>€150</span></span><span class="in" data-i="a4i">T-shirt, hoodie or patch artwork, separated for print.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="artists"><span class="row"><span class="nm" data-i="a5n">Release kit</span><span class="pr" data-i="a5p" data-html><i>from</i>€450</span></span><span class="in" data-i="a5i">Cover art, promo visuals, social pack and merch for one release.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="artists"><span class="row"><span class="nm" data-i="a6n">Artist identity</span><span class="pr" data-i="a6p" data-html><i>from</i>€1,490</span></span><span class="in" data-i="a6i">Logo, sigil, type, colours and a guide that carries every release and tour.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="artists"><span class="row"><span class="nm" data-i="a7n">Artist website / fan hub</span><span class="pr" data-i="a7p" data-html><i>from</i>€1,900</span></span><span class="in" data-i="a7i">Releases, tours, merch and members-only drops in one place, designed, built and launched.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a></div>
+    <div class="course" id="course-2" role="tabpanel" aria-labelledby="ct-2"><h3><span data-i="c2h">IN BUSINESS</span></h3><a class="dish" href="/#brief" data-brief="brands"><span class="row"><span class="nm" data-i="b1n">Logo</span><span class="pr" data-i="b1p" data-html><i>from</i>€200</span></span><span class="in" data-i="b1i">A logo with variations for every format.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="brands"><span class="row"><span class="nm" data-i="b2n">Social media kit</span><span class="pr" data-i="b2p" data-html><i>from</i>€250</span></span><span class="in" data-i="b2i">Post and story templates your team can fill in.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="brands"><span class="row"><span class="nm" data-i="b3n">Packaging / label</span><span class="pr" data-i="b3p" data-html><i>from</i>€390</span></span><span class="in" data-i="b3i">Label, box or bag design, ready for the printer.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="brands"><span class="row"><span class="nm" data-i="b4n">Landing page</span><span class="pr" data-i="b4p" data-html><i>from</i>€790</span></span><span class="in" data-i="b4i">Designed, built responsive and launched.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="brands"><span class="row"><span class="nm" data-i="b5n">Branding</span><span class="pr" data-i="b5p" data-html><i>from</i>€1,490</span></span><span class="in" data-i="b5i">Logo, colours, type, guidelines and launch assets.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="brands"><span class="row"><span class="nm" data-i="b6n">Multi-page website</span><span class="pr" data-i="b6p" data-html><i>from</i>€1,690</span></span><span class="in" data-i="b6i">Design, build and a simple admin to edit content.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="brands"><span class="row"><span class="nm" data-i="b7n">Digital product</span><span class="pr" data-i="b7p" data-html><i>from</i>€2,400</span></span><span class="in" data-i="b7i">Apps, dashboards and marketplaces: UX flows, UI kit and a clickable prototype.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a></div>
    </div>
    <div class="menu-foot"><span data-i="m-f1">Prices in euros. The final price depends on the brief.</span></div>
   </div>
@@ -427,7 +428,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     </ul>
     <a class="terms" href="#rules" data-i="pl-terms">Full terms</a>
     <div class="cost"><b data-i="pl1-cost">€990</b><span data-i="pl-mo">/ month</span></div>
-    <div class="cta"><a href="/#brief" data-brief="artists" data-i="pl-go">Get a quote</a><a href="/#brief" data-brief="artists" aria-label="Get a quote: The Batch">↗</a></div>
+    <div class="cta"><a href="/#brief" data-brief="artists" data-i="pl-go">Let’s work</a><a href="/#brief" data-brief="artists" aria-label="Let’s work: The Batch">↗</a></div>
    </article>
    <article class="plan hot" aria-labelledby="pl2-h">
     <span class="tag" data-i="pl2-tag">Brands · products · full stack</span>
@@ -442,7 +443,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     </ul>
     <a class="terms" href="#rules" data-i="pl-terms">Full terms</a>
     <div class="cost"><b data-i="pl2-cost">€2,490</b><span data-i="pl-mo">/ month</span></div>
-    <div class="cta"><a href="/#brief" data-brief="brands" data-i="pl-go">Get a quote</a><a href="/#brief" data-brief="brands" aria-label="Get a quote: The Full Oven">↗</a></div>
+    <div class="cta"><a href="/#brief" data-brief="brands" data-i="pl-go">Let’s work</a><a href="/#brief" data-brief="brands" aria-label="Let’s work: The Full Oven">↗</a></div>
    </article>
   </div>
   <p class="price-note" data-i="pr-note" data-html>* Weekends don’t count. Just one logo or one cover? One-off projects start at €90 — <a href="/#brief" data-brief>send a brief</a>.</p>
@@ -484,9 +485,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <script>{const z=()=>{const w=document.documentElement.clientWidth;document.body.style.zoom=w>1920?(w/1920).toFixed(4):''};z();addEventListener('resize',z)}</script>
 <script src="js/lenis.min.js?v=20261207a"></script>
-<script src="js/fx.js?v=20261209v"></script>
-<script src="js/sb.js?v=20261211a"></script>
-<script src="js/shell.js?v=20261211a"></script>
+<script src="js/fx.js?v=20261211b"></script>
+<script src="js/sb.js?v=20261211b"></script>
+<script src="js/proof.js?v=20261211b" defer></script>
+<script src="js/shell.js?v=20261211b"></script>
 <script src="js/mobile.js?v=20261207b" defer></script>
 <script>
 'use strict';
@@ -495,10 +497,10 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const RU = {
- 'skip':'К содержимому','n-work':'Работы','n-about':'Обо мне','n-labels':'Лейблам','n-contact':'Контакты','go':'Заказать',
+ 'skip':'К содержимому','n-work':'Работы','n-about':'Обо мне','n-prices':'Цены','n-labels':'Лейблам','n-contact':'Контакты','go':'Заказать',
  'h1':'ПРОДАЛ ДУШУ','p':'Я Cookie. Днём проектирую маркетплейсы и преподаю UX. Ночью делаю айдентику, сайты и фан-платформы для артистов и лейблов — от блэк-метала до попа и электроники. Обе работы научили одному: <em>скука — единственный настоящий баг.</em>',
  'bake-h':'Как печётся','bake-p':'Четыре шага без тайн. Ты всегда знаешь, что в печи и когда оно выйдет.',
- 's1h':'Бриф с демоном','s1p':'Пять минут вопросов. В течение двух дней отвечаю объёмом, сроками и ценой.','s1t':'День 1–2',
+ 's1h':'Бриф с демоном','s1p':'Пять минут вопросов. Обычно в течение суток отвечаю объёмом, сроками и ценой.','s1t':'День 1–2',
  's2h':'Направления','s2p':'Два-три пути с референсами и эскизами. Выбираешь один или смешиваем.','s2t':'Неделя 1',
  's3h':'Выпекание','s3p':'Выбранный путь, сделанный как следует. Два круга правок включены.','s3t':'Недели 2–3',
  's4h':'Файлы и запуск','s4p':'Все нужные форматы, короткий гайд и помощь при запуске.','s4t':'Финальная неделя',
@@ -515,7 +517,7 @@ const RU = {
  'sub-h':'ВСЁ ВКЛЮЧЕНО','sub-p':'Нужен дизайн каждую неделю? Подписка окупается примерно с четырёх задач в месяц. Одна задача за раз, пауза — когда захочешь.',
  'pl1-tag':'Ретейнер для лейблов · артисты','pl1-for':'Всё, чем питается релизный цикл: логотипы, обложки, мерч, афиши и соцсети.',
  'pl-a':'Безлимит задач и правок в месяц','pl-b':'Одна задача за раз','pl-c':'Готово за 2–3 рабочих дня *','pl1-d':'Асинхронно в Telegram',
- 'pl-terms':'Все условия','pl1-cost':'990 €','pl2-cost':'2 490 €','pl-mo':'/ месяц','pl-go':'Узнать подробнее',
+ 'pl-terms':'Все условия','pl1-cost':'990 €','pl2-cost':'2 490 €','pl-mo':'/ месяц','pl-go':'Заказать',
  'pl2-tag':'Бренды · продукты · под ключ','pl2-for':'Всё из The Batch, плюс сайты, лендинги и интерфейсы продукта, и созвон раз в неделю.',
  'pl2-d':'Сайты, лендинги, приложения и UI продукта','pl2-e':'Созвон на 30 минут раз в неделю',
  'pr-note':'* Выходные не считаются. Нужен один логотип или одна обложка? Разовые проекты — от 90 € — <a href="/#brief" data-brief>отправь бриф</a>.',
@@ -629,6 +631,26 @@ addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimatio
  const split = () => { if (h.querySelector('.w')) return; const words = h.textContent.trim().split(/\s+/);
   h.replaceChildren(...words.flatMap((w, i) => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; return i ? [' ', s] : [s]; })); };
  split(); new MutationObserver(split).observe(h, {childList: true, characterData: true, subtree: true});
+})();
+</script>
+<style>
+/* phones: the two menus become tabs, so the price list is one short card instead of fourteen rows in a row */
+.c-tabs{display:none}
+@media (max-width:760px){
+ .c-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 14px;border-radius:99px;background:rgba(17,11,9,.08)}
+ .c-tabs button{min-height:46px;border:0;border-radius:99px;background:none;color:inherit;font:400 20px/1 Anton,Impact,sans-serif;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s}
+ .c-tabs button[aria-selected=true]{background:#110B09;color:#FFF4E5}
+ .courses .course[hidden]{display:none!important}
+ .courses .course>h3{display:none}
+}
+</style>
+<script>
+(() => { const tabs = [...document.querySelectorAll('.c-tabs [role=tab]')]; if (!tabs.length) return;
+ const mq = matchMedia('(max-width:760px)');
+ const pick = n => tabs.forEach((t, i) => { const on = i === n; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).hidden = mq.matches && !on; });
+ let cur = 0; tabs.forEach((t, i) => t.addEventListener('click', () => pick(cur = i)));
+ document.querySelector('.c-tabs').addEventListener('keydown', e => { if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; cur = (cur + 1) % 2; pick(cur); tabs[cur].focus(); });
+ mq.addEventListener('change', () => pick(cur)); pick(0);
 })();
 </script>
 </body>
