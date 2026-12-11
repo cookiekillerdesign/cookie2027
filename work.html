@@ -213,7 +213,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 </style>
 <link rel="stylesheet" href="css/fx.css?v=20261209s">
-<link rel="stylesheet" href="css/shell.css?v=20261209e">
+<link rel="stylesheet" href="css/shell.css?v=20261211a">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('ck-t'))document.documentElement.classList.add('ck-in')}catch(e){}</script>
 <style>
 /* Case sheet, old layout: slides scroll down on the left, facts stay pinned on the right */
@@ -395,7 +395,7 @@ addEventListener('DOMContentLoaded',()=>{
 .pv-c:hover .pv-cap span{gap:.25em;color:#FFF4E5!important}
 .pv-c:hover .pv-cap span::before{width:.9em}
 </style>
-<link rel="stylesheet" href="css/mobile.css?v=20261210a">
+<link rel="stylesheet" href="css/mobile.css?v=20261211a">
 <link rel="stylesheet" href="css/a11y.css?v=20261209r">
 <style>
 /* case gallery: uploaded slides keep their own proportions — nothing cropped, nothing overlapping */
@@ -599,6 +599,32 @@ addEventListener('DOMContentLoaded',()=>{
 .nx2 .k{color:#FFF4E5!important;opacity:.7!important}
 .cs-next.nx2:hover{background:#110B09!important}
 .cs-next.nx2:hover .nx-im img{transform:scale(1.1)}
+/* case story: task → solution → result, three short beats */
+.cs-story{list-style:none;margin:clamp(28px,3vw,44px) 0 0;padding:0;display:grid;gap:0;counter-reset:none}
+.cs-story li{display:grid;grid-template-columns:44px 1fr;column-gap:16px;padding:18px 0;border-top:1px solid rgba(255,244,229,.14)}
+.cs-story li:last-child{border-bottom:1px solid rgba(255,244,229,.14)}
+.cs-story .n{grid-row:span 2;font:400 22px/1 Anton,Impact,sans-serif;color:#F42D16;padding-top:2px}
+.cs-story h3{font:700 12px/1.2 Onest,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin:0 0 8px}
+.cs-story p{margin:0;font-size:clamp(15px,1vw,18px);line-height:1.45}
+.cs-story li:last-child .n{color:#80F566}
+/* next case: a quiet, clear row — where you are, what's next, one obvious arrow */
+.cs-next.nx3{display:block;position:relative;margin:clamp(32px,3vw,48px) 0 0!important;width:100%!important;padding:18px!important;border-radius:24px;background:rgba(255,244,229,.04);box-shadow:inset 0 0 0 1px rgba(255,244,229,.14);color:#FFF4E5;overflow:hidden;isolation:isolate;transition:box-shadow .35s,background .35s}
+.cs-next.nx3::after{content:"";position:absolute;inset:0;z-index:-1;background:#F42D16;transform:scaleX(0);transform-origin:0 50%;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.cs-next.nx3:hover{box-shadow:inset 0 0 0 1px #F42D16}
+.cs-next.nx3:hover::after{transform:scaleX(1)}
+.cs-next.nx3:focus-visible{outline:3px solid #80F566;outline-offset:3px}
+.cs-next.nx3>.nx3-top{display:flex;justify-content:space-between;font:700 11px/1 Onest,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.6;margin-bottom:14px}
+.cs-next.nx3>.nx3-row{display:grid;grid-template-columns:clamp(84px,7vw,120px) minmax(0,1fr) auto;align-items:center;gap:clamp(14px,1.4vw,22px)}
+.nx3-im{position:relative;display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#000}
+.cs-next.nx3 .nx3-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;transform:none;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.cs-next.nx3:hover .nx3-im img{transform:scale(1.08)}
+.nx3-tx{display:flex;flex-direction:column;gap:6px;min-width:0}
+.cs-next.nx3 .t{margin:0;font:400 clamp(26px,2.2vw,40px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;transform:none;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nx3-tx .k{font:600 14px/1.2 Onest,system-ui,sans-serif;opacity:.7}
+.nx3-row i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#FFF4E5;color:#110B09;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.cs-next.nx3:hover .nx3-row i{transform:translateX(4px)}
+@media (min-width:1100px){.cs-info .cs-next.nx3{margin-top:auto!important}.cs-info .cs-story+.cs-next.nx3{margin-top:clamp(32px,3vw,48px)!important}}
+@media (prefers-reduced-motion:reduce){.cs-next.nx3::after,.cs-next.nx3 .nx3-im img,.nx3-row i{transition:none}}
 </style>
 </head>
 <body>
@@ -652,8 +678,8 @@ addEventListener('DOMContentLoaded',()=>{
 
 <script src="js/lenis.min.js?v=20261207a"></script>
 <script src="js/fx.js?v=20261209v"></script>
-<script src="js/sb.js?v=20261209s"></script>
-<script src="js/shell.js?v=20261209e"></script>
+<script src="js/sb.js?v=20261211a"></script>
+<script src="js/shell.js?v=20261211a"></script>
 <script src="js/mobile.js?v=20261207b" defer></script>
 <script>
 'use strict';
@@ -747,6 +773,9 @@ const cs = $('#cs'), csIn = $('#cs-in');
 let csOpen = false, csIdx = 0, lastFocus = null;
 const CROPS = [['22% 30%', '78% 62%'], ['70% 40%', '30% 70%'], ['40% 45%', '62% 35%']];
 const fillCase = (i, swap) => {
+ const story = (w, ru) => { const st = w.story || {}, L = ru ? [['task', 'Задача'], ['sol', 'Решение'], ['res', 'Результат']] : [['task', 'The task'], ['sol', 'The solution'], ['res', 'The result']];
+  const items = L.map(([k, h]) => [h, (ru ? st[k + '_r'] || st[k] : st[k] || st[k + '_r']) || '']).filter(x => String(x[1]).trim());
+  return items.length ? `<ol class="cs-story">${items.map(([h, v], n) => `<li><span class="n">0${n + 1}</span><h3>${h}</h3><p>${esc(v)}</p></li>`).join('')}</ol>` : ''; };
  const w = WORKS[i], nx = WORKS[(i + 1) % WORKS.length], c = CROPS[i % CROPS.length], ru = LANG === 'ru';
  $('#cs-n').textContent = String(i + 1).padStart(2, '0'); $('#cs-t').textContent = String(WORKS.length).padStart(2, '0');
  const F = {logo:['Logo', 'Логотип'], art:['Artwork', 'Арт'], web:['Website', 'Сайт']}[w.f] || ['Work', 'Работа'];
@@ -754,7 +783,13 @@ const fillCase = (i, swap) => {
   <h2 id="cs-h">${esc(w.t)}</h2>
   <div class="cs-row"><div><p>${esc(ru ? w.dr : w.d)}</p><a class="order" href="#brief" data-brief><span>${ru ? 'ХОЧУ ТАКОЕ' : 'ORDER LIKE THIS'} →</span></a></div>
    <dl><dt>${ru ? 'Что' : 'What'}</dt><dd>${esc(ru ? w.kr : w.k)}</dd><dt>${ru ? 'Раздел' : 'Course'}</dt><dd>${F[ru ? 1 : 0]}</dd><dt>${ru ? 'Студия' : 'Studio'}</dt><dd>cookiekiller®</dd><dt>${ru ? 'Испечено' : 'Baked in'}</dt><dd>${ru ? 'Кишинёв' : 'Chișinău'}</dd></dl></div>
-  <button class="cs-next nx2" type="button" data-cs="1"><span class="nx-tx"><span class="l">${ru ? 'Следующее блюдо' : 'Next on the menu'}</span><span class="t">${esc(nx.t)}</span><span class="k">${esc(ru ? nx.kr : nx.k)}</span></span><span class="nx-im"><img src="${thumb(nx)}" alt="" loading="lazy"><i aria-hidden="true">→</i></span></button></div>
+  ${story(w, ru)}
+  <button class="cs-next nx3" type="button" data-cs="1" aria-label="${ru ? 'Следующий кейс' : 'Next case'}: ${esc(nx.t)}">
+   <span class="nx3-top"><span>${ru ? 'Следующий кейс' : 'Next case'}</span><span>${String((i + 1) % WORKS.length + 1).padStart(2, '0')} / ${String(WORKS.length).padStart(2, '0')}</span></span>
+   <span class="nx3-row"><span class="nx3-im"><img src="${thumb(nx)}" alt="" loading="lazy" decoding="async"></span>
+    <span class="nx3-tx"><span class="t">${esc(nx.t)}</span><span class="k">${esc(ru ? nx.kr : nx.k)}</span></span>
+    <i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>
+  </button></div>
   <div class="cs-g" data-lenis-prevent>${(w.gallery && w.gallery.length) ? '' : `<figure class="full"><img id="cs-img" src="${full(w)}" alt="${esc(w.t)}" width="1600" height="900"></figure>`}
    ${(w.gallery && w.gallery.length)
      ? w.gallery.map((u, k) => `<figure class="gal"><img src="${esc(u)}" alt="${esc(w.t)} — ${k + 2}" loading="lazy" decoding="async"></figure>`).join('')   /* every uploaded slide, uncropped */

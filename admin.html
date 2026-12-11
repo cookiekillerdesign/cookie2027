@@ -499,9 +499,9 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
   </div>
   <div class="sec"><h4><i>3</i>Тексты <span class="lt" id="w-lt"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ru" aria-pressed="false">RU</button></span></h4>
    <div data-lang="en"><label class="fld"><span>Тип работы <em>бейдж на карточке</em></span><input name="k" maxlength="80" placeholder="Band logo"></label>
-    <label class="fld"><span>Описание <em data-c="d"></em></span><textarea name="d" maxlength="1000" placeholder="Коротко о задаче и результате"></textarea></label></div>
+    <label class="fld"><span>Описание <em data-c="d"></em></span><textarea name="d" maxlength="1000" placeholder="Коротко о задаче и результате"></textarea></label><label class="fld"><span>Задача <em>кейс: с чем пришёл клиент</em></span><textarea name="s_task" maxlength="600" rows="2" placeholder="New label, needed a sigil that works at 16px"></textarea></label><label class="fld"><span>Решение <em>кейс: что и почему сделали</em></span><textarea name="s_sol" maxlength="600" rows="2" placeholder="Hand-drawn wordmark + a sigil for small sizes"></textarea></label><label class="fld"><span>Результат <em>кейс: что изменилось, цифры</em></span><textarea name="s_res" maxlength="600" rows="2" placeholder="Used on 3 releases, merch sold out in a week"></textarea></label></div>
    <div data-lang="ru" class="hide"><label class="fld"><span>Тип работы <em>бейдж на карточке</em></span><input name="kr" maxlength="80" placeholder="Логотип группы"></label>
-    <label class="fld"><span>Описание <em data-c="dr"></em></span><textarea name="dr" maxlength="1000"></textarea></label></div>
+    <label class="fld"><span>Описание <em data-c="dr"></em></span><textarea name="dr" maxlength="1000"></textarea></label><label class="fld"><span>Задача <em>кейс: с чем пришёл клиент</em></span><textarea name="s_task_r" maxlength="600" rows="2"></textarea></label><label class="fld"><span>Решение <em>кейс: что и почему сделали</em></span><textarea name="s_sol_r" maxlength="600" rows="2"></textarea></label><label class="fld"><span>Результат <em>кейс: что изменилось, цифры</em></span><textarea name="s_res_r" maxlength="600" rows="2"></textarea></label></div>
   </div>
   <div class="sec"><h4><i>4</i>Галерея кейса <em style="margin-left:auto;font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;color:var(--faint)">перетаскивай, чтобы менять порядок</em></h4><div class="gal" id="gal"></div></div>
   <div class="sec"><h4><i>5</i>Ссылка</h4><label class="fld"><span>Сайт, Behance… <em>необязательно</em></span><input name="link" type="url" placeholder="https://"></label></div>
@@ -513,7 +513,7 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
 
 <div class="dlg" id="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlg-h"><div><h4 id="dlg-h"></h4><p id="dlg-p"></p><footer><button class="btn" id="dlg-no">Отмена</button><button class="btn go" id="dlg-yes">Да</button></footer></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="js/sb.js?v=20261209s"></script>
+<script src="js/sb.js?v=20261211a"></script>
 <script>
 'use strict';
 (async () => {
@@ -733,6 +733,7 @@ $('#w-lt').addEventListener('click', e => { const b = e.target.closest('[data-l]
 const openWork = w => {
  isNew = !w; cur = w || { id: '', a: wf === 'brands' ? 'brands' : 'artists', f: 'logo', t: '', k: '', kr: '', d: '', dr: '', link: '', year: new Date().getFullYear(), img_url: '', thumb_url: '', gallery: [], published: false };
  ['id', 'a', 'f', 't', 'k', 'kr', 'd', 'dr', 'link', 'year'].forEach(k => fw.elements[k].value = cur[k] ?? '');
+ const st = cur.story || {}; ['task', 'sol', 'res'].forEach(k => { fw.elements['s_' + k].value = st[k] || ''; fw.elements['s_' + k + '_r'].value = st[k + '_r'] || ''; });
  fw.elements.id.readOnly = !isNew; img = null; gal = [...(cur.gallery || [])];
  setDrop(cur.img_url); drawGal(); $('#w-pub').setAttribute('aria-pressed', !!cur.published); setLang('en'); counters();
  $('#dw-h').textContent = isNew ? 'Новая работа' : cur.t; $('#w-del').classList.toggle('hide', isNew); $('#w-msg').textContent = '';
@@ -787,6 +788,8 @@ $('#w-save').addEventListener('click', async () => {
   for (const [i, x] of gal.entries()) { if (typeof x === 'string') g.push(x); else { g.push(await put(await toWebp(x.file, 2400), `${id}/g${i}-${v}.webp`)); tick(); } }
   const row = { id, a: f.get('a'), f: f.get('f'), t: String(f.get('t')).trim(), k: String(f.get('k')).trim(), kr: String(f.get('kr')).trim(), d: String(f.get('d')).trim(), dr: String(f.get('dr')).trim(),
    link: String(f.get('link')).trim(), year: f.get('year') ? +f.get('year') : null, img_url, thumb_url, gallery: g, published: $('#w-pub').getAttribute('aria-pressed') === 'true' };
+  const story = {}; ['task', 'sol', 'res'].forEach(k => ['', '_r'].forEach(x => { const v = String(f.get('s_' + k + x) || '').trim(); if (v) story[k + x] = v; }));
+  if (Object.keys(story).length || 'story' in cur) row.story = story;   // only touch the column when it exists or is being used
   if (isNew) row.sort = works.length;
   const { error } = isNew ? await sb.from('works').insert(row) : await sb.from('works').update(row).eq('id', id);
   if (error) throw error;

@@ -131,3 +131,6 @@ create policy "settings public read" on public.settings for select using (true);
 drop policy if exists "settings admin write" on public.settings;
 create policy "settings admin write" on public.settings
   for all using (public.is_admin()) with check (public.is_admin());
+
+-- case story: task → solution → result, EN and RU ({"task","task_r","sol","sol_r","res","res_r"}); empty = the block is hidden
+alter table public.works add column if not exists story jsonb not null default '{}'::jsonb;

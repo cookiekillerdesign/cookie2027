@@ -22,9 +22,11 @@ window.CK_SB = {
  C.works = async () => {
   try {
    const sb = await C.client(); if (!sb) return null;
-   const { data, error } = await sb.from('works').select('id,a,f,t,k,kr,d,dr,img_url,thumb_url,gallery,link,year').eq('published', true).order('sort');
+   const cols = 'id,a,f,t,k,kr,d,dr,img_url,thumb_url,gallery,link,year';
+   let { data, error } = await sb.from('works').select(cols + ',story').eq('published', true).order('sort');
+   if (error) ({ data, error } = await sb.from('works').select(cols).eq('published', true).order('sort'));   // story column not migrated yet: the site still loads
    if (error || !data || !data.length) return null;
-   return data.map(w => ({ id: w.id, a: w.a, f: w.f, t: w.t, k: w.k, kr: w.kr, d: w.d, dr: w.dr, src: w.img_url, srcS: w.thumb_url || w.img_url, gallery: w.gallery || [], link: w.link, year: w.year }));
+   return data.map(w => ({ id: w.id, a: w.a, f: w.f, t: w.t, k: w.k, kr: w.kr, d: w.d, dr: w.dr, src: w.img_url, srcS: w.thumb_url || w.img_url, gallery: w.gallery || [], link: w.link, year: w.year, story: w.story || {} }));
   } catch (e) { return null; }
  };
  /* site settings (radio playlist, legal texts …) as {key: value}; cached so pages never wait on the network */

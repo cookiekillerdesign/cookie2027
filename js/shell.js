@@ -17,11 +17,11 @@
 
  /* ---------- words ---------- */
  const W = {
-  en:{h:'Order a <em>batch</em>', lead:'Five quick answers. The brief lands in my inbox — I answer within 48 hours.', who:'Who is it for?', what:'What do you need?', whatS:'pick any', when:'How soon?', bud:'Budget',
+  en:{h:'Order a <em>batch</em>', lead:'Five quick answers. The brief lands in my inbox — I usually answer within a day, 48 hours at most.', who:'Who is it for?', what:'What do you need?', whatS:'pick any', when:'How soon?', bud:'Budget',
    about:'Tell me about it — name, genre or niche, links, references', name:'Your name', contact:'Email or Telegram', send:'Send the brief', tg:'Telegram', copy:'Copy for Telegram',
    need:'Pick what you need and leave your name and a contact.', baked:'BAKED.', done:'Your mail app opened with the brief. Press send there — and it’s in the oven. Rather chat?', copied:'Brief copied — paste it into the chat.', clip:'Clipboard is blocked — use “Send the brief”.',
    tabs:['Privacy · GDPR', 'Cookies', 'Terms'], ruNote:'', radio:'Cursed Radio', onAir:'ON AIR · SPOTIFY', close:'Close', heat:'Heat'},
-  ru:{h:'Заказать <em>партию</em>', lead:'Пять быстрых ответов. Бриф придёт мне на почту — отвечу в течение 48 часов.', who:'Для кого?', what:'Что нужно?', whatS:'можно несколько', when:'Как скоро?', bud:'Бюджет',
+  ru:{h:'Заказать <em>партию</em>', lead:'Пять быстрых ответов. Бриф придёт мне на почту — обычно отвечаю в течение суток, максимум за 48 часов.', who:'Для кого?', what:'Что нужно?', whatS:'можно несколько', when:'Как скоро?', bud:'Бюджет',
    about:'Расскажи подробнее — название, жанр или ниша, ссылки, референсы', name:'Как тебя зовут', contact:'Почта или Telegram', send:'Отправить бриф', tg:'Telegram', copy:'Скопировать для Telegram',
    need:'Выбери, что нужно, и оставь имя и контакт.', baked:'ИСПЕЧЕНО.', done:'Открылась почта с брифом. Нажми «отправить» — и он в печи. Удобнее в чате?', copied:'Бриф скопирован — вставь его в чат.', clip:'Буфер обмена недоступен — нажми «Отправить бриф».',
    tabs:['Конфиденциальность', 'Cookies', 'Условия'], ruNote:'Русская версия готовится; действует английский текст.', radio:'Cursed Radio', onAir:'В ЭФИРЕ · SPOTIFY', close:'Закрыть', heat:'Жар'},
@@ -45,9 +45,18 @@
  const toastEl = document.createElement('div'); toastEl.className = 'sh-toast'; toastEl.setAttribute('role', 'status');
  body.append(scrim, brief, legal, radio, toastEl);
 
+ /* the brief draft lives in localStorage until it is sent: a closed sheet, a reload or a lost tab never costs the typing */
+ const draft = {
+  key: 'ck-brief-draft',
+  load() { try { const d = JSON.parse(localStorage.getItem(this.key) || '{}'); return d && typeof d === 'object' ? d : {}; } catch (e) { return {}; } },
+  save(form) { try { const d = {}; for (const [k, v] of new FormData(form)) { const x = String(v).slice(0, 4000); if (k === 'who' || k === 'what' || k === 'when' || k === 'budget') (d[k] = d[k] || []).push(x); else d[k] = x; }
+   localStorage.setItem(this.key, JSON.stringify(d)); } catch (e) {} },
+  clear() { try { localStorage.removeItem(this.key); } catch (e) {} }
+ };
  const buildBrief = () => {
   const keep = {}; $$('input', brief).forEach(i => { if (i.type === 'checkbox' || i.type === 'radio') { if (i.checked) (keep[i.name] = keep[i.name] || []).push(i.value); } else keep[i.name] = i.value; });
   const ta = $('textarea', brief); if (ta) keep.about = ta.value;
+  if (!Object.values(keep).some(v => v && v.length)) Object.assign(keep, draft.load());   // first build of this visit: bring back what was typed last time
   const q = (name, n, label, multi, sub) => `<fieldset class="sh-q" style="--d:${n + 3}"><legend>${label}${sub ? ` <small>${sub}</small>` : ''}</legend><div class="sh-ch">${
    OPTS[name].map(o => `<label><input type="${multi ? 'checkbox' : 'radio'}" name="${name}" value="${o[0]}"${(keep[name] || []).includes(o[0]) ? ' checked' : ''}><span>${esc(ru() ? o[2] : o[1])}</span></label>`).join('')}</div></fieldset>`;
   const R = ru(), num = k => `<b class="sh-n">0${k}</b>`;
@@ -76,7 +85,7 @@
     <header class="rc-h"><b>cookiekiller®</b><span>${ru() ? 'пекарня дизайна · Кишинёв' : 'design bakery · Chișinău'}</span></header>
     <div class="rc-no"><span>${ru() ? 'заказ' : 'order'}</span><b data-rc="no">#CK-0000</b></div>
     <dl class="rc-dl" data-rc="rows"></dl>
-    <ol class="sh-next">${(ru() ? ['Читаю бриф сегодня', 'Объём, сроки и цена — до 48 ч', 'Печём после твоего «да»'] : ['I read the brief today', 'Scope, timeline & price — within 48h', 'We bake after your “yes”']).map((x, i) => `<li><b>0${i + 1}</b><span>${x}</span></li>`).join('')}</ol>
+    <ol class="sh-next">${(ru() ? ['Читаю бриф сегодня', 'Объём, сроки и цена — обычно за сутки', 'Печём после твоего «да»'] : ['I read the brief today', 'Scope, timeline & price — usually within a day', 'We bake after your “yes”']).map((x, i) => `<li><b>0${i + 1}</b><span>${x}</span></li>`).join('')}</ol>
     <div class="rc-bar" aria-hidden="true"></div><div class="rc-ty">${ru() ? 'спасибо, что выбрал печь, а не скуку' : 'thanks for choosing the oven over boring'}</div>
     <div class="st">${t('baked')}</div>
    </article></div></div>
@@ -182,30 +191,35 @@
    $('[data-rc=rows]', d).innerHTML = rows.filter(r => String(r[1] || '').trim()).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(String(v).trim().slice(0, 80))}</dd></div>`).join(''); } d.classList.add('on'); rain(); navigator.vibrate && navigator.vibrate([12, 60, 24]); setTimeout(() => $('.sh-btn', d).focus({preventScroll:true}), 700); };
  brief.addEventListener('change', heat);
  const recheck = () => { if (!$('.sh-err', brief).textContent) return; const {f} = briefText(); const ok = f.getAll('what').length && String(f.get('name') || '').trim() && String(f.get('contact') || '').trim(); if (ok) { $('.sh-err', brief).textContent = ''; $$('.sh-f.bad', brief).forEach(x => x.classList.remove('bad')); } };
- brief.addEventListener('input', () => { heat(); filled(); recheck(); });
- brief.addEventListener('change', recheck);
+ brief.addEventListener('input', e => { heat(); filled(); recheck(); const fm = e.target.form; if (fm) draft.save(fm); });
+ brief.addEventListener('change', e => { recheck(); const fm = e.target.form; if (fm) draft.save(fm); });
  brief.addEventListener('submit', e => {
   e.preventDefault(); if (!valid()) return;
   const {f, text, what} = briefText();
-  const mail = () => { location.href = `mailto:${MAIL}?subject=${encodeURIComponent(`Brief — ${what} — ${f.get('name')}`)}&body=${encodeURIComponent(text)}`; baked(f); };
-  if (!(window.CK_SB && CK_SB.on)) return mail();
-  /* Supabase configured: the brief goes straight to the admin inbox; mail stays as the fallback */
-  const btn = $('.sh-btn.go', brief); btn.disabled = true;
-  CK_SB.brief({ who: String(f.get('who') || ''), what: f.getAll('what').map(String), when: String(f.get('when') || ''), budget: String(f.get('budget') || ''),
-   about: String(f.get('about') || '').slice(0, 4000), name: String(f.get('name')).trim().slice(0, 120), contact: String(f.get('contact')).trim().slice(0, 200), lang: ru() ? 'ru' : 'en' })
-   .then(ok => { btn.disabled = false; if (ok) { $('.sh-done p', brief).textContent = ru() ? 'Бриф уже у меня. Отвечу в течение 48 часов. Хочешь быстрее — пиши в Telegram.' : 'The brief is in my inbox. I answer within 48 hours. Faster? Ping me on Telegram.'; baked(f); } else {
-     // never a fake success: say it failed, keep everything typed, offer mail and Telegram
-     const href = `mailto:${MAIL}?subject=${encodeURIComponent(`Brief — ${what} — ${f.get('name')}`)}&body=${encodeURIComponent(text)}`;
-     $('.sh-err', brief).innerHTML = (ru() ? 'Бриф не отправился. Отправь его почтой или в Telegram — всё, что ты ввёл, сохранено. ' : 'The brief didn’t go through. Send it by email or Telegram — nothing you typed is lost. ')
-      + `<a href="${esc(href)}">${ru() ? 'Отправить почтой' : 'Send by email'}</a> · <a href="${TG}" target="_blank" rel="noopener">Telegram</a>`;
-     navigator.vibrate && navigator.vibrate([10, 40, 10]);
-    } });
+  const href = `mailto:${MAIL}?subject=${encodeURIComponent(`Brief — ${what} — ${f.get('name')}`)}&body=${encodeURIComponent(text)}`;
+  const err = $('.sh-err', brief);
+  /* nothing reached me: say so plainly and hand over two routes that work on any phone — Telegram with the brief already copied, or email */
+  const fail = offline => {
+   err.innerHTML = `<b>${offline ? (ru() ? 'Отправить отсюда не вышло.' : 'Can’t send from here right now.') : (ru() ? 'Бриф не дошёл.' : 'The brief didn’t go through.')}</b> ${ru() ? 'Всё, что ты ввёл, сохранено. Выбери другой путь:' : 'Everything you typed is saved. Pick another way:'}
+    <span class="sh-alt"><button type="button" class="sh-alt-tg" data-sh-copy>${ru() ? 'Скопировать и открыть Telegram' : 'Copy & open Telegram'}</button><a href="${esc(href)}">${ru() ? 'Отправить почтой' : 'Send by email'}</a></span>`;
+   err.scrollIntoView({block: 'nearest', behavior: 'smooth'}); navigator.vibrate && navigator.vibrate([10, 40, 10]);
+  };
+  err.textContent = '';
+  if (!(window.CK_SB && CK_SB.on)) return fail(true);
+  const btn = $('.sh-btn.go', brief); btn.disabled = true; btn.setAttribute('aria-busy', 'true');
+  const timeout = new Promise(r => setTimeout(() => r(false), 15000));   // a hung request must not leave the button dead
+  Promise.race([CK_SB.brief({ who: String(f.get('who') || ''), what: f.getAll('what').map(String), when: String(f.get('when') || ''), budget: String(f.get('budget') || ''),
+   about: String(f.get('about') || '').slice(0, 4000), name: String(f.get('name')).trim().slice(0, 120), contact: String(f.get('contact')).trim().slice(0, 200), lang: ru() ? 'ru' : 'en' }).catch(() => false), timeout])
+   .then(ok => { btn.disabled = false; btn.removeAttribute('aria-busy');
+    if (!ok) return fail(false);
+    $('.sh-done p', brief).textContent = ru() ? 'Бриф уже у меня. Обычно отвечаю в течение суток, максимум за 48 часов. Хочешь быстрее — пиши в Telegram.' : 'The brief is in my inbox. I usually answer within a day, 48 hours at most. Faster? Ping me on Telegram.';
+    baked(f); draft.clear(); e.target.reset(); heat(); filled(); });
  });
  brief.addEventListener('click', async e => {
   if (!e.target.closest('[data-sh-copy]')) return;
   if (!valid()) return;
   try { await navigator.clipboard.writeText(briefText().text); toast(t('copied')); window.open(TG, '_blank', 'noopener'); }
-  catch (x) { $('.sh-err', brief).textContent = t('clip'); }
+  catch (x) { window.open(TG, '_blank', 'noopener'); $('.sh-err', brief).textContent = ru() ? 'Буфер обмена недоступен — Telegram открыт, отправь бриф кнопкой «Отправить почтой» или опиши задачу в чате.' : 'Clipboard is blocked — Telegram is open; describe the job there or use “Send by email”.'; }
  });
 
  /* ---------- legal tabs ---------- */

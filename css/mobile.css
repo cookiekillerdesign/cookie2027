@@ -234,6 +234,7 @@ html.ck-low .pv-bar,html.ck-low .ckd{backdrop-filter:none;-webkit-backdrop-filte
  .cs-info>.cs-lab{order:1;align-self:flex-start}
  .cs-info>h2{order:2}
  .cs-info>.cs-row{order:3;margin-top:18px}
+ .cs-info>.cs-story{order:3}
  .cs-g{order:4;margin-top:28px}
  .cs-info>.cs-next{margin-top:28px!important}
  .cs-info>.cs-next{order:5}

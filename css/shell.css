@@ -300,3 +300,13 @@
 @media (prefers-reduced-motion:reduce){.rc{transform:none}.sh-done.on .rc,.sh-done.on .rc .st,.sh-done.on .rc-wrap{animation:none}.rc .st{opacity:1;transform:rotate(-9deg)}}
 .sh-done{z-index:40}
 .rc .st{right:14px;bottom:30px}
+
+/* brief failed: a plain message and two routes that always work */
+.sh-err:not(:empty){padding:16px 18px;border-radius:16px;background:rgba(244,45,22,.1);border:1px solid rgba(244,45,22,.35)}
+.sh-err b{display:block;margin-bottom:4px}
+.sh-alt{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sh-alt>*{flex:1 1 200px;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:99px;font:700 15px/1 Onest,system-ui,sans-serif;text-decoration:none!important;cursor:pointer}
+.sh-alt-tg{border:0;background:#279FDB;color:#FFF4E5}
+.sh-alt a{color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.sh-btn.go[aria-busy=true]{opacity:.6;cursor:progress}
+.sh-err{scroll-margin:120px 0 160px}
