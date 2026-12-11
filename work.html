@@ -781,7 +781,7 @@ const fillCase = (i, swap) => {
  const F = {logo:['Logo', 'Логотип'], art:['Artwork', 'Арт'], web:['Website', 'Сайт']}[w.f] || ['Work', 'Работа'];
  csIn.innerHTML = `<div class="cs-info" data-lenis-prevent><span class="cs-lab">${esc(ru ? w.kr : w.k)}</span>
   <h2 id="cs-h">${esc(w.t)}</h2>
-  <div class="cs-row"><div><p>${esc(ru ? w.dr : w.d)}</p><a class="order" href="#brief" data-brief><span>${ru ? 'ЗАКАЗАТЬ' : 'LET’S WORK'} →</span></a></div>
+  <div class="cs-row"><div><a class="order" href="#brief" data-brief><span>${ru ? 'ЗАКАЗАТЬ' : 'LET’S WORK'} →</span></a></div>
    <dl><dt>${ru ? 'Что' : 'What'}</dt><dd>${esc(ru ? w.kr : w.k)}</dd><dt>${ru ? 'Раздел' : 'Course'}</dt><dd>${F[ru ? 1 : 0]}</dd><dt>${ru ? 'Студия' : 'Studio'}</dt><dd>cookiekiller®</dd><dt>${ru ? 'Испечено' : 'Baked in'}</dt><dd>${ru ? 'Кишинёв' : 'Chișinău'}</dd></dl></div>
   ${story(w, ru)}
   <button class="cs-next nx3" type="button" data-cs="1" aria-label="${ru ? 'Следующий кейс' : 'Next case'}: ${esc(nx.t)}">
