@@ -578,14 +578,18 @@ if ((CKx && CKx.arrived) || RM || !CKx) {
 .pull .fan img:nth-child(1){rotate:calc(var(--pp,0) * -16deg);translate:calc(-50% - var(--pp,0) * 70px) calc((1 - var(--pp,0)) * 70px + 10px)}
 .pull .fan img:nth-child(2){z-index:2;width:118px}
 .pull .fan img:nth-child(3){rotate:calc(var(--pp,0) * 16deg);translate:calc(-50% + var(--pp,0) * 70px) calc((1 - var(--pp,0)) * 70px + 10px)}
-.pull .pw small{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:#80F566;color:#110B09;font:700 12px/1 Onest,sans-serif;letter-spacing:.14em}
-.pull .pw small::before{content:"";width:7px;height:7px;border-radius:50%;background:#110B09;animation:pullDot 1s ease-in-out infinite}
+/* oven gauge: pulling heats the oven 20° → 220°; the bar glows from ember to lime and the door opens at the top */
+.pull .pw .gauge{position:relative;z-index:2;display:grid;grid-template-columns:auto 120px auto;align-items:center;gap:12px;padding:9px 16px 9px 18px;border-radius:99px;background:#110B09;box-shadow:0 0 0 1px rgba(255,244,229,.12),0 10px 30px -8px rgba(0,0,0,.6);font:700 11px/1 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#FFF4E5}
+.pull .gauge .gt{opacity:.7}
+.pull .gauge .gb{position:relative;height:6px;border-radius:3px;background:rgba(255,244,229,.16);overflow:hidden}
+.pull .pw .gauge .gb i{display:block;position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--pp,0));background:linear-gradient(90deg,#F42D16,#F58634 55%,#80F566);box-shadow:0 0 12px rgba(245,134,52,.7)}
+.pull .gauge .gv{min-width:4.2ch;font:400 22px/1 Anton,Impact,sans-serif;letter-spacing:0;color:#F58634;text-align:left;transform:skewX(-12deg)}
 @keyframes pullDot{50%{opacity:.25}}
 .pull .pw b{position:relative;font:400 clamp(64px,calc(9vw + var(--pp,0) * 5vw),170px)/.86 Anton,Impact,sans-serif;transform:skewX(-10deg);letter-spacing:.01em;color:transparent;-webkit-text-stroke:2px #FFF4E5;
  background:linear-gradient(90deg,#FFF4E5 calc(var(--pp,0) * 100%),transparent 0) no-repeat;-webkit-background-clip:text;background-clip:text}
 .pull .pw .pull-s{font:600 16px/1.3 Onest,sans-serif;color:#FFF4E5;text-align:center;white-space:normal;max-width:300px}
 .pull .pw i{display:none}
-@media (prefers-reduced-motion:reduce){.pull .pw small::before{animation:none}}
+
 .hint{position:fixed;left:50%;bottom:22px;z-index:59;translate:-50% 0;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:99px;background:rgba(17,11,9,.55);backdrop-filter:blur(8px);color:#FFF4E5;font:600 13px/1 Onest,sans-serif;letter-spacing:.04em;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
 body.go .hint{opacity:calc(1 - var(--pp,0) * 4);transform:none}
 .hint span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#80F566;color:#110B09;font-size:13px;animation:hintB 1.6s ease-in-out infinite}
@@ -594,7 +598,7 @@ body.go .hint{opacity:calc(1 - var(--pp,0) * 4);transform:none}
 @media (max-width:1180px){.hint{display:none}}   /* touch: the dock owns the bottom edge; the pull still works */
 @media (prefers-reduced-motion:reduce){.hint span{animation:none}}
 </style>
-<div class="pull" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path id="pullp" fill="#110B09" d=""/></svg><div class="pw"><span class="fan"><img src="work/05s.webp" alt="" loading="lazy" decoding="async"><img src="work/01s.webp" alt="" loading="lazy" decoding="async"><img src="work/02s.webp" alt="" loading="lazy" decoding="async"></span><small id="pull-k">KEEP SCROLLING</small><b id="pull-t">WORK</b><span class="pull-s" id="pull-s">Portfolio · logos, artwork, websites</span><i></i></div></div>
+<div class="pull" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path id="pullp" fill="#110B09" d=""/></svg><div class="pw"><span class="fan"><img src="work/05s.webp" alt="" loading="lazy" decoding="async"><img src="work/01s.webp" alt="" loading="lazy" decoding="async"><img src="work/02s.webp" alt="" loading="lazy" decoding="async"></span><small id="pull-k" class="gauge"><span class="gt" id="pull-kt">PREHEATING</span><span class="gb"><i></i></span><b class="gv" id="pull-kv">20°</b></small><b id="pull-t">WORK</b><span class="pull-s" id="pull-s">Portfolio · logos, artwork, websites</span><i></i></div></div>
 <script>
 (() => {
  const root = document.documentElement, path = document.getElementById('pullp'), RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -607,11 +611,13 @@ body.go .hint{opacity:calc(1 - var(--pp,0) * 4);transform:none}
  addEventListener('touchmove', e => { if (ty == null) return; const y = e.touches[0].clientY; push((ty - y) / (innerHeight * .28)); ty = y; }, {passive: true});
  addEventListener('touchend', () => { ty = null; }, {passive: true});
  addEventListener('keydown', e => { if (['ArrowDown', 'PageDown', ' '].includes(e.key) && !e.target.closest('input,textarea,button')) push(.22); });
+ const kv = document.getElementById('pull-kv'); let lastDeg = -1;
  const tick = now => {
   if (!gone && now - last > 420) pull = Math.max(0, pull - .012);   // let go and the floor sinks back
   shown += (pull - shown) * (RM ? 1 : .18);
   const p = shown < .001 ? 0 : shown;
   root.style.setProperty('--pp', p.toFixed(4));
+  { const deg = Math.round(20 + p * 200); if (deg !== lastDeg) { lastDeg = deg; kv.textContent = deg + '°'; } }   // oven gauge: keep pulling to bring it to 220°
   // liquid top edge: a sagging, wobbling crest that flattens as it fills
   const w = (1 - p) * 14, t = now / 380;
   let d = `M0 100V${(w * .5 + Math.sin(t) * w * .3).toFixed(2)}`;
@@ -621,7 +627,7 @@ body.go .hint{opacity:calc(1 - var(--pp,0) * 4);transform:none}
   requestAnimationFrame(tick);
  };
  /* say exactly where the pull leads, in the page language */
- const pl = () => { const r = (document.documentElement.lang || '').startsWith('ru'); document.getElementById('pull-k').textContent = r ? 'ЛИСТАЙ ДАЛЬШЕ' : 'KEEP SCROLLING'; document.getElementById('pull-t').textContent = r ? 'РАБОТЫ' : 'WORK'; document.getElementById('pull-s').textContent = r ? 'Портфолио · логотипы, арт, сайты' : 'Portfolio · logos, artwork, websites'; };
+ const pl = () => { const r = (document.documentElement.lang || '').startsWith('ru'); document.getElementById('pull-kt').textContent = r ? 'РАЗОГРЕВ' : 'PREHEATING'; document.getElementById('pull-t').textContent = r ? 'РАБОТЫ' : 'WORK'; document.getElementById('pull-s').textContent = r ? 'Портфолио · логотипы, арт, сайты' : 'Portfolio · logos, artwork, websites'; };
  pl(); new MutationObserver(pl).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
  requestAnimationFrame(tick);
  addEventListener('pageshow', e => { if (e.persisted) { gone = false; pull = shown = 0; } });
@@ -730,7 +736,7 @@ body.go .hint{opacity:calc(1 - var(--pp,0) * 4);transform:none}
   const w = (list || []).filter(x => x && (x.srcS || x.src)).slice(0, 3); if (w.length < 3) return;
   [1, 0, 2].forEach((slot, i) => { const im = fan[slot], url = w[i].srcS || w[i].src; const pre = new Image(); pre.onload = () => { im.src = url; }; pre.src = url; });   // centre card = the newest
  }).catch(() => {});
- ('requestIdleCallback' in window ? requestIdleCallback : setTimeout)(run, 1500);
+ 'requestIdleCallback' in window ? requestIdleCallback(run, {timeout: 3000}) : setTimeout(run, 1500);
 })();
 </script>
 </body>
