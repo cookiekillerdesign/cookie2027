@@ -226,6 +226,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  .cs-g>figure{flex:none;position:relative;overflow:hidden;width:100%;height:auto!important;aspect-ratio:16/9!important;margin:0}
  .cs-g>figure>img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover}   /* fixed-height column: rows must not shrink, or the slides overlap */
  .cs-info{order:2;display:flex;flex-direction:column;height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:clamp(24px,3vw,48px)}
+ .cs-info>*{flex-shrink:0}   /* a long story scrolls the column; nothing gets squashed (next-case card, story text) */
  .cs-info .cs-lab{align-self:flex-start}
  .cs-info h2{font-size:clamp(38px,3.2vw,64px)!important;line-height:.95!important}
  .cs-info .cs-row{grid-template-columns:1fr;gap:28px;margin-top:24px}
