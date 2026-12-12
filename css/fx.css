@@ -272,5 +272,19 @@ html.ck-dock .ckm-b:active{transform:scale(.88)}
 
 /* header with the Prices link: on 1000–1279 the radio keeps its icon and bars, its name goes; nothing wraps */
 .b-go{white-space:nowrap}
-@media (min-width:1000px) and (max-width:1279px){.b-radio>span,.b-radio .rd-l{display:none!important}.b-radio{padding-inline:14px!important;gap:10px!important;width:auto!important}}
 .nav>a:first-child,.nav>.logo{flex:none}
+
+/* header (variant C): links centred; language + radio in one quiet capsule beside the CTA; radio is an icon */
+.nav .nav-l{margin-inline:auto!important}
+.b-util{display:flex;align-items:center;gap:4px;padding:4px;border-radius:99px;background:rgba(255,244,229,.07);flex:none}
+.b-util .b-lang{height:46px!important;min-width:0;padding:0!important;gap:0!important;border:0!important;border-radius:99px!important;background:none!important;box-shadow:none!important;color:#FFF4E5;font:700 14px/1 Onest,system-ui,sans-serif!important}
+.b-util .b-lang i{display:none}
+.b-util .b-lang .lg{display:grid;place-items:center;width:42px;height:46px;border-radius:99px;opacity:.5;font-weight:700;transition:background .25s,color .25s,opacity .25s}
+.b-util .b-lang .lg.on{background:#FFF4E5;color:#110B09;opacity:1}
+.b-util .b-lang:hover .lg:not(.on){opacity:.9}
+.b-util .b-radio{width:46px!important;height:46px!important;padding:0!important;gap:0!important;justify-content:center!important;border:0!important;border-radius:50%!important;background:none;box-shadow:inset 0 0 0 1.5px rgba(128,245,102,.6)!important}
+.b-util .b-radio>img,.b-util .b-radio .rd-l{display:none!important}
+.b-util .b-radio .rd-eq{margin:0!important}
+.b-util .b-radio[aria-pressed=true]{box-shadow:0 0 24px -4px rgba(128,245,102,.7)!important}
+.b-util .b-lang:focus-visible,.b-util .b-radio:focus-visible{outline:2px solid #80F566;outline-offset:2px}
+@media (max-width:999px){html.ck-dock .nav .b-util{display:none!important}}

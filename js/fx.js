@@ -269,6 +269,14 @@ document.querySelectorAll('.b-radio').forEach(b => {
  eq.innerHTML = '<b></b><b></b><b></b><b></b>'; b.append(eq);
 });
 
+/* Header utilities: language + radio share one capsule next to the CTA (navigation · settings · action). */
+document.querySelectorAll('.nav').forEach(n => {
+ const l = n.querySelector('.b-lang'), r = n.querySelector('.b-radio');
+ if (!l || !r || n.querySelector('.b-util')) return;
+ const u = document.createElement('div'); u.className = 'b-util';
+ l.before(u); u.append(l, r); r.title = r.getAttribute('aria-label') || 'Cursed Radio';
+});
+
 /* Language switch: visible copy "re-tunes" — letters scramble through Latin/Cyrillic/glyphs and lock in left to right,
    the RU/EN button flips. Triggered by <html lang> changing, so it works with every page's own i18n code. */
 (() => {
