@@ -723,5 +723,15 @@ body.go .hint{opacity:calc(1 - var(--pp,0) * 4);transform:none}
  });
 })();
 </script>
+<script>
+/* the "Work" pull shows the three works that open the menu right now (admin order), not a fixed old trio */
+(() => { const fan = document.querySelectorAll('.pull .fan img'); if (fan.length < 3 || !window.CK_SB || !CK_SB.works) return;
+ const run = () => CK_SB.works().then(list => {
+  const w = (list || []).filter(x => x && (x.srcS || x.src)).slice(0, 3); if (w.length < 3) return;
+  [1, 0, 2].forEach((slot, i) => { const im = fan[slot], url = w[i].srcS || w[i].src; const pre = new Image(); pre.onload = () => { im.src = url; }; pre.src = url; });   // centre card = the newest
+ }).catch(() => {});
+ ('requestIdleCallback' in window ? requestIdleCallback : setTimeout)(run, 1500);
+})();
+</script>
 </body>
 </html>
