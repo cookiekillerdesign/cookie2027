@@ -225,22 +225,101 @@
  /* ---------- legal tabs ---------- */
  legal.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b && b.getAttribute('aria-selected') !== 'true') openLegal(b.dataset.tab); });
 
- /* ---------- radio ---------- */
- const buildRadio = () => {
-  radio.innerHTML = `<header><span class="rec" aria-hidden="true"></span><div><b>${t('radio')}</b><small>${t('onAir')}</small></div><span class="sh-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button type="button" data-radio-close aria-label="${t('close')}">✕</button></header><div class="slot">${radio.dataset.loaded ? $('.slot', radio)?.innerHTML || '' : ''}</div>`;
+ /* ---------- radio: "island" — opens expanded, folds to a pill that keeps playing, ✕ stops it ----------
+    Sound is Spotify's embed, driven through its iFrame API (play/pause, position, seek). If that API can't load,
+    the plain embed still plays and our transport controls simply stay hidden. */
+ const IC = {
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
+  back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="16.5" text-anchor="middle" font-size="6.5" font-weight="800" font-family="Onest,sans-serif">15</text></svg>',
+  fwd: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1l5 5-5 5V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/><text x="12" y="16.5" text-anchor="middle" font-size="6.5" font-weight="800" font-family="Onest,sans-serif">15</text></svg>',
+  fold: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
  };
  /* playlist comes from the admin (settings.radio.playlist), falls back to the house mix */
  const radioId = () => { const v = window.CK_SB && CK_SB.settings && CK_SB.settings.cached(); const id = v && v.radio && v.radio.playlist;
   return /^[A-Za-z0-9]{10,40}$/.test(id || '') ? id : '37i9dQZF1EQpgT26jgbgRI'; };
+ const EQ = '<span class="sh-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+ const st = { on: false, big: true, paused: true, pos: 0, dur: 0, at: 0, ctrl: null, api: false };
+ const fmtT = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+ const buildRadio = () => {
+  const L = ru() ? { fold: 'Свернуть', stop: 'Выключить радио', open: 'Развернуть плеер', back: 'Назад 15 секунд', fwd: 'Вперёд 15 секунд', seek: 'Позиция трека', sub: 'Микс метала · Spotify' }
+                 : { fold: 'Minimise', stop: 'Turn the radio off', open: 'Open the player', back: 'Back 15 seconds', fwd: 'Forward 15 seconds', seek: 'Track position', sub: 'Metal mix · Spotify' };
+  radio.innerHTML = `
+   <button type="button" class="isl-pill" data-isl-open aria-label="${L.open}"><span class="rec" aria-hidden="true"></span><span class="pt"><b>${t('radio')}</b><small data-isl-time>${t('onAir')}</small></span>${EQ}</button>
+   <button type="button" class="isl-mini pp" data-isl-pp aria-label="Play">${IC.play}</button>
+   <button type="button" class="isl-mini x" data-radio-close aria-label="${L.stop}">✕</button>
+   <div class="isl-big">
+    <header><span class="rec" aria-hidden="true"></span><div><b>${t('radio')}</b><small>${L.sub}</small></div>${EQ}
+     <button type="button" data-isl-fold aria-label="${L.fold}">${IC.fold}</button><button type="button" data-radio-close aria-label="${L.stop}">✕</button></header>
+    <div class="isl-tr" hidden>
+     <div class="isl-bar"><span data-isl-cur>0:00</span><input type="range" min="0" max="1000" value="0" step="1" aria-label="${L.seek}" data-isl-seek><span data-isl-dur>0:00</span></div>
+     <div class="isl-ctl"><button type="button" data-isl-skip="-15" aria-label="${L.back}">${IC.back}</button><button type="button" class="pp" data-isl-pp aria-label="Play">${IC.play}</button><button type="button" data-isl-skip="15" aria-label="${L.fwd}">${IC.fwd}</button></div>
+    </div>
+   </div>`;
+  radio.querySelector('.isl-big').append(Object.assign(document.createElement('div'), { className: 'slot' }));
+  paint();
+ };
+ /* language switch: relabel in place — moving or rebuilding the embed would reload it and cut the music */
+ const relabel = () => {
+  const L = ru() ? ['Свернуть', 'Выключить радио', 'Развернуть плеер', 'Назад 15 секунд', 'Вперёд 15 секунд', 'Позиция трека', 'Микс метала · Spotify']
+                 : ['Minimise', 'Turn the radio off', 'Open the player', 'Back 15 seconds', 'Forward 15 seconds', 'Track position', 'Metal mix · Spotify'];
+  $$('[data-isl-fold]', radio).forEach(b => b.setAttribute('aria-label', L[0])); $$('[data-radio-close]', radio).forEach(b => b.setAttribute('aria-label', L[1]));
+  $$('[data-isl-open]', radio).forEach(b => b.setAttribute('aria-label', L[2])); $$('[data-isl-skip="-15"]', radio).forEach(b => b.setAttribute('aria-label', L[3]));
+  $$('[data-isl-skip="15"]', radio).forEach(b => b.setAttribute('aria-label', L[4])); $$('[data-isl-seek]', radio).forEach(b => b.setAttribute('aria-label', L[5]));
+  const sub = $('.isl-big header small', radio); if (sub) sub.textContent = L[6]; paint();
+ };
+ /* paint state into the DOM: classes, labels, times, slider */
+ const paint = () => {
+  radio.classList.toggle('on', st.on); radio.classList.toggle('big', st.big); radio.classList.toggle('playing', !st.paused);
+  radio.setAttribute('aria-hidden', !st.on);
+  $$('[data-radio]').forEach(b => b.setAttribute('aria-pressed', st.on));
+  const tr = $('.isl-tr', radio); if (tr) tr.hidden = !st.api;
+  $$('[data-isl-pp]', radio).forEach(b => { b.innerHTML = st.paused ? IC.play : IC.pause; b.setAttribute('aria-label', st.paused ? (ru() ? 'Играть' : 'Play') : (ru() ? 'Пауза' : 'Pause')); });
+  tick();
+ };
+ const now = () => st.paused ? st.pos : Math.min(st.dur || Infinity, st.pos + (performance.now() - st.at));
+ const tick = () => {
+  const p = now(), sk = $('[data-isl-seek]', radio);
+  const c = $('[data-isl-cur]', radio), d = $('[data-isl-dur]', radio), tm = $('[data-isl-time]', radio);
+  if (c) c.textContent = fmtT(p); if (d) d.textContent = fmtT(st.dur);
+  if (sk && !sk.matches(':active')) { sk.value = st.dur ? Math.round(p / st.dur * 1000) : 0; sk.style.setProperty('--v', (sk.value / 10) + '%'); }
+  if (tm) tm.textContent = st.api && st.dur ? `${fmtT(p)} / ${fmtT(st.dur)}` : t('onAir');
+ };
+ setInterval(() => { if (st.on && !st.paused) tick(); }, 500);
+ /* Spotify iFrame API: one shared loader; on failure fall back to the plain embed */
+ const embed = () => {
+  const slot = $('.slot', radio); if (!slot || slot.dataset.done) return; slot.dataset.done = '1';
+  const uri = 'spotify:playlist:' + radioId();
+  const plain = () => { if (!$('iframe', slot)) slot.innerHTML = '<iframe title="Cursed Radio — Spotify playlist" src="https://open.spotify.com/embed/playlist/' + radioId() + '?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>'; };
+  const host = document.createElement('div'); slot.append(host);
+  const fail = setTimeout(() => { if (!st.ctrl) { host.remove(); plain(); } }, 8000);
+  window.onSpotifyIframeApiReady = API => API.createController(host, { uri, width: '100%', height: 80, theme: 'dark' }, ctrl => {
+   clearTimeout(fail); st.ctrl = ctrl; st.api = true; paint();
+   ctrl.addListener('playback_update', e => { const d = e.data || {}; st.paused = !!d.isPaused || !!d.isBuffering && st.paused; st.pos = d.position || 0; st.dur = d.duration || st.dur; st.at = performance.now(); paint(); });
+   ctrl.addListener('ready', () => { try { ctrl.play(); } catch (x) {} });
+  });
+  const sc = document.createElement('script'); sc.src = 'https://open.spotify.com/embed/iframe-api/v1'; sc.async = true;
+  sc.onerror = () => { clearTimeout(fail); host.remove(); plain(); }; document.head.append(sc);
+ };
  let radioOn = false;
  const setRadio = on => {
-  radioOn = on;
+  radioOn = on; st.on = on;
   if (!radio.firstChild) buildRadio();
-  if (on && !$('iframe', radio)) { $('.slot', radio).innerHTML = '<iframe title="Cursed Radio — Spotify playlist" src="https://open.spotify.com/embed/playlist/' + radioId() + '?utm_source=generator&theme=0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>'; radio.dataset.loaded = '1'; }
-  radio.classList.toggle('on', on); radio.setAttribute('aria-hidden', !on);
-  $$('[data-radio]').forEach(b => b.setAttribute('aria-pressed', on));
+  if (on) { st.big = true; embed(); }
+  else if (st.ctrl) { try { st.ctrl.pause(); } catch (x) {} }
+  else { const f = $('.slot iframe', radio); if (f) { const src = f.src; f.src = 'about:blank'; f.src = src; } }   // plain embed: reload to stop sound
+  paint();
  };
- radio.addEventListener('click', e => { if (e.target.closest('[data-radio-close]')) setRadio(false); });
+ radio.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.matches('[data-radio-close]')) return setRadio(false);
+  if (b.matches('[data-isl-fold]')) { st.big = false; paint(); return; }
+  if (b.matches('[data-isl-open]')) { st.big = true; paint(); return; }
+  if (b.matches('[data-isl-pp]') && st.ctrl) { st.ctrl.togglePlay(); return; }
+  if (b.matches('[data-isl-skip]') && st.ctrl && st.dur) { st.ctrl.seek(Math.max(0, Math.min(st.dur, now() + +b.dataset.islSkip * 1000)) / 1000); }
+ });
+ radio.addEventListener('input', e => { const sk = e.target.closest('[data-isl-seek]'); if (!sk) return; sk.style.setProperty('--v', (sk.value / 10) + '%'); const c = $('[data-isl-cur]', radio); if (c) c.textContent = fmtT(sk.value / 1000 * st.dur); });
+ radio.addEventListener('change', e => { const sk = e.target.closest('[data-isl-seek]'); if (sk && st.ctrl && st.dur) st.ctrl.seek(sk.value / 1000 * st.dur / 1000); });
 
  /* ---------- toast ---------- */
  let tt = 0;
@@ -268,7 +347,7 @@
   }
  }, true);
  // language switch rebuilds whatever is open
- new MutationObserver(() => { if (current === brief) buildBrief(); if (current === legal) openLegal($('[aria-selected=true]', legal).dataset.tab); if (radio.firstChild) { const l = radio.dataset.loaded; const ifr = $('iframe', radio); buildRadio(); if (ifr) $('.slot', radio).append(ifr); } })
+ new MutationObserver(() => { if (current === brief) buildBrief(); if (current === legal) openLegal($('[aria-selected=true]', legal).dataset.tab); if (radio.firstChild) relabel(); })
   .observe(doc, {attributes:true, attributeFilter:['lang']});
  // deep links: /#brief, /about.html#terms …
  // deep links: #brief, #brief?type=artists|brands (pre-selects who it is for), #privacy, #cookies, #terms

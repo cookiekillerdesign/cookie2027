@@ -310,3 +310,53 @@
 .sh-alt a{color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 .sh-btn.go[aria-busy=true]{opacity:.6;cursor:progress}
 .sh-err{scroll-margin:120px 0 160px}
+
+/* ── Cursed Radio · island: expanded player ⇄ pill that keeps playing ── */
+.sh-radio{top:96px;bottom:auto!important;left:auto!important;right:max(12px,calc((100vw - 1114px) / 2));margin:0!important;width:380px;padding:14px;border-radius:32px;background:#050302;box-shadow:0 0 0 1px rgba(128,245,102,.28),0 30px 60px -12px rgba(0,0,0,.65);
+ transform-origin:100% 0;transform:translateY(-14px) scale(.6);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.34,1.3,.64,1),opacity .25s,visibility 0s .45s,width .5s cubic-bezier(.34,1.2,.64,1),border-radius .5s,padding .5s}
+.sh-radio.on{transform:none;opacity:1;visibility:visible;transition:transform .55s cubic-bezier(.34,1.3,.64,1),opacity .2s,width .5s cubic-bezier(.34,1.2,.64,1),border-radius .5s,padding .5s}
+.sh-radio .sh-eq{color:var(--sh-green)}
+.sh-radio:not(.playing) .sh-eq i{animation-play-state:paused}
+.sh-radio .rec{animation-play-state:paused}.sh-radio.playing .rec{animation-play-state:running}
+.sh-radio button{border:0;cursor:pointer;color:var(--sh-cream);font:inherit}
+.sh-radio button:focus-visible,.sh-radio input:focus-visible{outline:2px solid var(--sh-green);outline-offset:2px}
+.sh-radio svg{display:block;width:22px;height:22px;fill:currentColor}
+/* pill (folded) */
+.isl-pill,.isl-mini{display:none!important}
+.sh-radio:not(.big){width:330px;padding:6px;border-radius:99px;display:flex;align-items:center;gap:6px}
+.sh-radio:not(.big) .isl-pill{display:flex!important;align-items:center;gap:10px;flex:1;min-width:0;padding:0 6px 0 0;background:none;text-align:left}
+.sh-radio:not(.big) .isl-mini{display:grid!important;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,244,229,.1)}
+.sh-radio:not(.big) .isl-mini.pp{background:var(--sh-cream);color:#110B09}
+.sh-radio:not(.big) .isl-mini svg{width:18px;height:18px}
+.isl-pill .rec{width:44px!important;height:44px!important;flex:none}
+.isl-pill .pt{flex:1;min-width:0}
+.isl-pill b{font-size:17px!important}
+.isl-pill small{letter-spacing:.04em!important;font-family:'JetBrains Mono',ui-monospace,monospace!important;opacity:.6!important;white-space:nowrap}
+.sh-radio:not(.big) .isl-big{position:absolute;left:0;top:0;width:380px;visibility:hidden;pointer-events:none;opacity:0}
+/* expanded */
+.isl-big header{display:flex;align-items:center;gap:12px;padding:2px 2px 14px}
+.isl-big header div{flex:1;min-width:0}
+.isl-big header button{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(255,244,229,.1);font-weight:700;flex:none}
+.isl-big header button svg{width:18px;height:18px}
+.isl-tr{padding:2px 4px 14px}
+.isl-tr[hidden]{display:none}
+.isl-bar{display:flex;align-items:center;gap:10px;font:500 11px/1 'JetBrains Mono',ui-monospace,monospace;color:rgba(255,244,229,.55)}
+.isl-bar input{flex:1;-webkit-appearance:none;appearance:none;height:20px;background:none;cursor:pointer;--v:0%}
+.isl-bar input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--sh-green) var(--v),rgba(255,244,229,.14) var(--v))}
+.isl-bar input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--sh-green) var(--v),rgba(255,244,229,.14) var(--v))}
+.isl-bar input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-4px;border-radius:50%;background:var(--sh-cream);box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.isl-bar input::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--sh-cream)}
+.isl-ctl{display:flex;justify-content:center;align-items:center;gap:28px;margin-top:12px}
+.isl-ctl button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:none;opacity:.85}
+.isl-ctl button:hover{opacity:1}
+.isl-ctl .pp{width:60px;height:60px;background:var(--sh-cream);color:#110B09;opacity:1;transition:transform .2s}
+.isl-ctl .pp:active{transform:scale(.92)}
+.isl-ctl .pp svg{width:24px;height:24px}
+.sh-radio .slot iframe{height:80px!important;border-radius:14px}
+@media(max-width:999px){
+ .sh-radio{padding:12px!important;border-radius:28px!important;top:auto;bottom:calc(84px + env(safe-area-inset-bottom))!important;left:max(8px,env(safe-area-inset-left))!important;right:max(8px,env(safe-area-inset-right));width:auto;transform-origin:50% 100%;transform:translateY(14px) scale(.8)}
+ .sh-radio:not(.big){width:auto;left:max(8px,env(safe-area-inset-left))!important;padding:6px!important;border-radius:99px!important}
+ .sh-radio:not(.big) .isl-big{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.sh-radio,.sh-radio.on{transition:opacity .2s,visibility 0s}}
+.isl-ctl [data-isl-skip] svg{width:28px;height:28px}
