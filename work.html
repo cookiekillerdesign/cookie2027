@@ -605,7 +605,13 @@ addEventListener('DOMContentLoaded',()=>{
 .cs-story li:last-child{border-bottom:1px solid rgba(255,244,229,.14)}
 .cs-story .n{grid-row:span 2;font:400 22px/1 Anton,Impact,sans-serif;color:#F42D16;padding-top:2px}
 .cs-story h3{font:700 12px/1.2 Onest,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin:0 0 8px}
-.cs-story p{margin:0;font-size:clamp(15px,1vw,18px);line-height:1.45}
+.cs-story .tx{display:grid;gap:12px;font-size:clamp(15px,1vw,18px);line-height:1.5}
+.cs-story .tx p{margin:0}
+.cs-story .tx b{font-weight:700;color:#FFF4E5}
+.cs-story .tx h4{display:flex;gap:10px;align-items:baseline;margin:6px 0 -6px;font:700 clamp(16px,1.1vw,19px)/1.3 Onest,system-ui,sans-serif}
+.cs-story .tx h4 span{font:400 18px/1 Anton,Impact,sans-serif;color:#80F566}
+.cs-story .tx ol,.cs-story .tx ul{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.cs-story .tx ol li,.cs-story .tx ul li{display:list-item;padding:0;border:0!important;grid-template-columns:none}
 .cs-story li:last-child .n{color:#80F566}
 /* next case: a quiet, clear row — where you are, what's next, one obvious arrow */
 .cs-next.nx3{display:block;position:relative;margin:clamp(32px,3vw,48px) 0 0!important;width:100%!important;padding:18px!important;border-radius:24px;background:rgba(255,244,229,.04);box-shadow:inset 0 0 0 1px rgba(255,244,229,.14);color:#FFF4E5;overflow:hidden;isolation:isolate;transition:box-shadow .35s,background .35s}
@@ -775,7 +781,19 @@ const CROPS = [['22% 30%', '78% 62%'], ['70% 40%', '30% 70%'], ['40% 45%', '62% 
 const fillCase = (i, swap) => {
  const story = (w, ru) => { const st = w.story || {}, L = ru ? [['task', 'Задача'], ['sol', 'Решение'], ['res', 'Результат']] : [['task', 'The task'], ['sol', 'The solution'], ['res', 'The result']];
   const items = L.map(([k, h]) => [h, (ru ? st[k + '_r'] || st[k] : st[k] || st[k + '_r']) || '']).filter(x => String(x[1]).trim());
-  return items.length ? `<ol class="cs-story">${items.map(([h, v], n) => `<li><span class="n">0${n + 1}</span><h3>${h}</h3><p>${esc(v)}</p></li>`).join('')}</ol>` : ''; };
+  return items.length ? `<ol class="cs-story">${items.map(([h, v], n) => `<li><span class="n">0${n + 1}</span><h3>${h}</h3><div class="tx">${prose(v)}</div></li>`).join('')}</ol>` : ''; };
+ /* story text as written in the admin: blank line = paragraph, line break kept, "1." / "-" lines = lists, **bold**.
+    Everything is escaped first; only these few tags are ever produced. */
+ const prose = raw => String(raw).replace(/\r\n?/g, '\n').trim().split(/\n\s*\n/).map(block => {
+  const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
+  const inl = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  if (lines.length && lines.every(l => /^\d+[.)]\s+/.test(l))) return `<ol>${lines.map(l => `<li>${inl(l.replace(/^\d+[.)]\s+/, ''))}</li>`).join('')}</ol>`;
+  if (lines.length && lines.every(l => /^[-•*]\s+/.test(l))) return `<ul>${lines.map(l => `<li>${inl(l.replace(/^[-•*]\s+/, ''))}</li>`).join('')}</ul>`;
+  /* a numbered point followed by its own text ("1. Title" + lines) reads as a sub-heading */
+  const m = lines[0] && lines[0].match(/^(\d+)[.)]\s+(.+)$/);
+  if (m && lines.length > 1) return `<h4><span>${m[1]}</span>${inl(m[2])}</h4><p>${lines.slice(1).map(inl).join('<br>')}</p>`;
+  return `<p>${lines.map(inl).join('<br>')}</p>`;
+ }).join('');
  const w = WORKS[i], nx = WORKS[(i + 1) % WORKS.length], c = CROPS[i % CROPS.length], ru = LANG === 'ru';
  $('#cs-n').textContent = String(i + 1).padStart(2, '0'); $('#cs-t').textContent = String(WORKS.length).padStart(2, '0');
  const F = {logo:['Logo', 'Логотип'], art:['Artwork', 'Арт'], web:['Website', 'Сайт']}[w.f] || ['Work', 'Работа'];
