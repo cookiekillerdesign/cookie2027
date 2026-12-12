@@ -55,7 +55,7 @@ const pageOf = path => (path.match(/\/([\w-]+?)(?:\.html)?\/?$/) || [, 'index'])
   if (leavingNow) return; leavingNow = true;
   try { sessionStorage.setItem('ck-t', nameOf(href)); } catch (e) {}
   lenis && lenis.stop();
-  close(nameOf(href)).then(() => { location.href = href; });
+  close(nameOf(href)).then(() => { if (window.ckGo && window.ckGo(href)) return; location.href = href; });   // ckGo: the radio stage (shell.js) takes the navigation
  };
  // open the door on the new page: word flies up and out, the panel lifts with a sagging edge, the page rises
  const reveal = () => {
@@ -78,6 +78,7 @@ const pageOf = path => (path.match(/\/([\w-]+?)(?:\.html)?\/?$/) || [, 'index'])
   ov.className = 'ckt on';
   doc.classList.add('ck-ready');   // the real door is up: drop the first-paint cover
  }
+ window.ckResetDoor = () => { leavingNow = false; ov.className = 'ckt'; doc.classList.remove('ck-in', 'ck-rise'); lenis && lenis.start(); };
  // back/forward cache: never come back to a closed door
  addEventListener('pageshow', e => { if (e.persisted) { leavingNow = false; ov.className = 'ckt'; doc.classList.remove('ck-in', 'ck-rise'); lenis && lenis.start(); } });
 

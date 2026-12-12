@@ -273,6 +273,7 @@
   radio.classList.toggle('on', st.on); radio.classList.toggle('big', st.big); radio.classList.toggle('playing', !st.paused);
   radio.setAttribute('aria-hidden', !st.on);
   $$('[data-radio]').forEach(b => b.setAttribute('aria-pressed', st.on));
+  try { const fd = stageEl && stageEl.contentDocument; if (fd) fd.querySelectorAll('[data-radio]').forEach(b => b.setAttribute('aria-pressed', st.on)); } catch (x) {}
   const tr = $('.isl-tr', radio); if (tr) tr.hidden = !st.api;
   $$('[data-isl-pp]', radio).forEach(b => { b.innerHTML = st.paused ? IC.play : IC.pause; b.setAttribute('aria-label', st.paused ? (ru() ? 'Играть' : 'Play') : (ru() ? 'Пауза' : 'Pause')); });
   tick();
@@ -300,8 +301,11 @@
   const sc = document.createElement('script'); sc.src = 'https://open.spotify.com/embed/iframe-api/v1'; sc.async = true;
   sc.onerror = () => { clearTimeout(fail); host.remove(); plain(); }; document.head.append(sc);
  };
- let radioOn = false;
+ let radioOn = false, stageEl = null;
+ /* inside the stage frame (see "stage" below) the radio belongs to the top window: forward to it */
+ const TOP = (() => { try { return window.top !== window && window.top.location.origin === location.origin && window.top.Shell ? window.top : null; } catch (x) { return null; } })();
  const setRadio = on => {
+  if (TOP) { TOP.Shell.setRadio(on); return; }
   radioOn = on; st.on = on;
   if (!radio.firstChild) buildRadio();
   if (on) { st.big = true; embed(); }
@@ -328,7 +332,7 @@
  document.addEventListener('click', e => {
   if (e.button || e.metaKey || e.ctrlKey) return;
   if (e.target.closest('[data-sh-close]') || e.target === scrim) { e.preventDefault(); closeAll(); return; }
-  const r = e.target.closest('[data-radio]'); if (r) { e.preventDefault(); e.stopPropagation(); setRadio(!radioOn); return; }
+  const r = e.target.closest('[data-radio]'); if (r) { e.preventDefault(); e.stopPropagation(); setRadio(!(TOP ? TOP.Shell.radioOn() : radioOn)); return; }
   const b = e.target.closest('[data-brief]'); if (b) { e.preventDefault(); e.stopPropagation(); openBrief(b.dataset.brief); return; }
   const l = e.target.closest('[data-legal]'); if (l) { e.preventDefault(); e.stopPropagation(); openLegal(l.dataset.legal); return; }
   const a = e.target.closest('a[href*="#"]');
@@ -352,7 +356,58 @@
  // deep links: #brief, #brief?type=artists|brands (pre-selects who it is for), #privacy, #cookies, #terms
  const route = () => { const [h, q] = location.hash.slice(1).split('?'); if (h === 'brief') openBrief(new URLSearchParams(q || '').get('type') || undefined); else if (/^(privacy|cookies|terms)$/.test(h)) openLegal(h); };
  addEventListener('hashchange', route);
- window.Shell = {openBrief, openLegal, setRadio, toast, closeAll, route};
+ /* ---------- stage: the radio keeps playing across pages ----------
+    While the radio is on, a click on an internal link does not unload this window. The next page opens in a
+    full-screen same-origin frame ("stage"); this window keeps only the radio. Pages inside the stage are ordinary
+    page loads — no page code changes, nothing to clean up — and the address bar, title and Back follow the frame.
+    Anything unusual (new tab, modifier keys, downloads, admin, other sites, hash-only links) navigates as before. */
+
+ const internal = a => {
+  if (!a || !a.href || a.target && a.target !== '_self' || a.hasAttribute('download')) return null;
+  let u; try { u = new URL(a.href, location.href); } catch (x) { return null; }
+  if (u.origin !== location.origin || /^\/admin/.test(u.pathname) || /\.(pdf|zip|png|jpe?g|webp|svg|mp4)$/i.test(u.pathname)) return null;
+  if (u.pathname === location.pathname && u.search === location.search && u.hash) return null;   // same-page anchors stay native
+  return u;
+ };
+ const syncFromStage = () => {
+  try {
+   const w = stageEl.contentWindow, d = stageEl.contentDocument; if (!d || !w.location.href.startsWith(location.origin)) return;
+   document.title = d.title;
+   const url = w.location.pathname + w.location.search + w.location.hash;
+   if (url !== location.pathname + location.search + location.hash) history.replaceState({ stage: 1 }, '', url);
+   if (d.documentElement.lang && d.documentElement.lang !== doc.lang) doc.lang = d.documentElement.lang;   // radio labels follow the page language
+   d.querySelectorAll('[data-radio]').forEach(b => b.setAttribute('aria-pressed', st.on));
+   new MutationObserver(() => { if (d.documentElement.lang !== doc.lang) doc.lang = d.documentElement.lang; }).observe(d.documentElement, { attributes: true, attributeFilter: ['lang'] });
+   w.focus();
+  } catch (x) {}
+ };
+ const enterStage = url => {
+  stageEl = document.createElement('iframe');
+  stageEl.className = 'ck-stage'; stageEl.title = document.title; stageEl.setAttribute('allow', 'autoplay; clipboard-write; fullscreen');
+  stageEl.addEventListener('load', () => { doc.classList.add('ck-staged'); syncFromStage(); });
+  stageEl.src = url.href; body.append(stageEl);
+  history.pushState({ stage: 1 }, '', url.pathname + url.search + url.hash);
+ };
+ const leaveStage = () => { if (!stageEl) return; stageEl.remove(); stageEl = null; doc.classList.remove('ck-staged'); window.ckResetDoor && window.ckResetDoor(); };
+ /* fx.js page transition hands the navigation here once its door has closed */
+ window.ckGo = href => { if (TOP || !st.on || stageEl) return false; let u; try { u = new URL(href, location.href); } catch (x) { return false; } if (!internal({ href: u.href, hasAttribute: () => false })) return false; enterStage(u); return true; };
+ if (!TOP) {
+  document.addEventListener('click', e => {
+   if (!st.on || stageEl || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+   const u = internal(e.target.closest('a')); if (!u) return;
+   e.preventDefault(); enterStage(u);
+  });
+  addEventListener('popstate', e => { if (stageEl && !(e.state && e.state.stage)) leaveStage(); });   // Back past the first staged page: show this page again
+ } else {
+  /* inside the stage: other sites and the admin leave the frame and take the whole window */
+  document.addEventListener('click', e => {
+   const a = e.target.closest('a[href]'); if (!a || a.target === '_blank') return;
+   let u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+   if (u.origin !== location.origin || /^\/admin/.test(u.pathname) || /^(mailto|tel):/.test(a.href)) a.target = '_top';
+  }, true);
+  doc.classList.add('ck-in-stage');
+ }
+ window.Shell = {openBrief, openLegal, setRadio, toast, closeAll, route, radioOn: () => radioOn};
  // pages with an intro call Shell.route() when it ends; others route now
  // (the home page's loader calls Shell.route() itself when the intro ends)
  if (doc.classList.contains('ck-in')) setTimeout(route, 1300);
