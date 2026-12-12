@@ -296,7 +296,6 @@
   window.onSpotifyIframeApiReady = API => API.createController(host, { uri, width: '100%', height: 80, theme: 'dark' }, ctrl => {
    clearTimeout(fail); st.ctrl = ctrl; st.api = true; paint();
    ctrl.addListener('playback_update', e => { const d = e.data || {}; st.paused = !!d.isPaused || !!d.isBuffering && st.paused; st.pos = d.position || 0; st.dur = d.duration || st.dur; st.at = performance.now(); paint(); });
-   ctrl.addListener('ready', () => { try { ctrl.play(); } catch (x) {} });
   });
   const sc = document.createElement('script'); sc.src = 'https://open.spotify.com/embed/iframe-api/v1'; sc.async = true;
   sc.onerror = () => { clearTimeout(fail); host.remove(); plain(); }; document.head.append(sc);
