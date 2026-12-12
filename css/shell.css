@@ -366,3 +366,6 @@
 html.ck-staged,html.ck-staged body{overflow:hidden!important;height:100%}
 html.ck-staged body>*:not(.ck-stage):not(.sh-radio):not(.sh-toast){display:none!important}
 html.ck-in-stage .sh-radio{display:none!important}
+.sh-eq i{transition:height .35s cubic-bezier(.16,1,.3,1)}
+.sh-radio:not(.playing) .sh-eq i{animation:none!important;height:25%!important}
+html.ck-radio-blind .sh-radio .sh-eq i{animation:shEq .9s ease-in-out infinite alternate!important;height:auto!important}

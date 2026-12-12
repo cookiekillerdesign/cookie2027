@@ -239,7 +239,7 @@
  const radioId = () => { const v = window.CK_SB && CK_SB.settings && CK_SB.settings.cached(); const id = v && v.radio && v.radio.playlist;
   return /^[A-Za-z0-9]{10,40}$/.test(id || '') ? id : '37i9dQZF1EQpgT26jgbgRI'; };
  const EQ = '<span class="sh-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
- const st = { on: false, big: true, paused: true, pos: 0, dur: 0, at: 0, ctrl: null, api: false };
+ const st = { on: false, big: true, paused: true, buf: false, pos: 0, dur: 0, at: 0, ctrl: null, api: false };
  const fmtT = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
  const buildRadio = () => {
   const L = ru() ? { fold: 'Свернуть', stop: 'Выключить радио', open: 'Развернуть плеер', back: 'Назад 15 секунд', fwd: 'Вперёд 15 секунд', seek: 'Позиция трека', sub: 'Микс метала · Spotify' }
@@ -270,7 +270,12 @@
  };
  /* paint state into the DOM: classes, labels, times, slider */
  const paint = () => {
-  radio.classList.toggle('on', st.on); radio.classList.toggle('big', st.big); radio.classList.toggle('playing', !st.paused);
+  /* equalizers everywhere move only while sound is actually coming out: not on pause, not while buffering.
+     Without the Spotify API (plain embed) we can't know, so they fall back to "radio on" ("blind"). */
+  const live = st.on && !st.paused && !st.buf;
+  radio.classList.toggle('on', st.on); radio.classList.toggle('big', st.big); radio.classList.toggle('playing', live);
+  const mark = h => { h.classList.toggle('ck-playing', live); h.classList.toggle('ck-radio-blind', st.on && !st.api); };
+  mark(doc); try { const fd = stageEl && stageEl.contentDocument; if (fd) mark(fd.documentElement); } catch (x) {}
   radio.setAttribute('aria-hidden', !st.on);
   $$('[data-radio]').forEach(b => b.setAttribute('aria-pressed', st.on));
   try { const fd = stageEl && stageEl.contentDocument; if (fd) fd.querySelectorAll('[data-radio]').forEach(b => b.setAttribute('aria-pressed', st.on)); } catch (x) {}
@@ -296,7 +301,7 @@
   const fail = setTimeout(() => { if (!st.ctrl) { host.remove(); plain(); } }, 8000);
   window.onSpotifyIframeApiReady = API => API.createController(host, { uri, width: '100%', height: 80, theme: 'dark' }, ctrl => {
    clearTimeout(fail); st.ctrl = ctrl; st.api = true; paint();
-   ctrl.addListener('playback_update', e => { const d = e.data || {}; st.paused = !!d.isPaused || !!d.isBuffering && st.paused; st.pos = d.position || 0; st.dur = d.duration || st.dur; st.at = performance.now(); paint(); });
+   ctrl.addListener('playback_update', e => { const d = e.data || {}; st.paused = !!d.isPaused; st.buf = !!d.isBuffering; st.pos = d.position || 0; st.dur = d.duration || st.dur; st.at = performance.now(); paint(); });
   });
   const sc = document.createElement('script'); sc.src = 'https://open.spotify.com/embed/iframe-api/v1'; sc.async = true;
   sc.onerror = () => { clearTimeout(fail); host.remove(); plain(); }; document.head.append(sc);
@@ -376,7 +381,7 @@
    const url = w.location.pathname + w.location.search + w.location.hash;
    if (url !== location.pathname + location.search + location.hash) history.replaceState({ stage: 1 }, '', url);
    if (d.documentElement.lang && d.documentElement.lang !== doc.lang) doc.lang = d.documentElement.lang;   // radio labels follow the page language
-   d.querySelectorAll('[data-radio]').forEach(b => b.setAttribute('aria-pressed', st.on));
+   d.querySelectorAll('[data-radio]').forEach(b => b.setAttribute('aria-pressed', st.on)); paint();
    new MutationObserver(() => { if (d.documentElement.lang !== doc.lang) doc.lang = d.documentElement.lang; }).observe(d.documentElement, { attributes: true, attributeFilter: ['lang'] });
    w.focus();
   } catch (x) {}

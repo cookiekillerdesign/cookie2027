@@ -288,3 +288,7 @@ html.ck-dock .ckm-b:active{transform:scale(.88)}
 .b-util .b-radio[aria-pressed=true]{box-shadow:0 0 24px -4px rgba(128,245,102,.7)!important}
 .b-util .b-lang:focus-visible,.b-util .b-radio:focus-visible{outline:2px solid #80F566;outline-offset:2px}
 @media (max-width:999px){html.ck-dock .nav .b-util{display:none!important}}
+
+/* header EQ follows the real playback state (shell.js sets html.ck-playing); settles low on pause/buffering */
+.b-radio .rd-eq b{transition:transform .35s cubic-bezier(.16,1,.3,1)}
+html:not(.ck-playing):not(.ck-radio-blind) .b-radio[aria-pressed=true] .rd-eq b{animation:none!important;transform:scaleY(.25)}
