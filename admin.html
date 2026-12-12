@@ -325,6 +325,7 @@ button.stat:hover{border-color:var(--line2);transform:translateY(-2px)}
 }
 @media(max-width:520px){.wgrid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+.side .brand img,.brand img{width:200px;max-width:100%;height:auto}
 </style>
 </head>
 <body>
@@ -380,7 +381,7 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
 
 <div class="app hide" id="v-app">
  <aside class="side">
-  <a class="brand" href="/" target="_blank" rel="noopener" title="Открыть сайт"><img src="img/logo.svg" alt="cookiekiller®" width="120" height="35"><span>KITCHEN</span></a>
+  <a class="brand" href="/" target="_blank" rel="noopener" title="Открыть сайт"><img src="img/logo.svg" alt="cookiekiller®" width="200" height="58"></a>
   <nav class="nav" aria-label="Разделы">
    <button data-tab="home" aria-current="page"><svg><use href="#i-home"/></svg>Обзор<kbd>1</kbd></button>
    <button data-tab="works"><svg><use href="#i-grid"/></svg>Работы<kbd>2</kbd></button>
@@ -388,7 +389,6 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
    <button data-tab="site"><svg><use href="#i-cog"/></svg>Сайт<kbd>4</kbd></button>
   </nav>
   <div class="grow"></div>
-  <div class="live" title="Новые брифы появляются без перезагрузки"><i></i>Брифы в реальном времени</div>
   <div class="me"><span class="av" id="me-av">C</span><div><b id="who-e"></b><small>Повар · админ</small></div><button class="btn sm ghost ic" data-out title="Выйти" aria-label="Выйти"><svg><use href="#i-out"/></svg></button></div>
  </aside>
 
