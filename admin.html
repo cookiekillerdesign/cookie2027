@@ -327,6 +327,41 @@ button.stat:hover{border-color:var(--line2);transform:translateY(-2px)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
 .side .brand img,.brand img{width:200px;max-width:100%;height:auto}
 .fmt-hint{margin:4px 0 -4px;font-size:12px;line-height:1.4;color:var(--mute)}
+
+/* ══ site theme: the kitchen looks like the shop — red brushed wall, ink cards, cream type, pill controls ══ */
+html,body{background:#F42D16}
+body::before{content:"";position:fixed;inset:-5vh 0;z-index:0;pointer-events:none;background:url(img/ab/bg-poisoned.webp) center/cover no-repeat;opacity:.9}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.app,.center{position:relative;z-index:1}
+.app{grid-template-columns:calc(var(--side) + 14px) 1fr}
+/* sidebar: a floating ink slab like the site's dock */
+.side{top:12px;height:calc(100svh - 24px);margin:12px 0 12px 12px;border:0;border-radius:28px;background:#110B09;box-shadow:0 30px 60px -24px rgba(0,0,0,.55)}
+.nav button{border-radius:99px}
+.nav button:hover{background:rgba(255,244,229,.08)}
+.me{border-radius:20px;background:rgba(255,244,229,.05)}
+/* page titles: cream first word, ink second, like the site's headlines */
+.head h1{color:#FFF4E5;text-shadow:0 2px 0 rgba(0,0,0,.08)}
+.head h1 em{color:#110B09}
+.head p{color:rgba(255,244,229,.85)}
+/* surfaces: ink cards with soft depth on the red */
+.stat,.box,.scard,.it{background:#110B09;border-color:transparent;border-radius:24px;box-shadow:0 24px 50px -28px rgba(0,0,0,.6)}
+.it:hover{border-color:rgba(255,244,229,.22)}
+.stat.hot{background:#FFF4E5;color:#110B09}
+.stat.hot small,.stat.hot span{color:rgba(17,11,9,.65)}
+.stat.hot b{color:#F42D16}
+/* controls: pills */
+.btn{border-radius:99px;height:44px;padding:0 20px;background:#110B09;border-color:transparent;color:#FFF4E5}
+.btn:hover{border-color:#FFF4E5}
+.btn.pri,.btn.primary,.btn.go{background:#FFF4E5;color:#110B09;border-color:transparent}
+.btn.pri:hover,.btn.primary:hover,.btn.go:hover{background:#80F566}
+.seg{border-radius:99px;background:#110B09;border-color:transparent}
+.seg button{border-radius:99px}
+.search input,.tools input{border-radius:99px!important;background:#110B09!important;border-color:transparent!important}
+.fld input,.fld select,.fld textarea{background:#0b0706}
+.dlg>div{border-radius:26px;background:#110B09}
+/* login card on the red wall */
+.card{background:#110B09;border:0;border-radius:32px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.mtop{background:rgba(17,11,9,.9)!important}.tabbar{background:rgba(17,11,9,.94)!important;border-radius:99px!important}.tabbar button{border-radius:99px!important}}
 </style>
 </head>
 <body>
