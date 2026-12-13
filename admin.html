@@ -328,6 +328,11 @@ button.stat:hover{border-color:var(--line2);transform:translateY(-2px)}
 .side .brand img,.brand img{width:200px;max-width:100%;height:auto}
 .fmt-hint{margin:4px 0 -4px;font-size:12px;line-height:1.4;color:var(--mute)}
 
+/* sidebar items: the count badge sits flush right; the shortcut hint appears only where there is no badge, so nothing jumps or collides on hover */
+.nav button .cnt{margin-left:auto}
+.nav button .cnt~kbd,.nav button:has(.cnt) kbd{display:none}
+.nav button kbd{background:transparent;border-color:rgba(255,244,229,.2)}
+.nav button[aria-current=page] kbd{color:#110B09;border-color:rgba(17,11,9,.25)}
 /* ══ site theme: the kitchen looks like the shop — red brushed wall, ink cards, cream type, pill controls ══ */
 html,body{background:#F42D16}
 body::before{content:"";position:fixed;inset:-5vh 0;z-index:0;pointer-events:none;background:url(img/ab/bg-poisoned.webp) center/cover no-repeat;opacity:.9}
