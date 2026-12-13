@@ -330,7 +330,7 @@ button.stat:hover{border-color:var(--line2);transform:translateY(-2px)}
 
 /* sidebar items: the count badge sits flush right; the shortcut hint appears only where there is no badge, so nothing jumps or collides on hover */
 .nav button .cnt{margin-left:auto}
-.nav button .cnt~kbd,.nav button:has(.cnt) kbd{display:none}
+.nav button:has(.cnt:not(.hide):not(:empty)) kbd{display:none}
 .nav button kbd{background:transparent;border-color:rgba(255,244,229,.2)}
 .nav button[aria-current=page] kbd{color:#110B09;border-color:rgba(17,11,9,.25)}
 /* ══ site theme: the kitchen looks like the shop — red brushed wall, ink cards, cream type, pill controls ══ */
