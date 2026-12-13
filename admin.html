@@ -333,6 +333,9 @@ button.stat:hover{border-color:var(--line2);transform:translateY(-2px)}
 .nav button:has(.cnt:not(.hide):not(:empty)) kbd{display:none}
 .nav button kbd{background:transparent;border-color:rgba(255,244,229,.2)}
 .nav button[aria-current=page] kbd{color:#110B09;border-color:rgba(17,11,9,.25)}
+.it .del{display:grid;place-items:center;width:36px;height:36px;flex:none;border:0;border-radius:50%;background:rgba(255,244,229,.07);color:rgba(255,244,229,.6);transition:background .2s,color .2s}
+.it .del svg{width:17px;height:17px}
+.it .del:hover,.it .del:focus-visible{background:#F42D16;color:#FFF4E5}
 /* ══ site theme: the kitchen looks like the shop — red brushed wall, ink cards, cream type, pill controls ══ */
 html,body{background:#F42D16}
 body::before{content:"";position:fixed;inset:-5vh 0;z-index:0;pointer-events:none;background:url(img/ab/bg-poisoned.webp) center/cover no-repeat;opacity:.9}
@@ -737,7 +740,7 @@ const drawWorks = () => {
  $('#w-list').innerHTML = (list.length ? list.map(w => `<article class="it${w.published ? '' : ' off'}" draggable="${sort}" data-id="${esc(w.id)}">
   <div class="media" data-edit title="Открыть редактор"><img class="th" src="${esc(w.thumb_url || w.img_url) || 'favicon.svg'}" alt="" loading="lazy" draggable="false"><span class="num">#${works.indexOf(w) + 1}</span>${sort ? '<span class="grip" title="Перетащи, чтобы поменять порядок"><svg width="16" height="16"><use href="#i-grip"/></svg></span>' : ''}${w.published ? '' : '<span class="hid">Скрыта</span>'}</div>
   <div class="bd2"><div class="tt"><b>${esc(w.t)}</b><small>${esc(w.kr || w.k || TYPE[w.f])}${w.year ? ' · ' + w.year : ''}</small></div>
-  <div class="row"><span class="pill a-${w.a}">${w.a === 'brands' ? 'Бренды' : 'Артисты'}</span><span class="sp"></span><label><button class="tg" data-pub aria-pressed="${!!w.published}" aria-label="Показывать на сайте"></button></label><button class="btn sm" data-edit>Изменить</button></div></div></article>`).join('') + (sort ? `<button class="add" data-new><svg><use href="#i-plus"/></svg>Новая работа</button>` : '')
+  <div class="row"><span class="pill a-${w.a}">${w.a === 'brands' ? 'Бренды' : 'Артисты'}</span><span class="sp"></span><label><button class="tg" data-pub aria-pressed="${!!w.published}" aria-label="Показывать на сайте"></button></label><button class="del" type="button" data-delw aria-label="Удалить «${esc(w.t)}»" title="Удалить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn sm" data-edit>Изменить</button></div></div></article>`).join('') + (sort ? `<button class="add" data-new><svg><use href="#i-plus"/></svg>Новая работа</button>` : '')
   : works.length ? `<div class="empty"><b>Ничего не нашлось</b>Попробуй другой запрос или сбрось фильтры.<br><button class="btn" id="w-reset">Сбросить</button></div>`
   : `<div class="empty"><b>Меню пустое</b>Перенеси 12 встроенных работ в базу или добавь первую.<br><button class="btn" onclick="document.getElementById('w-seed').click()">Импорт встроенных</button> <button class="btn go" data-new>+ Новая работа</button></div>`);
 };
@@ -750,6 +753,11 @@ $('#w-list').addEventListener('click', async e => {
  const it = e.target.closest('.it'); if (!it) return; const w = works.find(x => x.id === it.dataset.id);
  if (e.target.closest('[data-pub]')) { e.preventDefault(); const v = !w.published; const { error } = await sb.from('works').update({ published: v }).eq('id', w.id); if (error) return toast(error.message, true); w.published = v; drawWorks(); drawHome(); toast(v ? `«${w.t}» на сайте` : `«${w.t}» скрыта`); return; }
  if (e.target.closest('[data-edit]')) openWork(w);
+ if (e.target.closest('[data-delw]')) {   // same confirmation and effect as the editor's delete
+  if (!await ask(`Удалить «${w.t}»?`, 'Работа исчезнет с сайта и из меню. Картинки в хранилище останутся.', 'Удалить', true)) return;
+  const { error } = await sb.from('works').delete().eq('id', w.id); if (error) return toast(error.message, true);
+  toast('Удалено'); await loadWorks(); drawHome();
+ }
 });
 /* drag to reorder — only with no filters, so the order is the real menu order */
 let dragId = null;
