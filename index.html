@@ -423,7 +423,7 @@ const lays = $$('.lay'), me = $('#me'), cur = $('#cur');
   if (ok >= 2) { mx.drawImage(base, 0, 0, cv.width, cv.height); mx.drawImage(goth, 0, 0, cv.width, cv.height); } };
  goth.onload = () => { ok++; start(); }; goth.src = 'img/goth.webp';
  (base.complete ? Promise.resolve() : new Promise(r => base.addEventListener('load', r, {once:true}))).then(() => { ok++; start(); });
- const start = () => { if (ok < 2) return;   // reduced motion keeps the burn, but only where the cursor/finger asks for it (no autopilot) fit(); cx.imageSmoothingQuality = 'high'; cv.classList.add('on'); requestAnimationFrame(draw); };
+ const start = () => { if (ok < 2) return; /* reduced motion keeps the burn, but only where the cursor/finger asks for it (no autopilot) */ fit(); cx.imageSmoothingQuality = 'high'; cv.classList.add('on'); requestAnimationFrame(draw); };
  addEventListener('resize', fit);
  const aim = (x, y) => { const r = cv.getBoundingClientRect(); P.tx = (x - r.left) / r.width; P.ty = (y - r.top) / r.height; last = performance.now(); };
  const hero = $('.hero');
