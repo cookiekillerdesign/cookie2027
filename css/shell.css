@@ -378,3 +378,32 @@ html.ck-radio-blind .sh-radio .sh-eq i{animation:shEq .9s ease-in-out infinite a
 .sh-done-x:hover{background:#FFF4E5;color:#110B09}
 .sh-done:focus{outline:none}
 @media (max-width:760px){.sh-done{padding-top:calc(70px + env(safe-area-inset-top))!important}}
+
+/* ── done screen, v2: an oven glowing under the receipt, a sharper stamp, buttons in the site's own language ── */
+.sh-done{background:radial-gradient(70% 55% at 50% 115%,rgba(245,134,52,.38),transparent 70%),radial-gradient(40% 30% at 50% 100%,rgba(244,45,22,.45),transparent 70%),#110B09!important}
+.sh-done::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,#F42D16,#F58634,#80F566);opacity:.0;transition:opacity .6s 2.2s}
+.sh-done.on::after{opacity:.9}
+.rc-wrap{filter:drop-shadow(0 34px 40px rgba(0,0,0,.55))}
+.sh-done.on .rc-clip{animation:rcTilt .6s cubic-bezier(.34,1.5,.64,1) 1.7s both}
+@keyframes rcTilt{to{transform:rotate(-1.6deg)}}
+.rc .st{right:16px!important;bottom:30px!important;font-size:clamp(40px,8vw,58px)!important;padding:4px 14px 8px!important;border-radius:12px!important;box-shadow:5px 5px 0 #F58634!important;max-width:88%;white-space:nowrap}
+.rc-dl dd{max-width:62%}
+.sh-done p{color:rgba(255,244,229,.8)!important;font-size:15.5px!important;line-height:1.5}
+/* buttons: Anton, skewed label, the site's cream wipe on hover with ink text */
+.sh-done.on .sh-send{gap:12px!important}
+.sh-done.on .sh-send .sh-btn{flex:1 1 200px!important;height:60px!important;padding:0 26px!important;gap:12px;font:400 26px/1 Anton,Impact,sans-serif!important;text-transform:uppercase;isolation:isolate;overflow:hidden;box-shadow:none!important;transition:transform .2s,box-shadow .3s}
+.sh-done.on .sh-send .sh-btn>span{transform:skewX(-12deg)}
+.sh-done.on .sh-send .sh-btn svg{width:22px;height:22px;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.sh-done.on .sh-send .sh-btn.tg{background:#279FDB!important}
+.sh-done.on .sh-send .sh-btn.ghost{background:transparent!important;box-shadow:inset 0 0 0 2px rgba(255,244,229,.35)!important}
+.sh-done.on .sh-send .sh-btn::before{background:#FFF4E5}
+@media(hover:hover) and (pointer:fine){
+ .sh-done.on .sh-send .sh-btn:hover,.sh-done.on .sh-send .sh-btn:hover span{color:#110B09!important}
+ .sh-done.on .sh-send .sh-btn:hover svg,.sh-done.on .sh-send .sh-btn:hover svg *{fill:#110B09!important;color:#110B09!important}
+ .sh-done.on .sh-send .sh-btn.ghost:hover svg path{fill:none!important;stroke:#110B09}
+ .sh-done.on .sh-send .sh-btn:hover svg{transform:translateX(4px) rotate(-8deg)}
+ .sh-done.on .sh-send .sh-btn.ghost:hover{box-shadow:inset 0 0 0 2px #FFF4E5!important}
+}
+.sh-done.on .sh-send .sh-btn.ghost svg *{fill:none!important}
+.sh-done.on .sh-send .sh-btn:focus-visible{outline:2px solid #80F566;outline-offset:3px}
+@media (max-width:760px){.sh-done.on .sh-send .sh-btn{flex:1 1 100%!important;height:58px!important;font-size:24px!important}}

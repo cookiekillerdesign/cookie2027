@@ -91,7 +91,7 @@
     <div class="st">${t('baked')}</div>
    </article></div></div>
    <p>${t('done')}</p>
-   <div class="sh-send"><a class="sh-btn tg" href="${TG}" target="_blank" rel="noopener"><span>${t('tg')}</span>${TG_SVG}</a><button type="button" class="sh-btn ghost" data-sh-close>${ru() ? 'Вернуться на сайт' : 'Back to the site'}</button></div></div></div>`;
+   <div class="sh-send"><a class="sh-btn tg" href="${TG}" target="_blank" rel="noopener"><span>${t('tg')}</span>${TG_SVG}</a><button type="button" class="sh-btn ghost" data-sh-close><span>${ru() ? 'На сайт' : 'Back to site'}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>`;
   heat(); filled();
  };
  const filled = () => $$('.sh-f', brief).forEach(f => f.classList.toggle('filled', !!$('input,textarea', f).value.trim()));
@@ -189,7 +189,8 @@
  const baked = f => { const d = $('.sh-done', brief);
   if (f) { const now = new Date(), p2 = n => String(n).padStart(2, '0');
    $('[data-rc=no]', d).textContent = `#CK-${p2(now.getDate())}${p2(now.getMonth() + 1)}-${String(Math.floor(Math.random() * 900) + 100)}`;
-   const rows = [[ru() ? 'Клиент' : 'Client', f.get('name')], [ru() ? 'Что печём' : 'Baking', f.getAll('what').join(' + ')], [ru() ? 'Когда' : 'When', f.get('when')], [ru() ? 'Бюджет' : 'Budget', f.get('budget')], [ru() ? 'Время' : 'Time', `${p2(now.getDate())}.${p2(now.getMonth() + 1)}.${now.getFullYear()} ${p2(now.getHours())}:${p2(now.getMinutes())}`]];
+   const L = (n, v) => { const o = (OPTS[n] || []).find(o => o[0] === v); return o ? o[ru() ? 2 : 1] : v; };   // human labels on the receipt, not form codes
+   const rows = [[ru() ? 'Клиент' : 'Client', f.get('name')], [ru() ? 'Что печём' : 'Baking', f.getAll('what').map(v => L('what', v)).join(' + ')], [ru() ? 'Когда' : 'When', L('when', f.get('when'))], [ru() ? 'Бюджет' : 'Budget', L('budget', f.get('budget'))], [ru() ? 'Время' : 'Time', `${p2(now.getDate())}.${p2(now.getMonth() + 1)}.${now.getFullYear()} ${p2(now.getHours())}:${p2(now.getMinutes())}`]];
    $('[data-rc=rows]', d).innerHTML = rows.filter(r => String(r[1] || '').trim()).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(String(v).trim().slice(0, 80))}</dd></div>`).join(''); } d.classList.add('on'); rain(); navigator.vibrate && navigator.vibrate([12, 60, 24]); setTimeout(() => d.focus({preventScroll:true}), 700); };
  brief.addEventListener('change', heat);
  const recheck = () => { if (!$('.sh-err', brief).textContent) return; const {f} = briefText(); const ok = f.getAll('what').length && String(f.get('name') || '').trim() && String(f.get('contact') || '').trim(); if (ok) { $('.sh-err', brief).textContent = ''; $$('.sh-f.bad', brief).forEach(x => x.classList.remove('bad')); } };
