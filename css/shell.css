@@ -371,3 +371,10 @@ html.ck-in-stage .sh-radio{display:none!important}
 html.ck-radio-blind .sh-radio .sh-eq i{animation:shEq .9s ease-in-out infinite alternate!important;height:auto!important}
 .sh-consent{margin:4px 0 0;font-size:13px;line-height:1.45;color:rgba(255,244,229,.6)}
 .sh-consent a{color:#FFF4E5;text-decoration:underline;text-underline-offset:3px}
+
+/* done screen: always closable from its own corner, never a dead end */
+.sh-done-x{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:5;display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,244,229,.1);color:#FFF4E5;font:700 18px/1 Onest,system-ui,sans-serif;cursor:pointer;opacity:0;transition:opacity .3s .4s,background .2s}
+.sh-done.on .sh-done-x{opacity:1}
+.sh-done-x:hover{background:#FFF4E5;color:#110B09}
+.sh-done:focus{outline:none}
+@media (max-width:760px){.sh-done{padding-top:calc(70px + env(safe-area-inset-top))!important}}

@@ -81,7 +81,7 @@
    <p class="sh-consent" style="--d:11">${ru() ? 'Отправляя бриф, ты соглашаешься с <a href="#privacy" data-legal="privacy">политикой конфиденциальности</a>: данные нужны только чтобы ответить тебе. Черновик сохраняется в твоём браузере.' : 'By sending the brief you agree to the <a href="#privacy" data-legal="privacy">privacy policy</a>: your details are used only to reply to you. The draft is kept in your browser.'}</p>
    <div class="sh-send" style="--d:11"><button class="sh-btn go" type="submit"><span>${t('send')} →</span></button><button class="sh-btn tg" type="button" data-sh-copy aria-label="${t('copy')}"><span class="l">${t('copy')}</span><span class="s">Telegram</span>${TG_SVG}</button></div>
   </form>
-  <div class="sh-done" role="status"><div class="sh-done-in">
+  <div class="sh-done" role="status" tabindex="-1"><button class="sh-done-x" type="button" data-sh-close aria-label="${t('close')}">✕</button><div class="sh-done-in">
    <div class="rc-wrap"><div class="rc-slot" aria-hidden="true"></div><div class="rc-clip"><article class="rc">
     <header class="rc-h"><b>cookiekiller®</b><span>${ru() ? 'пекарня дизайна · Кишинёв' : 'design bakery · Chișinău'}</span></header>
     <div class="rc-no"><span>${ru() ? 'заказ' : 'order'}</span><b data-rc="no">#CK-0000</b></div>
@@ -159,6 +159,7 @@
  };
  const closeAll = quiet => {
   const was = current; current = null;
+  if (was === brief) { const d = $('.sh-done.on', brief); if (d) setTimeout(() => { d.classList.remove('on'); const f = $('form', brief); if (f) f.reset(); draft.clear(); const er = $('.sh-err', brief); if (er) er.textContent = ''; heat(); filled(); }, 700); }   // wait for the close animation
   if (was === brief) { brief.classList.remove('ready'); scrim.classList.remove('on'); pour(false).then(() => { if (current !== brief) brief.classList.remove('open'); }); }
   if (was === legal) legal.classList.remove('open');
   lockOff();
@@ -189,7 +190,7 @@
   if (f) { const now = new Date(), p2 = n => String(n).padStart(2, '0');
    $('[data-rc=no]', d).textContent = `#CK-${p2(now.getDate())}${p2(now.getMonth() + 1)}-${String(Math.floor(Math.random() * 900) + 100)}`;
    const rows = [[ru() ? 'Клиент' : 'Client', f.get('name')], [ru() ? 'Что печём' : 'Baking', f.getAll('what').join(' + ')], [ru() ? 'Когда' : 'When', f.get('when')], [ru() ? 'Бюджет' : 'Budget', f.get('budget')], [ru() ? 'Время' : 'Time', `${p2(now.getDate())}.${p2(now.getMonth() + 1)}.${now.getFullYear()} ${p2(now.getHours())}:${p2(now.getMinutes())}`]];
-   $('[data-rc=rows]', d).innerHTML = rows.filter(r => String(r[1] || '').trim()).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(String(v).trim().slice(0, 80))}</dd></div>`).join(''); } d.classList.add('on'); rain(); navigator.vibrate && navigator.vibrate([12, 60, 24]); setTimeout(() => $('.sh-btn', d).focus({preventScroll:true}), 700); };
+   $('[data-rc=rows]', d).innerHTML = rows.filter(r => String(r[1] || '').trim()).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(String(v).trim().slice(0, 80))}</dd></div>`).join(''); } d.classList.add('on'); rain(); navigator.vibrate && navigator.vibrate([12, 60, 24]); setTimeout(() => d.focus({preventScroll:true}), 700); };
  brief.addEventListener('change', heat);
  const recheck = () => { if (!$('.sh-err', brief).textContent) return; const {f} = briefText(); const ok = f.getAll('what').length && String(f.get('name') || '').trim() && String(f.get('contact') || '').trim(); if (ok) { $('.sh-err', brief).textContent = ''; $$('.sh-f.bad', brief).forEach(x => x.classList.remove('bad')); } };
  brief.addEventListener('input', e => { heat(); filled(); recheck(); const fm = e.target.form; if (fm) draft.save(fm); });
