@@ -17,18 +17,18 @@
 
  /* ---------- words ---------- */
  const W = {
-  en:{h:'Order a <em>batch</em>', lead:'Five quick answers. The brief lands in my inbox — I usually answer within a day, 48 hours at most.', who:'Who is it for?', what:'What do you need?', whatS:'pick any', when:'How soon?', bud:'Budget',
+  en:{h:'Start a <em>project</em>', lead:'Five quick answers. The brief lands in my inbox — I usually answer within a day, 48 hours at most.', who:'Who is it for?', what:'What do you need?', whatS:'pick any', when:'How soon?', bud:'Budget',
    about:'Tell me about it — name, genre or niche, links, references', name:'Your name', contact:'Email or Telegram', send:'Send the brief', tg:'Telegram', copy:'Copy for Telegram',
    need:'Pick what you need and leave your name and a contact.', baked:'BAKED.', done:'Your mail app opened with the brief. Press send there — and it’s in the oven. Rather chat?', copied:'Brief copied — paste it into the chat.', clip:'Clipboard is blocked — use “Send the brief”.',
    tabs:['Privacy', 'Cookies', 'Terms'], ruNote:'', radio:'Cursed Radio', onAir:'ON AIR · SPOTIFY', close:'Close', heat:'Heat'},
-  ru:{h:'Заказать <em>партию</em>', lead:'Пять быстрых ответов. Бриф придёт мне на почту — обычно отвечаю в течение суток, максимум за 48 часов.', who:'Для кого?', what:'Что нужно?', whatS:'можно несколько', when:'Как скоро?', bud:'Бюджет',
+  ru:{h:'Начать <em>проект</em>', lead:'Пять быстрых ответов. Бриф придёт мне на почту — обычно отвечаю в течение суток, максимум за 48 часов.', who:'Для кого?', what:'Что нужно?', whatS:'можно несколько', when:'Как скоро?', bud:'Бюджет',
    about:'Расскажи подробнее — название, жанр или ниша, ссылки, референсы', name:'Как тебя зовут', contact:'Почта или Telegram', send:'Отправить бриф', tg:'Telegram', copy:'Скопировать для Telegram',
    need:'Выбери, что нужно, и оставь имя и контакт.', baked:'ИСПЕЧЕНО.', done:'Открылась почта с брифом. Нажми «отправить» — и он в печи. Удобнее в чате?', copied:'Бриф скопирован — вставь его в чат.', clip:'Буфер обмена недоступен — нажми «Отправить бриф».',
    tabs:['Конфиденциальность', 'Cookies', 'Условия'], ruNote:'Русская версия готовится; действует английский текст.', radio:'Cursed Radio', onAir:'В ЭФИРЕ · SPOTIFY', close:'Закрыть', heat:'Жар'},
  };
  const t = k => W[ru() ? 'ru' : 'en'][k];
  const OPTS = {
-  who:[['artists', 'Artist / band / label', 'Артист / группа / лейбл'], ['brands', 'Brand / product', 'Бренд / продукт'], ['other', 'Something else', 'Другое']],
+  who:[['artists', 'Artist / band', 'Артист / группа'], ['labels', 'Label / management', 'Лейбл / менеджмент'], ['brands', 'Brand / product', 'Бренд / продукт'], ['other', 'Something else', 'Другое']],
   what:[['logo', 'Logo', 'Логотип'], ['identity', 'Brand identity', 'Айдентика'], ['cover', 'Cover / artwork', 'Обложка / арт'], ['merch', 'Merch', 'Мерч'], ['site', 'Website', 'Сайт'], ['product', 'App / product', 'Приложение / продукт'], ['unsure', 'Not sure yet', 'Пока не знаю']],
   when:[['asap', 'ASAP', 'Горит'], ['month', 'Within a month', 'В течение месяца'], ['later', 'No rush', 'Не горит']],
   budget:[['s', 'Under €500', 'До €500'], ['m', '€500–1,500', '€500–1 500'], ['l', '€1,500–4,000', '€1 500–4 000'], ['xl', '€4,000+', '€4 000+'], ['?', 'Let’s discuss', 'Обсудим']],
@@ -125,7 +125,7 @@
  const lockOff = () => { if (!$('.ckm.open,.menu.open,.cs.open')) body.classList.remove('lock'); };   // a case sheet underneath keeps the page locked
  const closeMenus = () => { const m = $('.menu.open'); if (m) $('#burger')?.click(); const k = $('.ckm.open'); if (k) $('.ckd .m')?.click(); };
  const openBrief = who => {
-  who = {artist: 'artists', label: 'artists', labels: 'artists', brand: 'brands', product: 'brands'}[who] || who;   // ?type=artist works as well as artists
+  who = {artist: 'artists', band: 'artists', label: 'labels', management: 'labels', brand: 'brands', product: 'brands'}[who] || who;   // ?type=artist works as well as artists; labels are their own type
   if (current === brief) return; closeAll(true); closeMenus();
   lastFocus = document.activeElement; current = brief;
   buildBrief();

@@ -19,7 +19,7 @@ const pageOf = path => (path.match(/\/([\w-]+?)(?:\.html)?\/?$/) || [, 'index'])
  const DUR = () => (window.CKDevice && (CKDevice.touch || CKDevice.narrow)) ? .68 : 1;
  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
  const ru = () => (doc.lang || '').startsWith('ru');
- const NAMES = {index:['HOME', 'ГЛАВНАЯ'], about:['ABOUT', 'ОБО МНЕ'], work:['WORK', 'РАБОТЫ'], labels:['LABELS', 'ЛЕЙБЛАМ'], contact:['CONTACTS', 'КОНТАКТЫ']};
+ const NAMES = {index:['HOME', 'ГЛАВНАЯ'], about:['ABOUT', 'ОБО МНЕ'], work:['WORK', 'РАБОТЫ'], labels:['LABELS', 'ЛЕЙБЛАМ'], prices:['PRICES', 'ЦЕНЫ'], contact:['CONTACTS', 'КОНТАКТЫ']};
  const nameOf = href => { const m = [, pageOf(new URL(href, location.href).pathname)]; const k = m ? m[1] : 'index'; return (NAMES[k] || NAMES.index)[ru() ? 1 : 0]; };
 
  /* ---------- transition overlay: the oven door ---------- */
@@ -171,7 +171,7 @@ const pageOf = path => (path.match(/\/([\w-]+?)(?:\.html)?\/?$/) || [, 'index'])
  const menu = document.createElement('div');
  menu.className = 'ckm'; menu.id = 'ckm'; menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-modal', 'true'); menu.setAttribute('aria-label', T('menu'));
  const item = (href, k, i, n) => `<a href="${href}" style="--i:${i}"${here === n ? ' aria-current="page"' : ''}><span>${T(k)}</span><small>0${i + 1}</small></a>`;
- menu.innerHTML = `<nav>${item('/', 'home', 0, 'index')}${item('/work', 'work', 1, 'work')}${item('/about', 'about', 2, 'about')}${item('/about#price', 'prices', 3, '_prices')}${item('/labels', 'labels', 4, 'labels')}${item('/contact', 'contacts', 5, 'contact')}</nav>
+ menu.innerHTML = `<nav>${item('/', 'home', 0, 'index')}${item('/work', 'work', 1, 'work')}${item('/about', 'about', 2, 'about')}${item('/prices', 'prices', 3, 'prices')}${item('/labels', 'labels', 4, 'labels')}${item('/contact', 'contacts', 5, 'contact')}</nav>
   <div class="foot"><div class="soc"><a href="https://t.me/cookiekiller_design" target="_blank" rel="noopener">Telegram</a><a href="https://instagram.com/cookiekiller.design" target="_blank" rel="noopener">Instagram</a></div>
   <div class="lg"><a href="/#privacy">Privacy</a><a href="/#cookies">Cookies</a><a href="/#terms">Terms</a></div></div>`;
  document.body.append(menu, dock);

@@ -454,7 +454,7 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
      <div class="box"><h3>Быстро</h3><div class="quick">
       <button data-new><svg><use href="#i-plus"/></svg><span>Добавить работу<small>Обложка, тексты, галерея</small></span><kbd>N</kbd></button>
       <button data-go="site"><svg><use href="#i-music"/></svg><span>Сменить плейлист радио<small>Cursed Radio на всех страницах</small></span></button>
-      <button data-go="site" data-price><svg><use href="#i-doc"/></svg><span>Цены<small>About и For labels</small></span></button>
+      <button data-go="site" data-price><svg><use href="#i-doc"/></svg><span>Цены<small>Страница Prices и For labels</small></span></button>
       <button data-go="site" data-legal><svg><use href="#i-doc"/></svg><span>Юридические тексты<small>Privacy, Cookies, Terms</small></span></button>
       <a href="/" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg><span>Открыть сайт<small>в новой вкладке</small></span></a>
      </div></div>
@@ -499,7 +499,7 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
       <div class="ptab" id="s-prices"><p class="hint">Загружаю цены со страниц…</p></div>
      </div>
      <div class="scard" id="s-proof-card">
-      <header><h3>Отзывы и цифры<small>Блок над футером на About и For labels. Пусто — блок не показывается. Только настоящие отзывы.</small></h3></header>
+      <header><h3>Отзывы и цифры<small>Блок после первого экрана на About и For labels. Пусто — блок не показывается. Только настоящие отзывы.</small></h3></header>
       <label class="fld"><span>Цифры <em>по строке: число | подпись EN | подпись RU</em></span><textarea id="s-stats" rows="4" spellcheck="false" placeholder="40+ | releases designed | релизов оформлено&#10;12 | bands on the roster | групп в работе"></textarea></label>
       <label class="fld"><span>Отзывы <em>по строке: отзыв EN | отзыв RU | имя | роль</em></span><textarea id="s-quotes" rows="5" placeholder="Best sigil we ever had. | Лучший сигил в нашей истории. | Dark Structure | band, Chișinău"></textarea></label>
      </div>
@@ -682,7 +682,7 @@ $('#s-date').addEventListener('click', () => { const d = new Date(), M = ['Janua
 
 /* ---------- prices: discovered from the live pages, only the amount is editable ---------- */
 const AMT = /€\s?[\d][\d\s.,  ]*\+?|[\d][\d\s.,  ]*\s?€\+?/;
-const PAGES = [['/about', 'About · меню и подписки'], ['/labels', 'For labels · цены']];
+const PAGES = [['/prices', 'Prices · все цены сайта (их же показывает For labels)']];
 let priceRows = [];
 const PNAME = { 'pl1-cost': 'Подписка The Batch · в месяц', 'pl2-cost': 'Подписка The Full Oven · в месяц', 'r4n': 'Label retainer · в месяц', 'p1b': 'Retainer · строка в «How it works»' };
 const loadPrices = async () => {
@@ -866,7 +866,7 @@ $('#w-del').addEventListener('click', async () => {
 
 /* ---------- briefs ---------- */
 let briefs = [], bf = 'open', bq = '', sel = null;
-const LBL = { who: {artists: 'Артист / группа / лейбл', brands: 'Бренд / продукт', other: 'Другое'} };
+const LBL = { who: {artists: 'Артист / группа', labels: 'Лейбл / менеджмент', brands: 'Бренд / продукт', other: 'Другое'} };
 const GROUPS = [['open', 'Активные', b => !['done', 'spam'].includes(b.status)], ['new', 'Новые', b => b.status === 'new'], ['done', 'Готово', b => b.status === 'done'], ['spam', 'Спам', b => b.status === 'spam'], ['all', 'Все', () => true]];
 const loadBriefs = async () => {
  const { data, error } = await sb.from('briefs').select('*').order('created_at', { ascending: false }).limit(500);
