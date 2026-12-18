@@ -88,6 +88,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  .stk-drip{width:28vw}.stk-star{width:22vw}.stk-tag{width:40vw}
 }
 @media(min-width:1000px){.stk-row{display:contents}}
+/* wide screens: the paragraph wraps to more lines, so the star sticker drops below the last line and the punchline stays readable */
+@media(min-width:1800px){.stk-star{top:calc(99px + min(33.83vw,650px) + 70px)}html[lang=ru] .stk-star{top:calc(99px + min(33.83vw,650px) + 140px)}}
 /* small laptops: the BAKERY tag would sit on the heading, so it shrinks and drops lower */
 @media(min-width:1000px) and (max-width:1279px){.bakery{width:30%;top:-40px;left:68%}}
 /* very wide screens: the page keeps its 1920 composition, centred */
