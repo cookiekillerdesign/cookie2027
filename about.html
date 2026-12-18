@@ -297,26 +297,28 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .plan .cost{margin-top:auto;padding-top:32px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .plan .cost b{font:400 clamp(64px,6.4vw,120px)/.9 Anton,Impact,sans-serif;transform:skewX(-12deg);transform-origin:0 100%;font-weight:400}
 .plan .cost span{font:600 16px/1.2 Onest,sans-serif;color:rgba(255,244,229,.75)}
-.plan .cta{display:flex;gap:4px;margin-top:22px}
-.plan .cta a{display:inline-flex;align-items:center;justify-content:center;height:60px;border-radius:99px;font:700 17px/1 Onest,sans-serif;border:1.5px solid #FFF4E5;color:#FFF4E5;transition:background .25s,color .25s,transform .45s cubic-bezier(.34,1.56,.64,1)}
-.plan .cta a:first-child{padding:0 28px}.plan .cta a:last-child{width:60px;font-size:20px}
-.plan .cta a:hover{background:#FFF4E5;color:#110B09}
-.plan.hot .cta a{background:#F65B43;border-color:#F65B43;color:#110B09}
-.plan.hot .cta a:hover{background:#FFF4E5;border-color:#FFF4E5}
+/* one button: a pill with the label and a round arrow beside it, one link, hovered and pressed as one */
+.cta{display:inline-flex;gap:4px;color:#FFF4E5;--line:#FFF4E5;--fill:transparent;--hover:#FFF4E5;--hover-ink:#110B09}
+.cta-l,.cta-a{display:inline-flex;align-items:center;justify-content:center;height:60px;border-radius:99px;border:1.5px solid var(--line);background:var(--fill);font:700 17px/1 Onest,sans-serif;transition:background .25s,color .25s,border-color .25s,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.cta-l{padding:0 28px}.cta-a{width:60px;font-size:20px}
+.cta:hover .cta-l,.cta:hover .cta-a{background:var(--hover);border-color:var(--hover);color:var(--hover-ink)}
+.cta:hover .cta-a{transform:rotate(45deg)}
+.cta:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:99px}
+.plan .cta{margin-top:22px}
+.plan.hot .cta{color:#110B09;--line:#F65B43;--fill:#F65B43}
+.cta.ink{color:#110B09;--line:#110B09;--hover:#110B09;--hover-ink:#FFF4E5}
 /* vet volunteers: a big photo on the right, the green panel tears over it, stickers slapped on the seam */
 .vets{position:relative;display:flex;min-height:clamp(460px,38vw,640px);margin-top:var(--s-block);border-radius:var(--r-card);overflow:hidden;background:#110B09;color:#110B09;isolation:isolate}
 .vets-photo{position:absolute;inset:-32px 0 -32px 34%;z-index:-1}
 .vets-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:40% 45%;transform:translate3d(0,var(--py,0px),0);transition:scale 1s var(--e-out)}
 .vets-credit{position:absolute;right:14px;bottom:14px;z-index:3;padding:5px 10px;border-radius:99px;background:rgba(17,11,9,.72);color:#FFF4E5;font:500 12px/1.2 Onest,sans-serif;white-space:nowrap}
-.vets-panel{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-text);width:50%;padding:var(--s-card) clamp(64px,6.5vw,120px) var(--s-card) var(--s-card);background:#80F566;clip-path:polygon(0 0,97.51% 0%,96.92% 4.17%,94.92% 8.33%,97.44% 12.5%,97.21% 16.67%,96.77% 20.83%,98.98% 25%,97.18% 29.17%,96.54% 33.33%,95.64% 37.5%,99.48% 41.67%,98.33% 45.83%,99.5% 50%,95.55% 54.17%,96.19% 58.33%,99.77% 62.5%,94.6% 66.67%,94.69% 70.83%,96.4% 75%,96.61% 79.17%,99.13% 83.33%,99.92% 87.5%,97.09% 91.67%,99.67% 95.83%,98.95% 100%,0 100%)}
+.vets-panel{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:var(--s-text);width:50%;padding:var(--s-card) clamp(64px,6.5vw,120px) var(--s-card) var(--s-card);background:#80F566;clip-path:polygon(0 0,97.51% 0%,96.92% 4.17%,94.92% 8.33%,97.44% 12.5%,97.21% 16.67%,96.77% 20.83%,98.98% 25%,97.18% 29.17%,96.54% 33.33%,95.64% 37.5%,99.48% 41.67%,98.33% 45.83%,99.5% 50%,95.55% 54.17%,96.19% 58.33%,99.77% 62.5%,94.6% 66.67%,94.69% 70.83%,96.4% 75%,96.61% 79.17%,99.13% 83.33%,99.92% 87.5%,97.09% 91.67%,99.67% 95.83%,98.95% 100%,0 100%)}
 .vets .paw{flex:none;width:clamp(56px,5vw,84px);aspect-ratio:1;margin-bottom:var(--s-text);border-radius:50%;background:#110B09;display:grid;place-items:center}
 .vets .paw svg{width:58%;height:58%;color:#80F566}
-/* straight on purpose: every line starts from the same left edge */
-.vets h3{font:400 clamp(30px,2.8vw,52px)/1 Anton,Impact,sans-serif;text-wrap:pretty}
+/* the whole heading is tilted as one block, like a sticker, so every line still starts from the same left edge */
+.vets h3{margin:6px 0;font:400 clamp(30px,2.8vw,52px)/1 Anton,Impact,sans-serif;text-wrap:pretty;transform:rotate(-3deg);transform-origin:0 50%}
 .vets p{max-width:52ch;font:500 clamp(16px,1.15vw,19px)/1.4 Onest,sans-serif}
-.vets-panel a{display:inline-flex;align-items:center;height:56px;margin-top:var(--s-text);padding:0 24px;border-radius:99px;background:#110B09;color:#FFF4E5;font:700 16px/1 Onest,sans-serif;transition:transform .45s var(--e-pop)}
-.vets-panel a:hover{transform:translateY(-3px) rotate(-2deg)}
-.vets-panel a:focus-visible{outline:3px solid #110B09;outline-offset:3px}
+.vets-panel .cta{margin-top:var(--s-text)}
 .v-st{position:absolute;z-index:2;transform:rotate(var(--r));transition:opacity .2s,transform .55s var(--e-pop)}
 .v-star{left:calc(50% - 40px);top:clamp(18px,2.4vw,40px);width:clamp(80px,7vw,130px);--r:14deg;filter:drop-shadow(0 4px 0 rgba(17,11,9,.12))}
 .v-tag{left:calc(50% - 24px);bottom:clamp(26px,3.2vw,52px);--r:-7deg;padding:12px 20px;background:#FFF4E5;font:400 clamp(22px,2vw,32px)/1 Anton,Impact,sans-serif;letter-spacing:.02em;box-shadow:0 8px 16px rgba(17,11,9,.25)}
@@ -329,7 +331,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  .vets-photo img{transform:none}
  .vets-credit{top:12px;right:12px;bottom:auto}
  .vets-panel{order:2;width:auto;margin-top:-28px;padding:calc(var(--s-card) + 16px) var(--s-card) var(--s-card);clip-path:polygon(0% 3.9px,4.17% .5px,8.33% 7.4px,12.5% 7px,16.67% 13.5px,20.83% 8.3px,25% 10.2px,29.17% 8px,33.33% 10.6px,37.5% 7.3px,41.67% 4.5px,45.83% 16px,50% 15.9px,54.17% 13.4px,58.33% 11.3px,62.5% 5px,66.67% 3.7px,70.83% 4.6px,75% 1.1px,79.17% 12.3px,83.33% 6.4px,87.5% 13.5px,91.67% 6.2px,95.83% 15.3px,100% 13.6px,100% 100%,0 100%)}
- .vets-panel a{width:100%;justify-content:center}
+ .vets-panel .cta{display:flex;align-self:stretch}.vets-panel .cta-l{flex:1}
  .v-star{left:auto;right:16px;top:calc(clamp(240px,62vw,380px) - 96px);width:clamp(72px,18vw,100px)}
  .v-tag{left:14px;bottom:auto;top:calc(clamp(240px,62vw,380px) - 82px);padding:9px 14px;font-size:clamp(18px,5vw,24px)}
 }
@@ -353,7 +355,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  .plans{grid-template-columns:1fr}
  .plan{min-height:0}
 }
-@media (max-width:480px){.plan .cta a:first-child{flex:1}.price-h h2{font-size:clamp(48px,15vw,72px)}}
+@media (max-width:480px){.cta{display:flex}.cta-l{flex:1}.price-h h2{font-size:clamp(48px,15vw,72px)}}
 @media (prefers-reduced-motion:reduce){.rules details[open] p{animation:none}}
 </style>
 <style>
@@ -451,7 +453,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     </ul>
     <a class="terms" href="#rules" data-i="pl-terms">Full terms</a>
     <div class="cost"><b data-i="pl1-cost">€990</b><span data-i="pl-mo">/ month</span></div>
-    <div class="cta"><a href="/#brief" data-brief="artists" data-i="pl-go">Let’s work</a><a href="/#brief" data-brief="artists" aria-label="Let’s work: The Batch">↗</a></div>
+    <a class="cta" href="/#brief" data-brief="artists"><span class="cta-l" data-i="pl-go">Let’s work</span><span class="cta-a" aria-hidden="true">↗</span></a>
    </article>
    <article class="plan hot" aria-labelledby="pl2-h">
     <span class="tag" data-i="pl2-tag">Brands · products · full stack</span>
@@ -466,7 +468,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     </ul>
     <a class="terms" href="#rules" data-i="pl-terms">Full terms</a>
     <div class="cost"><b data-i="pl2-cost">€2,490</b><span data-i="pl-mo">/ month</span></div>
-    <div class="cta"><a href="/#brief" data-brief="brands" data-i="pl-go">Let’s work</a><a href="/#brief" data-brief="brands" aria-label="Let’s work: The Full Oven">↗</a></div>
+    <a class="cta" href="/#brief" data-brief="brands"><span class="cta-l" data-i="pl-go">Let’s work</span><span class="cta-a" aria-hidden="true">↗</span></a>
    </article>
   </div>
 
@@ -475,7 +477,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <span class="paw"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 13c-3 0-6 3.2-6 5.6C6 20.4 7.4 21 9 21c1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 3-.6 3-2.4C18 16.2 15 13 12 13Zm-6.5-2.5c1.2-.4 1.7-2 1.1-3.5S4.7 4.7 3.5 5.1 1.8 7.1 2.4 8.6s1.9 2.3 3.1 1.9Zm4-3c1.4 0 2.5-1.6 2.5-3.5S10.9 1 9.5 1 7 2.6 7 4.5 8.1 7.5 9.5 7.5Zm5 0C15.9 7.5 17 5.9 17 4s-1.1-3.5-2.5-3.5S12 2.1 12 4s1.1 3.5 2.5 3.5Zm6-2.4c-1.2-.4-2.6.4-3.2 1.9s-.1 3.1 1.1 3.5 2.6-.4 3.2-1.9.1-3.1-1.1-3.5Z"/></svg></span>
     <h3 id="vets-h" data-i="v-h">VET VOLUNTEERS, SPECIAL TERMS</h3>
     <p data-i="v-p">If you rescue, foster or treat animals as a volunteer, a shelter or a small vet project, write to me. We’ll agree on terms that fit your budget, even if there’s no budget at all, as long as we agree on all the details first.</p>
-    <a href="https://t.me/cookiekiller_design" target="_blank" rel="noopener" data-i="v-go">Write to me</a>
+    <a class="cta ink" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener"><span class="cta-l" data-i="v-go">Write to me</span><span class="cta-a" aria-hidden="true">↗</span></a>
    </div>
    <picture class="vets-photo">
     <source type="image/avif" srcset="img/vets/olga-kononenko-cat-960.avif 960w, img/vets/olga-kononenko-cat-1600.avif 1600w" sizes="(max-width:899px) 100vw, 66vw">
