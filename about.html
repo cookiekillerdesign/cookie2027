@@ -315,8 +315,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .vets-panel{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:var(--s-text);width:50%;padding:var(--s-card) clamp(64px,6.5vw,120px) var(--s-card) var(--s-card);background:#80F566;clip-path:polygon(0 0,97.51% 0%,96.92% 4.17%,94.92% 8.33%,97.44% 12.5%,97.21% 16.67%,96.77% 20.83%,98.98% 25%,97.18% 29.17%,96.54% 33.33%,95.64% 37.5%,99.48% 41.67%,98.33% 45.83%,99.5% 50%,95.55% 54.17%,96.19% 58.33%,99.77% 62.5%,94.6% 66.67%,94.69% 70.83%,96.4% 75%,96.61% 79.17%,99.13% 83.33%,99.92% 87.5%,97.09% 91.67%,99.67% 95.83%,98.95% 100%,0 100%)}
 .vets .paw{flex:none;width:clamp(56px,5vw,84px);aspect-ratio:1;margin-bottom:var(--s-text);border-radius:50%;background:#110B09;display:grid;place-items:center}
 .vets .paw svg{width:58%;height:58%;color:#80F566}
-/* the whole heading is tilted as one block, like a sticker, so every line still starts from the same left edge */
-.vets h3{margin:6px 0;font:400 clamp(30px,2.8vw,52px)/1 Anton,Impact,sans-serif;text-wrap:pretty;transform:rotate(-3deg);transform-origin:0 50%}
+/* the site's slanted Anton, skewed word by word (like the rules title) so every wrapped line stays flush left */
+.vets h3{font:400 clamp(30px,2.8vw,52px)/1 Anton,Impact,sans-serif;text-wrap:pretty}
+.vets h3 .w{display:inline-block;transform:skewX(-12deg);transform-origin:0 100%}
 .vets p{max-width:52ch;font:500 clamp(16px,1.15vw,19px)/1.4 Onest,sans-serif}
 .vets-panel .cta{margin-top:var(--s-text)}
 .v-st{position:absolute;z-index:2;transform:rotate(var(--r));transition:opacity .2s,transform .55s var(--e-pop)}
@@ -672,11 +673,11 @@ addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimatio
 })();
 </script>
 <script>
-(() => { const h = document.getElementById('rules-h'); if (!h) return;
+['rules-h', 'vets-h'].forEach(id => { const h = document.getElementById(id); if (!h) return;
  const split = () => { if (h.querySelector('.w')) return; const words = h.textContent.trim().split(/\s+/);
   h.replaceChildren(...words.flatMap((w, i) => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; return i ? [' ', s] : [s]; })); };
  split(); new MutationObserver(split).observe(h, {childList: true, characterData: true, subtree: true});
-})();
+});
 </script>
 <style>
 /* phones: the two menus become tabs, so the price list is one short card instead of fourteen rows in a row */
