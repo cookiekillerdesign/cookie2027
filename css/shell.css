@@ -407,3 +407,12 @@ html.ck-radio-blind .sh-radio .sh-eq i{animation:shEq .9s ease-in-out infinite a
 .sh-done.on .sh-send .sh-btn.ghost svg *{fill:none!important}
 .sh-done.on .sh-send .sh-btn:focus-visible{outline:2px solid #80F566;outline-offset:3px}
 @media (max-width:760px){.sh-done.on .sh-send .sh-btn{flex:1 1 100%!important;height:58px!important;font-size:24px!important}}
+
+/* hover: the cream fill slides in under the label, so the label and its icon turn ink.
+   The cream !important rules above (form, done screen) used to win here and left a blank cream pill. */
+@media(hover:hover) and (pointer:fine){
+ .sh-btn.sh-btn.sh-btn:hover,.sh-btn.sh-btn.sh-btn:hover span{color:#110B09!important}
+ .sh-btn.sh-btn.sh-btn:hover svg,.sh-btn.sh-btn.sh-btn:hover svg *{fill:#110B09!important;color:#110B09}
+ .sh-form .sh-btn.tg.tg:hover::after{background:#110B09}
+}
+.sh-btn:focus-visible{outline:2px solid #80F566;outline-offset:3px}
