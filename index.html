@@ -388,7 +388,7 @@ const RU = {
  't-art':'Артисты и лейблы','t-brand':'Бренды и продукты',
 };
 let LANG = 'en';
-try { LANG = localStorage.getItem('ck6-lang') || ((navigator.language || '').startsWith('ru') ? 'ru' : 'en'); } catch (e) {}
+try { LANG = localStorage.getItem('ck6-lang') || 'en'; } catch (e) {}
 const EN = {}; $$('[data-i]').forEach(el => { EN[el.dataset.i] = el.hasAttribute('data-html') ? el.innerHTML : el.textContent; });   // data-html: the string carries its own markup (ours, never user input)
 const t = k => (LANG === 'ru' && RU[k]) || EN[k] || k;
 /* "|" in the title marks the line break we want, so the two lines always read as written */

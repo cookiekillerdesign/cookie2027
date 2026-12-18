@@ -705,7 +705,7 @@ const RU = {skip:'К содержимому', 'n-work':'Работы', 'n-about'
 const TITLE = {en:'THE MENU', ru:'МЕНЮ'};
 const FILTERS = [['all', 'All', 'Все'], ['logo', 'Logos', 'Логотипы'], ['art', 'Artwork', 'Арт'], ['web', 'Web', 'Сайты']];
 let LANG = 'en';
-try { LANG = localStorage.getItem('ck6-lang') || ((navigator.language || '').startsWith('ru') ? 'ru' : 'en'); } catch (e) {}
+try { LANG = localStorage.getItem('ck6-lang') || 'en'; } catch (e) {}
 const EN = {}; $$('[data-i]').forEach(el => { EN[el.dataset.i] = el.innerHTML; });
 const t = k => (LANG === 'ru' && RU[k]) || EN[k] || k;
 let filter = 'all';

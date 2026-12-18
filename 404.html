@@ -73,7 +73,7 @@ p{max-width:38ch;margin:14px auto 0;font-size:clamp(16px,1.4vw,20px);opacity:.75
 'use strict';
 {
  const RU = {h:'ЭТА <em>СГОРЕЛА.</em>', p:'Передержал в печи — этой страницы больше нет в меню. Всё остальное ещё горячее.', home:'НАЗАД К ПЕЧИ', work:'СМОТРЕТЬ МЕНЮ'};
- let ru = false; try { ru = (localStorage.getItem('ck6-lang') || navigator.language || '').startsWith('ru'); } catch (e) {}
+ let ru = false; try { ru = (localStorage.getItem('ck6-lang') || '') === 'ru'; } catch (e) {}
  if (ru) { document.documentElement.lang = 'ru'; document.querySelectorAll('[data-i]').forEach(el => { el.innerHTML = RU[el.dataset.i]; }); document.title = '404 — Сгорело · cookiekiller®'; }
  requestAnimationFrame(() => document.body.classList.add('go'));
  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {

@@ -616,7 +616,7 @@ const RU = {
  'copy':'© 2026 cookiekiller® · Испечено, пока горят небеса','l1':'Конфиденциальность','l2':'Cookies','l3':'Условия'
 };
 const EN = {}; $$('[data-i]').forEach(el => { EN[el.dataset.i] = el.hasAttribute('data-html') ? el.innerHTML : el.textContent; });
-let LANG = 'en'; try { LANG = localStorage.getItem('ck6-lang') || ((navigator.language || '').startsWith('ru') ? 'ru' : 'en'); } catch (e) {}
+let LANG = 'en'; try { LANG = localStorage.getItem('ck6-lang') || 'en'; } catch (e) {}
 const lb = document.getElementById('lang');
 const apply = () => {
  document.documentElement.lang = LANG;

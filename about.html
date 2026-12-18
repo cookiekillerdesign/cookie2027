@@ -568,7 +568,7 @@ const EN = {};
 $$('[data-i]').forEach(el => { EN[el.dataset.i] = 'html' in el.dataset ? el.innerHTML : el.textContent; });
 $$('[data-ia]').forEach(el => { EN[el.dataset.ia] = el.alt; });
 let LANG = 'en';
-try { LANG = localStorage.getItem('ck6-lang') || ((navigator.language || '').startsWith('ru') ? 'ru' : 'en'); } catch (e) {}
+try { LANG = localStorage.getItem('ck6-lang') || 'en'; } catch (e) {}
 
 /* split a heading into letters and a paragraph into words, keeping inline <em> */
 const letters = el => { el.innerHTML = [...el.textContent].map((c, i) => c === ' ' ? ' ' : `<span class="ch" style="--i:${i}">${esc(c)}</span>`).join(''); };
