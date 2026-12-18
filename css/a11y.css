@@ -24,7 +24,7 @@
 .sh-btn.tg svg,.ckd .g::after{color:#110B09}
 
 /* ---------- About ---------- */
-.soul p em{color:#110B09}                                            /* "boring is the only real bug": green on red was 2.9:1 */
+/* .soul p em stays the brand green on purpose (owner's call, 2026-12-18); the line is large display text */
 .step:nth-child(2){--cfg:#B01E0C}                                    /* Directions card: red on cream 2.97 → 6.36:1 */
 
 /* ---------- filter bar: idle filters were cream at 55% over the dark glass (3.98:1) ---------- */
