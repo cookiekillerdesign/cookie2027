@@ -27,6 +27,14 @@
 :root{
  --bg:#F42D16;--bg2:#F65B43;--white:#FFF4E5;--black:#110B09;--green:#80F566;--orange:#F58634;--tg:#279FDB;
  --pad:clamp(18px,6.25vw,120px);
+ /* spacing scale: every gap on the page is one of these */
+ --s-section:clamp(72px,8vw,152px);   /* between page sections */
+ --s-block:clamp(56px,5.5vw,104px);   /* between blocks inside a section */
+ --s-head:clamp(24px,2.4vw,40px);     /* section header → its content */
+ --s-gap:clamp(12px,1.4vw,24px);      /* between cards in one group */
+ --s-card:clamp(24px,2.6vw,44px);     /* inside a card or banner */
+ --s-text:12px;                       /* title → text inside a block */
+ --r-card:clamp(20px,1.8vw,28px);
  --display:Anton,"Onest",Impact,sans-serif;
  --e-out:cubic-bezier(.16,1,.3,1);--e-io:cubic-bezier(.76,0,.24,1);--e-pop:cubic-bezier(.34,1.56,.64,1);
 }
@@ -96,8 +104,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 
 /* ---------------- 2 · How its baked (frame 48:4296) ---------------- */
-.bake{position:relative;max-width:1920px;margin:0 auto;padding:clamp(24px,1.9vw,36px) var(--pad) clamp(70px,8vw,140px)}
-.bake-h{display:flex;flex-direction:column;gap:12px;margin-bottom:36px}   /* Figma 60:xxx: 36px heading→cards */
+.bake{position:relative;max-width:1920px;margin:0 auto;padding:clamp(24px,1.9vw,36px) var(--pad) 0}
+.bake-h{display:flex;flex-direction:column;gap:var(--s-text);margin-bottom:var(--s-head)}
 .bake-h h2{font-size:clamp(40px,3.125vw,60px)}
 .bake-h p{max-width:600px;font-size:clamp(18px,1.25vw,24px)}
 .steps{position:relative;list-style:none;padding:0;width:min(100%,1680px)}
@@ -185,7 +193,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  .step>.card{scale:none!important;filter:none!important;rotate:none!important;translate:none!important;transform:none!important;transition:none;box-shadow:0 -1px 0 rgba(17,11,9,.35),0 -14px 24px -12px rgba(17,11,9,.45)}   /* covered cards keep size and stay flat: no 3-D pointer tilt on touch, no grey smear above the deck */
  .step:hover>.card img{transform:none}   /* covered cards keep their size: no squash under the deck */
  .step .ic{width:96px;height:96px}
- .bake{padding-bottom:40px}
  .btns{flex-direction:column;align-items:stretch;width:100%;max-width:420px;margin:0 auto}
  .btn{justify-content:center;font-size:32px;padding:10px 24px}
  .foot{flex-direction:column;align-items:flex-start;gap:12px}
@@ -240,7 +247,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
    giant price; hovering a row fills it red and slides in an order arrow ── */
 .menu-card{background:none!important;box-shadow:none!important;padding:0!important;color:inherit}
 .menu-card::before{display:none}
-.course{padding:clamp(22px,2.4vw,36px);border-radius:28px;background:#FFF4E5;color:#110B09;box-shadow:0 26px 50px -30px rgba(17,11,9,.8)}
+.course{padding:var(--s-card);border-radius:var(--r-card);background:#FFF4E5;color:#110B09;box-shadow:0 26px 50px -30px rgba(17,11,9,.8)}
 .course+.course{background:#110B09;color:#FFF4E5}
 .course h3{margin:0 0 10px;font-size:clamp(40px,3.4vw,64px)!important;flex-wrap:wrap}
 .course h3 small{padding:7px 11px;border-radius:99px;background:#F42D16;color:#FFF4E5!important;letter-spacing:.1em!important;font-size:11px!important}
@@ -275,10 +282,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .step>.card{min-height:0}</style>
 <style>
 /* ── Prices: subscription plans, a word for vet volunteers, and how the subscription works ── */
-.price{position:relative;max-width:1920px;margin:0 auto;padding:clamp(70px,9vw,160px) var(--pad,24px) clamp(60px,7vw,120px)}
+.price{position:relative;max-width:1920px;margin:0 auto;padding:var(--s-section) var(--pad) var(--s-section)}
 .price-h h2{font-size:clamp(56px,7vw,130px);line-height:.9}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.4vw,24px)}
-.plan{display:flex;flex-direction:column;min-height:clamp(440px,36vw,600px);padding:clamp(24px,2.6vw,44px);border-radius:clamp(20px,1.8vw,28px);background:#110B09;color:#FFF4E5;box-shadow:0 20px 40px rgba(17,11,9,.25)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-gap)}
+.plan{display:flex;flex-direction:column;min-height:clamp(440px,36vw,600px);padding:var(--s-card);border-radius:var(--r-card);background:#110B09;color:#FFF4E5;box-shadow:0 20px 40px rgba(17,11,9,.25)}
 .plan .tag{align-self:flex-start;margin-bottom:18px;padding:6px 12px;border-radius:99px;background:#80F566;color:#110B09;font:700 13px/1 Onest,sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .plan .tag.mute{background:rgba(255,244,229,.12);color:#FFF4E5}
 .plan h3{font:400 clamp(40px,3.6vw,68px)/.95 Anton,Impact,sans-serif;transform:skewX(-12deg);transform-origin:0 100%}
@@ -297,16 +304,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .plan.hot .cta a{background:#F65B43;border-color:#F65B43;color:#110B09}
 .plan.hot .cta a:hover{background:#FFF4E5;border-color:#FFF4E5}
 /* vet volunteers */
-.vets{display:flex;align-items:center;gap:clamp(16px,2vw,32px);margin-top:clamp(18px,2vw,28px);padding:clamp(20px,2.4vw,36px);border-radius:clamp(20px,1.8vw,28px);background:#80F566;color:#110B09}
+.vets{display:flex;align-items:flex-start;gap:var(--s-head);margin-top:var(--s-block);padding:var(--s-card);border-radius:var(--r-card);background:#80F566;color:#110B09}
 .vets .paw{flex:none;width:clamp(56px,5vw,84px);aspect-ratio:1;border-radius:50%;background:#110B09;display:grid;place-items:center}
 .vets .paw svg{width:58%;height:58%;color:#80F566}
 .vets h3{font:400 clamp(28px,2.6vw,46px)/1 Anton,Impact,sans-serif;transform:skewX(-12deg);transform-origin:0 100%}
-.vets p{margin-top:8px;max-width:62ch;font:500 clamp(16px,1.15vw,19px)/1.4 Onest,sans-serif}
-.vets a{flex:none;margin-left:auto;display:inline-flex;align-items:center;height:56px;padding:0 24px;border-radius:99px;background:#110B09;color:#FFF4E5;font:700 16px/1 Onest,sans-serif;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.vets p{margin-top:var(--s-text);max-width:62ch;font:500 clamp(16px,1.15vw,19px)/1.4 Onest,sans-serif}
+.vets a{flex:none;align-self:center;margin-left:auto;display:inline-flex;align-items:center;height:56px;padding:0 24px;border-radius:99px;background:#110B09;color:#FFF4E5;font:700 16px/1 Onest,sans-serif;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
 .vets a:hover{transform:translateY(-3px) rotate(-2deg)}
 /* how the subscription works */
-.rules{margin-top:clamp(18px,2vw,28px);padding:clamp(24px,2.6vw,44px);border-radius:clamp(20px,1.8vw,28px);background:#110B09;color:#FFF4E5;scroll-margin-top:110px}
-.rules h3{font:400 clamp(34px,3vw,56px)/1 Anton,Impact,sans-serif;margin-bottom:12px}
+.rules{margin-top:var(--s-block);padding:var(--s-card);border-radius:var(--r-card);background:#110B09;color:#FFF4E5;scroll-margin-top:110px}
+.rules h3{font:400 clamp(34px,3vw,56px)/1 Anton,Impact,sans-serif;margin-bottom:var(--s-text)}
 /* skew each word, not the block: a wrapped title keeps every line flush left */
 .rules h3 .w{display:inline-block;transform:skewX(-12deg);transform-origin:0 100%}
 .rules details{border-top:1px solid rgba(255,244,229,.14)}
@@ -329,7 +336,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </style>
 <style>
 /* ── What I bake: a printed menu card (services with fixed prices), then the subscriptions ── */
-.menu-card{position:relative;padding:clamp(24px,3.4vw,64px);border-radius:clamp(20px,1.8vw,28px);background:#FFF4E5;color:#110B09;box-shadow:0 30px 60px -20px rgba(17,11,9,.45)}
+.menu-card{position:relative;padding:clamp(24px,3.4vw,64px);border-radius:var(--r-card);background:#FFF4E5;color:#110B09;box-shadow:0 30px 60px -20px rgba(17,11,9,.45)}
 .menu-card::before{content:"";position:absolute;inset:10px;border:1.5px dashed rgba(17,11,9,.2);border-radius:clamp(14px,1.4vw,22px);pointer-events:none}
 .courses{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,72px)}
 .course h3{display:flex;align-items:baseline;gap:12px;font:400 clamp(30px,2.6vw,46px)/1 Anton,Impact,sans-serif;transform:skewX(-12deg);transform-origin:0 100%}
@@ -352,12 +359,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:480px){.dish .pr{font-size:26px}.menu-card::before{inset:6px}}
 /* ── "What I bake" and "All you can eat" share one header: title on the left, one paragraph in the right card
    column (its left edge on the right card's edge), baselines aligned, the same gap down to the cards ── */
-.price{--gx:clamp(12px,1.4vw,24px);--hgap:clamp(20px,2.2vw,36px)}
-.price-h,.sub-h{display:grid;grid-template-columns:1fr 1fr;gap:14px var(--gx);align-items:end;align-items:last baseline;margin-bottom:var(--hgap)}
-.sub-h{margin-top:clamp(48px,6vw,96px)}
+.price-h,.sub-h{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-text) var(--s-gap);align-items:end;align-items:last baseline;margin-bottom:var(--s-head)}
+.sub-h{margin-top:var(--s-block)}
 .price-h p,.sub-h p{max-width:44ch;font:600 clamp(17px,1.25vw,22px)/1.35 Onest,sans-serif;color:#110B09}
-.courses{gap:var(--gx)!important}
-.plans{gap:var(--gx)}
+.courses{gap:var(--s-gap)!important}
 @media (max-width:899px){.price-h,.sub-h{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="css/mobile.css?v=20261217c">
