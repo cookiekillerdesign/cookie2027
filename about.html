@@ -303,14 +303,37 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .plan .cta a:hover{background:#FFF4E5;color:#110B09}
 .plan.hot .cta a{background:#F65B43;border-color:#F65B43;color:#110B09}
 .plan.hot .cta a:hover{background:#FFF4E5;border-color:#FFF4E5}
-/* vet volunteers */
-.vets{display:flex;align-items:flex-start;gap:var(--s-head);margin-top:var(--s-block);padding:var(--s-card);border-radius:var(--r-card);background:#80F566;color:#110B09}
-.vets .paw{flex:none;width:clamp(56px,5vw,84px);aspect-ratio:1;border-radius:50%;background:#110B09;display:grid;place-items:center}
+/* vet volunteers: a big photo on the right, the green panel tears over it, stickers slapped on the seam */
+.vets{position:relative;display:flex;min-height:clamp(460px,38vw,640px);margin-top:var(--s-block);border-radius:var(--r-card);overflow:hidden;background:#110B09;color:#110B09;isolation:isolate}
+.vets-photo{position:absolute;inset:-32px 0 -32px 34%;z-index:-1}
+.vets-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:40% 45%;transform:translate3d(0,var(--py,0px),0);transition:scale 1s var(--e-out)}
+.vets-credit{position:absolute;right:14px;bottom:14px;z-index:3;padding:5px 10px;border-radius:99px;background:rgba(17,11,9,.72);color:#FFF4E5;font:500 12px/1.2 Onest,sans-serif;white-space:nowrap}
+.vets-panel{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-text);width:50%;padding:var(--s-card) clamp(64px,6.5vw,120px) var(--s-card) var(--s-card);background:#80F566;clip-path:polygon(0 0,97.51% 0%,96.92% 4.17%,94.92% 8.33%,97.44% 12.5%,97.21% 16.67%,96.77% 20.83%,98.98% 25%,97.18% 29.17%,96.54% 33.33%,95.64% 37.5%,99.48% 41.67%,98.33% 45.83%,99.5% 50%,95.55% 54.17%,96.19% 58.33%,99.77% 62.5%,94.6% 66.67%,94.69% 70.83%,96.4% 75%,96.61% 79.17%,99.13% 83.33%,99.92% 87.5%,97.09% 91.67%,99.67% 95.83%,98.95% 100%,0 100%)}
+.vets .paw{flex:none;width:clamp(56px,5vw,84px);aspect-ratio:1;margin-bottom:var(--s-text);border-radius:50%;background:#110B09;display:grid;place-items:center}
 .vets .paw svg{width:58%;height:58%;color:#80F566}
-.vets h3{font:400 clamp(28px,2.6vw,46px)/1 Anton,Impact,sans-serif;transform:skewX(-12deg);transform-origin:0 100%}
-.vets p{margin-top:var(--s-text);max-width:62ch;font:500 clamp(16px,1.15vw,19px)/1.4 Onest,sans-serif}
-.vets a{flex:none;align-self:center;margin-left:auto;display:inline-flex;align-items:center;height:56px;padding:0 24px;border-radius:99px;background:#110B09;color:#FFF4E5;font:700 16px/1 Onest,sans-serif;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
-.vets a:hover{transform:translateY(-3px) rotate(-2deg)}
+/* straight on purpose: every line starts from the same left edge */
+.vets h3{font:400 clamp(30px,2.8vw,52px)/1 Anton,Impact,sans-serif;text-wrap:pretty}
+.vets p{max-width:52ch;font:500 clamp(16px,1.15vw,19px)/1.4 Onest,sans-serif}
+.vets-panel a{display:inline-flex;align-items:center;height:56px;margin-top:var(--s-text);padding:0 24px;border-radius:99px;background:#110B09;color:#FFF4E5;font:700 16px/1 Onest,sans-serif;transition:transform .45s var(--e-pop)}
+.vets-panel a:hover{transform:translateY(-3px) rotate(-2deg)}
+.vets-panel a:focus-visible{outline:3px solid #110B09;outline-offset:3px}
+.v-st{position:absolute;z-index:2;transform:rotate(var(--r));transition:opacity .2s,transform .55s var(--e-pop)}
+.v-star{left:calc(50% - 40px);top:clamp(18px,2.4vw,40px);width:clamp(80px,7vw,130px);--r:14deg;filter:drop-shadow(0 4px 0 rgba(17,11,9,.12))}
+.v-tag{left:calc(50% - 24px);bottom:clamp(26px,3.2vw,52px);--r:-7deg;padding:12px 20px;background:#FFF4E5;font:400 clamp(22px,2vw,32px)/1 Anton,Impact,sans-serif;letter-spacing:.02em;box-shadow:0 8px 16px rgba(17,11,9,.25)}
+.js .vets:not(.in) .v-st{opacity:0;transform:rotate(calc(var(--r) - 20deg)) scale(1.8)}
+.vets.in .v-tag{transition-delay:.15s}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.vets:hover .vets-photo img{scale:1.04}}
+@media (max-width:899px){
+ .vets{flex-direction:column;min-height:0}
+ .vets-photo{position:relative;inset:auto;z-index:auto;height:clamp(240px,62vw,380px)}
+ .vets-photo img{transform:none}
+ .vets-credit{top:12px;right:12px;bottom:auto}
+ .vets-panel{order:2;width:auto;margin-top:-28px;padding:calc(var(--s-card) + 16px) var(--s-card) var(--s-card);clip-path:polygon(0% 3.9px,4.17% .5px,8.33% 7.4px,12.5% 7px,16.67% 13.5px,20.83% 8.3px,25% 10.2px,29.17% 8px,33.33% 10.6px,37.5% 7.3px,41.67% 4.5px,45.83% 16px,50% 15.9px,54.17% 13.4px,58.33% 11.3px,62.5% 5px,66.67% 3.7px,70.83% 4.6px,75% 1.1px,79.17% 12.3px,83.33% 6.4px,87.5% 13.5px,91.67% 6.2px,95.83% 15.3px,100% 13.6px,100% 100%,0 100%)}
+ .vets-panel a{width:100%;justify-content:center}
+ .v-star{left:auto;right:16px;top:calc(clamp(240px,62vw,380px) - 96px);width:clamp(72px,18vw,100px)}
+ .v-tag{left:14px;bottom:auto;top:calc(clamp(240px,62vw,380px) - 82px);padding:9px 14px;font-size:clamp(18px,5vw,24px)}
+}
+@media (prefers-reduced-motion:reduce){.v-st,.vets-photo img{transition:none}.js .vets:not(.in) .v-st{opacity:1;transform:rotate(var(--r))}}
 /* how the subscription works */
 .rules{margin-top:var(--s-block);padding:var(--s-card);border-radius:var(--r-card);background:#110B09;color:#FFF4E5;scroll-margin-top:110px}
 .rules h3{font:400 clamp(34px,3vw,56px)/1 Anton,Impact,sans-serif;margin-bottom:var(--s-text)}
@@ -329,7 +352,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:899px){
  .plans{grid-template-columns:1fr}
  .plan{min-height:0}
- .vets{flex-wrap:wrap}.vets a{margin-left:0;width:100%;justify-content:center}
 }
 @media (max-width:480px){.plan .cta a:first-child{flex:1}.price-h h2{font-size:clamp(48px,15vw,72px)}}
 @media (prefers-reduced-motion:reduce){.rules details[open] p{animation:none}}
@@ -448,10 +470,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
    </article>
   </div>
 
-  <aside class="vets" aria-labelledby="vets-h">
-   <span class="paw"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 13c-3 0-6 3.2-6 5.6C6 20.4 7.4 21 9 21c1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 3-.6 3-2.4C18 16.2 15 13 12 13Zm-6.5-2.5c1.2-.4 1.7-2 1.1-3.5S4.7 4.7 3.5 5.1 1.8 7.1 2.4 8.6s1.9 2.3 3.1 1.9Zm4-3c1.4 0 2.5-1.6 2.5-3.5S10.9 1 9.5 1 7 2.6 7 4.5 8.1 7.5 9.5 7.5Zm5 0C15.9 7.5 17 5.9 17 4s-1.1-3.5-2.5-3.5S12 2.1 12 4s1.1 3.5 2.5 3.5Zm6-2.4c-1.2-.4-2.6.4-3.2 1.9s-.1 3.1 1.1 3.5 2.6-.4 3.2-1.9.1-3.1-1.1-3.5Z"/></svg></span>
-   <div><h3 id="vets-h" data-i="v-h">VET VOLUNTEERS, SPECIAL TERMS</h3><p data-i="v-p">If you rescue, foster or treat animals as a volunteer, a shelter or a small vet project, write to me. We’ll agree on terms that fit your budget, even if there’s no budget at all, as long as we agree on all the details first.</p></div>
-   <a href="https://t.me/cookiekiller_design" target="_blank" rel="noopener" data-i="v-go">Write to me</a>
+  <aside class="vets" id="vets" aria-labelledby="vets-h">
+   <div class="vets-panel">
+    <span class="paw"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 13c-3 0-6 3.2-6 5.6C6 20.4 7.4 21 9 21c1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 3-.6 3-2.4C18 16.2 15 13 12 13Zm-6.5-2.5c1.2-.4 1.7-2 1.1-3.5S4.7 4.7 3.5 5.1 1.8 7.1 2.4 8.6s1.9 2.3 3.1 1.9Zm4-3c1.4 0 2.5-1.6 2.5-3.5S10.9 1 9.5 1 7 2.6 7 4.5 8.1 7.5 9.5 7.5Zm5 0C15.9 7.5 17 5.9 17 4s-1.1-3.5-2.5-3.5S12 2.1 12 4s1.1 3.5 2.5 3.5Zm6-2.4c-1.2-.4-2.6.4-3.2 1.9s-.1 3.1 1.1 3.5 2.6-.4 3.2-1.9.1-3.1-1.1-3.5Z"/></svg></span>
+    <h3 id="vets-h" data-i="v-h">VET VOLUNTEERS, SPECIAL TERMS</h3>
+    <p data-i="v-p">If you rescue, foster or treat animals as a volunteer, a shelter or a small vet project, write to me. We’ll agree on terms that fit your budget, even if there’s no budget at all, as long as we agree on all the details first.</p>
+    <a href="https://t.me/cookiekiller_design" target="_blank" rel="noopener" data-i="v-go">Write to me</a>
+   </div>
+   <picture class="vets-photo">
+    <source type="image/avif" srcset="img/vets/olga-kononenko-cat-960.avif 960w, img/vets/olga-kononenko-cat-1600.avif 1600w" sizes="(max-width:899px) 100vw, 66vw">
+    <source type="image/webp" srcset="img/vets/olga-kononenko-cat-960.webp 960w, img/vets/olga-kononenko-cat-1600.webp 1600w" sizes="(max-width:899px) 100vw, 66vw">
+    <img src="img/vets/olga-kononenko-cat-1600.jpg" width="1600" height="1067" loading="lazy" decoding="async" data-ia="v-alt" alt="A girl strokes a white and grey cat lying in a pink pet house">
+   </picture>
+   <span class="vets-credit">Photo by Olga Kononenko</span>
+   <img class="v-st v-star" src="img/ab/st-star.webp" alt="" aria-hidden="true" loading="lazy">
+   <span class="v-st v-tag" data-i="v-tag">FOR THOSE WHO RESCUE</span>
   </aside>
 
   <div class="rules" id="rules" aria-labelledby="rules-h">
@@ -519,7 +552,7 @@ const RU = {
  'pl-terms':'Все условия','pl1-cost':'990 €','pl2-cost':'2 490 €','pl-mo':'/ месяц','pl-go':'Заказать',
  'pl2-tag':'Бренды · продукты · под ключ','pl2-for':'Всё из The Batch, плюс сайты, лендинги и интерфейсы продукта, и созвон раз в неделю.',
  'pl2-d':'Сайты, лендинги, приложения и UI продукта','pl2-e':'Созвон на 30 минут раз в неделю',
- 'v-h':'ВЕТЕРИНАРНЫМ ВОЛОНТЁРАМ — ОСОБЫЕ УСЛОВИЯ','v-p':'Если ты спасаешь, передерживаешь или лечишь животных — как волонтёр, приют или небольшой ветеринарный проект, — напиши мне. Договоримся об условиях под твой бюджет — даже если денег нет совсем, главное — заранее согласовать все детали.','v-go':'Написать мне',
+ 'v-h':'ВЕТЕРИНАРНЫМ ВОЛОНТЁРАМ - ОСОБЫЕ УСЛОВИЯ','v-p':'Если ты спасаешь, передерживаешь или лечишь животных - как волонтёр, приют или небольшой ветеринарный проект, - напиши мне. Договоримся об условиях под твой бюджет - даже если денег нет совсем, главное - заранее согласовать все детали.','v-go':'Написать мне','v-tag':'ДЛЯ ТЕХ, КТО СПАСАЕТ','v-alt':'Девочка гладит бело-серого кота в розовом домике',
  'r-h':'КАК РАБОТАЕТ ПОДПИСКА',
  'r1h':'Что считается одной задачей','r1p':'Задача — это работа, которую можно сдать за один цикл: один экран, один баннер, один дизайн-концепт или одна секция сайта.',
  'r2h':'Как устроена очередь','r2p':'В работе всегда одна задача. Как только она сдана, берём следующую из твоего списка. Задачи не делаются параллельно — именно поэтому не нужно оценивать каждую отдельно.',
@@ -530,6 +563,7 @@ const RU = {
 };
 const EN = {};
 $$('[data-i]').forEach(el => { EN[el.dataset.i] = 'html' in el.dataset ? el.innerHTML : el.textContent; });
+$$('[data-ia]').forEach(el => { EN[el.dataset.ia] = el.alt; });
 let LANG = 'en';
 try { LANG = localStorage.getItem('ck6-lang') || ((navigator.language || '').startsWith('ru') ? 'ru' : 'en'); } catch (e) {}
 
@@ -545,6 +579,7 @@ const words = el => {
 const apply = () => {
  document.documentElement.lang = LANG;
  $$('[data-i]').forEach(el => { const v = LANG === 'ru' && RU[el.dataset.i] ? RU[el.dataset.i] : EN[el.dataset.i]; if ('html' in el.dataset) el.innerHTML = v; else el.textContent = v; });
+ $$('[data-ia]').forEach(el => { el.alt = LANG === 'ru' && RU[el.dataset.ia] ? RU[el.dataset.ia] : EN[el.dataset.ia]; });
  letters($('#soul-h')); words($('#soul-p'));
  const b = $('#lang'); b.textContent = LANG === 'ru' ? 'EN' : 'RU'; b.setAttribute('aria-label', LANG === 'ru' ? 'Switch to English' : 'Переключить на русский');
  document.title = LANG === 'ru' ? 'Обо мне — cookiekiller®' : 'About — cookiekiller®';
@@ -564,7 +599,17 @@ setTimeout(() => { document.body.classList.add('ready'); $$('.stk').forEach(s =>
 
 /* reveal on enter */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -12% 0px', threshold:.15});
-$$('#bakeh,#oven,#bakery').forEach(el => io.observe(el));
+$$('#bakeh,#oven,#bakery,#vets').forEach(el => io.observe(el));
+/* vet volunteers: the photo drifts a little against the scroll (desktop only) */
+{
+ const v = $('#vets'), img = v && v.querySelector('.vets-photo img'), wide = matchMedia('(min-width:900px)');
+ let q = false;
+ const drift = () => { q = false; if (!wide.matches) return img.style.removeProperty('--py');
+  const r = v.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+  const p = Math.max(-1, Math.min(1, (r.top + r.height / 2) / innerHeight * 2 - 1));
+  img.style.setProperty('--py', (p * -24).toFixed(1) + 'px'); };
+ if (img && !RM) { addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(drift); } }, {passive:true}); drift(); }
+}
 /* cards are dealt by the scroll itself: each one flies in from its side as it climbs the screen, and back out if you scroll up */
 {
  const cards = $$('.step'), ease = x => 1 - Math.pow(1 - x, 3);
