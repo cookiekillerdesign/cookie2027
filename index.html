@@ -212,6 +212,13 @@ html.ck-touch #ld.whitehot .num{filter:none;scale:1;text-shadow:0 0 14px #FFD166
  .hero h1{font-size:clamp(34px,5vw,50px)}
  .hero p.sub,.hero .pick,.hero .facts{display:none}
 }
+/* desktop: copy block sits 70px lower than optical centre (less on short screens so the tickets never touch the fold);
+   bottom-anchored layers are overscanned so the parallax lift/tilt never shows a strip of page under the photo */
+@media(min-width:1000px){
+ .hero-c{top:calc(50% + 48.5px + min(70px, max(0px, (100svh - 760px) * .5)))}
+ .lay-me .me{bottom:-16px}
+ .gr{bottom:-24px;right:-24px}
+}
 /* very large screens: the composition stops growing at 2200px wide and sits centred */
 @media(min-width:2200px){
  .hero h1{font-size:96px}.hero p.sub{font-size:28px}
