@@ -407,9 +407,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   </ol>
  </section>
  <section class="price" id="price" aria-labelledby="price-h">
-  <div class="price-h"><h2 class="ant" id="price-h" data-i="pr-h">WHAT I BAKE</h2><p data-i="pr-p">Pick a dish, or take the subscription below.</p></div>
+  <div class="price-h"><h2 class="ant" id="price-h" data-i="pr-h">WHAT I BAKE</h2><p data-i="pr-p">One project, one price, done by me from the first sketch to the final files. Pick a dish, or take the subscription below.</p></div>
   <div class="menu-card">
-   <div class="menu-top"><b data-i="m-h">À LA CARTE</b><span data-i="m-s">One project, one price. Done by me personally, from the first sketch to the final files.</span></div>
+   
    <div class="c-tabs" role="tablist" aria-label="Menu"><button type="button" role="tab" aria-selected="true" aria-controls="course-1" id="ct-1" data-i="c1h">ON STAGE</button><button type="button" role="tab" aria-selected="false" aria-controls="course-2" id="ct-2" data-i="c2h">IN BUSINESS</button></div>
    <div class="courses">
     <div class="course" id="course-1" role="tabpanel" aria-labelledby="ct-1"><h3><span data-i="c1h">ON STAGE</span></h3><a class="dish" href="/#brief" data-brief="artists"><span class="row"><span class="nm" data-i="a1n">Band logo</span><span class="pr" data-i="a1p" data-html><i>from</i>€200</span></span><span class="in" data-i="a1i">Hand-drawn wordmark, vector files for merch and print.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="artists"><span class="row"><span class="nm" data-i="a2n">Cover art</span><span class="pr" data-i="a2p" data-html><i>from</i>€120</span></span><span class="in" data-i="a2i">Single or EP cover with every crop for stores and socials.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="artists"><span class="row"><span class="nm" data-i="a3n">Gig poster</span><span class="pr" data-i="a3p" data-html><i>from</i>€90</span></span><span class="in" data-i="a3i">Concert or tour poster, print-ready, plus a story version.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="artists"><span class="row"><span class="nm" data-i="a4n">Merch design</span><span class="pr" data-i="a4p" data-html><i>from</i>€150</span></span><span class="in" data-i="a4i">T-shirt, hoodie or patch artwork, separated for print.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="artists"><span class="row"><span class="nm" data-i="a5n">Release kit</span><span class="pr" data-i="a5p" data-html><i>from</i>€450</span></span><span class="in" data-i="a5i">Cover art, promo visuals, social pack and merch for one release.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="artists"><span class="row"><span class="nm" data-i="a6n">Artist identity</span><span class="pr" data-i="a6p" data-html><i>from</i>€1,490</span></span><span class="in" data-i="a6i">Logo, sigil, type, colours and a guide that carries every release and tour.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a><a class="dish" href="/#brief" data-brief="artists"><span class="row"><span class="nm" data-i="a7n">Artist website / fan hub</span><span class="pr" data-i="a7p" data-html><i>from</i>€1,900</span></span><span class="in" data-i="a7i">Releases, tours, merch and members-only drops in one place, designed, built and launched.</span><span class="go" aria-hidden="true" data-i="d-go">Order →</span></a></div>
@@ -509,7 +509,7 @@ const RU = {
  's4h':'Файлы и запуск','s4p':'Все нужные форматы, короткий гайд и помощь при запуске.','s4t':'Финальная неделя',
  'ov-a':'ГОЛОДЕН','ov-b':'ЕЩЁ?','oven-p':'Твоя группа, лейбл или бренд может стать следующим блюдом в меню.','b-go':'ЗАКАЗАТЬ',
  'copy':'© 2026 cookiekiller® · Испечено, пока горят небеса','l1':'Конфиденциальность','l2':'Cookies','l3':'Условия',
- 'pr-h':'ЧТО Я ПЕКУ','pr-p':'Выбирай блюдо или бери подписку ниже.',
+ 'pr-h':'ЧТО Я ПЕКУ','pr-p':'Один проект - одна цена, всё делаю сам: от первого эскиза до финальных файлов. Выбирай блюдо или бери подписку ниже.',
  'm-h':'МЕНЮ',
          'm-s':'Один проект, одна цена. Делаю лично - от первого эскиза до финальных файлов.',
  'c1h':'НА СЦЕНЕ','c1k':'01 · ГРУППЫ И ЛЕЙБЛЫ',
@@ -656,5 +656,27 @@ addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimatio
  mq.addEventListener('change', () => pick(cur)); pick(0);
 })();
 </script>
+<style>
+/* ── vertical rhythm: three steps, used everywhere on the page ──
+   --gap-sec  between chapters (who I am → how it's baked → the menu → the footer)
+   --gap-sub  between blocks inside a chapter (menu → subscriptions → rules)
+   --gap-head from a heading to what it introduces
+   Chapters breathe more than their parts; headings sit close to their content. */
+:root{--gap-sec:clamp(104px,11vw,210px);--gap-sub:clamp(72px,7vw,136px);--gap-head:clamp(24px,2.6vw,44px);--gap-tight:clamp(12px,1.1vw,18px)}
+.bake{padding-bottom:0!important}
+.price{padding-top:var(--gap-sec)!important;padding-bottom:calc(var(--gap-sec) - 48px)!important}
+.menu-card{margin-top:0!important}
+.sub-h{margin:var(--gap-sub) 0 0!important}
+.price-note{margin-top:var(--gap-tight)!important}
+.vets{margin-top:var(--gap-head)!important}
+.rules{margin-top:var(--gap-sub)!important}
+.proof{padding-top:0!important;padding-bottom:var(--gap-sec)!important}
+/* one section-head pattern for the whole page: heading, then one text block under it, both on the same left edge.
+   Same type, same measure, same gap — no stray lines on the other side of the screen. */
+.bake-h,.price-h,.sub-h{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:clamp(14px,1.4vw,22px)!important;margin-bottom:var(--gap-head)!important}
+.bake-h h2,.price-h h2,.sub-h h3{margin:0;font-size:clamp(56px,7vw,130px)!important;line-height:.9!important}
+.bake-h>p,.price-h>p,.sub-h>p{margin:0!important;max-width:44ch!important;font:600 clamp(17px,1.3vw,22px)/1.45 Onest,system-ui,sans-serif!important;color:#FFF4E5!important}
+@media(max-width:999px){.bake-h h2,.price-h h2,.sub-h h3{font-size:clamp(48px,14vw,80px)!important}}
+</style>
 </body>
 </html>
