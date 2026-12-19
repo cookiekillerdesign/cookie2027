@@ -311,7 +311,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .price-note a{text-decoration:underline;text-underline-offset:3px;font-weight:700}
 /* vet volunteers */
 /* vet volunteers: a big photo on the right, the green panel tears over it, stickers slapped on the seam */
-.vets{position:relative;display:flex;min-height:clamp(460px,38vw,640px);margin-top:var(--gap-head);border-radius:clamp(20px,1.8vw,28px);overflow:hidden;background:#110B09;color:#110B09;isolation:isolate}
+.vets{position:relative;display:flex;min-height:clamp(460px,38vw,640px);margin-top:var(--gap-head);border-radius:clamp(20px,1.8vw,28px);overflow:hidden;background:#80F566;color:#110B09;isolation:isolate;clip-path:inset(0 round clamp(20px,1.8vw,28px))}
 .vets-photo{position:absolute;inset:-32px 0 -32px 34%;z-index:-1}
 .vets-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:40% 45%;transform:translate3d(0,var(--py,0px),0);transition:scale 1s cubic-bezier(.16,1,.3,1)}
 .vets-credit{position:absolute;right:14px;bottom:14px;z-index:3;padding:5px 10px;border-radius:99px;background:rgba(17,11,9,.72);color:#FFF4E5;font:500 12px/1.2 Onest,sans-serif;white-space:nowrap}
@@ -321,22 +321,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* straight on purpose: every line starts from the same left edge */
 /* heading: two lines, the second is a black tape with green letters, like a label slapped on the panel */
 .vets h3{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-2);font:400 clamp(34px,3.9vw,76px)/1.04 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.005em}
-.v-h1{display:block;max-width:12ch;transform:skewX(-8deg);transform-origin:0 100%}
+.v-h1{display:block;max-width:12ch;line-height:1.14;transform:skewX(-8deg);transform-origin:0 100%}
 .v-h2{display:inline-block;white-space:nowrap;padding:.08em .22em .04em;background:#110B09;color:#80F566;transform:rotate(-2.5deg) skewX(-8deg);transform-origin:0 50%;box-shadow:6px 6px 0 rgba(17,11,9,.18)}
 .v-kick{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s-3);margin-bottom:var(--s-3)}
-.v-kick .paw{margin:0!important;rotate:-10deg;transition:rotate .5s var(--e-pop)}
-.vets:hover .v-kick .paw{rotate:10deg}
 .v-who{display:flex;flex-wrap:wrap;gap:var(--s-2);list-style:none;margin:0;padding:0}
 .v-who li{padding:8px 14px;border:1.5px solid #110B09;border-radius:99px;font:700 13px/1 Onest,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .cta.solid{color:#FFF4E5;--fill:#110B09;--hover:#FFF4E5;--hover-ink:#110B09;--line:#110B09}
 .cta.solid:hover .cta-l,.cta.solid:hover .cta-a{border-color:#110B09}
 .vets p{max-width:48ch;font:500 clamp(16px,1.15vw,19px)/1.45 Onest,sans-serif}
 .vets p b{font-weight:800;background:linear-gradient(#110B09,#110B09) 0 100%/100% 2px no-repeat}
-.v-st{position:absolute;z-index:2;transform:rotate(var(--r));transition:opacity .2s,transform .55s var(--e-pop)}
-.v-star{left:calc(50% - 40px);top:clamp(18px,2.4vw,40px);width:clamp(80px,7vw,130px);--r:14deg;filter:drop-shadow(0 4px 0 rgba(17,11,9,.12))}
-.v-tag{left:calc(50% - 24px);bottom:clamp(26px,3.2vw,52px);--r:-7deg;padding:12px 20px;background:#FFF4E5;font:400 clamp(22px,2vw,32px)/1 Anton,Impact,sans-serif;letter-spacing:.02em;box-shadow:0 8px 16px rgba(17,11,9,.25)}
-.js .vets:not(.in) .v-st{opacity:0;transform:rotate(calc(var(--r) - 20deg)) scale(1.8)}
-.vets.in .v-tag{transition-delay:.15s}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.vets:hover .vets-photo img{scale:1.04}}
 @media (max-width:899px){
  .vets{flex-direction:column;min-height:0}
@@ -345,10 +338,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  .vets-credit{top:12px;right:12px;bottom:auto}
  .vets-panel{order:2;width:auto;margin-top:-28px;padding:calc(var(--s-6) + 16px) var(--s-6) var(--s-6);clip-path:polygon(0% 3.9px,4.17% .5px,8.33% 7.4px,12.5% 7px,16.67% 13.5px,20.83% 8.3px,25% 10.2px,29.17% 8px,33.33% 10.6px,37.5% 7.3px,41.67% 4.5px,45.83% 16px,50% 15.9px,54.17% 13.4px,58.33% 11.3px,62.5% 5px,66.67% 3.7px,70.83% 4.6px,75% 1.1px,79.17% 12.3px,83.33% 6.4px,87.5% 13.5px,91.67% 6.2px,95.83% 15.3px,100% 13.6px,100% 100%,0 100%)}
  .vets-panel .cta{display:flex;align-self:stretch}.vets-panel .cta-l{flex:1}
- .v-star{left:auto;right:16px;top:calc(clamp(240px,62vw,380px) - 96px);width:clamp(72px,18vw,100px)}
- .v-tag{left:14px;bottom:auto;top:calc(clamp(240px,62vw,380px) - 82px);padding:9px 14px;font-size:clamp(18px,5vw,24px)}
 }
-@media (prefers-reduced-motion:reduce){.v-st,.vets-photo img{transition:none}.js .vets:not(.in) .v-st{opacity:1;transform:rotate(var(--r))}}
+/* paw trail: prints stamp one after another from the chips, across the torn seam, up to the cat; hovering the block makes them walk again */
+.v-trail{position:absolute;inset:0;z-index:2;pointer-events:none;color:#110B09}
+.v-trail i{position:absolute;left:var(--x);top:var(--y);width:clamp(26px,2.3vw,42px);aspect-ratio:1;rotate:var(--r);filter:drop-shadow(0 2px 0 rgba(255,244,229,.55))}
+.v-trail svg{display:block;width:100%;height:100%}
+.js .vets .v-trail i{opacity:0;scale:1.7}
+.vets.in .v-trail i{animation:vStamp .32s calc(var(--i) * .16s + .2s) cubic-bezier(.34,1.56,.64,1) forwards}
+.vets.in.rewalk .v-trail i{animation:vStamp2 .32s calc(var(--i) * .12s) cubic-bezier(.34,1.56,.64,1) forwards}
+@keyframes vStamp{to{opacity:1;scale:1}}
+@keyframes vStamp2{0%{opacity:0;scale:1.7}to{opacity:1;scale:1}}
+@media (max-width:899px){
+ /* phones: the trail crosses the bottom of the photo, right above the torn edge */
+ .v-trail i{top:calc(clamp(240px,62vw,380px) - var(--my));left:var(--mx);width:26px}
+ .v-trail i:nth-child(n+8){display:none}
+}
+@media (prefers-reduced-motion:reduce){.vets-photo img{transition:none}.js .vets .v-trail i,.vets.in .v-trail i{opacity:1;scale:1;animation:none}}
 /* how the subscription works */
 .rules{margin-top:clamp(18px,2vw,28px);padding:clamp(24px,2.6vw,44px);border-radius:clamp(20px,1.8vw,28px);background:#110B09;color:#FFF4E5;scroll-margin-top:110px}
 .rules h3{font:400 clamp(34px,3vw,56px)/1 Anton,Impact,sans-serif;margin-bottom:12px}
@@ -488,7 +493,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <aside class="vets" id="vets" aria-labelledby="vets-h">
    <div class="vets-panel">
     <div class="v-kick">
-     <span class="paw"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 13c-3 0-6 3.2-6 5.6C6 20.4 7.4 21 9 21c1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 3-.6 3-2.4C18 16.2 15 13 12 13Zm-6.5-2.5c1.2-.4 1.7-2 1.1-3.5S4.7 4.7 3.5 5.1 1.8 7.1 2.4 8.6s1.9 2.3 3.1 1.9Zm4-3c1.4 0 2.5-1.6 2.5-3.5S10.9 1 9.5 1 7 2.6 7 4.5 8.1 7.5 9.5 7.5Zm5 0C15.9 7.5 17 5.9 17 4s-1.1-3.5-2.5-3.5S12 2.1 12 4s1.1 3.5 2.5 3.5Zm6-2.4c-1.2-.4-2.6.4-3.2 1.9s-.1 3.1 1.1 3.5 2.6-.4 3.2-1.9.1-3.1-1.1-3.5Z"/></svg></span>
      <ul class="v-who"><li data-i="v-w1">Volunteers</li><li data-i="v-w2">Shelters</li><li data-i="v-w3">Small vet projects</li></ul>
     </div>
     <h3 id="vets-h"><span class="v-h1" data-i="v-h1">Vet volunteers</span><mark class="v-h2" data-i="v-h2">special terms</mark></h3>
@@ -500,9 +504,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <source type="image/webp" srcset="img/vets/olga-kononenko-cat-960.webp 960w, img/vets/olga-kononenko-cat-1600.webp 1600w" sizes="(max-width:899px) 100vw, 66vw">
     <img src="img/vets/olga-kononenko-cat-1600.jpg" width="1600" height="1067" loading="lazy" decoding="async" data-ia="v-alt" alt="A girl strokes a white and grey cat lying in a pink pet house">
    </picture>
+   <div class="v-trail" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><symbol id="v-paw" viewBox="0 0 24 24"><path fill="currentColor" d="M12 13c-3 0-6 3.2-6 5.6C6 20.4 7.4 21 9 21c1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 3-.6 3-2.4C18 16.2 15 13 12 13Zm-6.5-2.5c1.2-.4 1.7-2 1.1-3.5S4.7 4.7 3.5 5.1 1.8 7.1 2.4 8.6s1.9 2.3 3.1 1.9Zm4-3c1.4 0 2.5-1.6 2.5-3.5S10.9 1 9.5 1 7 2.6 7 4.5 8.1 7.5 9.5 7.5Zm5 0C15.9 7.5 17 5.9 17 4s-1.1-3.5-2.5-3.5S12 2.1 12 4s1.1 3.5 2.5 3.5Zm6-2.4c-1.2-.4-2.6.4-3.2 1.9s-.1 3.1 1.1 3.5 2.6-.4 3.2-1.9.1-3.1-1.1-3.5Z"/></symbol></svg><i style="--x:35%;--y:15%;--r:80deg;--i:0;--mx:6%;--my:64px"><svg viewBox="0 0 24 24"><use href="#v-paw"/></svg></i><i style="--x:39%;--y:9%;--r:80deg;--i:1;--mx:16%;--my:78px"><svg viewBox="0 0 24 24"><use href="#v-paw"/></svg></i><i style="--x:43%;--y:15%;--r:88deg;--i:2;--mx:27%;--my:62px"><svg viewBox="0 0 24 24"><use href="#v-paw"/></svg></i><i style="--x:47%;--y:10%;--r:95deg;--i:3;--mx:38%;--my:76px"><svg viewBox="0 0 24 24"><use href="#v-paw"/></svg></i><i style="--x:50.5%;--y:18%;--r:108deg;--i:4;--mx:49%;--my:58px"><svg viewBox="0 0 24 24"><use href="#v-paw"/></svg></i><i style="--x:54%;--y:15%;--r:115deg;--i:5;--mx:60%;--my:72px"><svg viewBox="0 0 24 24"><use href="#v-paw"/></svg></i><i style="--x:56%;--y:26%;--r:128deg;--i:6"><svg viewBox="0 0 24 24"><use href="#v-paw"/></svg></i><i style="--x:59.5%;--y:25%;--r:135deg;--i:7"><svg viewBox="0 0 24 24"><use href="#v-paw"/></svg></i><i style="--x:58.5%;--y:36%;--r:148deg;--i:8"><svg viewBox="0 0 24 24"><use href="#v-paw"/></svg></i><i style="--x:61.5%;--y:37%;--r:155deg;--i:9"><svg viewBox="0 0 24 24"><use href="#v-paw"/></svg></i></div>
    <span class="vets-credit">Photo by Olga Kononenko</span>
-   <img class="v-st v-star" src="img/ab/st-star.webp" alt="" aria-hidden="true" loading="lazy">
-   <span class="v-st v-tag" data-i="v-tag">FOR THOSE WHO RESCUE</span>
   </aside>
 
 
@@ -573,7 +576,7 @@ const RU = {
  'pl2-tag':'Бренды · продукты · под ключ','pl2-for':'Всё из The Batch, плюс сайты, лендинги и интерфейсы продукта, и созвон раз в неделю.',
  'pl2-d':'Сайты, лендинги, приложения и UI продукта','pl2-e':'Созвон на 30 минут раз в неделю',
  'pr-note':'* Выходные не считаются. Нужен один логотип или одна обложка? Разовые проекты - от 90 € - <a href="/#brief" data-brief>отправь бриф</a>.',
- 'v-h1':'Ветеринарным волонтёрам','v-h2':'особые условия','v-w1':'Волонтёры','v-w2':'Приюты','v-w3':'Ветпроекты','v-p':'Спасаешь, передерживаешь или лечишь животных - напиши мне. Договоримся об условиях под твой бюджет, <b>даже если денег нет совсем</b>, главное - заранее согласовать все детали.','v-go':'Написать мне','v-tag':'ДЛЯ ТЕХ, КТО СПАСАЕТ','v-alt':'Девочка гладит бело-серого кота в розовом домике',
+ 'v-h1':'Ветеринарным волонтёрам','v-h2':'особые условия','v-w1':'Волонтёры','v-w2':'Приюты','v-w3':'Ветпроекты','v-p':'Спасаешь, передерживаешь или лечишь животных - напиши мне. Договоримся об условиях под твой бюджет, <b>даже если денег нет совсем</b>, главное - заранее согласовать все детали.','v-go':'Написать мне','v-alt':'Девочка гладит бело-серого кота в розовом домике',
  'r-h':'КАК РАБОТАЕТ ПОДПИСКА',
  'r1h':'Что считается одной задачей','r1p':'Задача - это работа, которую можно сдать за один цикл: один экран, один баннер, один дизайн-концепт или одна секция сайта.',
  'r2h':'Как устроена очередь','r2p':'В работе всегда одна задача. Как только она сдана, берём следующую из твоего списка. Задачи не делаются параллельно - именно поэтому не нужно оценивать каждую отдельно.',
@@ -630,6 +633,7 @@ setTimeout(() => { document.body.classList.add('ready'); $$('.stk').forEach(s =>
 /* reveal on enter */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -12% 0px', threshold:.15});
 $$('#bakeh,#oven,#bakery,#vets').forEach(el => io.observe(el));
+{ const v = $('#vets'); if (v && !RM && matchMedia('(hover:hover)').matches) v.addEventListener('mouseenter', () => { if (!v.classList.contains('in')) return; v.classList.toggle('rewalk'); }); }
 /* vet volunteers: the photo drifts a little against the scroll (desktop only) */
 {
  const v = $('#vets'), img = v && v.querySelector('.vets-photo img'), wide = matchMedia('(min-width:900px)');
