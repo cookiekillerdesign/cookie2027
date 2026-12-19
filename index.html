@@ -90,6 +90,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* finale at 666: the number goes white-hot — then the oven door (js/fx.js) slams shut with the logo on it */
 #ld.whitehot .num{color:#FFF4E5;filter:drop-shadow(0 0 14px #FFD166) drop-shadow(0 0 36px #F58634) drop-shadow(0 0 70px #F42D16);scale:1.12;transition:scale .5s cubic-bezier(.2,1.4,.4,1),filter .3s,color .2s}   /* glow as a filter on the whole number: text-shadow got cut into lines by the odometer cells' overflow */
 #ld.whitehot .num i{color:#FFD166}
+/* phones (iOS WebKit kills the tab on big filter textures): same white-hot look with a cheap text-shadow, no filter, no scale */
+html.ck-touch #ld.whitehot .num{filter:none;scale:1;text-shadow:0 0 14px #FFD166,0 0 34px #F58634}
 #ld.whitehot .heat{opacity:1;transform:none;transition:opacity .25s,transform .4s}
 #ld.whitehot .st{opacity:0;scale:.6;transition:opacity .3s,scale .4s}
 #ld.whitehot .bar,#ld.whitehot .track{opacity:0;transition:opacity .3s}
@@ -416,7 +418,7 @@ const lays = $$('.lay'), me = $('#me'), cur = $('#cur');
  let ok = 0, rad = 0, last = -1e9, flare = 0, lastFrame = 0;
  const P = {x:.5, y:.35, tx:.5, ty:.35}, trail = [];
  let mask = null, tmp = null, tmpx = null;
- const fit = () => { const r = cv.getBoundingClientRect(); if (!r.width) return; const k = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(r.width * k); cv.height = Math.round(r.width * k * 879 / 1625);
+ const fit = () => { const r = cv.getBoundingClientRect(); if (!r.width) return; const k = Math.min(matchMedia('(pointer:coarse)').matches ? 1.25 : 2, devicePixelRatio || 1); cv.width = Math.round(r.width * k); cv.height = Math.round(r.width * k * 879 / 1625);
   // silhouette of both photos together: fire and soot are cut to it so nothing spills onto the background
   tmp = document.createElement('canvas'); tmp.width = cv.width; tmp.height = cv.height; tmpx = tmp.getContext('2d');   // scratch layer, reused every frame
   mask = document.createElement('canvas'); mask.width = cv.width; mask.height = cv.height; const mx = mask.getContext('2d');
