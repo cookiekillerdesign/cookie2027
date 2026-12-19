@@ -299,7 +299,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* one link drawn as a pill + a circle that touch; the whole thing fills on hover and the arrow turns */
 .cta{display:inline-flex;gap:0;color:#FFF4E5;--line:#FFF4E5;--fill:transparent;--hover:#FFF4E5;--hover-ink:#110B09}
 .cta-l,.cta-a{display:inline-flex;align-items:center;justify-content:center;height:60px;border-radius:99px;border:1.5px solid var(--line);background:var(--fill);font:700 17px/1 Onest,sans-serif;transition:background .25s,color .25s,border-color .25s,transform .45s var(--e-pop)}
-.cta-l{padding:0 28px}.cta-a{width:60px;font-size:20px}
+.cta-l{padding:0 28px}.cta-a{width:60px}
+.cta-a .ar{width:20px;height:20px}
 .cta:hover .cta-l,.cta:hover .cta-a{background:var(--hover);border-color:var(--hover);color:var(--hover-ink)}
 .cta:hover .cta-a{transform:rotate(45deg)}
 .cta:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:99px}
@@ -336,7 +337,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  .vets-photo{position:relative;inset:auto;z-index:auto;height:clamp(240px,62vw,380px)}
  .vets-photo img{transform:none}
  .vets-credit{top:12px;right:12px;bottom:auto}
- .vets-panel{order:2;width:auto;margin-top:-28px;padding:calc(var(--s-6) + 16px) var(--s-6) var(--s-6);clip-path:polygon(0% 3.9px,4.17% .5px,8.33% 7.4px,12.5% 7px,16.67% 13.5px,20.83% 8.3px,25% 10.2px,29.17% 8px,33.33% 10.6px,37.5% 7.3px,41.67% 4.5px,45.83% 16px,50% 15.9px,54.17% 13.4px,58.33% 11.3px,62.5% 5px,66.67% 3.7px,70.83% 4.6px,75% 1.1px,79.17% 12.3px,83.33% 6.4px,87.5% 13.5px,91.67% 6.2px,95.83% 15.3px,100% 13.6px,100% 100%,0 100%)}
+ .vets-panel{order:2;width:auto;margin-top:-28px;padding:calc(var(--s-5) + 12px) var(--s-4) var(--s-5);clip-path:polygon(0% 3.9px,4.17% .5px,8.33% 7.4px,12.5% 7px,16.67% 13.5px,20.83% 8.3px,25% 10.2px,29.17% 8px,33.33% 10.6px,37.5% 7.3px,41.67% 4.5px,45.83% 16px,50% 15.9px,54.17% 13.4px,58.33% 11.3px,62.5% 5px,66.67% 3.7px,70.83% 4.6px,75% 1.1px,79.17% 12.3px,83.33% 6.4px,87.5% 13.5px,91.67% 6.2px,95.83% 15.3px,100% 13.6px,100% 100%,0 100%)}
  .vets-panel .cta{display:flex;align-self:stretch}.vets-panel .cta-l{flex:1}
 }
 /* paw trail: prints stamp one after another from the chips, across the torn seam, up to the cat; hovering the block makes them walk again */
@@ -471,7 +472,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     </ul>
     <a class="terms" href="#rules" data-i="pl-terms">Full terms</a>
     <div class="cost"><b data-i="pl1-cost">€990</b><span data-i="pl-mo">/ month</span></div>
-    <a class="cta" href="/#brief" data-brief="artists"><span class="cta-l" data-i="pl-go">Let’s work</span><span class="cta-a" aria-hidden="true">↗</span></a>
+    <a class="cta" href="/#brief" data-brief="artists"><span class="cta-l" data-i="pl-go">Let’s work</span><span class="cta-a" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
    </article>
    <article class="plan hot" aria-labelledby="pl2-h">
     <span class="tag" data-i="pl2-tag">Brands · products · full stack</span>
@@ -486,7 +487,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     </ul>
     <a class="terms" href="#rules" data-i="pl-terms">Full terms</a>
     <div class="cost"><b data-i="pl2-cost">€2,490</b><span data-i="pl-mo">/ month</span></div>
-    <a class="cta" href="/#brief" data-brief="brands"><span class="cta-l" data-i="pl-go">Let’s work</span><span class="cta-a" aria-hidden="true">↗</span></a>
+    <a class="cta" href="/#brief" data-brief="brands"><span class="cta-l" data-i="pl-go">Let’s work</span><span class="cta-a" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
    </article>
   </div>
 
@@ -497,7 +498,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     </div>
     <h3 id="vets-h"><span class="v-h1" data-i="v-h1">Vet volunteers</span><mark class="v-h2" data-i="v-h2">special terms</mark></h3>
     <p data-i="v-p" data-html>If you rescue, foster or treat animals, write to me. We’ll agree on terms that fit your budget, <b>even if there’s no budget at all</b>, as long as we agree on all the details first.</p>
-    <a class="cta ink solid" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener"><span class="cta-l" data-i="v-go">Write to me</span><span class="cta-a" aria-hidden="true">↗</span></a>
+    <a class="cta ink solid" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener"><span class="cta-l" data-i="v-go">Write to me</span><span class="cta-a" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
    </div>
    <picture class="vets-photo">
     <source type="image/avif" srcset="img/vets/olga-kononenko-cat-960.avif 960w, img/vets/olga-kononenko-cat-1600.avif 1600w" sizes="(max-width:899px) 100vw, 66vw">
