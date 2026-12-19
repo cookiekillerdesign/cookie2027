@@ -292,3 +292,22 @@ html.ck-dock .ckm-b:active{transform:scale(.88)}
 /* header EQ follows the real playback state (shell.js sets html.ck-playing); settles low on pause/buffering */
 .b-radio .rd-eq b{transition:transform .35s cubic-bezier(.16,1,.3,1)}
 html:not(.ck-playing):not(.ck-radio-blind) .b-radio[aria-pressed=true] .rd-eq b{animation:none!important;transform:scaleY(.25)}
+
+/* ═══ spacing scale — the only distances used on the site ═══
+   Base 8. Small steps are fixed, big steps scale from phone to wide screen.
+   s-1 icon↔label · s-2 inside buttons/chips · s-3 list rows, card grid gaps · s-4 card title↔text, h1↔lead
+   s-5 section head↔content · s-6 big card padding, footer parts · s-7 block↔block inside a chapter · s-8 chapter↔chapter
+   Rule: inside a group is always tighter than between groups. */
+:root{--s-1:4px;--s-2:8px;--s-3:16px;--s-4:24px;--s-5:clamp(32px,2.5vw,48px);--s-6:clamp(48px,4vw,64px);--s-7:clamp(64px,7vw,128px);--s-8:clamp(96px,10vw,192px);
+ --s-top:calc(87px + var(--s-7))}   /* first block under the fixed header: header height + one block step */
+/* footer: same rhythm on every page */
+.oven{padding-top:var(--s-7)!important}
+.oven .foot{margin-top:var(--s-6)!important}
+@media (min-width:901px){.oven{padding-bottom:var(--s-4)!important}}
+/* one section-head pattern site-wide: heading, then one text block under it, same left edge, same type & measure */
+.lb-h2,.bake-h,.price-h,.sub-h{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:var(--s-3)!important;margin-bottom:var(--s-5)!important}
+.lb-h2 h2,.bake-h h2,.price-h h2,.sub-h h3{margin:0!important;font-size:clamp(56px,7vw,130px)!important;line-height:.9!important}
+.lb-h2>p,.bake-h>p,.price-h>p,.sub-h>p{margin:0!important;max-width:44ch!important;font:600 clamp(17px,1.3vw,22px)/1.45 Onest,system-ui,sans-serif!important;color:#FFF4E5!important;opacity:1!important}
+@media(max-width:999px){.lb-h2 h2,.bake-h h2,.price-h h2,.sub-h h3{font-size:clamp(48px,14vw,80px)!important}}
+.oven{gap:0!important}
+.oven-c{padding-top:0!important;padding-bottom:0!important}

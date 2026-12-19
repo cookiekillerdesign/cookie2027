@@ -267,8 +267,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:899px){.dish .pr{font-size:34px!important}.course h3{font-size:40px!important}}
 .menu-foot{color:#FFF4E5!important;border-color:rgba(255,244,229,.35)!important}
 </style>
-<link rel="stylesheet" href="css/fx.css?v=20261220b">
-<link rel="stylesheet" href="css/shell.css?v=20261220b">
+<link rel="stylesheet" href="css/fx.css?v=20261220c">
+<link rel="stylesheet" href="css/shell.css?v=20261220c">
 <script>try{if(sessionStorage.getItem('ck-t'))document.documentElement.classList.add('ck-in')}catch(e){}</script>
 <style>/* Figma 48:4591: Anton is Regular only - no faux bold; buttons sit edge to edge */
 .oven .foot,.oven .foot *,.oven .btn,.oven .btn span,.oven h2{font-weight:400!important}
@@ -365,8 +365,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:899px){.courses{grid-template-columns:1fr}.course h3{flex-direction:column;align-items:flex-start;gap:8px}.course h3 small{order:-1}}
 @media (max-width:480px){.dish .pr{font-size:26px}.menu-card::before{inset:6px}}
 </style>
-<link rel="stylesheet" href="css/mobile.css?v=20261220b">
-<link rel="stylesheet" href="css/a11y.css?v=20261220b">
+<link rel="stylesheet" href="css/mobile.css?v=20261220c">
+<link rel="stylesheet" href="css/a11y.css?v=20261220c">
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -488,10 +488,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <script>{const z=()=>{const w=document.documentElement.clientWidth;document.body.style.zoom=w>1920?(w/1920).toFixed(4):''};z();addEventListener('resize',z)}</script>
 <script src="js/lenis.min.js?v=20261207a"></script>
-<script src="js/fx.js?v=20261220b"></script>
-<script src="js/sb.js?v=20261220b"></script>
-<script src="js/proof.js?v=20261220b" defer></script>
-<script src="js/shell.js?v=20261220b"></script>
+<script src="js/fx.js?v=20261220c"></script>
+<script src="js/sb.js?v=20261220c"></script>
+<script src="js/proof.js?v=20261220c" defer></script>
+<script src="js/shell.js?v=20261220c"></script>
 <script src="js/mobile.js?v=20261207b" defer></script>
 <script>
 'use strict';
@@ -662,18 +662,20 @@ addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimatio
    --gap-sub  between blocks inside a chapter (menu → subscriptions → rules)
    --gap-head from a heading to what it introduces
    Chapters breathe more than their parts; headings sit close to their content. */
-:root{--gap-sec:clamp(104px,11vw,210px);--gap-sub:clamp(72px,7vw,136px);--gap-head:clamp(24px,2.6vw,44px);--gap-tight:clamp(12px,1.1vw,18px)}
+:root{--gap-sec:var(--s-8);--gap-sub:var(--s-7);--gap-head:var(--s-5);--gap-tight:var(--s-3)}   /* About speaks the site scale (css/fx.css) */
 .bake{padding-bottom:0!important}
-.price{padding-top:var(--gap-sec)!important;padding-bottom:calc(var(--gap-sec) - 48px)!important}
+.price{padding-top:var(--gap-sec)!important;padding-bottom:var(--s-8)!important}
 .menu-card{margin-top:0!important}
 .sub-h{margin:var(--gap-sub) 0 0!important}
 .price-note{margin-top:var(--gap-tight)!important}
 .vets{margin-top:var(--gap-head)!important}
 .rules{margin-top:var(--gap-sub)!important}
 .proof{padding-top:0!important;padding-bottom:var(--gap-sec)!important}
+.soul{padding-top:var(--s-top)!important}
+.plans{gap:var(--s-3)!important}.courses{gap:var(--s-3)!important}
 /* one section-head pattern for the whole page: heading, then one text block under it, both on the same left edge.
    Same type, same measure, same gap — no stray lines on the other side of the screen. */
-.bake-h,.price-h,.sub-h{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:clamp(14px,1.4vw,22px)!important;margin-bottom:var(--gap-head)!important}
+.bake-h,.price-h,.sub-h{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:var(--s-3)!important;margin-bottom:var(--gap-head)!important}
 .bake-h h2,.price-h h2,.sub-h h3{margin:0;font-size:clamp(56px,7vw,130px)!important;line-height:.9!important}
 .bake-h>p,.price-h>p,.sub-h>p{margin:0!important;max-width:44ch!important;font:600 clamp(17px,1.3vw,22px)/1.45 Onest,system-ui,sans-serif!important;color:#FFF4E5!important}
 @media(max-width:999px){.bake-h h2,.price-h h2,.sub-h h3{font-size:clamp(48px,14vw,80px)!important}}

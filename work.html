@@ -212,8 +212,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  .pv-c .pv-m{box-shadow:0 14px 30px -18px rgba(17,11,9,.6)!important}
 }
 </style>
-<link rel="stylesheet" href="css/fx.css?v=20261220b">
-<link rel="stylesheet" href="css/shell.css?v=20261220b">
+<link rel="stylesheet" href="css/fx.css?v=20261220c">
+<link rel="stylesheet" href="css/shell.css?v=20261220c">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('ck-t'))document.documentElement.classList.add('ck-in')}catch(e){}</script>
 <style>
 /* Case sheet, old layout: slides scroll down on the left, facts stay pinned on the right */
@@ -396,8 +396,8 @@ addEventListener('DOMContentLoaded',()=>{
 .pv-c:hover .pv-cap span{gap:.25em;color:#FFF4E5!important}
 .pv-c:hover .pv-cap span::before{width:.9em}
 </style>
-<link rel="stylesheet" href="css/mobile.css?v=20261220b">
-<link rel="stylesheet" href="css/a11y.css?v=20261220b">
+<link rel="stylesheet" href="css/mobile.css?v=20261220c">
+<link rel="stylesheet" href="css/a11y.css?v=20261220c">
 <style>
 /* case gallery: uploaded slides keep their own proportions - nothing cropped, nothing overlapping */
 .cs-g>figure.gal{aspect-ratio:auto!important;height:auto!important}
@@ -684,9 +684,9 @@ addEventListener('DOMContentLoaded',()=>{
 <div class="peek" id="peek" aria-hidden="true"><span data-i="peek">OPEN →</span></div>
 
 <script src="js/lenis.min.js?v=20261207a"></script>
-<script src="js/fx.js?v=20261220b"></script>
-<script src="js/sb.js?v=20261220b"></script>
-<script src="js/shell.js?v=20261220b"></script>
+<script src="js/fx.js?v=20261220c"></script>
+<script src="js/sb.js?v=20261220c"></script>
+<script src="js/shell.js?v=20261220c"></script>
 <script src="js/mobile.js?v=20261207b" defer></script>
 <script>
 'use strict';
@@ -1097,5 +1097,16 @@ const deep = location.hash.slice(1); if (WORKS.some(w => w.id === deep)) setTime
 }
 </style>
 <style>.pv-hint{display:none!important}</style>
+<style>
+/* rhythm (site scale, css/fx.css): filter bar under the header, grid gaps, grid → footer */
+.pv-bar{margin-top:var(--s-top)!important;margin-bottom:var(--s-5)!important}
+.pv-g{gap:var(--s-5) var(--s-3)!important;margin-bottom:var(--s-8)!important}   /* rows carry titles under the image: a row step, not a gutter */
+/* this page's footer is built differently: give it the same rhythm as the others */
+.oven{padding:var(--s-7) var(--pad) var(--s-4)!important}
+.oven>h2{margin-top:0!important}
+.oven>p{margin-top:var(--s-3)!important}
+.oven>.btns{margin-top:var(--s-5)!important}
+.oven>.foot{margin-top:var(--s-6)!important}
+</style>
 </body>
 </html>
