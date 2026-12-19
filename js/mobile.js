@@ -1,5 +1,5 @@
 /* =====================================================================
-   cookiekiller® — mobile layer. Load LAST (after js/shell.js and the page script).
+   cookiekiller® - mobile layer. Load LAST (after js/shell.js and the page script).
    Desktop stays pixel-for-pixel: every visual behaviour here is gated by CKDevice
    (touch / narrow). What it adds:
    1. scroll lock that really holds on iOS (body.lock → position:fixed, scroll restored)

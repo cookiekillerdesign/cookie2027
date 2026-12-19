@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <script src="js/device.js?v=20261207b"></script>
-<title>cookiekiller® — Leave boring design at the door</title>
-<meta name="description" content="cookiekiller® — identity, websites and fan experiences for artists and labels, and design for brands that refuse to be wallpaper. From Chișinău.">
+<title>cookiekiller® - Leave boring design at the door</title>
+<meta name="description" content="cookiekiller® - identity, websites and fan experiences for artists and labels, and design for brands that refuse to be wallpaper. From Chișinău.">
 <meta name="theme-color" content="#F42D16">
 <meta property="og:type" content="website">
-<meta property="og:title" content="cookiekiller® — Leave boring design at the door">
+<meta property="og:title" content="cookiekiller® - Leave boring design at the door">
 <meta property="og:description" content="Identity, websites and fan experiences for artists and labels, and design for brands that refuse to be wallpaper.">
 <meta property="og:image" content="https://cookiekiller.online/og.jpg">
 <meta property="og:url" content="https://cookiekiller.online/">
@@ -20,9 +20,9 @@
 <link rel="preload" href="img/me2.webp" as="image" fetchpriority="high">
 <style>
 /* =====================================================================
-   cookiekiller® — home (Figma 46:382). One screen: the heading block.
+   cookiekiller® - home (Figma 46:382). One screen: the heading block.
    Motion system, in order of appearance:
-    1 · Loader: a sticker-bomb counter — Anton numerals tick to 100 while stickers are slapped round it,
+    1 · Loader: a sticker-bomb counter - Anton numerals tick to 100 while stickers are slapped round it,
         at 666 the number goes white-hot and the oven door slams shut with the logo on it, then opens on the hero.
     2 · Intro: textures swing in, the photo rises out of the frame, the graffiti is sprayed left→right,
         the headline climbs word by word, tickets are slapped on.
@@ -87,7 +87,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes phFlip{from{transform:translate3d(0,120%,0) skewX(-12deg) rotate(6deg);opacity:0}}
 #ld .track{position:absolute;left:0;bottom:0;height:6px;width:100%;background:rgba(17,11,9,.2)}
 #ld .track i{display:block;height:100%;width:100%;background:var(--black);transform-origin:0 50%;transform:scaleX(var(--p,0))}
-/* finale at 666: the number goes white-hot — then the oven door (js/fx.js) slams shut with the logo on it */
+/* finale at 666: the number goes white-hot - then the oven door (js/fx.js) slams shut with the logo on it */
 #ld.whitehot .num{color:#FFF4E5;filter:drop-shadow(0 0 14px #FFD166) drop-shadow(0 0 36px #F58634) drop-shadow(0 0 70px #F42D16);scale:1.12;transition:scale .5s cubic-bezier(.2,1.4,.4,1),filter .3s,color .2s}   /* glow as a filter on the whole number: text-shadow got cut into lines by the odometer cells' overflow */
 #ld.whitehot .num i{color:#FFD166}
 /* phones (iOS WebKit kills the tab on big filter textures): same white-hot look with a cheap text-shadow, no filter, no scale */
@@ -302,11 +302,11 @@ html.ck-touch #ld.whitehot .num{filter:none;scale:1;text-shadow:0 0 14px #FFD166
 .hero .pick,.hero .facts{transition:opacity .8s .9s}
 @media (max-width:999px){.hero .pick{margin-top:18px;font-size:11px}.hero .facts{font-size:13px;margin-top:12px}}
 </style>
-<link rel="stylesheet" href="css/fx.css?v=20261217c">
-<link rel="stylesheet" href="css/shell.css?v=20261217c">
+<link rel="stylesheet" href="css/fx.css?v=20261220b">
+<link rel="stylesheet" href="css/shell.css?v=20261220b">
 <script>try{if(sessionStorage.getItem('ck-t'))document.documentElement.classList.add('ck-in')}catch(e){}</script>
 <style>
-/* Figma 46:382 — hero title in Anton CK, skewed like the rest of the poster type; sizes scale from 90px @1920 */
+/* Figma 46:382 - hero title in Anton CK, skewed like the rest of the poster type; sizes scale from 90px @1920 */
 .hero h1{font-family:Anton,Impact,sans-serif!important;font-weight:400!important;letter-spacing:0!important;line-height:1.15!important;text-transform:none;color:#FFF4E5;
  font-size:clamp(46px,4.69vw,90px)!important;max-width:683px;text-box:none;line-height:1.02!important}
 /* skew each word, not the block: a skewed block pushes every upper line further right */
@@ -316,8 +316,8 @@ html[lang=ru] .hero h1{max-width:820px;font-size:clamp(42px,4.3vw,82px)!importan
 @media (max-width:700px){.hero h1{font-size:clamp(36px,10.6vw,60px)!important;line-height:1.02!important}html[lang=ru] .hero h1{font-size:clamp(32px,9.4vw,54px)!important}}
 @media (min-width:1921px){.hero h1{font-size:90px!important}}
 </style>
-<link rel="stylesheet" href="css/mobile.css?v=20261217c">
-<link rel="stylesheet" href="css/a11y.css?v=20261209r">
+<link rel="stylesheet" href="css/mobile.css?v=20261220b">
+<link rel="stylesheet" href="css/a11y.css?v=20261220b">
 </head>
 <body class="lock pre">
 <a class="skip" href="#main" data-i="skip">Skip to content</a>
@@ -337,7 +337,7 @@ html[lang=ru] .hero h1{max-width:820px;font-size:clamp(42px,4.3vw,82px)!importan
 </div>
 
 <header class="nav" id="nav">
- <a class="logo" href="/" aria-label="cookiekiller® — home"><img src="img/logo.svg" alt="cookiekiller® — Too Sweet For Salvation" width="177" height="52"></a>
+ <a class="logo" href="/" aria-label="cookiekiller® - home"><img src="img/logo.svg" alt="cookiekiller® - Too Sweet For Salvation" width="177" height="52"></a>
  <nav class="nav-l" aria-label="Main"><a href="/work" data-i="n-work">Work</a><a href="/about" data-i="n-about">About</a><a href="/about#price" data-i="n-prices">Prices</a><a href="/labels" data-i="n-labels">For labels</a><a href="/contact" data-i="n-contact">Contacts</a></nav>
  <div class="nav-r">
   <button class="b-lang" type="button" data-lang aria-label="Переключить на русский">RU</button>
@@ -371,9 +371,9 @@ html[lang=ru] .hero h1{max-width:820px;font-size:clamp(42px,4.3vw,82px)!importan
 <div class="cur" id="cur" aria-hidden="true"><i></i></div>
 
 <script src="js/lenis.min.js?v=20261207a"></script>
-<script src="js/fx.js?v=20261217c"></script>
-<script src="js/sb.js?v=20261217c"></script>
-<script src="js/shell.js?v=20261217c"></script>
+<script src="js/fx.js?v=20261220b"></script>
+<script src="js/sb.js?v=20261220b"></script>
+<script src="js/shell.js?v=20261220b"></script>
 <script src="js/mobile.js?v=20261207b" defer></script>
 <script>
 'use strict';
@@ -400,7 +400,7 @@ const applyLang = () => {
  $$('[data-i]').forEach(el => { if (el.hasAttribute('data-html')) el.innerHTML = t(el.dataset.i); else el.textContent = t(el.dataset.i); });
  wordify($('#h1'));
  $$('[data-lang]').forEach(b => { b.textContent = LANG === 'ru' ? 'EN' : 'RU'; b.setAttribute('aria-label', LANG === 'ru' ? 'Switch to English' : 'Переключить на русский'); });
- document.title = LANG === 'ru' ? 'cookiekiller® — Оставь скучный дизайн за дверью' : 'cookiekiller® — Leave boring design at the door';
+ document.title = LANG === 'ru' ? 'cookiekiller® - Оставь скучный дизайн за дверью' : 'cookiekiller® - Leave boring design at the door';
 };
 $$('[data-lang]').forEach(b => b.addEventListener('click', () => { LANG = LANG === 'ru' ? 'en' : 'ru'; try { localStorage.setItem('ck6-lang', LANG); } catch (e) {} applyLang(); }));
 applyLang();
@@ -430,7 +430,7 @@ const lays = $$('.lay'), me = $('#me'), cur = $('#cur');
  const aim = (x, y) => { const r = cv.getBoundingClientRect(); P.tx = (x - r.left) / r.width; P.ty = (y - r.top) / r.height; last = performance.now(); };
  const hero = $('.hero');
  hero.addEventListener('pointermove', e => aim(e.clientX, e.clientY), {passive:true});
- hero.addEventListener('pointerdown', e => { if (e.target.closest('a,button')) return; aim(e.clientX, e.clientY); });   // a click on the photo does nothing visible — see the egg below
+ hero.addEventListener('pointerdown', e => { if (e.target.closest('a,button')) return; aim(e.clientX, e.clientY); });   // a click on the photo does nothing visible - see the egg below
  hero.addEventListener('pointerleave', () => { last = -1e9; });
  // phones have no hover: the burn wanders over the photo on its own (a slow figure-eight across face and chest);
  // a touch takes over for a few seconds, then the autopilot comes back. Paused while the hero is off-screen.
@@ -503,7 +503,7 @@ const wake = () => { if (!P.run) { P.run = true; requestAnimationFrame(frame); }
 if (!RM) addEventListener('pointermove', e => {
  if (!FINE) return;
  P.tx = e.clientX / innerWidth - .5; P.ty = e.clientY / innerHeight - .5; P.cx = e.clientX; P.cy = e.clientY;
- // only the ticket actually under (or right next to) the cursor leans — never both at once
+ // only the ticket actually under (or right next to) the cursor leans - never both at once
  mags.forEach(m => { const r = m.el.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), near = e.clientX > r.left - 16 && e.clientX < r.right + 16 && e.clientY > r.top - 16 && e.clientY < r.bottom + 16;
   // a gentle pull, capped at a few pixels, so tickets lean toward the cursor without jumping out of line
   m.tx = near ? Math.max(-8, Math.min(8, dx * .08)) : 0; m.ty = near ? Math.max(-6, Math.min(6, dy * .12)) : 0; });
@@ -531,7 +531,7 @@ const intro = () => {
 };
 const CKx = window.CK;
 if ((CKx && CKx.arrived) || RM || !CKx) {
- // arriving from another page of the site: the curtain is already closed — lift it on the hero
+ // arriving from another page of the site: the curtain is already closed - lift it on the hero
  ld.classList.add('gone');
  if (CKx) CKx.reveal(); setTimeout(intro, 200);
 } else {
@@ -575,7 +575,7 @@ if ((CKx && CKx.arrived) || RM || !CKx) {
 .pull{position:fixed;left:0;right:0;bottom:0;z-index:60;height:calc(var(--pp,0) * 46vh);pointer-events:none;color:#FFF4E5}
 .pull svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;display:block}
 .pull .pw{position:absolute;left:50%;bottom:calc(16px + var(--pp,0) * 11vh);translate:-50% calc((1 - min(1, var(--pp,0) * 2.4)) * 40px);display:flex;flex-direction:column;align-items:center;gap:14px;opacity:min(1, calc(var(--pp,0) * 3));white-space:nowrap}
-/* three real covers fan out of the floor like a hand of cards — a peek at what's behind the door */
+/* three real covers fan out of the floor like a hand of cards - a peek at what's behind the door */
 .pull .fan{position:relative;width:240px;height:120px;margin-bottom:16px}
 .pull .fan img{position:absolute;left:50%;bottom:0;width:104px;aspect-ratio:16/10;object-fit:cover;border-radius:10px;border:2px solid #FFF4E5;box-shadow:0 14px 30px rgba(0,0,0,.55);transform-origin:50% 140%;
  translate:-50% calc((1 - var(--pp,0)) * 70px);transition:none}
@@ -684,7 +684,7 @@ body.go .hint{opacity:calc(1 - var(--pp,0) * 4);transform:none}
   <div class="egg-tx">
    <span class="egg-k">Secret recipe · 10/10</span>
    <h2 id="egg-t"></h2>
-   <p>Ten pokes at the chef. The gingerbread crew noticed, and they don't forgive. Lie down nicely — the lid is on its way. Or bake something with me and they'll let you go.</p>
+   <p>Ten pokes at the chef. The gingerbread crew noticed, and they don't forgive. Lie down nicely - the lid is on its way. Or bake something with me and they'll let you go.</p>
    <div class="egg-row"><button type="button" data-egg-x>Let me out</button><button class="go" type="button" data-egg-brief>Bake a deal</button></div>
   </div>
  </div>

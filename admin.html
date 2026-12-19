@@ -336,7 +336,7 @@ button.stat:hover{border-color:var(--line2);transform:translateY(-2px)}
 .it .del{display:grid;place-items:center;width:36px;height:36px;flex:none;border:0;border-radius:50%;background:rgba(255,244,229,.07);color:rgba(255,244,229,.6);transition:background .2s,color .2s}
 .it .del svg{width:17px;height:17px}
 .it .del:hover,.it .del:focus-visible{background:#F42D16;color:#FFF4E5}
-/* ══ site theme: the kitchen looks like the shop — red brushed wall, ink cards, cream type, pill controls ══ */
+/* ══ site theme: the kitchen looks like the shop - red brushed wall, ink cards, cream type, pill controls ══ */
 html,body{background:#F42D16}
 body::before{content:"";position:fixed;inset:-5vh 0;z-index:0;pointer-events:none;background:url(img/ab/bg-poisoned.webp) center/cover no-repeat;opacity:.9}
 body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -481,7 +481,7 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
      <label class="search"><svg><use href="#i-search"/></svg><input id="b-q" type="search" placeholder="Имя, контакт, текст…" autocomplete="off"><kbd>/</kbd></label>
      <div class="seg" id="b-flt"></div>
     </div>
-    <div class="inbox"><div class="bl" id="b-list"></div><article class="bd" id="b-det"><div class="ph"><svg><use href="#i-inbox"/></svg>Выбери бриф слева.<small>↑ ↓ — листать, когда список в фокусе</small></div></article></div>
+    <div class="inbox"><div class="bl" id="b-list"></div><article class="bd" id="b-det"><div class="ph"><svg><use href="#i-inbox"/></svg>Выбери бриф слева.<small>↑ ↓ - листать, когда список в фокусе</small></div></article></div>
    </section>
 
    <!-- SITE SETTINGS -->
@@ -495,16 +495,16 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
       <div class="s-prev" id="s-pl-prev"></div>
      </div>
      <div class="scard" id="s-price-card">
-      <header><h3>Цены<small>Меняется только сумма — «from / от» и оформление остаются. Пустое поле — встроенная цена.</small></h3></header>
+      <header><h3>Цены<small>Меняется только сумма - «from / от» и оформление остаются. Пустое поле - встроенная цена.</small></h3></header>
       <div class="ptab" id="s-prices"><p class="hint">Загружаю цены со страниц…</p></div>
      </div>
      <div class="scard" id="s-proof-card">
-      <header><h3>Отзывы и цифры<small>Блок над футером на About и For labels. Пусто — блок не показывается. Только настоящие отзывы.</small></h3></header>
+      <header><h3>Отзывы и цифры<small>Блок над футером на About и For labels. Пусто - блок не показывается. Только настоящие отзывы.</small></h3></header>
       <label class="fld"><span>Цифры <em>по строке: число | подпись EN | подпись RU</em></span><textarea id="s-stats" rows="4" spellcheck="false" placeholder="40+ | releases designed | релизов оформлено&#10;12 | bands on the roster | групп в работе"></textarea></label>
       <label class="fld"><span>Отзывы <em>по строке: отзыв EN | отзыв RU | имя | роль</em></span><textarea id="s-quotes" rows="5" placeholder="Best sigil we ever had. | Лучший сигил в нашей истории. | Dark Structure | band, Chișinău"></textarea></label>
      </div>
      <div class="scard" id="s-legal-card">
-      <header><h3>Юридические тексты<small>Пустой RU — на русской версии показывается EN</small></h3><span class="sp"></span>
+      <header><h3>Юридические тексты<small>Пустой RU - на русской версии показывается EN</small></h3><span class="sp"></span>
        <div class="seg" id="s-doc"><button data-k="privacy" aria-pressed="true">Privacy</button><button data-k="cookies" aria-pressed="false">Cookies</button><button data-k="terms" aria-pressed="false">Terms</button></div>
        <div class="seg" id="s-lang"><button data-l="en" aria-pressed="true">EN</button><button data-l="ru" aria-pressed="false">RU</button></div></header>
       <div class="s-ed">
@@ -548,9 +548,9 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
   </div>
   <div class="sec"><h4><i>3</i>Тексты <span class="lt" id="w-lt"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ru" aria-pressed="false">RU</button></span></h4>
    <div data-lang="en"><label class="fld"><span>Тип работы <em>бейдж на карточке</em></span><input name="k" maxlength="80" placeholder="Band logo"></label>
-    <textarea name="d" hidden></textarea><p class="fmt-hint">Форматирование: пустая строка — новый абзац · «1. Заголовок» + текст ниже — подпункт · строки с «- » — список · **жирный**</p><label class="fld"><span>Задача <em>кейс: с чем пришёл клиент</em></span><textarea name="s_task" maxlength="5000" rows="6" placeholder="New label, needed a sigil that works at 16px"></textarea></label><label class="fld"><span>Решение <em>кейс: что и почему сделали</em></span><textarea name="s_sol" maxlength="5000" rows="6" placeholder="Hand-drawn wordmark + a sigil for small sizes"></textarea></label><label class="fld"><span>Результат <em>кейс: что изменилось, цифры</em></span><textarea name="s_res" maxlength="5000" rows="6" placeholder="Used on 3 releases, merch sold out in a week"></textarea></label></div>
+    <textarea name="d" hidden></textarea><p class="fmt-hint">Форматирование: пустая строка - новый абзац · «1. Заголовок» + текст ниже - подпункт · строки с «- » - список · **жирный**</p><label class="fld"><span>Задача <em>кейс: с чем пришёл клиент</em></span><textarea name="s_task" maxlength="5000" rows="6" placeholder="New label, needed a sigil that works at 16px"></textarea></label><label class="fld"><span>Решение <em>кейс: что и почему сделали</em></span><textarea name="s_sol" maxlength="5000" rows="6" placeholder="Hand-drawn wordmark + a sigil for small sizes"></textarea></label><label class="fld"><span>Результат <em>кейс: что изменилось, цифры</em></span><textarea name="s_res" maxlength="5000" rows="6" placeholder="Used on 3 releases, merch sold out in a week"></textarea></label></div>
    <div data-lang="ru" class="hide"><label class="fld"><span>Тип работы <em>бейдж на карточке</em></span><input name="kr" maxlength="80" placeholder="Логотип группы"></label>
-    <textarea name="dr" hidden></textarea><p class="fmt-hint">Форматирование: пустая строка — новый абзац · «1. Заголовок» + текст ниже — подпункт · строки с «- » — список · **жирный**</p><label class="fld"><span>Задача <em>кейс: с чем пришёл клиент</em></span><textarea name="s_task_r" maxlength="5000" rows="6"></textarea></label><label class="fld"><span>Решение <em>кейс: что и почему сделали</em></span><textarea name="s_sol_r" maxlength="5000" rows="6"></textarea></label><label class="fld"><span>Результат <em>кейс: что изменилось, цифры</em></span><textarea name="s_res_r" maxlength="5000" rows="6"></textarea></label></div>
+    <textarea name="dr" hidden></textarea><p class="fmt-hint">Форматирование: пустая строка - новый абзац · «1. Заголовок» + текст ниже - подпункт · строки с «- » - список · **жирный**</p><label class="fld"><span>Задача <em>кейс: с чем пришёл клиент</em></span><textarea name="s_task_r" maxlength="5000" rows="6"></textarea></label><label class="fld"><span>Решение <em>кейс: что и почему сделали</em></span><textarea name="s_sol_r" maxlength="5000" rows="6"></textarea></label><label class="fld"><span>Результат <em>кейс: что изменилось, цифры</em></span><textarea name="s_res_r" maxlength="5000" rows="6"></textarea></label></div>
   </div>
   <div class="sec"><h4><i>4</i>Галерея кейса <em style="margin-left:auto;font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;color:var(--faint)">перетаскивай, чтобы менять порядок</em></h4><div class="gal" id="gal"></div></div>
   <div class="sec"><h4><i>5</i>Ссылка</h4><label class="fld"><span>Сайт, Behance… <em>необязательно</em></span><input name="link" type="url" placeholder="https://"></label></div>
@@ -562,7 +562,7 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
 
 <div class="dlg" id="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlg-h"><div><h4 id="dlg-h"></h4><p id="dlg-p"></p><footer><button class="btn" id="dlg-no">Отмена</button><button class="btn go" id="dlg-yes">Да</button></footer></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="js/sb.js?v=20261217c"></script>
+<script src="js/sb.js?v=20261220b"></script>
 <script>
 'use strict';
 (async () => {
@@ -638,9 +638,9 @@ const drawHome = () => {
  const d30 = briefs.filter(b => Date.now() - new Date(b.created_at) < 30 * 864e5).length, pub = works.filter(w => w.published).length;
  $('#st-new').textContent = nNew; $('#st-new-s').textContent = nNew ? 'ждут ответа' : 'всё разобрано';
  $('#st-open').textContent = open; $('#st-pub').textContent = pub; $('#st-pub-s').textContent = `из ${works.length} в меню`; $('#st-30').textContent = d30;
- $('#hello-p').textContent = nNew ? `${nNew} ${nNew === 1 ? 'новый бриф ждёт' : 'новых брифа ждут'} ответа.` : 'Новых брифов нет — можно печь.';
+ $('#hello-p').textContent = nNew ? `${nNew} ${nNew === 1 ? 'новый бриф ждёт' : 'новых брифа ждут'} ответа.` : 'Новых брифов нет - можно печь.';
  const last = briefs.slice(0, 6);
- $('#feed').innerHTML = last.length ? last.map(b => `<button class="${b.status === 'new' ? 'new' : ''}" data-open-brief="${b.id}"><span class="av">${esc(ini(b.name))}</span><span style="min-width:0"><b>${esc(b.name)}</b><small>${esc((b.what || []).join(', ') || b.about || '—')}</small></span><time>${ago(b.created_at)}</time></button>`).join('')
+ $('#feed').innerHTML = last.length ? last.map(b => `<button class="${b.status === 'new' ? 'new' : ''}" data-open-brief="${b.id}"><span class="av">${esc(ini(b.name))}</span><span style="min-width:0"><b>${esc(b.name)}</b><small>${esc((b.what || []).join(', ') || b.about || '-')}</small></span><time>${ago(b.created_at)}</time></button>`).join('')
   : `<p style="color:var(--mute);margin:0">Брифов пока нет. Они появятся здесь, как только кто-то заполнит форму на сайте.</p>`;
 };
 $('#feed').addEventListener('click', e => { const b = e.target.closest('[data-open-brief]'); if (!b) return; setTab('briefs'); openBrief(b.dataset.openBrief); });
@@ -650,16 +650,16 @@ let site = {radio: {}, legal: {}}, doc = 'privacy', lng = 'en', builtIn = null, 
 const plId = v => { v = String(v || '').trim(); const m = v.match(/playlist[/:]([A-Za-z0-9]{10,40})/); return m ? m[1] : (/^[A-Za-z0-9]{10,40}$/.test(v) ? v : ''); };
 const markSite = v => { siteDirty = v; $('#s-bar').classList.toggle('on', v); };
 const drawPl = () => { const raw = $('#s-pl').value.trim(), id = plId(raw), h = $('#s-pl-h');
- h.textContent = raw && !id ? 'Не похоже на ссылку на плейлист Spotify.' : (id ? 'Плейлист найден — проверь в плеере ниже.' : 'Пусто — играет плейлист по умолчанию.'); h.classList.toggle('bad', !!raw && !id);
+ h.textContent = raw && !id ? 'Не похоже на ссылку на плейлист Spotify.' : (id ? 'Плейлист найден - проверь в плеере ниже.' : 'Пусто - играет плейлист по умолчанию.'); h.classList.toggle('bad', !!raw && !id);
  const prev = $('#s-pl-prev'); if (prev.dataset.id !== id) { prev.dataset.id = id; prev.innerHTML = id ? `<iframe src="https://open.spotify.com/embed/playlist/${id}?theme=0" loading="lazy" allow="encrypted-media"></iframe>` : ''; } };
 const legalText = () => ((site.legal[doc] || {})[lng]) ?? (lng === 'en' && builtIn ? builtIn[doc] : '') ?? '';
-const drawLegal = () => { $('#s-legal').value = legalText() || ''; $('#s-legal-prev').innerHTML = $('#s-legal').value || '<p style="opacity:.5">Пусто — на сайте покажется английская версия.</p>';
+const drawLegal = () => { $('#s-legal').value = legalText() || ''; $('#s-legal-prev').innerHTML = $('#s-legal').value || '<p style="opacity:.5">Пусто - на сайте покажется английская версия.</p>';
  $$('#s-doc button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === doc)); $$('#s-lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lng)); };
 const keepLegal = () => { (site.legal[doc] = site.legal[doc] || {})[lng] = $('#s-legal').value; };
 const loadSite = async () => {
  if (!builtIn) builtIn = await new Promise(r => { const sc = document.createElement('script'); sc.src = 'js/legal.js?v=' + Date.now(); sc.onload = () => r(window.CK_LEGAL || {}); sc.onerror = () => r({}); document.head.append(sc); });
  const { data, error } = await sb.from('settings').select('key,value');
- if (error) { loadPrices(); $('#s-pl-h').textContent = 'Таблица settings ещё не создана — запусти SQL из supabase/schema.sql в Supabase.'; $('#s-pl-h').classList.add('bad'); drawLegal(); return; }
+ if (error) { loadPrices(); $('#s-pl-h').textContent = 'Таблица settings ещё не создана - запусти SQL из supabase/schema.sql в Supabase.'; $('#s-pl-h').classList.add('bad'); drawLegal(); return; }
  data.forEach(r => { site[r.key] = r.value || {}; }); site.radio = site.radio || {}; site.legal = site.legal || {};
  const pf = site.proof || {};
  $('#s-stats').value = (pf.stats || []).map(x => [x.n, x.l, x.lr].map(v => v || '').join(' | ')).join('\n');
@@ -678,7 +678,7 @@ $('#s-date').addEventListener('click', () => { const d = new Date(), M = ['Janua
  const today = lng === 'ru' ? d.toLocaleDateString('ru-RU', {day:'numeric', month:'long', year:'numeric'}) : `${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}`;
  const t = $('#s-legal'), before = t.value; t.value = t.value.replace(/(Last updated:|Обновлено:)\s*[^<]+/, (m, a) => `${a} ${today}`);
  if (t.value === before) return toast('Не нашёл строку «Last updated» в этом тексте', true);
- t.dispatchEvent(new Event('input')); toast('Дата обновлена — не забудь сохранить'); });
+ t.dispatchEvent(new Event('input')); toast('Дата обновлена - не забудь сохранить'); });
 
 /* ---------- prices: discovered from the live pages, only the amount is editable ---------- */
 const AMT = /€\s?[\d][\d\s.,  ]*\+?|[\d][\d\s.,  ]*\s?€\+?/;
@@ -717,7 +717,7 @@ const saveSite = async () => {
  const now = new Date().toISOString(), b = $('#s-save'); b.disabled = true;
  const { error } = await sb.from('settings').upsert([{ key: 'radio', value: site.radio, updated_at: now }, { key: 'legal', value: site.legal, updated_at: now }, { key: 'pricing', value: site.pricing, updated_at: now }, { key: 'proof', value: site.proof, updated_at: now }]);
  b.disabled = false; if (error) return toast(error.message, true);
- markSite(false); $$('#s-prices input.ch').forEach(i => i.classList.remove('ch')); toast('Сохранено — сайт подхватит при следующем открытии');
+ markSite(false); $$('#s-prices input.ch').forEach(i => i.classList.remove('ch')); toast('Сохранено - сайт подхватит при следующем открытии');
 };
 $('#s-save').addEventListener('click', saveSite); $('#s-save2').addEventListener('click', saveSite);
 addEventListener('beforeunload', e => { if (siteDirty || dirty) { e.preventDefault(); e.returnValue = ''; } });
@@ -759,7 +759,7 @@ $('#w-list').addEventListener('click', async e => {
   toast('Удалено'); await loadWorks(); drawHome();
  }
 });
-/* drag to reorder — only with no filters, so the order is the real menu order */
+/* drag to reorder - only with no filters, so the order is the real menu order */
 let dragId = null;
 $('#w-list').addEventListener('dragstart', e => { const it = e.target.closest('.it'); if (!it || !canSort()) return; dragId = it.dataset.id; it.classList.add('drag'); e.dataTransfer.effectAllowed = 'move'; });
 $('#w-list').addEventListener('dragover', e => { const it = e.target.closest('.it'); if (!it || !dragId) return; e.preventDefault(); $$('.it.over').forEach(x => x.classList.remove('over')); if (it.dataset.id !== dragId) it.classList.add('over'); });
@@ -822,7 +822,7 @@ const takeCover = f => { if (!f || !/^image\//.test(f.type)) return toast('Ну�
 $('#f-img').addEventListener('change', e => takeCover(e.target.files[0]));
 ['dragover', 'dragleave', 'drop'].forEach(t => $('#drop').addEventListener(t, e => { e.preventDefault(); $('#drop').classList.toggle('over', t === 'dragover'); if (t === 'drop') takeCover(e.dataTransfer.files[0]); }));
 
-/* images: re-encode to WebP — full ≤2400px wide, thumb 960px — then upload to the public "work" bucket */
+/* images: re-encode to WebP - full ≤2400px wide, thumb 960px - then upload to the public "work" bucket */
 const toWebp = (file, maxW) => new Promise((res, rej) => {
  const im = new Image(); im.onload = () => { const s = Math.min(1, maxW / im.naturalWidth), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s);
   c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); c.toBlob(b => b ? res(b) : rej(new Error('encode')), 'image/webp', .86); URL.revokeObjectURL(im.src); };
@@ -881,7 +881,7 @@ const drawBriefs = () => {
  const list = visibleBriefs();
  $('#b-list').innerHTML = list.length ? list.map(b => `<button class="b ${b.status === 'new' ? 'new' : ''}" data-id="${b.id}" aria-current="${b.id === sel}">
   <span class="av">${esc(ini(b.name))}</span><span style="min-width:0"><span class="r1"><b>${esc(b.name)}</b><time title="${fmt(b.created_at)}">${ago(b.created_at)}</time></span>
-  <span class="r2" style="display:block">${esc((b.what || []).join(', ') || '—')}${b.budget ? ' · ' + esc(b.budget) : ''}</span>
+  <span class="r2" style="display:block">${esc((b.what || []).join(', ') || '-')}${b.budget ? ' · ' + esc(b.budget) : ''}</span>
   <span class="r3"><span class="st st-${b.status}">${STATUS[b.status]}</span>${b.who ? `<span class="pill">${esc(LBL.who[b.who] || b.who)}</span>` : ''}</span></span></button>`).join('')
   : `<div class="empty"><b>${bq ? 'Ничего не нашлось' : 'Здесь пусто'}</b>${bq ? 'Попробуй другой запрос.' : 'Брифы из формы на сайте появятся здесь.'}</div>`;
  if (tab !== 'home') drawHome();
@@ -902,8 +902,8 @@ const drawDetail = b => {
  const isMail = /@/.test(b.contact) && !/^@/.test(b.contact);
  $('#b-det').innerHTML = `<div class="top2"><h3 class="ant">${esc(b.name)}</h3><span class="st st-${b.status}">${STATUS[b.status]}</span></div>
   <div class="cta"><a class="btn go" href="${esc(contactLink(b.contact))}" target="_blank" rel="noopener"><svg><use href="#i-reply"/></svg>${isMail ? 'Написать на почту' : 'Написать в Telegram'}</a><button class="btn" data-copy><svg><use href="#i-copy"/></svg>${esc(b.contact)}</button></div>
-  <dl class="meta"><div><dt>Для кого</dt><dd>${esc(LBL.who[b.who] || b.who || '—')}</dd></div><div><dt>Бюджет</dt><dd>${esc(b.budget || '—')}</dd></div><div><dt>Срок</dt><dd>${esc(b.when || '—')}</dd></div>
-  <div style="grid-column:span 2"><dt>Что нужно</dt><dd>${esc((b.what || []).join(', ') || '—')}</dd></div><div><dt>Пришёл</dt><dd>${fmt(b.created_at)} · ${String(b.lang || '').toUpperCase()}</dd></div></dl>
+  <dl class="meta"><div><dt>Для кого</dt><dd>${esc(LBL.who[b.who] || b.who || '-')}</dd></div><div><dt>Бюджет</dt><dd>${esc(b.budget || '-')}</dd></div><div><dt>Срок</dt><dd>${esc(b.when || '-')}</dd></div>
+  <div style="grid-column:span 2"><dt>Что нужно</dt><dd>${esc((b.what || []).join(', ') || '-')}</dd></div><div><dt>Пришёл</dt><dd>${fmt(b.created_at)} · ${String(b.lang || '').toUpperCase()}</dd></div></dl>
   <div class="about">${esc(b.about || 'Без описания.')}</div>
   <label class="fld"><span>Заметка <em>видишь только ты · сохраняется сама</em></span><textarea id="b-note" maxlength="2000" placeholder="Договорились о…">${esc(b.note)}</textarea></label>
   <div class="bar">${['seen', 'replied', 'done', 'spam'].map(s => `<button class="btn sm${b.status === s ? ' lt' : ''}" data-st="${s}">${STATUS[s]}</button>`).join('')}<span class="sp"></span><button class="btn sm danger ghost" data-delb>Удалить</button></div>`;

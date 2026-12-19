@@ -1,6 +1,6 @@
 /* === RESPONSIVE === */
 /* =====================================================================
-   cookiekiller® — shared mobile layer (320–1024, touch, landscape).
+   cookiekiller® - shared mobile layer (320–1024, touch, landscape).
    Linked after every other stylesheet. Desktop is untouched: every rule below sits inside
    a width, pointer or orientation query that a desktop mouse at >1024px never matches,
    except a few invisible ones (inert, tap highlight).
@@ -9,7 +9,7 @@
 
 /* ---------- page grid / slider / case / oven: width breakpoints (moved here from index.html so every page shares them) ---------- */
 /* =====================================================================
-   RESPONSIVE — desktop-first overrides: 1024 (tablet) · 768 (small tablet / big phone) · 480 (phone).
+   RESPONSIVE - desktop-first overrides: 1024 (tablet) · 768 (small tablet / big phone) · 480 (phone).
    Kept last so it wins over the variant blocks above; !important only where those blocks use it.
    ===================================================================== */
 @media (max-width:1024px){

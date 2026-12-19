@@ -1,7 +1,7 @@
 /* page key from a path: clean URLs (/work) and legacy ones (/work.html) */
 const pageOf = path => (path.match(/\/([\w-]+?)(?:\.html)?\/?$/) || [, 'index'])[1];
 /* =====================================================================
-   cookiekiller® — shared motion layer. Load after js/lenis.min.js, at the end of <body>.
+   cookiekiller® - shared motion layer. Load after js/lenis.min.js, at the end of <body>.
    window.CK = { lenis, cover(href), close(label), reveal(), arrived }
    - Lenis smooth scroll (off for reduced motion), paused while a dialog locks the body
    - Page transitions: four slats + a ticket naming the destination; the next page rises in under them
@@ -278,7 +278,7 @@ document.querySelectorAll('.nav').forEach(n => {
  l.before(u); u.append(l, r); r.title = r.getAttribute('aria-label') || 'Cursed Radio';
 });
 
-/* Language switch: visible copy "re-tunes" — letters scramble through Latin/Cyrillic/glyphs and lock in left to right,
+/* Language switch: visible copy "re-tunes" - letters scramble through Latin/Cyrillic/glyphs and lock in left to right,
    the RU/EN button flips. Triggered by <html lang> changing, so it works with every page's own i18n code. */
 (() => {
  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -306,7 +306,7 @@ document.querySelectorAll('.nav').forEach(n => {
     const p = Math.max(0, (now - t0) / dur);
     if (p >= 1) { n.textContent = fin; return; }
     const lock = Math.floor(p * len); let s = '';
-    for (let i = 0; i < len; i++) { const c = fin[i]; const set = c.toLowerCase() === c && c.toUpperCase() !== c ? GLo : GU; s += i < lock || /\s|[.,!?—–-]/.test(c) ? c : set[(Math.random() * set.length) | 0]; }
+    for (let i = 0; i < len; i++) { const c = fin[i]; const set = c.toLowerCase() === c && c.toUpperCase() !== c ? GLo : GU; s += i < lock || /\s|[.,!?-–-]/.test(c) ? c : set[(Math.random() * set.length) | 0]; }
     n.textContent = s; busy.push(requestAnimationFrame(step));
    };
    busy.push(requestAnimationFrame(step));
@@ -343,7 +343,7 @@ document.querySelectorAll('.nav').forEach(n => {
  };
  'requestIdleCallback' in window ? requestIdleCallback(go, {timeout: 4000}) : setTimeout(go, 2500);
 })();
-/* every page's oven footer reveals its buttons via .in — set it here once, so no page can forget (About sets it too) */
+/* every page's oven footer reveals its buttons via .in - set it here once, so no page can forget (About sets it too) */
 (() => { const o = document.getElementById('oven'); if (!o) return;
  if (!('IntersectionObserver' in window)) { o.classList.add('in'); return; }
  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { o.classList.add('in'); io.disconnect(); } }, {threshold: .15}); io.observe(o); })();

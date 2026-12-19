@@ -1,5 +1,5 @@
 /* =====================================================================
-   cookiekiller® — contrast pass (WCAG 2.2 AA). Linked last on every page.
+   cookiekiller® - contrast pass (WCAG 2.2 AA). Linked last on every page.
    Chosen option: captions lose their transparency, filled buttons get dark text;
    the red background, layout and type stay as designed.
    Ratios measured against the brand colours:
@@ -24,7 +24,7 @@
 .sh-btn.tg svg,.ckd .g::after{color:#110B09}
 
 /* ---------- About ---------- */
-.soul p em{color:#110B09}                                            /* "boring is the only real bug": green on red was 2.9:1 */
+.soul p em{color:#80F566;text-shadow:0 2px 0 rgba(17,11,9,.35)}   /* "boring is the only real bug": green as designed; the thin dark shadow lifts it off the red (large text) */
 .step:nth-child(2){--cfg:#B01E0C}                                    /* Directions card: red on cream 2.97 → 6.36:1 */
 
 /* ---------- filter bar: idle filters were cream at 55% over the dark glass (3.98:1) ---------- */

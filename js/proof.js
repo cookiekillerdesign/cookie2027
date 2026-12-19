@@ -1,5 +1,5 @@
 /* Social proof: numbers and client quotes, edited in the admin (settings key "proof").
-   Nothing is shown until there is real content — no placeholder testimonials, ever. */
+   Nothing is shown until there is real content - no placeholder testimonials, ever. */
 (() => {
   const oven = document.getElementById('oven'); if (!oven) return;
   const ru = () => document.documentElement.lang === 'ru';

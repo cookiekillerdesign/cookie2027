@@ -1,5 +1,5 @@
 /* =====================================================================
-   cookiekiller® — device capabilities. Load FIRST (before lenis/fx/shell).
+   cookiekiller® - device capabilities. Load FIRST (before lenis/fx/shell).
    One source of truth for every module: what the visitor can do, not what they "are".
    window.CKDevice = { touch, finePointer, reducedMotion, saveData, lowEnd, flat, narrow, on(fn) }
    - touch / finePointer come from (pointer) media queries, never from userAgent

@@ -1,5 +1,5 @@
 /* =====================================================================
-   cookiekiller® — shell: brief, legal sheet, Cursed Radio, toasts.
+   cookiekiller® - shell: brief, legal sheet, Cursed Radio, toasts.
    Load on every page after js/fx.js. Builds its own markup, follows <html lang>,
    opens from [data-brief], [data-legal], [data-radio], any link to #brief/#privacy/#cookies/#terms
    (on any page of the site) and from the URL hash.  window.Shell = {openBrief, openLegal, setRadio, toast, closeAll}
@@ -17,13 +17,13 @@
 
  /* ---------- words ---------- */
  const W = {
-  en:{h:'Order a <em>batch</em>', lead:'Five quick answers. The brief lands in my inbox — I usually answer within a day, 48 hours at most.', who:'Who is it for?', what:'What do you need?', whatS:'pick any', when:'How soon?', bud:'Budget',
-   about:'Tell me about it — name, genre or niche, links, references', name:'Your name', contact:'Email or Telegram', send:'Send the brief', tg:'Telegram', copy:'Copy for Telegram',
-   need:'Pick what you need and leave your name and a contact.', baked:'BAKED.', done:'Your mail app opened with the brief. Press send there — and it’s in the oven. Rather chat?', copied:'Brief copied — paste it into the chat.', clip:'Clipboard is blocked — use “Send the brief”.',
+  en:{h:'Order a <em>batch</em>', lead:'Five quick answers. The brief lands in my inbox - I usually answer within a day, 48 hours at most.', who:'Who is it for?', what:'What do you need?', whatS:'pick any', when:'How soon?', bud:'Budget',
+   about:'Tell me about it - name, genre or niche, links, references', name:'Your name', contact:'Email or Telegram', send:'Send the brief', tg:'Telegram', copy:'Copy for Telegram',
+   need:'Pick what you need and leave your name and a contact.', baked:'BAKED.', done:'Your mail app opened with the brief. Press send there - and it’s in the oven. Rather chat?', copied:'Brief copied - paste it into the chat.', clip:'Clipboard is blocked - use “Send the brief”.',
    tabs:['Privacy', 'Cookies', 'Terms'], ruNote:'', radio:'Cursed Radio', onAir:'ON AIR · SPOTIFY', close:'Close', heat:'Heat'},
-  ru:{h:'Заказать <em>партию</em>', lead:'Пять быстрых ответов. Бриф придёт мне на почту — обычно отвечаю в течение суток, максимум за 48 часов.', who:'Для кого?', what:'Что нужно?', whatS:'можно несколько', when:'Как скоро?', bud:'Бюджет',
-   about:'Расскажи подробнее — название, жанр или ниша, ссылки, референсы', name:'Как тебя зовут', contact:'Почта или Telegram', send:'Отправить бриф', tg:'Telegram', copy:'Скопировать для Telegram',
-   need:'Выбери, что нужно, и оставь имя и контакт.', baked:'ИСПЕЧЕНО.', done:'Открылась почта с брифом. Нажми «отправить» — и он в печи. Удобнее в чате?', copied:'Бриф скопирован — вставь его в чат.', clip:'Буфер обмена недоступен — нажми «Отправить бриф».',
+  ru:{h:'Заказать <em>партию</em>', lead:'Пять быстрых ответов. Бриф придёт мне на почту - обычно отвечаю в течение суток, максимум за 48 часов.', who:'Для кого?', what:'Что нужно?', whatS:'можно несколько', when:'Как скоро?', bud:'Бюджет',
+   about:'Расскажи подробнее - название, жанр или ниша, ссылки, референсы', name:'Как тебя зовут', contact:'Почта или Telegram', send:'Отправить бриф', tg:'Telegram', copy:'Скопировать для Telegram',
+   need:'Выбери, что нужно, и оставь имя и контакт.', baked:'ИСПЕЧЕНО.', done:'Открылась почта с брифом. Нажми «отправить» - и он в печи. Удобнее в чате?', copied:'Бриф скопирован - вставь его в чат.', clip:'Буфер обмена недоступен - нажми «Отправить бриф».',
    tabs:['Конфиденциальность', 'Cookies', 'Условия'], ruNote:'Русская версия готовится; действует английский текст.', radio:'Cursed Radio', onAir:'В ЭФИРЕ · SPOTIFY', close:'Закрыть', heat:'Жар'},
  };
  const t = k => W[ru() ? 'ru' : 'en'][k];
@@ -86,7 +86,7 @@
     <header class="rc-h"><b>cookiekiller®</b><span>${ru() ? 'пекарня дизайна · Кишинёв' : 'design bakery · Chișinău'}</span></header>
     <div class="rc-no"><span>${ru() ? 'заказ' : 'order'}</span><b data-rc="no">#CK-0000</b></div>
     <dl class="rc-dl" data-rc="rows"></dl>
-    <ol class="sh-next">${(ru() ? ['Читаю бриф сегодня', 'Объём, сроки и цена — обычно за сутки', 'Печём после твоего «да»'] : ['I read the brief today', 'Scope, timeline & price — usually within a day', 'We bake after your “yes”']).map((x, i) => `<li><b>0${i + 1}</b><span>${x}</span></li>`).join('')}</ol>
+    <ol class="sh-next">${(ru() ? ['Читаю бриф сегодня', 'Объём, сроки и цена - обычно за сутки', 'Печём после твоего «да»'] : ['I read the brief today', 'Scope, timeline & price - usually within a day', 'We bake after your “yes”']).map((x, i) => `<li><b>0${i + 1}</b><span>${x}</span></li>`).join('')}</ol>
     <div class="rc-bar" aria-hidden="true"></div><div class="rc-ty">${ru() ? 'спасибо, что выбрал печь, а не скуку' : 'thanks for choosing the oven over boring'}</div>
     <div class="st">${t('baked')}</div>
    </article></div></div>
@@ -101,7 +101,7 @@
   const R = ru(), L = (n, v) => { const o = OPTS[n].find(o => o[0] === v); return o ? (R ? o[2] : o[1]) : v; };
   const rows = [[R ? 'Для кого' : 'For', f.getAll('who').map(v => L('who', v))], [R ? 'Блюдо' : 'Dish', f.getAll('what').map(v => L('what', v))], [R ? 'Срок' : 'When', f.getAll('when').map(v => L('when', v))], [R ? 'Бюджет' : 'Budget', f.getAll('budget').map(v => L('budget', v))], [R ? 'Кто' : 'Name', [String(f.get('name') || '').trim()].filter(Boolean)]];
   const ul = $('.sh-tk-l', brief);
-  if (ul) ul.innerHTML = rows.map(([k, v]) => `<li class="${v.length ? 'on' : ''}"><span>${esc(k)}</span><i></i><b>${v.length ? esc(v.join(', ')) : '—'}</b></li>`).join('');
+  if (ul) ul.innerHTML = rows.map(([k, v]) => `<li class="${v.length ? 'on' : ''}"><span>${esc(k)}</span><i></i><b>${v.length ? esc(v.join(', ')) : '-'}</b></li>`).join('');
  };
 
  /* liquid edge for the brief panel: the left edge pours in, bulging, then settles flat */
@@ -170,8 +170,8 @@
  /* ---------- brief: behaviour ---------- */
  const label = (n, v) => { const o = OPTS[n].find(o => o[0] === v); return o ? o[1] : v; };
  const briefText = () => {
-  const f = new FormData($('form', brief)), what = f.getAll('what').map(v => label('what', v)).join(', ') || '—';
-  return {f, what, text:`BRIEF · cookiekiller®\n\nFor: ${f.get('who') ? label('who', f.get('who')) : '—'}\nNeeds: ${what}\nWhen: ${f.get('when') ? label('when', f.get('when')) : '—'}\nBudget: ${f.get('budget') ? label('budget', f.get('budget')) : '—'}\n\n${String(f.get('about') || '').trim() || '—'}\n\nName: ${f.get('name')}\nContact: ${f.get('contact')}\n`};
+  const f = new FormData($('form', brief)), what = f.getAll('what').map(v => label('what', v)).join(', ') || '-';
+  return {f, what, text:`BRIEF · cookiekiller®\n\nFor: ${f.get('who') ? label('who', f.get('who')) : '-'}\nNeeds: ${what}\nWhen: ${f.get('when') ? label('when', f.get('when')) : '-'}\nBudget: ${f.get('budget') ? label('budget', f.get('budget')) : '-'}\n\n${String(f.get('about') || '').trim() || '-'}\n\nName: ${f.get('name')}\nContact: ${f.get('contact')}\n`};
  };
  const valid = () => {
   const {f} = briefText(), okWhat = f.getAll('what').length, okN = String(f.get('name') || '').trim(), okC = String(f.get('contact') || '').trim();
@@ -199,9 +199,9 @@
  brief.addEventListener('submit', e => {
   e.preventDefault(); if (!valid()) return;
   const {f, text, what} = briefText();
-  const href = `mailto:${MAIL}?subject=${encodeURIComponent(`Brief — ${what} — ${f.get('name')}`)}&body=${encodeURIComponent(text)}`;
+  const href = `mailto:${MAIL}?subject=${encodeURIComponent(`Brief - ${what} - ${f.get('name')}`)}&body=${encodeURIComponent(text)}`;
   const err = $('.sh-err', brief);
-  /* nothing reached me: say so plainly and hand over two routes that work on any phone — Telegram with the brief already copied, or email */
+  /* nothing reached me: say so plainly and hand over two routes that work on any phone - Telegram with the brief already copied, or email */
   const fail = offline => {
    err.innerHTML = `<b>${offline ? (ru() ? 'Отправить отсюда не вышло.' : 'Can’t send from here right now.') : (ru() ? 'Бриф не дошёл.' : 'The brief didn’t go through.')}</b> ${ru() ? 'Всё, что ты ввёл, сохранено. Выбери другой путь:' : 'Everything you typed is saved. Pick another way:'}
     <span class="sh-alt"><button type="button" class="sh-alt-tg" data-sh-copy>${ru() ? 'Скопировать и открыть Telegram' : 'Copy & open Telegram'}</button><a href="${esc(href)}">${ru() ? 'Отправить почтой' : 'Send by email'}</a></span>`;
@@ -215,20 +215,20 @@
    about: String(f.get('about') || '').slice(0, 4000), name: String(f.get('name')).trim().slice(0, 120), contact: String(f.get('contact')).trim().slice(0, 200), lang: ru() ? 'ru' : 'en' }).catch(() => false), timeout])
    .then(ok => { btn.disabled = false; btn.removeAttribute('aria-busy');
     if (!ok) return fail(false);
-    $('.sh-done p', brief).textContent = ru() ? 'Бриф уже у меня. Обычно отвечаю в течение суток, максимум за 48 часов. Хочешь быстрее — пиши в Telegram.' : 'The brief is in my inbox. I usually answer within a day, 48 hours at most. Faster? Ping me on Telegram.';
+    $('.sh-done p', brief).textContent = ru() ? 'Бриф уже у меня. Обычно отвечаю в течение суток, максимум за 48 часов. Хочешь быстрее - пиши в Telegram.' : 'The brief is in my inbox. I usually answer within a day, 48 hours at most. Faster? Ping me on Telegram.';
     baked(f); draft.clear(); e.target.reset(); heat(); filled(); });
  });
  brief.addEventListener('click', async e => {
   if (!e.target.closest('[data-sh-copy]')) return;
   if (!valid()) return;
   try { await navigator.clipboard.writeText(briefText().text); toast(t('copied')); window.open(TG, '_blank', 'noopener'); }
-  catch (x) { window.open(TG, '_blank', 'noopener'); $('.sh-err', brief).textContent = ru() ? 'Буфер обмена недоступен — Telegram открыт, отправь бриф кнопкой «Отправить почтой» или опиши задачу в чате.' : 'Clipboard is blocked — Telegram is open; describe the job there or use “Send by email”.'; }
+  catch (x) { window.open(TG, '_blank', 'noopener'); $('.sh-err', brief).textContent = ru() ? 'Буфер обмена недоступен - Telegram открыт, отправь бриф кнопкой «Отправить почтой» или опиши задачу в чате.' : 'Clipboard is blocked - Telegram is open; describe the job there or use “Send by email”.'; }
  });
 
  /* ---------- legal tabs ---------- */
  legal.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b && b.getAttribute('aria-selected') !== 'true') openLegal(b.dataset.tab); });
 
- /* ---------- radio: "island" — opens expanded, folds to a pill that keeps playing, ✕ stops it ----------
+ /* ---------- radio: "island" - opens expanded, folds to a pill that keeps playing, ✕ stops it ----------
     Sound is Spotify's embed, driven through its iFrame API (play/pause, position, seek). If that API can't load,
     the plain embed still plays and our transport controls simply stay hidden. */
  const IC = {
@@ -262,7 +262,7 @@
   radio.querySelector('.isl-big').append(Object.assign(document.createElement('div'), { className: 'slot' }));
   paint();
  };
- /* language switch: relabel in place — moving or rebuilding the embed would reload it and cut the music */
+ /* language switch: relabel in place - moving or rebuilding the embed would reload it and cut the music */
  const relabel = () => {
   const L = ru() ? ['Свернуть', 'Выключить радио', 'Развернуть плеер', 'Назад 15 секунд', 'Вперёд 15 секунд', 'Позиция трека', 'Микс метала · Spotify']
                  : ['Minimise', 'Turn the radio off', 'Open the player', 'Back 15 seconds', 'Forward 15 seconds', 'Track position', 'Metal mix · Spotify'];
@@ -299,7 +299,7 @@
  const embed = () => {
   const slot = $('.slot', radio); if (!slot || slot.dataset.done) return; slot.dataset.done = '1';
   const uri = 'spotify:playlist:' + radioId();
-  const plain = () => { if (!$('iframe', slot)) slot.innerHTML = '<iframe title="Cursed Radio — Spotify playlist" src="https://open.spotify.com/embed/playlist/' + radioId() + '?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>'; };
+  const plain = () => { if (!$('iframe', slot)) slot.innerHTML = '<iframe title="Cursed Radio - Spotify playlist" src="https://open.spotify.com/embed/playlist/' + radioId() + '?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>'; };
   const host = document.createElement('div'); slot.append(host);
   const fail = setTimeout(() => { if (!st.ctrl) { host.remove(); plain(); } }, 8000);
   window.onSpotifyIframeApiReady = API => API.createController(host, { uri, width: '100%', height: 80, theme: 'dark' }, ctrl => {
@@ -367,7 +367,7 @@
  /* ---------- stage: the radio keeps playing across pages ----------
     While the radio is on, a click on an internal link does not unload this window. The next page opens in a
     full-screen same-origin frame ("stage"); this window keeps only the radio. Pages inside the stage are ordinary
-    page loads — no page code changes, nothing to clean up — and the address bar, title and Back follow the frame.
+    page loads - no page code changes, nothing to clean up - and the address bar, title and Back follow the frame.
     Anything unusual (new tab, modifier keys, downloads, admin, other sites, hash-only links) navigates as before. */
 
  const internal = a => {

@@ -1,5 +1,5 @@
 /* =====================================================================
-   cookiekiller® — shell: the brief, the legal sheet, Cursed Radio, toasts.
+   cookiekiller® - shell: the brief, the legal sheet, Cursed Radio, toasts.
    Shared by every page (paired with js/shell.js). Poster language:
    ink panels, Anton headlines, cream type, orange heat, green neon.
    ===================================================================== */
@@ -11,7 +11,7 @@
 .sh-scrim.on{opacity:1;visibility:visible;transition:opacity .5s}
 
 /* =====================================================================
-   BRIEF — a panel that pours in from the right with a liquid edge.
+   BRIEF - a panel that pours in from the right with a liquid edge.
    Six questions, a live heat bar that fills as you answer, chips that pop,
    a shake on errors and a stamped "BAKED." with stickers raining on success.
    ===================================================================== */
@@ -83,7 +83,7 @@
 @keyframes shRain{0%{opacity:1;transform:translate3d(0,0,0) rotate(0)}100%{opacity:1;transform:translate3d(var(--x),130vh,0) rotate(var(--r))}}
 
 /* =====================================================================
-   LEGAL — an ink sheet with tabs, a reading-progress line and a quick contents rail.
+   LEGAL - an ink sheet with tabs, a reading-progress line and a quick contents rail.
    ===================================================================== */
 .sh-legal{position:fixed;inset:0;z-index:310;display:flex;flex-direction:column;background:var(--sh-ink);color:var(--sh-cream);clip-path:inset(100% 0 0 0 round 40px 40px 0 0);visibility:hidden;transition:clip-path .8s var(--sh-io),visibility 0s .8s}
 .sh-legal.open{clip-path:inset(0 0 0 0 round 0);visibility:visible;transition:clip-path .8s var(--sh-io)}
@@ -109,7 +109,7 @@
 .sh-legal .note{margin-top:30px;padding:14px 18px;border-radius:14px;background:rgba(245,134,52,.12);color:var(--sh-orange);font-weight:600}
 
 /* =====================================================================
-   CURSED RADIO — a player card with a spinning record and a live equaliser.
+   CURSED RADIO - a player card with a spinning record and a live equaliser.
    ===================================================================== */
 .sh-radio{position:fixed;left:12px;bottom:12px;z-index:290;width:min(390px,calc(100% - 24px));padding:12px;border-radius:24px;background:var(--sh-ink);color:var(--sh-cream);box-shadow:0 0 0 1.5px var(--sh-green),0 24px 50px rgba(17,11,9,.45);
  transform:translate3d(0,130%,0) rotate(4deg);visibility:hidden;transition:transform .7s var(--sh-pop),visibility 0s .7s}
@@ -142,7 +142,7 @@
 }
 @media(prefers-reduced-motion:reduce){.sh-brief .in>*,.sh-legal .doc>*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}.sh-radio .rec,.sh-eq i{animation:none}}
 
-/* ════════ Brief, redesign: a full-screen order page — poster side with a live kitchen ticket + numbered questions ════════ */
+/* ════════ Brief, redesign: a full-screen order page - poster side with a live kitchen ticket + numbered questions ════════ */
 .sh-brief{width:100%!important}
 .sh-brief>svg{width:calc(100% + 80px)}
 .sh-brief .sh-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;padding:0}

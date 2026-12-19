@@ -1,4 +1,4 @@
-/* cookiekiller® — Supabase bridge.
+/* cookiekiller® - Supabase bridge.
    Fill in URL and anon key (Supabase → Project Settings → API). The anon key is public by design;
    all protection lives in Row Level Security (supabase/schema.sql). Leave empty and the site
    runs exactly as before on its built-in data. */

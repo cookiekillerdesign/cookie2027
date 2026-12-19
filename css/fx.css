@@ -1,5 +1,5 @@
 /* =====================================================================
-   cookiekiller® — shared motion layer (paired with js/fx.js)
+   cookiekiller® - shared motion layer (paired with js/fx.js)
    Smooth scroll, page transitions, scroll progress, grain, cursor, velocity skew.
    ===================================================================== */
 
@@ -24,7 +24,7 @@ html.lenis,html.lenis body{height:auto}
 .ckt .w b .lg{display:block;width:clamp(240px,42vw,720px);height:auto;transform:skewX(12deg)}   /* the word layer is skewed; the logo stays straight */
 .ckt .w small{position:absolute;left:50%;bottom:clamp(26px,6vh,60px);transform:translateX(-50%);font:600 12px/1 Onest,system-ui,sans-serif;letter-spacing:.24em;color:#FFF4E5;opacity:calc(var(--wo,0) * .5);white-space:nowrap}
 html.ck-in .ckt{visibility:visible}
-/* arriving: paint the closed door from the very first frame, before fx.js has built it — no flash of the bare page */
+/* arriving: paint the closed door from the very first frame, before fx.js has built it - no flash of the bare page */
 html.ck-in{background:#060404}
 html.ck-in:not(.ck-ready) body::after{content:"";position:fixed;inset:0;z-index:2147483646;background:#060404}
 html.ck-in .ckt .w b{--wy:0%;--wo:1}
@@ -52,7 +52,7 @@ html.ck-rise main,html.ck-rise .oven{transition:transform 1.25s cubic-bezier(.16
 @media(prefers-reduced-motion:reduce){.ckg{display:none}[data-skew]{transform:none}html.ck-in main,html.ck-in .oven{transform:none;opacity:1}}
 
 /* =====================================================================
-   MOBILE — thumb-first: a floating dock replaces the burger, a full-screen menu
+   MOBILE - thumb-first: a floating dock replaces the burger, a full-screen menu
    unrolls from it, cards stack, every tap answers with a squish.
    ===================================================================== */
 .ckd,.ckm{display:none}
@@ -115,7 +115,7 @@ html.ck-rise main,html.ck-rise .oven{transition:transform 1.25s cubic-bezier(.16
 .nav{transition:transform .6s cubic-bezier(.16,1,.3,1)}
 .nav.ck-away{transform:translate3d(0,-150%,0)!important}
 
-/* Nav link states — Figma 59:161: Default cream · Hover green · Click/current red. Replaces the underline. */
+/* Nav link states - Figma 59:161: Default cream · Hover green · Click/current red. Replaces the underline. */
 .nav-l a{color:#FFF4E5;transition:color .2s var(--e-out,ease)}
 .nav-l a::after{display:none}
 @media (hover:hover){.nav-l a:hover{color:#80F566}}
@@ -231,7 +231,7 @@ html.ck-dock .ckm-b:active{transform:scale(.88)}
 .ckm:focus{outline:none}
 
 /* ── one footer on every page (phones): the Work page's oven footer is the reference. Anton foot line centred,
-   legal links in Anton caps with soft slashes, buttons full width — and their label + icon in cream, not black ── */
+   legal links in Anton caps with soft slashes, buttons full width - and their label + icon in cream, not black ── */
 @media (max-width:900px){
  .oven{gap:0!important}.oven-c{padding-bottom:0!important}
  .oven .btns{display:flex!important;flex-direction:column;align-items:stretch;gap:12px!important;width:100%}

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <script src="js/device.js?v=20261207b"></script>
-<title>The menu — cookiekiller®</title>
-<meta name="description" content="Logos, sigils, covers and websites by cookiekiller® — each one baked for a single band, label or brand.">
+<title>The menu - cookiekiller®</title>
+<meta name="description" content="Logos, sigils, covers and websites by cookiekiller® - each one baked for a single band, label or brand.">
 <meta name="theme-color" content="#F42D16">
-<meta property="og:title" content="The menu — cookiekiller®">
+<meta property="og:title" content="The menu - cookiekiller®">
 <meta property="og:image" content="https://cookiekiller.online/og.jpg">
 <meta property="og:url" content="https://cookiekiller.online/work.html">
 <link rel="canonical" href="https://cookiekiller.online/work.html">
@@ -16,7 +16,7 @@
 <link rel="preload" href="type/onest-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* =====================================================================
-   cookiekiller® — WORK ("The menu").
+   cookiekiller® - WORK ("The menu").
    Giant skewed title, filter with a sliding pill and FLIP re-ordering, a poster grid whose cards
    are uncovered by the scroll and tilt under the cursor, and a case viewer that grows out of the
    card you clicked (shared-element FLIP), with arrows, keys and swipe. Oven CTA at the end.
@@ -126,7 +126,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 
 /* ================= case sheet =================
-   A full case page that slides over the grid: title, story and facts, then the work itself —
+   A full case page that slides over the grid: title, story and facts, then the work itself -
    the full piece (it flies out of the card you clicked), two close-ups that drift as you scroll,
    and a giant "next case" that takes you on without closing. */
 .cs{position:fixed;inset:0;z-index:305;overflow-y:auto;overscroll-behavior:contain;background:var(--black);color:var(--white);clip-path:inset(100% 0 0 0);visibility:hidden;transition:clip-path .85s var(--e-io),visibility 0s .85s}
@@ -205,15 +205,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}
  .js .card .ph{clip-path:none}.js .card .cap,.js [data-rv],.js .top h1 .lt>span,.js .top .row>*{opacity:1;transform:none}}
 @media(max-width:999px){.foot nav a{display:inline-flex;align-items:center;min-height:40px}}
-/* the filter rides just under the header, and moves up into its place when the header slides away — they never overlap */
+/* the filter rides just under the header, and moves up into its place when the header slides away - they never overlap */
 @media (max-width:800px){
  .pv-bar{top:calc(env(safe-area-inset-top) + 84px)!important;transition:top .35s cubic-bezier(.16,1,.3,1),translate .8s}
  html.ck-nav-away .pv-bar{top:calc(env(safe-area-inset-top) + 10px)!important}
  .pv-c .pv-m{box-shadow:0 14px 30px -18px rgba(17,11,9,.6)!important}
 }
 </style>
-<link rel="stylesheet" href="css/fx.css?v=20261217c">
-<link rel="stylesheet" href="css/shell.css?v=20261217c">
+<link rel="stylesheet" href="css/fx.css?v=20261220b">
+<link rel="stylesheet" href="css/shell.css?v=20261220b">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('ck-t'))document.documentElement.classList.add('ck-in')}catch(e){}</script>
 <style>
 /* Case sheet, old layout: slides scroll down on the left, facts stay pinned on the right */
@@ -325,7 +325,7 @@ main .top,#grid,.show,.all-h,.sw-hud{display:none!important}
 @media (prefers-reduced-motion:reduce){.pv-m{transform:none!important;border-radius:0!important}}
 </style>
 <style>
-/* Footer per Figma 48:4591 — Anton Regular (400, never synthetic bold), skewed titles/buttons, Anton 24 bottom line with faint slashes */
+/* Footer per Figma 48:4591 - Anton Regular (400, never synthetic bold), skewed titles/buttons, Anton 24 bottom line with faint slashes */
 .oven{padding:48px var(--pad) 12px!important}
 .oven h2{font:400 clamp(58px,8.33vw,160px)/1.15 Anton,Impact,sans-serif!important;transform:skewX(-12deg) scaleY(.98);margin-top:48px}
 .oven h2 em{font-style:normal;color:#F58634}
@@ -355,7 +355,7 @@ main .top,#grid,.show,.all-h,.sw-hud{display:none!important}
 .pv-c:hover .pv-m img{filter:none}
 </style>
 <style>
-/* C — BENTO: rhythmic mixed sizes, hover spotlights one dish and dims the rest; a ticker strip slides in */
+/* C - BENTO: rhythmic mixed sizes, hover spotlights one dish and dims the rest; a ticker strip slides in */
 .pv-g{width:min(1400px,calc(100% - 2*var(--pad,24px)));grid-template-columns:repeat(12,1fr);gap:20px}
 .pv-c{grid-column:span 6;transition:opacity .5s,filter .5s!important}
 .pv-c[data-s="7"]{grid-column:span 7}.pv-c[data-s="5"]{grid-column:span 5}.pv-c[data-s="6"]{grid-column:span 6}   /* bento rhythm set by visible order (filtered cards are hidden, not removed) */
@@ -388,7 +388,7 @@ addEventListener('DOMContentLoaded',()=>{
 });
 </script>
 <style>
-/* caption under each dish: no rule line, no corner arrow — on hover a green arrow pushes the title along and the title rolls */
+/* caption under each dish: no rule line, no corner arrow - on hover a green arrow pushes the title along and the title rolls */
 .pv-c .pv-cap{border:0!important;background:none!important;padding:14px 0 0!important;display:flex!important;align-items:center}
 .pv-c .pv-cap i{display:none!important}
 .pv-c .pv-cap span{display:inline-flex!important;align-items:center;gap:0;transition:gap .5s cubic-bezier(.16,1,.3,1),color .3s}
@@ -396,10 +396,10 @@ addEventListener('DOMContentLoaded',()=>{
 .pv-c:hover .pv-cap span{gap:.25em;color:#FFF4E5!important}
 .pv-c:hover .pv-cap span::before{width:.9em}
 </style>
-<link rel="stylesheet" href="css/mobile.css?v=20261217c">
-<link rel="stylesheet" href="css/a11y.css?v=20261209r">
+<link rel="stylesheet" href="css/mobile.css?v=20261220b">
+<link rel="stylesheet" href="css/a11y.css?v=20261220b">
 <style>
-/* case gallery: uploaded slides keep their own proportions — nothing cropped, nothing overlapping */
+/* case gallery: uploaded slides keep their own proportions - nothing cropped, nothing overlapping */
 .cs-g>figure.gal{aspect-ratio:auto!important;height:auto!important}
 .cs-g>figure.gal>img{position:static!important;display:block;width:100%;height:auto!important;object-fit:contain}
 .cs-g>figure.zoom>img{transform:scale(1.8);transform-origin:var(--o)}
@@ -496,7 +496,7 @@ addEventListener('DOMContentLoaded',()=>{
  .pv-ty{grid-column:1/-1;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding:2px}
  .pv-ty button{flex:none}
 }
-/* phone: one clean control panel — equal 3-way switch + equal 4-way type row, short labels, nothing clipped */
+/* phone: one clean control panel - equal 3-way switch + equal 4-way type row, short labels, nothing clipped */
 .pv-f .sh,.pv-ty .sh{display:none}
 @media (max-width:700px){
  .pv-f .lg,.pv-ty .lg{display:none}.pv-f .sh,.pv-ty .sh{display:inline}
@@ -510,7 +510,7 @@ addEventListener('DOMContentLoaded',()=>{
  .pv-ty button[aria-pressed=true]{background:#80F566}
  .pv-ty button sup{font-size:10px;position:static}
 }
-/* desktop: one calm row of three tracks — audience · type · view — same height, same pill language as the phone */
+/* desktop: one calm row of three tracks - audience · type · view - same height, same pill language as the phone */
 @media (min-width:701px){
  .pv-bar{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:8px!important;width:max-content!important;max-width:calc(100% - 48px);height:auto!important;padding:6px!important;border-radius:99px!important}
  .pv-f,.pv-ty,.pv-v{-webkit-mask-image:none!important;mask-image:none!important;overflow:visible!important;display:flex!important;align-items:center;gap:2px!important;height:44px;padding:4px!important;border-radius:99px;background:rgba(255,244,229,.07);flex:none;order:0!important;flex-basis:auto!important}
@@ -559,7 +559,7 @@ addEventListener('DOMContentLoaded',()=>{
 }
 </style>
 <style>
-/* case sheet: crisp open/close — a short rise and fade, content ready inside */
+/* case sheet: crisp open/close - a short rise and fade, content ready inside */
 .cs{clip-path:none!important;transform:translate3d(0,8%,0);opacity:0;visibility:hidden;transition:transform .32s cubic-bezier(.4,0,1,1),opacity .24s linear,visibility 0s .32s!important;will-change:transform,opacity}
 .cs.open{transform:none;opacity:1;visibility:visible;transition:transform .46s cubic-bezier(.16,1,.3,1),opacity .22s linear!important}
 .cs .cs-g figure,.cs .cs-g figure.in{opacity:1!important;transform:none!important;transition:none!important}
@@ -576,7 +576,7 @@ addEventListener('DOMContentLoaded',()=>{
  .cs-bar{background:none!important;pointer-events:none}.cs-bar>*{pointer-events:auto}
  .cs-g{margin:calc(-1 * var(--cs-top,80px)) 0 0 calc(-1 * var(--pad))!important;height:100svh!important;padding:calc(var(--cs-top,80px) + 12px) clamp(16px,1.6vw,26px) 40px var(--pad)!important}
 }
-/* next case: a crisp ticket — name on the left, the real cover on the right, round arrow on the cover */
+/* next case: a crisp ticket - name on the left, the real cover on the right, round arrow on the cover */
 .cs-next.nx2{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:18px;padding:14px 14px 14px 24px!important;margin:auto 0 0!important;width:100%!important;border-radius:22px;background:#F42D16;color:#FFF4E5;text-align:left;overflow:hidden;border:0;cursor:pointer;transition:transform .45s cubic-bezier(.16,1,.3,1),background .3s}
 .cs-next.nx2::after{display:none}
 .cs-next.nx2:hover{transform:translateY(-4px);background:#F65B43}
@@ -614,7 +614,7 @@ addEventListener('DOMContentLoaded',()=>{
 .cs-story .tx ol,.cs-story .tx ul{margin:0;padding-left:1.3em;display:grid;gap:6px}
 .cs-story .tx ol li,.cs-story .tx ul li{display:list-item;padding:0;border:0!important;grid-template-columns:none}
 .cs-story li:last-child .n{color:#80F566}
-/* next case: a quiet, clear row — where you are, what's next, one obvious arrow */
+/* next case: a quiet, clear row - where you are, what's next, one obvious arrow */
 .cs-next.nx3{display:block;position:relative;margin:clamp(32px,3vw,48px) 0 0!important;width:100%!important;padding:18px!important;border-radius:24px;background:rgba(255,244,229,.04);box-shadow:inset 0 0 0 1px rgba(255,244,229,.14);color:#FFF4E5;overflow:hidden;isolation:isolate;transition:box-shadow .35s,background .35s}
 .cs-next.nx3::after{content:"";position:absolute;inset:0;z-index:-1;background:#F42D16;transform:scaleX(0);transform-origin:0 50%;transition:transform .6s cubic-bezier(.16,1,.3,1)}
 .cs-next.nx3:hover{box-shadow:inset 0 0 0 1px #F42D16}
@@ -639,7 +639,7 @@ addEventListener('DOMContentLoaded',()=>{
 <div class="bgv" aria-hidden="true"><img class="a" src="img/tex-icecream.webp" alt="" width="847" height="1540"><img class="b" src="img/tex-cookie.webp" alt="" width="1000" height="1000"></div>
 
 <header class="nav" id="nav">
- <a class="logo" href="/" aria-label="cookiekiller® — home"><img src="img/logo.svg" alt="cookiekiller® — Too Sweet For Salvation" width="177" height="52"></a>
+ <a class="logo" href="/" aria-label="cookiekiller® - home"><img src="img/logo.svg" alt="cookiekiller® - Too Sweet For Salvation" width="177" height="52"></a>
  <nav class="nav-l" aria-label="Main"><a href="/work" aria-current="page" data-i="n-work">Work</a><a href="/about" data-i="n-about">About</a><a href="/about#price" data-i="n-prices">Prices</a><a href="/labels" data-i="n-labels">For labels</a><a href="/contact" data-i="n-contact">Contacts</a></nav>
  <div class="nav-r">
   <button class="b-lang" type="button" data-lang aria-label="Переключить на русский">RU</button>
@@ -652,7 +652,7 @@ addEventListener('DOMContentLoaded',()=>{
  <section class="top" aria-labelledby="h1">
   <h1 id="h1" class="ant"><span id="h1t">THE MENU</span><sup id="cnt">12</sup></h1>
   <div class="row">
-   <p data-i="lead">Logos, sigils, covers and sites — <b>each one baked for a single band, label or brand.</b> Open any to see it up close.</p>
+   <p data-i="lead">Logos, sigils, covers and sites - <b>each one baked for a single band, label or brand.</b> Open any to see it up close.</p>
    <div class="flt" role="group" aria-label="Filter" id="flt"><i></i></div>
   </div>
  </section>
@@ -684,9 +684,9 @@ addEventListener('DOMContentLoaded',()=>{
 <div class="peek" id="peek" aria-hidden="true"><span data-i="peek">OPEN →</span></div>
 
 <script src="js/lenis.min.js?v=20261207a"></script>
-<script src="js/fx.js?v=20261217c"></script>
-<script src="js/sb.js?v=20261217c"></script>
-<script src="js/shell.js?v=20261217c"></script>
+<script src="js/fx.js?v=20261220b"></script>
+<script src="js/sb.js?v=20261220b"></script>
+<script src="js/shell.js?v=20261220b"></script>
 <script src="js/mobile.js?v=20261207b" defer></script>
 <script>
 'use strict';
@@ -695,11 +695,11 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
-const WORKS = [{"id":"nomoremorse","t":"Nø Mø[RE]morse","k":"Band logo","kr":"Логотип группы","f":"logo","img":"01","d":"A sigil that reads as a wound in a grid: broken geometry around the brackets of RE.","dr":"Сигил, который читается как рана в сетке: сломанная геометрия вокруг скобок RE.","a":"artists"},{"id":"darkstructure","t":"Dark Structure","k":"Band logo + sigil","kr":"Логотип и сигил группы","f":"logo","img":"02","d":"Wordmark and winged sigil for a Chișinău black-metal band, drawn to drip.","dr":"Шрифтовой знак и крылатый сигил для кишинёвской блэк-метал группы — нарисованы, чтобы стекать.","a":"artists"},{"id":"dora","t":"Дора","k":"Artist website","kr":"Сайт артиста","f":"web","img":"dora","d":"Fan site built as a gift: eras of the artist, chrome lettering, soft pink sky.","dr":"Фан-сайт в подарок: эры артистки, хромовые буквы, мягкое розовое небо.","a":"artists"},{"id":"platonic","t":"Platonic","k":"Band logo","kr":"Логотип группы","f":"logo","img":"03","d":"Scratched hand lettering plus a stacked monogram for merch and avatars.","dr":"Процарапанный леттеринг и монограмма для мерча и аватарок.","a":"artists"},{"id":"covers","t":"Covers & artwork","k":"Release art","kr":"Арт для релизов","f":"art","img":"09","d":"Single and album covers: one mood per release, merch-ready files.","dr":"Обложки синглов и альбомов: одно настроение на релиз, файлы под мерч.","a":"artists"},{"id":"nomads","t":"Nomads Phenomenow","k":"Band logo","kr":"Логотип группы","f":"logo","img":"04","d":"A hooded figure that swallows its own name, in three lockups.","dr":"Фигура в капюшоне, проглатывающая собственное имя, в трёх вариантах.","a":"artists"},{"id":"unreadable","t":"Unreadable. As intended.","k":"Death-metal logo","kr":"Дэт-метал логотип","f":"logo","img":"05","d":"Thorned, symmetric, illegible on purpose: the genre asks for it.","dr":"Шипастый, симметричный и нарочно нечитаемый: жанр требует.","a":"artists"},{"id":"cagedchoice","t":"Caged Choice","k":"Band logo","kr":"Логотип группы","f":"logo","img":"06","d":"A fanged skull and a star in its jaw, with a clean wordmark for posters.","dr":"Клыкастый череп со звездой в пасти и чистый знак для афиш.","a":"artists"},{"id":"ravencage","t":"Ravencage","k":"Band logo","kr":"Логотип группы","f":"logo","img":"07","d":"A quiet serif wordmark with a raven on the perch.","dr":"Спокойный шрифтовой знак с вороном на жёрдочке.","a":"artists"},{"id":"lilly","t":"Lilly Alicante","k":"Artist logotype","kr":"Логотип артиста","f":"logo","img":"08","d":"Bouncy hand-cut letters for a pop artist.","dr":"Пружинистые вырезанные буквы для поп-артистки.","a":"artists"},{"id":"mcm","t":"Metal Community Moldova","k":"Community identity","kr":"Айдентика сообщества","f":"logo","img":"10","d":"A horned emblem for the local metal scene.","dr":"Рогатая эмблема для местной метал-сцены.","a":"artists"},{"id":"weapon","t":"Weapon Guide","k":"Logotype","kr":"Логотип","f":"logo","img":"11","d":"Blade-edged lettering for a gaming guide.","dr":"Леттеринг с лезвиями для игрового гайда.","a":"brands"}];
+const WORKS = [{"id":"nomoremorse","t":"Nø Mø[RE]morse","k":"Band logo","kr":"Логотип группы","f":"logo","img":"01","d":"A sigil that reads as a wound in a grid: broken geometry around the brackets of RE.","dr":"Сигил, который читается как рана в сетке: сломанная геометрия вокруг скобок RE.","a":"artists"},{"id":"darkstructure","t":"Dark Structure","k":"Band logo + sigil","kr":"Логотип и сигил группы","f":"logo","img":"02","d":"Wordmark and winged sigil for a Chișinău black-metal band, drawn to drip.","dr":"Шрифтовой знак и крылатый сигил для кишинёвской блэк-метал группы - нарисованы, чтобы стекать.","a":"artists"},{"id":"dora","t":"Дора","k":"Artist website","kr":"Сайт артиста","f":"web","img":"dora","d":"Fan site built as a gift: eras of the artist, chrome lettering, soft pink sky.","dr":"Фан-сайт в подарок: эры артистки, хромовые буквы, мягкое розовое небо.","a":"artists"},{"id":"platonic","t":"Platonic","k":"Band logo","kr":"Логотип группы","f":"logo","img":"03","d":"Scratched hand lettering plus a stacked monogram for merch and avatars.","dr":"Процарапанный леттеринг и монограмма для мерча и аватарок.","a":"artists"},{"id":"covers","t":"Covers & artwork","k":"Release art","kr":"Арт для релизов","f":"art","img":"09","d":"Single and album covers: one mood per release, merch-ready files.","dr":"Обложки синглов и альбомов: одно настроение на релиз, файлы под мерч.","a":"artists"},{"id":"nomads","t":"Nomads Phenomenow","k":"Band logo","kr":"Логотип группы","f":"logo","img":"04","d":"A hooded figure that swallows its own name, in three lockups.","dr":"Фигура в капюшоне, проглатывающая собственное имя, в трёх вариантах.","a":"artists"},{"id":"unreadable","t":"Unreadable. As intended.","k":"Death-metal logo","kr":"Дэт-метал логотип","f":"logo","img":"05","d":"Thorned, symmetric, illegible on purpose: the genre asks for it.","dr":"Шипастый, симметричный и нарочно нечитаемый: жанр требует.","a":"artists"},{"id":"cagedchoice","t":"Caged Choice","k":"Band logo","kr":"Логотип группы","f":"logo","img":"06","d":"A fanged skull and a star in its jaw, with a clean wordmark for posters.","dr":"Клыкастый череп со звездой в пасти и чистый знак для афиш.","a":"artists"},{"id":"ravencage","t":"Ravencage","k":"Band logo","kr":"Логотип группы","f":"logo","img":"07","d":"A quiet serif wordmark with a raven on the perch.","dr":"Спокойный шрифтовой знак с вороном на жёрдочке.","a":"artists"},{"id":"lilly","t":"Lilly Alicante","k":"Artist logotype","kr":"Логотип артиста","f":"logo","img":"08","d":"Bouncy hand-cut letters for a pop artist.","dr":"Пружинистые вырезанные буквы для поп-артистки.","a":"artists"},{"id":"mcm","t":"Metal Community Moldova","k":"Community identity","kr":"Айдентика сообщества","f":"logo","img":"10","d":"A horned emblem for the local metal scene.","dr":"Рогатая эмблема для местной метал-сцены.","a":"artists"},{"id":"weapon","t":"Weapon Guide","k":"Logotype","kr":"Логотип","f":"logo","img":"11","d":"Blade-edged lettering for a gaming guide.","dr":"Леттеринг с лезвиями для игрового гайда.","a":"brands"}];
 
 /* ================= i18n ================= */
 const RU = {skip:'К содержимому', 'n-work':'Работы', 'n-about':'Обо мне','n-prices':'Цены','n-labels':'Лейблам', 'n-contact':'Контакты', go:'Заказать',
- lead:'Логотипы, сигилы, обложки и сайты — <b>каждый испечён для одной группы, лейбла или бренда.</b> Открой любой, чтобы рассмотреть.',
+ lead:'Логотипы, сигилы, обложки и сайты - <b>каждый испечён для одной группы, лейбла или бренда.</b> Открой любой, чтобы рассмотреть.',
  'ov-a':'ГОЛОДЕН', 'ov-b':'ЕЩЁ?', 'ov-p':'Твоя группа, лейбл или бренд может стать следующим блюдом в меню.', l1:'Конфиденциальность', 'b-go':'ЗАКАЗАТЬ', motto:'Испечено, пока горят небеса', terms:'Условия',
  'cv-go':'ХОЧУ ТАКОЕ', peek:'СМОТРЕТЬ →'};
 const TITLE = {en:'THE MENU', ru:'МЕНЮ'};
@@ -729,7 +729,7 @@ const applyLang = () => {
  document.documentElement.lang = LANG;
  $$('[data-i]').forEach(el => { el.innerHTML = t(el.dataset.i); });
  $$('[data-lang]').forEach(b => { b.textContent = LANG === 'ru' ? 'EN' : 'RU'; b.setAttribute('aria-label', LANG === 'ru' ? 'Switch to English' : 'Переключить на русский'); });
- document.title = (LANG === 'ru' ? 'Меню' : 'The menu') + ' — cookiekiller®';
+ document.title = (LANG === 'ru' ? 'Меню' : 'The menu') + ' - cookiekiller®';
  title(); renderFilters();
  $$('.card').forEach(c => { const w = WORKS.find(x => x.id === c.dataset.case); $('.k', c).textContent = LANG === 'ru' ? w.kr : w.k; });
  if (csOpen) fillCase(csIdx);
@@ -811,7 +811,7 @@ const fillCase = (i, swap) => {
   </button></div>
   <div class="cs-g" data-lenis-prevent>${(w.gallery && w.gallery.length) ? '' : `<figure class="full"><img id="cs-img" src="${full(w)}" alt="${esc(w.t)}" width="1600" height="900"></figure>`}
    ${(w.gallery && w.gallery.length)
-     ? w.gallery.map((u, k) => `<figure class="gal"><img src="${esc(u)}" alt="${esc(w.t)} — ${k + 2}" loading="lazy" decoding="async"></figure>`).join('')   /* every uploaded slide, uncropped */
+     ? w.gallery.map((u, k) => `<figure class="gal"><img src="${esc(u)}" alt="${esc(w.t)} - ${k + 2}" loading="lazy" decoding="async"></figure>`).join('')   /* every uploaded slide, uncropped */
      : c.map(o => `<figure class="zoom"><img src="${full(w)}" alt="" style="--o:${o}" loading="lazy" decoding="async"></figure>`).join('')}</div>`;
  if (swap) { csIn.classList.remove('swap'); void csIn.offsetWidth; csIn.classList.add('swap'); }
  cs.scrollTop = 0; const i0 = $(".cs-info", cs); if (i0) i0.scrollTop = 0; const g0 = $(".cs-g", cs); if (g0) { g0.scrollTop = 0; g0.addEventListener('scroll', drift, {passive:true}); }
@@ -838,7 +838,7 @@ const openCase = (id, card) => {
  fillCase(csIdx);
  cs.classList.add('open'); document.body.classList.add('lock');
  history.replaceState(null, '', '#' + WORKS[csIdx].id);
- /* one clean move: the sheet rises with its content already in place — no flying copy, no staggered pop-ins */
+ /* one clean move: the sheet rises with its content already in place - no flying copy, no staggered pop-ins */
  setTimeout(() => $('.x', cs).focus({preventScroll:true}), 420);
 };
 /* ================= Piven-style grid + curved slider ================= */
@@ -853,8 +853,8 @@ const openCase = (id, card) => {
  const TL = () => [['any', L() ? 'Любые' : 'Any type', L() ? 'Все' : 'Any'], ['logo', L() ? 'Логотипы' : 'Logos', L() ? 'Лого' : 'Logos'], ['art', L() ? 'Арт и обложки' : 'Artwork', L() ? 'Арт' : 'Art'], ['web', L() ? 'Сайты' : 'Websites', L() ? 'Сайты' : 'Web']];
  let ftype = 'any';
  const drawBar = () => {
-  /* level 1 — who it's for; level 2 — what kind of work, counted inside the chosen kitchen */
-  /* the audience switch is built once per language/data, then only re-pressed — so its pill glides instead of jumping */
+  /* level 1 - who it's for; level 2 - what kind of work, counted inside the chosen kitchen */
+  /* the audience switch is built once per language/data, then only re-pressed - so its pill glides instead of jumping */
   const fk = document.documentElement.lang + WORKS.map(w => w.a).join();
   if (fbox.dataset.k === fk) $$('[data-f]', fbox).forEach(b => b.setAttribute('aria-pressed', b.dataset.f === filter));
   else { fbox.dataset.k = fk;
@@ -869,7 +869,7 @@ const openCase = (id, card) => {
   $('.pv-hint').textContent = (window.CKDevice && CKDevice.touch) ? (L() ? 'Листай пальцем' : 'Swipe') : (L() ? 'Колесо · тяни · ← →' : 'Scroll · drag · ← →');
  };
  /* Filtering never rebuilds the grid: every card is built once (and again only when the works or the language
-    change), a filter just hides/shows cards and re-deals the bento spans — no re-created <img>, no re-decode,
+    change), a filter just hides/shows cards and re-deals the bento spans - no re-created <img>, no re-decode,
     no flash. The slider's full-size images are built only when the slider is actually opened. */
  let built = '', trackFor = '';
  const sig = () => document.documentElement.lang + '|' + WORKS.map(w => [w.id, w.t, w.k, w.kr, thumb(w)].join('~')).join('|');
@@ -921,7 +921,7 @@ const openCase = (id, card) => {
  const bend = () => {
   if (view === 'g' && !RM) { const vh = innerHeight, top = vh * .34; $$('.pv-m', g).forEach(m => { const r = m.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return; const b = Math.min(1, Math.max(0, (top - r.top) / r.height)); m._b = (m._b || 0) + (b * b - (m._b || 0)) * .18; m.style.setProperty('--b', m._b.toFixed(4)); m.style.setProperty('--py', ((r.top + r.height / 2 - vh / 2) * -.07).toFixed(1) + 'px'); }); }
  };
- /* slider: cards on the inside of a cylinder — the farther from centre, the more they turn toward you and grow */
+ /* slider: cards on the inside of a cylinder - the farther from centre, the more they turn toward you and grow */
  let curI = -1, swT = 0;
  const setCap = force => {
   const i = Math.round(pos), w = list[i]; if (!w || (i === curI && !force)) return; curI = i;
@@ -1042,7 +1042,7 @@ const deep = location.hash.slice(1); if (WORKS.some(w => w.id === deep)) setTime
  const show = (k, dir) => {
   if (k < 0 || k >= list.length) return;
   const old = img; i = k; lb.classList.remove('zoom');
-  img = new Image(); img.src = list[i]; img.alt = `${title} — ${i + 1}`; img.draggable = false;
+  img = new Image(); img.src = list[i]; img.alt = `${title} - ${i + 1}`; img.draggable = false;
   if (old && dir && !RM) { img.className = dir > 0 ? 'in-l' : 'in-r'; st.append(img); old.className = dir > 0 ? 'out-l' : 'out-r'; setTimeout(() => old.remove(), 600); requestAnimationFrame(() => requestAnimationFrame(() => img.className = '')); }
   else { old && old.remove(); st.append(img); }
   document.getElementById('lb-n').innerHTML = `${String(i + 1).padStart(2, '0')} <b>/</b> ${String(list.length).padStart(2, '0')}`;
