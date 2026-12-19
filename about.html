@@ -319,8 +319,25 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .vets .paw svg{width:58%;height:58%;color:#80F566}
 .vets .paw{flex:none;width:clamp(56px,5vw,84px);aspect-ratio:1;margin-bottom:var(--s-3);border-radius:50%;background:#110B09;display:grid;place-items:center}
 /* straight on purpose: every line starts from the same left edge */
-.vets h3{font:400 clamp(30px,2.8vw,52px)/1 Anton,Impact,sans-serif;text-wrap:pretty}
-.vets p{max-width:52ch;font:500 clamp(16px,1.15vw,19px)/1.4 Onest,sans-serif}
+/* heading: two lines, the second is a black tape with green letters, like a label slapped on the panel */
+.vets h3{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-2);font:400 clamp(34px,3.9vw,76px)/1.04 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.005em}
+.v-h1{display:block;max-width:12ch;transform:skewX(-8deg);transform-origin:0 100%}
+.v-h2{display:inline-block;white-space:nowrap;padding:.08em .22em .04em;background:#110B09;color:#80F566;transform:rotate(-2.5deg) skewX(-8deg);transform-origin:0 50%;box-shadow:6px 6px 0 rgba(17,11,9,.18)}
+.v-kick{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s-3);margin-bottom:var(--s-3)}
+.v-kick .paw{margin:0!important;rotate:-10deg;transition:rotate .5s var(--e-pop)}
+.vets:hover .v-kick .paw{rotate:10deg}
+.v-who{display:flex;flex-wrap:wrap;gap:var(--s-2);list-style:none;margin:0;padding:0}
+.v-who li{padding:8px 14px;border:1.5px solid #110B09;border-radius:99px;font:700 13px/1 Onest,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.v-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--s-1) var(--s-3);margin-top:var(--s-1)}
+.v-price s{font:400 clamp(26px,2.2vw,40px)/1 Anton,Impact,sans-serif;opacity:.45;text-decoration-thickness:4px}
+.v-now{position:relative;font:400 clamp(34px,3vw,56px)/1 Anton,Impact,sans-serif;text-transform:uppercase;transform:skewX(-8deg) rotate(-2deg)}
+.v-now::after{content:"";position:absolute;left:-.1em;right:-.1em;bottom:-.12em;height:.16em;background:#110B09;border-radius:99px;transform-origin:0 50%;transform:scaleX(0);transition:transform .7s .35s var(--e-pop)}
+.vets.in .v-now::after{transform:scaleX(1)}
+.cta.solid{color:#FFF4E5;--fill:#110B09;--hover:#FFF4E5;--hover-ink:#110B09;--line:#110B09}
+.cta.solid:hover .cta-l,.cta.solid:hover .cta-a{border-color:#110B09}
+@media (prefers-reduced-motion:reduce){.v-now::after{transform:none;transition:none}}
+.vets p{max-width:48ch;font:500 clamp(16px,1.15vw,19px)/1.45 Onest,sans-serif}
+.vets p b{font-weight:800;background:linear-gradient(#110B09,#110B09) 0 100%/100% 2px no-repeat}
 .v-st{position:absolute;z-index:2;transform:rotate(var(--r));transition:opacity .2s,transform .55s var(--e-pop)}
 .v-star{left:calc(50% - 40px);top:clamp(18px,2.4vw,40px);width:clamp(80px,7vw,130px);--r:14deg;filter:drop-shadow(0 4px 0 rgba(17,11,9,.12))}
 .v-tag{left:calc(50% - 24px);bottom:clamp(26px,3.2vw,52px);--r:-7deg;padding:12px 20px;background:#FFF4E5;font:400 clamp(22px,2vw,32px)/1 Anton,Impact,sans-serif;letter-spacing:.02em;box-shadow:0 8px 16px rgba(17,11,9,.25)}
@@ -476,10 +493,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
   <aside class="vets" id="vets" aria-labelledby="vets-h">
    <div class="vets-panel">
-    <span class="paw"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 13c-3 0-6 3.2-6 5.6C6 20.4 7.4 21 9 21c1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 3-.6 3-2.4C18 16.2 15 13 12 13Zm-6.5-2.5c1.2-.4 1.7-2 1.1-3.5S4.7 4.7 3.5 5.1 1.8 7.1 2.4 8.6s1.9 2.3 3.1 1.9Zm4-3c1.4 0 2.5-1.6 2.5-3.5S10.9 1 9.5 1 7 2.6 7 4.5 8.1 7.5 9.5 7.5Zm5 0C15.9 7.5 17 5.9 17 4s-1.1-3.5-2.5-3.5S12 2.1 12 4s1.1 3.5 2.5 3.5Zm6-2.4c-1.2-.4-2.6.4-3.2 1.9s-.1 3.1 1.1 3.5 2.6-.4 3.2-1.9.1-3.1-1.1-3.5Z"/></svg></span>
-    <h3 id="vets-h" data-i="v-h">VET VOLUNTEERS, SPECIAL TERMS</h3>
-    <p data-i="v-p">If you rescue, foster or treat animals as a volunteer, a shelter or a small vet project, write to me. We’ll agree on terms that fit your budget, even if there’s no budget at all, as long as we agree on all the details first.</p>
-    <a class="cta ink" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener"><span class="cta-l" data-i="v-go">Write to me</span><span class="cta-a" aria-hidden="true">↗</span></a>
+    <div class="v-kick">
+     <span class="paw"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 13c-3 0-6 3.2-6 5.6C6 20.4 7.4 21 9 21c1.2 0 2-.6 3-.6s1.8.6 3 .6c1.6 0 3-.6 3-2.4C18 16.2 15 13 12 13Zm-6.5-2.5c1.2-.4 1.7-2 1.1-3.5S4.7 4.7 3.5 5.1 1.8 7.1 2.4 8.6s1.9 2.3 3.1 1.9Zm4-3c1.4 0 2.5-1.6 2.5-3.5S10.9 1 9.5 1 7 2.6 7 4.5 8.1 7.5 9.5 7.5Zm5 0C15.9 7.5 17 5.9 17 4s-1.1-3.5-2.5-3.5S12 2.1 12 4s1.1 3.5 2.5 3.5Zm6-2.4c-1.2-.4-2.6.4-3.2 1.9s-.1 3.1 1.1 3.5 2.6-.4 3.2-1.9.1-3.1-1.1-3.5Z"/></svg></span>
+     <ul class="v-who"><li data-i="v-w1">Volunteers</li><li data-i="v-w2">Shelters</li><li data-i="v-w3">Small vet projects</li></ul>
+    </div>
+    <h3 id="vets-h"><span class="v-h1" data-i="v-h1">Vet volunteers</span><mark class="v-h2" data-i="v-h2">special terms</mark></h3>
+    <p data-i="v-p" data-html>If you rescue, foster or treat animals, write to me. We’ll agree on terms that fit your budget, <b>even if there’s no budget at all</b>, as long as we agree on all the details first.</p>
+    <div class="v-price" aria-label="Price: your budget"><s data-i="v-was">from €200</s><span class="v-now" data-i="v-now">your budget</span></div>
+    <a class="cta ink solid" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener"><span class="cta-l" data-i="v-go">Write to me</span><span class="cta-a" aria-hidden="true">↗</span></a>
    </div>
    <picture class="vets-photo">
     <source type="image/avif" srcset="img/vets/olga-kononenko-cat-960.avif 960w, img/vets/olga-kononenko-cat-1600.avif 1600w" sizes="(max-width:899px) 100vw, 66vw">
@@ -559,7 +580,7 @@ const RU = {
  'pl2-tag':'Бренды · продукты · под ключ','pl2-for':'Всё из The Batch, плюс сайты, лендинги и интерфейсы продукта, и созвон раз в неделю.',
  'pl2-d':'Сайты, лендинги, приложения и UI продукта','pl2-e':'Созвон на 30 минут раз в неделю',
  'pr-note':'* Выходные не считаются. Нужен один логотип или одна обложка? Разовые проекты - от 90 € - <a href="/#brief" data-brief>отправь бриф</a>.',
- 'v-h':'ВЕТЕРИНАРНЫМ ВОЛОНТЁРАМ - ОСОБЫЕ УСЛОВИЯ','v-p':'Если ты спасаешь, передерживаешь или лечишь животных - как волонтёр, приют или небольшой ветеринарный проект, - напиши мне. Договоримся об условиях под твой бюджет - даже если денег нет совсем, главное - заранее согласовать все детали.','v-go':'Написать мне','v-tag':'ДЛЯ ТЕХ, КТО СПАСАЕТ','v-alt':'Девочка гладит бело-серого кота в розовом домике',
+ 'v-h1':'Ветеринарным волонтёрам','v-h2':'особые условия','v-w1':'Волонтёры','v-w2':'Приюты','v-w3':'Ветпроекты','v-was':'от 200 €','v-now':'твой бюджет','v-p':'Спасаешь, передерживаешь или лечишь животных - напиши мне. Договоримся об условиях под твой бюджет, <b>даже если денег нет совсем</b>, главное - заранее согласовать все детали.','v-go':'Написать мне','v-tag':'ДЛЯ ТЕХ, КТО СПАСАЕТ','v-alt':'Девочка гладит бело-серого кота в розовом домике',
  'r-h':'КАК РАБОТАЕТ ПОДПИСКА',
  'r1h':'Что считается одной задачей','r1p':'Задача - это работа, которую можно сдать за один цикл: один экран, один баннер, один дизайн-концепт или одна секция сайта.',
  'r2h':'Как устроена очередь','r2p':'В работе всегда одна задача. Как только она сдана, берём следующую из твоего списка. Задачи не делаются параллельно - именно поэтому не нужно оценивать каждую отдельно.',
