@@ -542,7 +542,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="fx" data-rv>
    <article class="fxt t1"><span class="fxk" data-i="fx-k1">fixes 01</span><h3 data-i="fx1">Logo at every size</h3><p data-i="fx1p">A wordmark and a sigil that read on a 40 px avatar and a 6 m backdrop.</p><div class="fxv sizes" aria-hidden="true"><i style="--z:132px"><img src="work/10s.webp" alt="" loading="lazy"></i><i style="--z:72px"><img src="work/10s.webp" alt="" loading="lazy"></i><i style="--z:40px"><img src="work/10s.webp" alt="" loading="lazy"></i></div></article>
    <article class="fxt t2"><span class="fxk" data-i="fx-k2">fixes 03</span><h3 data-i="fx2">Every crop, done by hand</h3><p data-i="fx2p">Stores, YouTube, Bandcamp and stories each get their own version.</p><div class="fxv crops" aria-hidden="true"><figure class="sq"><img src="work/09s.webp" alt="" loading="lazy"><figcaption>1:1</figcaption></figure><figure class="wd"><img src="work/09s.webp" alt="" loading="lazy"><figcaption>16:9</figcaption></figure><figure class="tl"><img src="work/09s.webp" alt="" loading="lazy"><figcaption>9:16</figcaption></figure></div></article>
-   <article class="fxt t3"><span class="fxk" data-i="fx-k3">fixes 02</span><h3 data-i="fx3">Spotify Canvas</h3><p data-i="fx3p">An 8-second loop for every track.</p><div class="fxv phone" aria-hidden="true"><img src="work/05s.webp" alt="" loading="lazy"><span class="ui">Spotify Canvas<i></i></span></div></article>
+   <article class="fxt t3"><span class="fxk" data-i="fx-k3">fixes 02</span><h3 data-i="fx3">Spotify Canvas</h3><p data-i="fx3p">An 8-second loop for every track.</p><div class="fxv phone" aria-hidden="true"><video src="work/canvas-ravencage.mp4" poster="work/canvas-ravencage.webp" muted loop playsinline autoplay preload="metadata" disablepictureinpicture tabindex="-1"></video><span class="ui">Ravencage · Dear Loneliness<i></i></span></div></article>
    <article class="fxt t4"><span class="fxk" data-i="fx-k4">fixes 04</span><h3 data-i="fx4">Story templates</h3><p data-i="fx4p">Announce, countdown and release day. Your team fills them in.</p><div class="fxv stories" aria-hidden="true"><span><img src="work/dora.webp" alt="" loading="lazy"><b data-i="fx4a">Soon</b></span><span><img src="work/dora.webp" alt="" loading="lazy"><b data-i="fx4b">7 days</b></span><span><img src="work/dora.webp" alt="" loading="lazy"><b data-i="fx4c">Out now</b></span></div></article>
    <article class="fxt t5"><span class="fxk" data-i="fx-k5">fixes 05</span><h3 data-i="fx5">One label, many voices</h3><p data-i="fx5p">Shared rules for the roster: the mark, the strip, the grid. Each artist keeps their own type and mood.</p><div class="fxv roster" aria-hidden="true"><span><img src="work/07s.webp" alt="" loading="lazy"><i>YOUR<br>LABEL</i><u>CAT-031</u></span><span><img src="work/02s.webp" alt="" loading="lazy"><i>YOUR<br>LABEL</i><u>CAT-032</u></span><span><img src="work/04s.webp" alt="" loading="lazy"><i>YOUR<br>LABEL</i><u>CAT-033</u></span></div></article>
    <article class="fxt t6"><span class="fxk" data-i="fx-k6">fixes 08</span><h3 data-i="fx6">Source files, sorted</h3><p data-i="fx6p">Every delivery lands in your folder with its working files.</p><div class="fxv tree" aria-hidden="true"><span>Your label/</span><span class="d1">Artist 1/</span><span class="d2">2027-03 Single/</span><span class="d3">cover · 3000×3000</span><span class="d3">canvas · 9:16 mp4</span><span class="d3">stories · 3 frames</span><span class="d3">source · .fig .ai</span><span class="d1">Artist 2/</span></div></article>
@@ -697,6 +697,9 @@ const prices = () => { const o = window.CK_SB && CK_SB.settings && (CK_SB.settin
 prices();
 if (window.CK_SB && CK_SB.settings) CK_SB.settings.get().then(() => { if (prices()) apply(); });
 apply();
+(() => { const v = document.querySelector('.phone video'); if (!v) return; const rm = matchMedia('(prefers-reduced-motion: reduce)').matches; if (rm) { v.removeAttribute('autoplay'); v.pause(); return; }
+ const bar = document.querySelector('.phone .ui i'); v.addEventListener('timeupdate', () => { if (bar) bar.style.setProperty('--p', (v.currentTime / (v.duration || 8)).toFixed(3)); });
+ new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), {threshold: .2}).observe(v); })();
 /* roster check-up: ten yes/no questions → score, the three leaks to fix first, and a free-audit request */
 /* roster check-up v2: yes / partly / no → score, a fix plan with days, a shareable link, and an example under every question */
 const ans = Array(10).fill(null), VAL = {y: 1, p: .5, n: 0};
@@ -826,12 +829,12 @@ $$('[data-rv]').forEach(el => io.observe(el));
 .crops img{width:100%;height:100%;object-fit:cover}
 .crops figcaption{position:absolute;left:6px;bottom:6px;padding:4px 7px;border-radius:6px;background:#FFF4E5;color:#110B09;font:800 10px/1 Onest,sans-serif}
 .crops .sq{width:30%;aspect-ratio:1}.crops .wd{width:44%;aspect-ratio:16/9}.crops .tl{width:18%;aspect-ratio:9/16}
-.phone{position:relative;width:min(100%,190px);aspect-ratio:9/16;margin:auto auto 0;border-radius:24px;border:6px solid #110B09;background:#000;overflow:hidden}
-.phone img{width:100%;height:100%;object-fit:cover;animation:fxloop 8s linear infinite alternate}
+.phone{position:relative;width:min(100%,250px);aspect-ratio:9/16;margin:auto auto 0;border-radius:24px;border:6px solid #110B09;background:#000;overflow:hidden}
+.phone img{width:100%;height:100%;object-fit:cover;animation:fxloop 8s linear infinite alternate}.phone video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}.phone::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.65));pointer-events:none}.phone .ui{z-index:1}
 @keyframes fxloop{to{transform:scale(1.18) translateY(-4%)}}
 .phone .ui{position:absolute;left:10px;right:10px;bottom:12px;color:#fff;font:700 10px/1.3 Onest,sans-serif}
 .phone .ui i{display:block;height:3px;margin-top:6px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden;position:relative}
-.phone .ui i::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:0 50%;animation:fxbar 8s linear infinite}
+.phone .ui i::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:0 50%;transform:scaleX(var(--p,0))}
 @keyframes fxbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .stories{display:flex;gap:var(--s-2)}
 .stories span{position:relative;flex:1;aspect-ratio:9/16;max-height:190px;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 0 3px #110B09}
