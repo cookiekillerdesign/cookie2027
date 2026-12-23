@@ -44,10 +44,12 @@ html.ck-rise main,html.ck-rise .oven{transition:transform 1.25s cubic-bezier(.16
 [data-skew]{transform:skewY(calc(var(--sk,0) * 1deg));transform-origin:50% 50%;will-change:transform}
 
 /* ---------- cursor (pages without their own) ---------- */
-.ckc{position:fixed;left:0;top:0;z-index:390;pointer-events:none;display:none}
+.ckc{position:fixed;left:0;top:0;z-index:390;pointer-events:none;display:none;transition:opacity .2s}
 @media(hover:hover) and (pointer:fine){.ckc{display:block}}
 .ckc i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#FFF4E5;mix-blend-mode:difference;transition:transform .35s cubic-bezier(.16,1,.3,1)}
 .ckc.big i{transform:scale(2.6);background:transparent;box-shadow:inset 0 0 0 1px #FFF4E5}
+/* with the radio on, pages live in the full-screen stage frame and draw their own cursor; this window gets no pointer events any more, so its dot would freeze where the mouse left it */
+html.ck-staged .ckc,html.ck-staged #cur{display:none!important}
 
 @media(prefers-reduced-motion:reduce){.ckg{display:none}[data-skew]{transform:none}html.ck-in main,html.ck-in .oven{transform:none;opacity:1}}
 

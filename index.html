@@ -258,7 +258,7 @@ html.ck-touch #ld.whitehot .num{filter:none;scale:1;text-shadow:0 0 14px #FFD166
 .gr img{width:100%;height:auto;display:block}
 @keyframes breathe{to{transform:rotate(-1.2deg) scale(1.02)}}
 
-.cur{position:fixed;left:0;top:0;z-index:120;pointer-events:none;display:none}
+.cur{position:fixed;left:0;top:0;z-index:120;pointer-events:none;display:none;transition:opacity .2s}
 @media(hover:hover) and (pointer:fine){.cur{display:block}}
 .cur i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--white);mix-blend-mode:difference;transition:transform .35s var(--e-out)}
 .cur i{transition:transform .35s var(--e-out),background .25s,box-shadow .25s}
@@ -309,8 +309,8 @@ html.ck-touch #ld.whitehot .num{filter:none;scale:1;text-shadow:0 0 14px #FFD166
 .hero .pick,.hero .facts{transition:opacity .8s .9s}
 @media (max-width:999px){.hero .pick{margin-top:18px;font-size:11px}.hero .facts{font-size:13px;margin-top:12px}}
 </style>
-<link rel="stylesheet" href="css/fx.css?v=20261220c">
-<link rel="stylesheet" href="css/shell.css?v=20261220c">
+<link rel="stylesheet" href="css/fx.css?v=20261223a">
+<link rel="stylesheet" href="css/shell.css?v=20261223a">
 <script>try{if(sessionStorage.getItem('ck-t'))document.documentElement.classList.add('ck-in')}catch(e){}</script>
 <style>
 /* Figma 46:382 - hero title in Anton CK, skewed like the rest of the poster type; sizes scale from 90px @1920 */
@@ -323,8 +323,8 @@ html[lang=ru] .hero h1{max-width:820px;font-size:clamp(42px,4.3vw,82px)!importan
 @media (max-width:700px){.hero h1{font-size:clamp(36px,10.6vw,60px)!important;line-height:1.02!important}html[lang=ru] .hero h1{font-size:clamp(32px,9.4vw,54px)!important}}
 @media (min-width:1921px){.hero h1{font-size:90px!important}}
 </style>
-<link rel="stylesheet" href="css/mobile.css?v=20261220c">
-<link rel="stylesheet" href="css/a11y.css?v=20261220c">
+<link rel="stylesheet" href="css/mobile.css?v=20261223a">
+<link rel="stylesheet" href="css/a11y.css?v=20261223a">
 </head>
 <body class="lock pre">
 <a class="skip" href="#main" data-i="skip">Skip to content</a>
@@ -378,9 +378,9 @@ html[lang=ru] .hero h1{max-width:820px;font-size:clamp(42px,4.3vw,82px)!importan
 <div class="cur" id="cur" aria-hidden="true"><i></i></div>
 
 <script src="js/lenis.min.js?v=20261207a"></script>
-<script src="js/fx.js?v=20261220c"></script>
-<script src="js/sb.js?v=20261220c"></script>
-<script src="js/shell.js?v=20261220c"></script>
+<script src="js/fx.js?v=20261223a"></script>
+<script src="js/sb.js?v=20261223a"></script>
+<script src="js/shell.js?v=20261223a"></script>
 <script src="js/mobile.js?v=20261207b" defer></script>
 <script>
 'use strict';
@@ -498,18 +498,26 @@ const lays = $$('.lay'), me = $('#me'), cur = $('#cur');
 }
 const P = {tx:0, ty:0, x:0, y:0, cx:innerWidth / 2, cy:innerHeight / 2, kx:innerWidth / 2, ky:innerHeight / 2, run:false};
 const mags = $$('[data-mag]').map(el => ({el, inner: el.querySelector('.tk-in') || el, x:0, y:0, tx:0, ty:0}));
-const frame = () => {
+let lastF = 0;
+const frame = t => {
+ const dt = Math.min(100, lastF ? t - lastF : 16.7); lastF = t; const kc = 1 - Math.pow(.7, dt / 16.7);
  P.x += (P.tx - P.x) * .07; P.y += (P.ty - P.y) * .07;
  lays.forEach(l => { const d = +l.dataset.depth; l.style.transform = `translate3d(${(P.x * d).toFixed(2)}px,${(P.y * d * .6).toFixed(2)}px,0)` + ('tilt' in l.dataset ? ` rotateY(${(P.x * 5).toFixed(2)}deg) rotateX(${(-P.y * 3).toFixed(2)}deg)` : ''); });
  let busy = Math.abs(P.tx - P.x) + Math.abs(P.ty - P.y) > .001;
  mags.forEach(m => { m.x += (m.tx - m.x) * .18; m.y += (m.ty - m.y) * .18; m.el.style.translate = `${m.x.toFixed(1)}px ${m.y.toFixed(1)}px`; if (Math.abs(m.tx - m.x) + Math.abs(m.ty - m.y) > .1) busy = true; });
- if (FINE) { P.kx += (P.cx - P.kx) * .3; P.ky += (P.cy - P.ky) * .3; cur.style.transform = `translate3d(${P.kx}px,${P.ky}px,0)`; if (Math.abs(P.cx - P.kx) + Math.abs(P.cy - P.ky) > .3) busy = true; }
- if (busy && !document.hidden) requestAnimationFrame(frame); else P.run = false;
+ if (FINE) { P.kx += (P.cx - P.kx) * kc; P.ky += (P.cy - P.ky) * kc; cur.style.transform = `translate3d(${P.kx}px,${P.ky}px,0)`; if (Math.abs(P.cx - P.kx) + Math.abs(P.cy - P.ky) > .3) busy = true; }
+ if (busy && !document.hidden) requestAnimationFrame(frame); else { P.run = false; lastF = 0; }
 };
 const wake = () => { if (!P.run) { P.run = true; requestAnimationFrame(frame); } };
-if (!RM) addEventListener('pointermove', e => {
- if (!FINE) return;
- P.tx = e.clientX / innerWidth - .5; P.ty = e.clientY / innerHeight - .5; P.cx = e.clientX; P.cy = e.clientY;
+// the cursor dot follows on every machine (reduced motion too); only the parallax and the leaning tickets are motion extras
+let curOff = true;
+const curHide = () => { curOff = true; cur.style.opacity = '0'; };
+if (FINE) { document.addEventListener('pointerout', e => { if (!e.relatedTarget || e.relatedTarget.tagName === 'IFRAME') curHide(); }, {passive:true}); addEventListener('blur', curHide); }
+if (FINE) addEventListener('pointermove', e => {
+ P.cx = e.clientX; P.cy = e.clientY;
+ if (curOff) { curOff = false; P.kx = P.cx; P.ky = P.cy; cur.style.opacity = ''; }
+ if (RM) { cur.style.transform = `translate3d(${P.cx}px,${P.cy}px,0)`; cur.classList.toggle('big', !!e.target.closest('a,button')); return; }
+ P.tx = e.clientX / innerWidth - .5; P.ty = e.clientY / innerHeight - .5;
  // only the ticket actually under (or right next to) the cursor leans - never both at once
  mags.forEach(m => { const r = m.el.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), near = e.clientX > r.left - 16 && e.clientX < r.right + 16 && e.clientY > r.top - 16 && e.clientY < r.bottom + 16;
   // a gentle pull, capped at a few pixels, so tickets lean toward the cursor without jumping out of line

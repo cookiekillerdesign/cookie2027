@@ -117,8 +117,16 @@ const pageOf = path => (path.match(/\/([\w-]+?)(?:\.html)?\/?$/) || [, 'index'])
  const P = {cx:-99, cy:-99, kx:-99, ky:-99};
  let sk = 0, skT = 0, lastY = scrollY, lastSp = -1, lastSk = 99, parY = -1, parH = -1;
 
+ /* the dot hides when the pointer leaves this document (another window, a cross-origin player, the stage frame)
+    and snaps back on the next move, so it can never sit frozen far from the real pointer */
+ let curOff = true, curT = 0;
+ const curHide = () => { curOff = true; if (cur) cur.style.opacity = '0'; };
+ const curAt = e => { P.cx = e.clientX; P.cy = e.clientY; if (curOff) { curOff = false; P.kx = P.cx; P.ky = P.cy; if (cur) cur.style.opacity = ''; } };
+ if (FINE) { addEventListener('wheel', curAt, {passive:true}); addEventListener('pointerdown', curAt, {passive:true});
+  document.addEventListener('pointerout', e => { if (!e.relatedTarget || e.relatedTarget.tagName === 'IFRAME') curHide(); }, {passive:true});
+  addEventListener('blur', curHide); document.addEventListener('visibilitychange', () => document.hidden && curHide()); }
  if (FINE) addEventListener('pointermove', e => {
-  P.cx = e.clientX; P.cy = e.clientY;
+  curAt(e);
   if (cur) cur.classList.toggle('big', !!e.target.closest('a,button,[role=button],label'));
   mags.forEach(m => { const r = m.el.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
    const near = Math.abs(dx) < r.width * .75 && Math.abs(dy) < r.height * 1.1; m.tx = near ? Math.max(-8, Math.min(8, dx * .1)) : 0; m.ty = near ? Math.max(-6, Math.min(6, dy * .14)) : 0; });
@@ -147,7 +155,9 @@ const pageOf = path => (path.match(/\/([\w-]+?)(?:\.html)?\/?$/) || [, 'index'])
   // magnets
   mags.forEach(m => { m.x += (m.tx - m.x) * .16; m.y += (m.ty - m.y) * .16; m.el.style.translate = `${m.x.toFixed(1)}px ${m.y.toFixed(1)}px`; });
   // cursor
-  if (cur) { P.kx += (P.cx - P.kx) * .3; P.ky += (P.cy - P.ky) * .3; cur.style.transform = `translate3d(${P.kx.toFixed(1)}px,${P.ky.toFixed(1)}px,0)`; }
+  // time-based easing: the same feel at 30, 60 or 144 fps, and a slow frame can't leave the dot behind
+  if (cur && !curOff) { const dt = Math.min(100, t - (curT || t)), k = 1 - Math.pow(.7, dt / 16.7 || 1); P.kx += (P.cx - P.kx) * k; P.ky += (P.cy - P.ky) * k; cur.style.transform = `translate3d(${P.kx.toFixed(1)}px,${P.ky.toFixed(1)}px,0)`; }
+  curT = t;
   requestAnimationFrame(loop);
  };
  requestAnimationFrame(loop);
