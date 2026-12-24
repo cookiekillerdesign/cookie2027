@@ -2,7 +2,7 @@
    /blog · /blog/<slug> · /ru/blog · /ru/blog/<slug> · /blog/rss.xml · /ru/blog/rss.xml  (see vercel.json) */
 const {SITE, list, full, has, pathOf, SERVICES, pricer, pricing} = require('./_site');
 const md = require('../js/md.js'), {esc, lean} = md;
-const V = '20261224c';
+const V = '20261224d';
 
 const CATS = {artists: ['Artists & labels', 'Артистам и лейблам'], brands: ['Brands & products', 'Брендам и продуктам'], process: ['Process', 'Процесс'], life: ['Life', 'Жизнь']};
 const W = {

@@ -63,7 +63,7 @@
   brief.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="o" fill="#F58634" d=""/><path class="k" fill="#110B09" d=""/></svg>
   <button class="sh-x" type="button" data-sh-close aria-label="${t('close')}">✕</button>
   <div class="sh-side" aria-hidden="true">
-   <div class="sh-big">${t('h')}</div>
+   <div class="sh-big">${CKlean(t('h'))}</div>
    <p>${t('lead')}</p>
    <div class="sh-tk"><div class="sh-tk-h"><span>cookiekiller®</span><span>${R ? 'ЗАКАЗ' : 'ORDER'} #${String(Date.now()).slice(-4)}</span></div>
     <ul class="sh-tk-l"></ul>
@@ -152,6 +152,7 @@
    pill.style.width = sel.offsetWidth + 'px'; pill.style.transform = `translateX(${sel.offsetLeft}px)`;
    const b = $('.body', legal); b.addEventListener('scroll', () => legal.style.setProperty('--lp', (b.scrollTop / Math.max(1, b.scrollHeight - b.clientHeight)).toFixed(3)), {passive:true});
    legal.style.setProperty('--lp', 0);
+   $$('.doc h3', legal).forEach(h => { h.innerHTML = CKlean(h.innerHTML); });
    legal.classList.add('open'); lockOn();
    setTimeout(() => TOUCH ? legal.focus({preventScroll:true}) : sel.focus({preventScroll:true}), 400);
   };

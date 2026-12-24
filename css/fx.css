@@ -320,3 +320,15 @@ html:not(.ck-playing):not(.ck-radio-blind) .b-radio[aria-pressed=true] .rd-eq b{
  .nav .nav-l{gap:15px!important;font-size:15px!important}
  .nav .b-go{padding:0 18px!important;font-size:15px}
 }
+
+/* slanted titles, word by word (js/fx.js CKlean): the block itself stays straight */
+.sk{display:inline-block;transform:skewX(var(--sk,-12deg));transform-origin:0 78%}
+.proof h2,.sh-big,.cs h2,.egg-tx h2,.pv-c .pv-cap span:not(.sk){transform:none!important}
+.sh-legal h3:has(.sk){transform:none!important}
+.pv-c .pv-cap .tt{display:block;font-weight:400;min-width:0}
+.pv-c .pv-cap .sk{display:inline-block!important;gap:0!important}
+.pv-c .pv-cap .sk::before{content:none!important}
+.sh-big{line-height:.96!important}
+/* Cyrillic needs air between the lines: Й and Ё above, Д, Ц, Щ below */
+html[lang=ru] :is(.lb h1,.lb-h2 h2,.pil h3,.bake-h h2,.price-h h2,.sub-h h3,.rules h3,.ct h1,.cs h2,.egg-tx h2,.proof h2,.sh-big,.sh-legal h3,.oven h2){line-height:1.12!important}
+html[lang=ru] .pv-c .pv-cap span{line-height:1.12!important}

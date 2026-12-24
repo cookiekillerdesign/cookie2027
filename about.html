@@ -277,7 +277,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:899px){.dish .pr{font-size:34px!important}.course h3{font-size:40px!important}}
 .menu-foot{color:#FFF4E5!important;border-color:rgba(255,244,229,.35)!important}
 </style>
-<link rel="stylesheet" href="css/fx.css?v=20261224b">
+<link rel="stylesheet" href="css/fx.css?v=20261224d">
 <link rel="stylesheet" href="css/shell.css?v=20261224a">
 <script>try{if(sessionStorage.getItem('ck-t'))document.documentElement.classList.add('ck-in')}catch(e){}</script>
 <style>/* Figma 48:4591: Anton is Regular only - no faux bold; buttons sit edge to edge */
@@ -332,7 +332,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* straight on purpose: every line starts from the same left edge */
 /* heading: two lines, the second is a black tape with green letters, like a label slapped on the panel */
 .vets h3{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-2);font:400 clamp(34px,3.9vw,76px)/1.04 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.005em}
-.v-h1{display:block;max-width:12ch;line-height:1.14;transform:skewX(-8deg);transform-origin:0 100%}
+.v-h1{display:block;max-width:12ch;line-height:1.14;--sk:-8deg}
 .v-h2{display:inline-block;white-space:nowrap;padding:.08em .22em .04em;background:#110B09;color:#80F566;transform:rotate(-2.5deg) skewX(-8deg);transform-origin:0 50%;box-shadow:6px 6px 0 rgba(17,11,9,.18)}
 .v-kick{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s-3);margin-bottom:var(--s-3)}
 .v-who{display:flex;flex-wrap:wrap;gap:var(--s-2);list-style:none;margin:0;padding:0}
@@ -506,7 +506,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div class="v-kick">
      <ul class="v-who"><li data-i="v-w1">Volunteers</li><li data-i="v-w2">Shelters</li><li data-i="v-w3">Small vet projects</li></ul>
     </div>
-    <h3 id="vets-h"><span class="v-h1" data-i="v-h1">Vet volunteers</span><mark class="v-h2" data-i="v-h2">special terms</mark></h3>
+    <h3 id="vets-h"><span class="v-h1" data-i="v-h1" data-lean>Vet volunteers</span><mark class="v-h2" data-i="v-h2">special terms</mark></h3>
     <p data-i="v-p" data-html>If you rescue, foster or treat animals, write to me. We’ll agree on terms that fit your budget, <b>even if there’s no budget at all</b>, as long as we agree on all the details first.</p>
     <a class="cta ink solid" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener"><span class="cta-l" data-i="v-go">Write to me</span><span class="cta-a" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
    </div>
@@ -551,10 +551,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <script>{const z=()=>{const w=document.documentElement.clientWidth;document.body.style.zoom=w>1920?(w/1920).toFixed(4):''};z();addEventListener('resize',z)}</script>
 <script src="js/lenis.min.js?v=20261207a"></script>
-<script src="js/fx.js?v=20261224b"></script>
+<script src="js/fx.js?v=20261224d"></script>
 <script src="js/sb.js?v=20261224a"></script>
-<script src="js/proof.js?v=20261224a" defer></script>
-<script src="js/shell.js?v=20261224b"></script>
+<script src="js/proof.js?v=20261224d" defer></script>
+<script src="js/shell.js?v=20261224d"></script>
 <script src="js/mobile.js?v=20261207b" defer></script>
 <script>
 'use strict';

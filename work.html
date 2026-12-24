@@ -222,7 +222,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  .pv-c .pv-m{box-shadow:0 14px 30px -18px rgba(17,11,9,.6)!important}
 }
 </style>
-<link rel="stylesheet" href="css/fx.css?v=20261224b">
+<link rel="stylesheet" href="css/fx.css?v=20261224d">
 <link rel="stylesheet" href="css/shell.css?v=20261224a">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('ck-t'))document.documentElement.classList.add('ck-in')}catch(e){}</script>
 <style>
@@ -704,9 +704,9 @@ addEventListener('DOMContentLoaded',()=>{
 <div class="peek" id="peek" aria-hidden="true"><span data-i="peek">OPEN →</span></div>
 
 <script src="js/lenis.min.js?v=20261207a"></script>
-<script src="js/fx.js?v=20261224b"></script>
+<script src="js/fx.js?v=20261224d"></script>
 <script src="js/sb.js?v=20261224a"></script>
-<script src="js/shell.js?v=20261224b"></script>
+<script src="js/shell.js?v=20261224d"></script>
 <script src="js/mobile.js?v=20261207b" defer></script>
 <script>
 'use strict';
@@ -819,7 +819,7 @@ const fillCase = (i, swap) => {
  $('#cs-n').textContent = String(i + 1).padStart(2, '0'); $('#cs-t').textContent = String(WORKS.length).padStart(2, '0');
  const F = {logo:['Logo', 'Логотип'], art:['Artwork', 'Арт'], web:['Website', 'Сайт']}[w.f] || ['Work', 'Работа'];
  csIn.innerHTML = `<div class="cs-info" data-lenis-prevent><span class="cs-lab">${esc(ru ? w.kr : w.k)}</span>
-  <h2 id="cs-h">${esc(w.t)}</h2>
+  <h2 id="cs-h">${CKlean(esc(w.t))}</h2>
   <div class="cs-row"><div><a class="order" href="#brief" data-brief><span>${ru ? 'ЗАКАЗАТЬ' : 'LET’S WORK'} →</span></a></div>
    <dl><dt>${ru ? 'Что' : 'What'}</dt><dd>${esc(ru ? w.kr : w.k)}</dd><dt>${ru ? 'Раздел' : 'Course'}</dt><dd>${F[ru ? 1 : 0]}</dd><dt>${ru ? 'Студия' : 'Studio'}</dt><dd>cookiekiller®</dd><dt>${ru ? 'Испечено' : 'Baked in'}</dt><dd>${ru ? 'Кишинёв' : 'Chișinău'}</dd></dl></div>
   ${story(w, ru)}
@@ -910,7 +910,7 @@ const openCase = (id, card) => {
   list = WORKS.filter(w => (filter === 'all' || w.a === filter) && (ftype === 'any' || w.f === ftype));
   const sg = sig(), fresh = sg !== built;
   if (fresh) { built = sg;
-   g.innerHTML = WORKS.map((w, k) => `<a class="pv-c" href="#${esc(w.id)}" data-id="${esc(w.id)}"><div class="pv-m"><img src="${thumb(w)}" alt="${esc(w.t)}" width="800" height="450" ${k < 4 ? 'fetchpriority="high"' : ''} decoding="async"></div><div class="pv-cap"><span>${esc(w.t)}</span><small>${esc(L() ? w.kr : w.k)}</small><i>↘</i></div></a>`).join(''); }
+   g.innerHTML = WORKS.map((w, k) => `<a class="pv-c" href="#${esc(w.id)}" data-id="${esc(w.id)}"><div class="pv-m"><img src="${thumb(w)}" alt="${esc(w.t)}" width="800" height="450" ${k < 4 ? 'fetchpriority="high"' : ''} decoding="async"></div><div class="pv-cap"><span><b class="tt">${CKlean(esc(w.t))}</b></span><small>${esc(L() ? w.kr : w.k)}</small><i>↘</i></div></a>`).join(''); }
   const on = new Map(list.map((w, k) => [w.id, k])), SP = [7, 5, 5, 7, 6, 6];
   $$('.pv-c', g).forEach(c => { const k = on.get(c.dataset.id), show = k !== undefined;
    c.hidden = !show; if (show) { c.dataset.s = SP[k % 6]; c.style.setProperty('--d', (k % 2) * .06 + 's'); } });

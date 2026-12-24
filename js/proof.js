@@ -12,7 +12,7 @@
     if (!sec) { sec = document.createElement('section'); sec.className = 'proof'; sec.setAttribute('aria-labelledby', 'proof-h'); oven.before(sec); }
     const R = ru();
     sec.hidden = false;
-    sec.innerHTML = `<h2 class="ant" id="proof-h">${R ? 'ЧТО ГОВОРЯТ ГОСТИ' : 'WHAT THE GUESTS SAY'}</h2>
+    sec.innerHTML = `<h2 class="ant" id="proof-h">${CKlean(R ? 'ЧТО ГОВОРЯТ ГОСТИ' : 'WHAT THE GUESTS SAY')}</h2>
       ${stats.length ? `<ul class="proof-n">${stats.map(s => `<li><b>${esc(s.n)}</b><span>${esc(R ? s.lr || s.l : s.l || s.lr)}</span></li>`).join('')}</ul>` : ''}
       ${quotes.length ? `<div class="proof-q">${quotes.map(q => `<figure><blockquote>${esc(R ? q.qr || q.q : q.q || q.qr)}</blockquote><figcaption><b>${esc(q.who)}</b>${q.role ? `<span>${esc(q.role)}</span>` : ''}</figcaption></figure>`).join('')}</div>` : ''}`;
   };

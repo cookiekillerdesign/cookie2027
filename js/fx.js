@@ -363,3 +363,11 @@ document.querySelectorAll('.nav').forEach(n => {
  const sync = () => { const to = document.documentElement.lang === 'ru' ? '/ru/blog' : '/blog'; document.querySelectorAll('.nav a[href="/blog"],.nav a[href="/ru/blog"],.menu a[href="/blog"],.menu a[href="/ru/blog"],.ckm a[href="/blog"],.ckm a[href="/ru/blog"]').forEach(a => a.setAttribute('href', to)); };
  sync(); new MutationObserver(sync).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
 })();
+
+/* slanted titles: every word leans on its own baseline, so all lines of a wrapped title keep one left edge.
+   CKlean(html) for templates; [data-lean] for elements whose text the page sets itself (language switch included). */
+window.CKlean = h => String(h).split(/(<[^>]+>)/).map(x => x[0] === '<' ? x : x.replace(/\S+/g, w => `<span class="sk">${w}</span>`)).join('');
+document.querySelectorAll('[data-lean]').forEach(el => {
+ const split = () => { if (el.textContent.trim() && !el.querySelector('.sk')) el.innerHTML = window.CKlean(el.innerHTML); };
+ split(); new MutationObserver(split).observe(el, {childList: true});
+});
