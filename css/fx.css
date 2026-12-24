@@ -259,7 +259,7 @@ html.ck-dock .ckm-b:active{transform:scale(.88)}
 
 /* social proof (js/proof.js): numbers, then quotes; shown only when the admin has real content */
 .proof{max-width:1920px;margin:0 auto;padding:clamp(60px,7vw,120px) var(--pad,20px)}
-.proof h2{font:400 clamp(44px,6vw,110px)/.9 Anton,Impact,sans-serif;color:#FFF4E5;transform:skewX(-12deg);transform-origin:0 100%;margin:0 0 clamp(24px,3vw,44px)}
+.proof h2{font:400 clamp(44px,6vw,110px)/.96 Anton,Impact,sans-serif;color:#FFF4E5;transform:skewX(-12deg);transform-origin:0 100%;margin:0 0 clamp(24px,3vw,44px)}
 .proof-n{list-style:none;margin:0 0 clamp(18px,2vw,28px);padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
 .proof-n li{padding:22px 24px;border-radius:22px;background:#110B09;color:#FFF4E5}
 .proof-n b{display:block;font:400 clamp(44px,4.4vw,76px)/.9 Anton,Impact,sans-serif;color:#80F566}

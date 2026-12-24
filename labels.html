@@ -384,8 +384,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .lb h1{transform:none!important}
 .lb h1>span,.lb h1>em{display:block;transform:skewX(-12deg) scaleY(.98);transform-origin:0 100%}
 </style>
-<link rel="stylesheet" href="css/fx.css?v=20261223a">
-<link rel="stylesheet" href="css/shell.css?v=20261223a">
+<link rel="stylesheet" href="css/fx.css?v=20261224a">
+<link rel="stylesheet" href="css/shell.css?v=20261224a">
 <script>try{if(sessionStorage.getItem('ck-t'))document.documentElement.classList.add('ck-in')}catch(e){}</script>
 <style>/* Figma 48:4591: Anton is Regular only - no faux bold; buttons sit edge to edge */
 .oven .foot,.oven .foot *,.oven .btn,.oven .btn span,.oven h2{font-weight:400!important}
@@ -426,9 +426,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .wyg figure:hover .pv{transform:translateY(-8px) rotate(-1.2deg)}
 /* guideline page */
 .pv.gd{aspect-ratio:210/297;background:#FFF4E5;color:#110B09;padding:9%;display:flex;flex-direction:column;gap:7%}
-.gd .t{font:400 clamp(20px,2vw,36px)/.9 Anton,Impact,sans-serif;transform:skewX(-12deg);transform-origin:0 100%}
+.gd .t{font:400 clamp(20px,2vw,36px)/.96 Anton,Impact,sans-serif;transform:skewX(-12deg);transform-origin:0 100%}
 .gd .sw{display:grid;grid-template-columns:repeat(4,1fr);gap:6%}.gd .sw i{aspect-ratio:1;border-radius:8px}
-.gd .ty{font:400 clamp(34px,4vw,72px)/.9 Anton,Impact,sans-serif}
+.gd .ty{font:400 clamp(34px,4vw,72px)/.96 Anton,Impact,sans-serif}
 .gd .ln{display:grid;gap:6px}.gd .ln i{height:6px;border-radius:3px;background:rgba(17,11,9,.15)}.gd .ln i:nth-child(2){width:80%}.gd .ln i:nth-child(3){width:60%}
 .gd .mk{margin-top:auto;display:flex;gap:6%}.gd .mk i{flex:1;aspect-ratio:1;border-radius:50%;border:2px solid #110B09}.gd .mk i:first-child{background:#110B09}
 /* phone (Canvas, stories) */
@@ -510,8 +510,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:640px){.pil{grid-template-columns:1fr}.pil article{min-height:0}.wyg{grid-template-columns:1fr 1fr}.wyg figure:nth-child(n){grid-column:auto}.wyg figure:nth-child(1),.wyg figure:nth-child(5){grid-column:1/-1}.wyg figure:nth-child(1) .pv{max-width:240px}.lb-pr{grid-template-columns:1fr}.lb-pr a{border-right:0;border-bottom:1px dashed rgba(17,11,9,.25)}.lb-cta a,.lb-cta button{flex:1 1 auto;justify-content:center;padding:0 18px;white-space:nowrap;font-size:16px}}
 @media (prefers-reduced-motion:reduce){.lb [data-rv]{opacity:1;transform:none}}
 </style>
-<link rel="stylesheet" href="css/mobile.css?v=20261223a">
-<link rel="stylesheet" href="css/a11y.css?v=20261223a">
+<link rel="stylesheet" href="css/mobile.css?v=20261224a">
+<link rel="stylesheet" href="css/a11y.css?v=20261224a">
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -619,10 +619,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <script>{const z=()=>{const w=document.documentElement.clientWidth;document.body.style.zoom=w>1920?(w/1920).toFixed(4):''};z();addEventListener('resize',z)}</script>
 <script src="js/lenis.min.js?v=20261207a"></script>
-<script src="js/fx.js?v=20261223a"></script>
-<script src="js/sb.js?v=20261223a"></script>
-<script src="js/proof.js?v=20261223a" defer></script>
-<script src="js/shell.js?v=20261223a"></script>
+<script src="js/fx.js?v=20261224a"></script>
+<script src="js/sb.js?v=20261224a"></script>
+<script src="js/proof.js?v=20261224a" defer></script>
+<script src="js/shell.js?v=20261224a"></script>
 <script src="js/mobile.js?v=20261207b" defer></script>
 <script>
 'use strict';
@@ -1137,5 +1137,7 @@ $$('[data-rv]').forEach(el => io.observe(el));
 .lb h1>em{margin-top:.04em}
 @media(max-width:640px){.lb{padding-top:calc(68px + var(--s-4))!important}.lb h1{margin-top:0!important}}
 </style>
+<style>/* Anton caps: one line-height for every multi-line title, so lines breathe and commas clear the next line */
+.lb-h2 h2{line-height:.96!important}</style>
 </body>
 </html>

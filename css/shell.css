@@ -25,7 +25,7 @@
 .sh-x:hover{transform:rotate(90deg) scale(1.06)}
 .sh-x:active{transform:scale(.9)}
 .sh-x:focus-visible{outline:3px solid var(--sh-orange);outline-offset:3px}
-.sh-brief h2{font:400 clamp(58px,8vw,112px)/.9 Anton,Impact,sans-serif;transform:skewX(-12deg);transform-origin:0 100%;max-width:9ch;margin:6px 0 0;padding-right:64px}
+.sh-brief h2{font:400 clamp(58px,8vw,112px)/.96 Anton,Impact,sans-serif;transform:skewX(-12deg);transform-origin:0 100%;max-width:9ch;margin:6px 0 0;padding-right:64px}
 .sh-brief h2 em{font-style:normal;color:var(--sh-orange)}
 .sh-brief .lead{margin:16px 0 0;max-width:42ch;font:500 16px/1.45 Onest,system-ui,sans-serif;opacity:.7}
 /* heat bar: fills as answers come in */
@@ -98,7 +98,7 @@
 .sh-legal .doc{max-width:860px;margin:0 auto;padding:clamp(30px,6vw,80px) clamp(18px,4vw,40px) 120px;font:400 17px/1.65 Onest,system-ui,sans-serif}
 .sh-legal .doc>*{opacity:0;transform:translate3d(0,24px,0);animation:shUp .7s var(--sh-out) forwards;animation-delay:calc(var(--i,0) * 35ms + .25s)}
 @keyframes shUp{to{opacity:1;transform:none}}
-.sh-legal h3{font:400 clamp(52px,8vw,110px)/.92 Anton,Impact,sans-serif;transform:skewX(-12deg) !important;transform-origin:0 100%;margin:0 0 26px}
+.sh-legal h3{font:400 clamp(52px,8vw,110px)/.96 Anton,Impact,sans-serif;transform:skewX(-12deg) !important;transform-origin:0 100%;margin:0 0 26px}
 .sh-legal h4{font:700 21px/1.25 Onest,system-ui,sans-serif;margin:34px 0 8px;scroll-margin-top:20px}
 .sh-legal p,.sh-legal li{opacity:.8}
 .sh-legal ul{padding-left:20px}
@@ -195,7 +195,7 @@
 @media(max-width:900px){
  .sh-side{display:none}
  .sh-brief .in.sh-form{left:0;padding-top:22px}
- .sh-brief .sh-vh{position:static!important;width:auto;height:auto;overflow:visible;clip-path:none;margin:0 70px 26px 0!important;font:400 clamp(50px,15vw,80px)/.86 Anton,Impact,sans-serif;text-transform:uppercase;transform:skewX(-12deg);transform-origin:0 100%}
+ .sh-brief .sh-vh{position:static!important;width:auto;height:auto;overflow:visible;clip-path:none;margin:0 70px 26px 0!important;font:400 clamp(50px,15vw,80px)/.96 Anton,Impact,sans-serif;text-transform:uppercase;transform:skewX(-12deg);transform-origin:0 100%}
 }
 .sh-brief .in.sh-form{background:#110B09}   /* full-width page: the form panel must be opaque */
 
