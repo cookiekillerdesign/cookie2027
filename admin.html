@@ -571,7 +571,7 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
 <div class="dlg" id="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlg-h"><div><h4 id="dlg-h"></h4><p id="dlg-p"></p><footer><button class="btn" id="dlg-no">Отмена</button><button class="btn go" id="dlg-yes">Да</button></footer></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="js/sb.js?v=20261224a"></script>
-<script src="js/md.js?v=20261224b"></script>
+<script src="js/md.js?v=20261224c"></script>
 <script>
 'use strict';
 (async () => {
@@ -934,7 +934,7 @@ sb.channel('briefs').on('postgres_changes', { event: 'INSERT', schema: 'public',
 
 /* what js/admin-blog.js needs from this file */
 window.CK_ADMIN = { sb, toast, ask, toWebp, put, setTab, works: () => works };
-await new Promise(res => { const sc = document.createElement('script'); sc.src = 'js/admin-blog.js?v=20261224b'; sc.onload = sc.onerror = res; document.head.append(sc); });
+await new Promise(res => { const sc = document.createElement('script'); sc.src = 'js/admin-blog.js?v=20261224c'; sc.onload = sc.onerror = res; document.head.append(sc); });
 
 sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') boot(); });
 boot();

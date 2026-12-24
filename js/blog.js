@@ -21,13 +21,14 @@
  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px', threshold: .08});
  $$('.rc-c,.stk,.oven,.p-cta').forEach(x => io.observe(x));
 
- /* contents: folded on phones, follows the reading on desktop */
+ /* contents: folded on phones, follows the reading on desktop, the oven reaches 666° at the last line */
  const toc = $('.toc');
  if (toc) {
-  if (matchMedia('(max-width:1099px)').matches) toc.open = false;
-  const links = new Map($$('a', toc).map(a => [decodeURIComponent(a.hash.slice(1)), a])), hs = $$('.txt h2[id]').filter(h => links.has(h.id));
+  const fold = $('details', toc), ht = $('.ht', toc), txt = $('.txt');
+  if (matchMedia('(max-width:1099px)').matches) fold.open = false;
+  const links = new Map($$('li a', toc).map(a => [decodeURIComponent(a.hash.slice(1)), a])), hs = $$('.txt h2[id]').filter(h => links.has(h.id));
   let cur = null, q = false;
-  const mark = () => { q = false; let h = hs[0]; for (const x of hs) if (x.getBoundingClientRect().top < innerHeight * .35) h = x; const a = links.get(h.id); if (a !== cur) { cur && cur.removeAttribute('aria-current'); a.setAttribute('aria-current', 'true'); cur = a; } };
+  const mark = () => { q = false; const r = txt.getBoundingClientRect(), k = Math.min(1, Math.max(0, (innerHeight * .6 - r.top) / r.height)); ht.style.setProperty('--h', k.toFixed(3)); $('b', ht).textContent = Math.round(k * 666) + '°'; let h = hs[0]; for (const x of hs) if (x.getBoundingClientRect().top < innerHeight * .35) h = x; const a = links.get(h.id); if (a !== cur) { cur && cur.removeAttribute('aria-current'); a.setAttribute('aria-current', 'true'); cur = a; } };
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(mark); } }, {passive: true}); if (hs.length) mark();
  }
 

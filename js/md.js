@@ -32,6 +32,9 @@
  const emph = s => s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?![\w*])/g, '$1<em>$2</em>');
  const figure = (m, cls) => { const u = imgUrl(m[2]); return u ? `<figure${cls ? ` class="${cls}"` : ''}><img src="${esc(u)}" alt="${esc(m[1])}" loading="lazy" decoding="async">${m[3] ? `<figcaption>${esc(m[3])}</figcaption>` : ''}</figure>` : ''; };
 
+ /* slanted display type: every word leans on its own baseline, so each line of a long title starts at the same left edge */
+ const lean = h => String(h).split(/(<[^>]+>)/).map(x => x[0] === '<' ? x : x.replace(/\S+/g, w => `<span class="sk">${w}</span>`)).join('');
+
  /* → {html, toc: [{id, t}], words, images} */
  const render = (src, opt) => {
   const o = opt || {}, L = String(src || '').replace(/\r\n?/g, '\n').split('\n'), out = [], toc = [], ids = {}, images = [];
@@ -42,7 +45,7 @@
   while (i < L.length) {
    const l = L[i], tl = l.trim(); let m;
    if (!tl) { i++; continue; }
-   if ((m = tl.match(/^(#{2,3}) (.+)$/))) { const a = id(m[2]); if (m[1].length === 2) toc.push({id: a, t: plain(m[2])}); out.push(`<h${m[1].length} id="${a}">${inline(m[2], o)}</h${m[1].length}>`); i++; continue; }
+   if ((m = tl.match(/^(#{2,3}) (.+)$/))) { const a = id(m[2]); if (m[1].length === 2) toc.push({id: a, t: plain(m[2])}); const h = inline(m[2], o); out.push(m[1].length === 2 ? `<h2 id="${a}">${lean(h)}</h2>` : `<h3 id="${a}">${h}</h3>`); i++; continue; }
    if (/^---+$/.test(tl)) { out.push('<hr>'); i++; continue; }
    if (/^```/.test(tl)) { const c = []; i++; while (i < L.length && !/^```/.test(L[i].trim())) c.push(L[i++]); i++; out.push(`<pre tabindex="0">${esc(c.join('\n'))}</pre>`); continue; }
    if (/^:::compare/.test(tl)) { const f = []; i++; while (i < L.length && L[i].trim() !== ':::') { const p = pic(L[i]); if (p) f.push(figure(p)); i++; } i++; out.push(`<div class="cmp">${f.slice(0, 2).join('')}</div>`); continue; }
@@ -53,7 +56,7 @@
     const sep = r[1] && r[1].every(c => /^:?-{2,}:?$/.test(c)), head = sep ? r[0] : null, body = sep ? r.slice(2) : r;
     out.push(`<div class="tbl" tabindex="0"><table>${head ? `<thead><tr>${head.map(c => `<th scope="col">${inline(c, o)}</th>`).join('')}</tr></thead>` : ''}<tbody>${body.map(x => `<tr>${x.map(c => `<td>${inline(c, o)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`); continue; }
    if (/^!> /.test(tl)) { const p = []; while (i < L.length && /^!> /.test(L[i].trim())) p.push(L[i++].trim().slice(3)); out.push(`<aside class="tip">${inline(p.join(' '), o)}</aside>`); continue; }
-   if (/^>/.test(tl)) { const p = []; while (i < L.length && /^>/.test(L[i].trim())) p.push(L[i++].trim().replace(/^> ?/, '')); out.push(`<blockquote>${inline(p.join(' '), o)}</blockquote>`); continue; }
+   if (/^>/.test(tl)) { const p = []; while (i < L.length && /^>/.test(L[i].trim())) p.push(L[i++].trim().replace(/^> ?/, '')); out.push(`<blockquote>${lean(inline(p.join(' '), o))}</blockquote>`); continue; }
    if (/^[-*] /.test(tl)) { const p = []; let chk = false; while (i < L.length && /^[-*] /.test(L[i].trim())) { let t = L[i++].trim().slice(2); const c = t.match(/^\[[ x]\] (.*)$/); if (c) { chk = true; t = c[1]; } p.push(`<li>${inline(t, o)}</li>`); } out.push(`<ul${chk ? ' class="chk"' : ''}>${p.join('')}</ul>`); continue; }
    if (/^\d+[.)] /.test(tl)) { const p = []; while (i < L.length && /^\d+[.)] /.test(L[i].trim())) p.push(`<li>${inline(L[i++].trim().replace(/^\d+[.)] /, ''), o)}</li>`); out.push(`<ol>${p.join('')}</ol>`); continue; }
    const p = [tl]; i++; while (i < L.length && L[i].trim() && !starts(L[i].trim())) p.push(L[i++].trim());
@@ -61,5 +64,5 @@
   }
   return {html: out.join('\n'), toc, words: plain(src).split(' ').filter(Boolean).length, images};
  };
- return {render, inline: (s, o) => inline(s, o || {}), esc, slug, plain};
+ return {render, inline: (s, o) => inline(s, o || {}), lean, esc, slug, plain};
 });
