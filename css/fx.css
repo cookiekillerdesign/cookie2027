@@ -313,3 +313,10 @@ html:not(.ck-playing):not(.ck-radio-blind) .b-radio[aria-pressed=true] .rd-eq b{
 @media(max-width:999px){.lb-h2 h2,.bake-h h2,.price-h h2,.sub-h h3{font-size:clamp(48px,14vw,80px)!important}}
 .oven{gap:0!important}
 .oven-c{padding-top:0!important;padding-bottom:0!important}
+
+/* six links in the header (with Blog): narrow laptops and tablets in landscape get tighter spacing, nothing spills out */
+@media (min-width:1000px) and (max-width:1139px){
+ .nav{gap:14px!important}.nav .logo img{width:150px!important}
+ .nav .nav-l{gap:15px!important;font-size:15px!important}
+ .nav .b-go{padding:0 18px!important;font-size:15px}
+}

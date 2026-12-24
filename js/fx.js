@@ -1,5 +1,5 @@
 /* page key from a path: clean URLs (/work) and legacy ones (/work.html) */
-const pageOf = path => (path.match(/\/([\w-]+?)(?:\.html)?\/?$/) || [, 'index'])[1];
+const pageOf = path => /^\/(ru\/)?blog(\/|$)/.test(path) ? 'blog' : (path.match(/\/([\w-]+?)(?:\.html)?\/?$/) || [, 'index'])[1];
 /* =====================================================================
    cookiekiller® - shared motion layer. Load after js/lenis.min.js, at the end of <body>.
    window.CK = { lenis, cover(href), close(label), reveal(), arrived }
@@ -19,7 +19,7 @@ const pageOf = path => (path.match(/\/([\w-]+?)(?:\.html)?\/?$/) || [, 'index'])
  const DUR = () => (window.CKDevice && (CKDevice.touch || CKDevice.narrow)) ? .68 : 1;
  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
  const ru = () => (doc.lang || '').startsWith('ru');
- const NAMES = {index:['HOME', 'ГЛАВНАЯ'], about:['ABOUT', 'ОБО МНЕ'], work:['WORK', 'РАБОТЫ'], labels:['LABELS', 'ЛЕЙБЛАМ'], contact:['CONTACTS', 'КОНТАКТЫ']};
+ const NAMES = {index:['HOME', 'ГЛАВНАЯ'], about:['ABOUT', 'ОБО МНЕ'], work:['WORK', 'РАБОТЫ'], labels:['LABELS', 'ЛЕЙБЛАМ'], blog:['RECIPES', 'РЕЦЕПТЫ'], contact:['CONTACTS', 'КОНТАКТЫ']};
  const nameOf = href => { const m = [, pageOf(new URL(href, location.href).pathname)]; const k = m ? m[1] : 'index'; return (NAMES[k] || NAMES.index)[ru() ? 1 : 0]; };
 
  /* ---------- transition overlay: the oven door ---------- */
@@ -165,7 +165,7 @@ const pageOf = path => (path.match(/\/([\w-]+?)(?:\.html)?\/?$/) || [, 'index'])
 
  /* ---------- MOBILE: dock + menu + tap feedback ---------- */
  const MQ = matchMedia('(max-width:999px)');
- const L = {menu:['Menu','Меню'], go:['Let’s Work','Заказать'], home:['Home','Главная'], work:['Work','Работы'], about:['About','Обо мне'], prices:['Prices','Цены'], labels:['For labels','Лейблам'], contacts:['Contacts','Контакты'], radio:['Radio','Радио']};
+ const L = {menu:['Menu','Меню'], go:['Let’s Work','Заказать'], home:['Home','Главная'], work:['Work','Работы'], about:['About','Обо мне'], prices:['Prices','Цены'], labels:['For labels','Лейблам'], blog:['Blog','Блог'], contacts:['Contacts','Контакты'], radio:['Radio','Радио']};
  const T = k => L[k][ru() ? 1 : 0];
  const here = pageOf(location.pathname);
  const pageRadio = document.querySelector('[data-radio]');
@@ -181,7 +181,7 @@ const pageOf = path => (path.match(/\/([\w-]+?)(?:\.html)?\/?$/) || [, 'index'])
  const menu = document.createElement('div');
  menu.className = 'ckm'; menu.id = 'ckm'; menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-modal', 'true'); menu.setAttribute('aria-label', T('menu'));
  const item = (href, k, i, n) => `<a href="${href}" style="--i:${i}"${here === n ? ' aria-current="page"' : ''}><span>${T(k)}</span><small>0${i + 1}</small></a>`;
- menu.innerHTML = `<nav>${item('/', 'home', 0, 'index')}${item('/work', 'work', 1, 'work')}${item('/about', 'about', 2, 'about')}${item('/about#price', 'prices', 3, '_prices')}${item('/labels', 'labels', 4, 'labels')}${item('/contact', 'contacts', 5, 'contact')}</nav>
+ menu.innerHTML = `<nav>${item('/', 'home', 0, 'index')}${item('/work', 'work', 1, 'work')}${item('/about', 'about', 2, 'about')}${item('/about#price', 'prices', 3, '_prices')}${item('/labels', 'labels', 4, 'labels')}${item(ru() ? '/ru/blog' : '/blog', 'blog', 5, 'blog')}${item('/contact', 'contacts', 6, 'contact')}</nav>
   <div class="foot"><div class="soc"><a href="https://t.me/cookiekiller_design" target="_blank" rel="noopener">Telegram</a><a href="https://instagram.com/cookiekiller.design" target="_blank" rel="noopener">Instagram</a></div>
   <div class="lg"><a href="/#privacy">Privacy</a><a href="/#cookies">Cookies</a><a href="/#terms">Terms</a></div></div>`;
  document.body.append(menu, dock);
@@ -227,7 +227,7 @@ const pageOf = path => (path.match(/\/([\w-]+?)(?:\.html)?\/?$/) || [, 'index'])
  // labels follow the language switch
  new MutationObserver(() => {
   mBtn.setAttribute('aria-label', T('menu')); gBtn.textContent = T('go') + ' '; if (rBtn) rBtn.querySelector('span').textContent = T('radio');
-  menu.querySelectorAll('nav a').forEach((a, i) => { a.querySelector('span').textContent = T(['home', 'work', 'about', 'prices', 'labels', 'contacts'][i]); });
+  menu.querySelectorAll('nav a').forEach((a, i) => { a.querySelector('span').textContent = T(['home', 'work', 'about', 'prices', 'labels', 'blog', 'contacts'][i]); });
  }).observe(doc, {attributes:true, attributeFilter:['lang']});
  // tap feedback: a quick squish and a tick of haptics where the phone supports it
  if (!RM) {
@@ -357,3 +357,9 @@ document.querySelectorAll('.nav').forEach(n => {
 (() => { const o = document.getElementById('oven'); if (!o) return;
  if (!('IntersectionObserver' in window)) { o.classList.add('in'); return; }
  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { o.classList.add('in'); io.disconnect(); } }, {threshold: .15}); io.observe(o); })();
+
+/* the blog has its own address per language: every link to it follows the language of the page */
+(() => {
+ const sync = () => { const to = document.documentElement.lang === 'ru' ? '/ru/blog' : '/blog'; document.querySelectorAll('.nav a[href="/blog"],.nav a[href="/ru/blog"],.menu a[href="/blog"],.menu a[href="/ru/blog"],.ckm a[href="/blog"],.ckm a[href="/ru/blog"]').forEach(a => a.setAttribute('href', to)); };
+ sync(); new MutationObserver(sync).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+})();

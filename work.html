@@ -222,7 +222,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  .pv-c .pv-m{box-shadow:0 14px 30px -18px rgba(17,11,9,.6)!important}
 }
 </style>
-<link rel="stylesheet" href="css/fx.css?v=20261224a">
+<link rel="stylesheet" href="css/fx.css?v=20261224b">
 <link rel="stylesheet" href="css/shell.css?v=20261224a">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('ck-t'))document.documentElement.classList.add('ck-in')}catch(e){}</script>
 <style>
@@ -643,6 +643,16 @@ addEventListener('DOMContentLoaded',()=>{
 @media (min-width:1100px){.cs-info .cs-next.nx3{margin-top:auto!important}.cs-info .cs-story+.cs-next.nx3{margin-top:clamp(32px,3vw,48px)!important}}
 @media (prefers-reduced-motion:reduce){.cs-next.nx3::after,.cs-next.nx3 .nx3-im img,.nx3-row i{transition:none}}
 </style>
+<style>
+/* first visit: quiet placeholders while the live menu loads */
+.pv-wait #pv-g>*,.pv-wait .pv-bar,.pv-wait .pv-s{visibility:hidden!important}
+.pv-wait #pv-g{position:relative;min-height:60vh}
+.pv-wait #pv-g::before,.pv-wait #pv-g::after{content:"";position:absolute;top:0;height:min(32vw,440px);border-radius:18px;background:#110B09;opacity:.22;animation:pvw 1.1s ease-in-out infinite alternate}
+.pv-wait #pv-g::before{left:0;width:57.5%}.pv-wait #pv-g::after{right:0;width:41%;height:min(23vw,310px)}
+@keyframes pvw{to{opacity:.12}}
+@media(max-width:768px){.pv-wait #pv-g::before{width:100%;height:58vw}.pv-wait #pv-g::after{display:none}}
+@media(prefers-reduced-motion:reduce){.pv-wait #pv-g::before,.pv-wait #pv-g::after{animation:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main" data-i="skip">Skip to content</a>
@@ -650,7 +660,7 @@ addEventListener('DOMContentLoaded',()=>{
 
 <header class="nav" id="nav">
  <a class="logo" href="/" aria-label="cookiekiller® - home"><img src="img/logo.svg" alt="cookiekiller® - Too Sweet For Salvation" width="177" height="52"></a>
- <nav class="nav-l" aria-label="Main"><a href="/work" aria-current="page" data-i="n-work">Work</a><a href="/about" data-i="n-about">About</a><a href="/about#price" data-i="n-prices">Prices</a><a href="/labels" data-i="n-labels">For labels</a><a href="/contact" data-i="n-contact">Contacts</a></nav>
+ <nav class="nav-l" aria-label="Main"><a href="/work" aria-current="page" data-i="n-work">Work</a><a href="/about" data-i="n-about">About</a><a href="/about#price" data-i="n-prices">Prices</a><a href="/labels" data-i="n-labels">For labels</a><a href="/blog" data-i="n-blog">Blog</a><a href="/contact" data-i="n-contact">Contacts</a></nav>
  <div class="nav-r">
   <button class="b-lang" type="button" data-lang aria-label="Переключить на русский">RU</button>
   <button class="b-radio" type="button" data-radio aria-pressed="false" aria-label="Cursed Radio"><img src="img/ab/fire-fill.svg" alt="" width="20" height="20"><span>Cursed Radio</span></button>
@@ -694,9 +704,9 @@ addEventListener('DOMContentLoaded',()=>{
 <div class="peek" id="peek" aria-hidden="true"><span data-i="peek">OPEN →</span></div>
 
 <script src="js/lenis.min.js?v=20261207a"></script>
-<script src="js/fx.js?v=20261224a"></script>
+<script src="js/fx.js?v=20261224b"></script>
 <script src="js/sb.js?v=20261224a"></script>
-<script src="js/shell.js?v=20261224a"></script>
+<script src="js/shell.js?v=20261224b"></script>
 <script src="js/mobile.js?v=20261207b" defer></script>
 <script>
 'use strict';
@@ -708,7 +718,7 @@ const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
 const WORKS = [{"id":"nomoremorse","t":"Nø Mø[RE]morse","k":"Band logo","kr":"Логотип группы","f":"logo","img":"01","d":"A sigil that reads as a wound in a grid: broken geometry around the brackets of RE.","dr":"Сигил, который читается как рана в сетке: сломанная геометрия вокруг скобок RE.","a":"artists"},{"id":"darkstructure","t":"Dark Structure","k":"Band logo + sigil","kr":"Логотип и сигил группы","f":"logo","img":"02","d":"Wordmark and winged sigil for a Chișinău black-metal band, drawn to drip.","dr":"Шрифтовой знак и крылатый сигил для кишинёвской блэк-метал группы - нарисованы, чтобы стекать.","a":"artists"},{"id":"dora","t":"Дора","k":"Artist website","kr":"Сайт артиста","f":"web","img":"dora","d":"Fan site built as a gift: eras of the artist, chrome lettering, soft pink sky.","dr":"Фан-сайт в подарок: эры артистки, хромовые буквы, мягкое розовое небо.","a":"artists"},{"id":"platonic","t":"Platonic","k":"Band logo","kr":"Логотип группы","f":"logo","img":"03","d":"Scratched hand lettering plus a stacked monogram for merch and avatars.","dr":"Процарапанный леттеринг и монограмма для мерча и аватарок.","a":"artists"},{"id":"covers","t":"Covers & artwork","k":"Release art","kr":"Арт для релизов","f":"art","img":"09","d":"Single and album covers: one mood per release, merch-ready files.","dr":"Обложки синглов и альбомов: одно настроение на релиз, файлы под мерч.","a":"artists"},{"id":"nomads","t":"Nomads Phenomenow","k":"Band logo","kr":"Логотип группы","f":"logo","img":"04","d":"A hooded figure that swallows its own name, in three lockups.","dr":"Фигура в капюшоне, проглатывающая собственное имя, в трёх вариантах.","a":"artists"},{"id":"unreadable","t":"Unreadable. As intended.","k":"Death-metal logo","kr":"Дэт-метал логотип","f":"logo","img":"05","d":"Thorned, symmetric, illegible on purpose: the genre asks for it.","dr":"Шипастый, симметричный и нарочно нечитаемый: жанр требует.","a":"artists"},{"id":"cagedchoice","t":"Caged Choice","k":"Band logo","kr":"Логотип группы","f":"logo","img":"06","d":"A fanged skull and a star in its jaw, with a clean wordmark for posters.","dr":"Клыкастый череп со звездой в пасти и чистый знак для афиш.","a":"artists"},{"id":"ravencage","t":"Ravencage","k":"Band logo","kr":"Логотип группы","f":"logo","img":"07","d":"A quiet serif wordmark with a raven on the perch.","dr":"Спокойный шрифтовой знак с вороном на жёрдочке.","a":"artists"},{"id":"lilly","t":"Lilly Alicante","k":"Artist logotype","kr":"Логотип артиста","f":"logo","img":"08","d":"Bouncy hand-cut letters for a pop artist.","dr":"Пружинистые вырезанные буквы для поп-артистки.","a":"artists"},{"id":"mcm","t":"Metal Community Moldova","k":"Community identity","kr":"Айдентика сообщества","f":"logo","img":"10","d":"A horned emblem for the local metal scene.","dr":"Рогатая эмблема для местной метал-сцены.","a":"artists"},{"id":"weapon","t":"Weapon Guide","k":"Logotype","kr":"Логотип","f":"logo","img":"11","d":"Blade-edged lettering for a gaming guide.","dr":"Леттеринг с лезвиями для игрового гайда.","a":"brands"}];
 
 /* ================= i18n ================= */
-const RU = {skip:'К содержимому', 'n-work':'Работы', 'n-about':'Обо мне','n-prices':'Цены','n-labels':'Лейблам', 'n-contact':'Контакты', go:'Заказать',
+const RU = {skip:'К содержимому', 'n-work':'Работы', 'n-about':'Обо мне','n-prices':'Цены','n-labels':'Лейблам', 'n-blog':'Блог','n-contact':'Контакты', go:'Заказать',
  lead:'Логотипы, сигилы, обложки и сайты - <b>каждый испечён для одной группы, лейбла или бренда.</b> Открой любой, чтобы рассмотреть.',
  'ov-a':'ГОЛОДЕН', 'ov-b':'ЕЩЁ?', 'ov-p':'Твоя группа, лейбл или бренд может стать следующим блюдом в меню.', l1:'Конфиденциальность', 'b-go':'ЗАКАЗАТЬ', motto:'Испечено, пока горят небеса', terms:'Условия',
  'cv-go':'ХОЧУ ТАКОЕ', peek:'СМОТРЕТЬ →'};
@@ -994,16 +1004,19 @@ const openCase = (id, card) => {
  document.addEventListener('pointerleave', () => cur.classList.remove('on'));
  try { const c = JSON.parse(localStorage.getItem('ck-works') || 'null'); if (Array.isArray(c) && c.length) WORKS.splice(0, WORKS.length, ...c); } catch (e) {}
  { const q = new URLSearchParams(location.search); if (['artists', 'brands', 'all'].includes(q.get('for'))) filter = q.get('for'); if (['logo', 'art', 'web'].includes(q.get('type'))) ftype = q.get('type'); }
+ /* first visit, nothing cached: hold the grid back until the live menu answers (4 s at most), so visitors never see the built-in list swap under them */
+ const cold = window.CK_SB && CK_SB.on && !(() => { try { return localStorage.getItem('ck-works'); } catch (e) { return 1; } })(), warm = () => document.documentElement.classList.remove('pv-wait');
+ if (cold) { document.documentElement.classList.add('pv-wait'); setTimeout(warm, 4000); }
  drawBar(); draw(); setView(view); requestAnimationFrame(tick);
  /* live menu from Supabase (when configured): swap the built-in list in place and redraw */
  if (window.CK_SB && CK_SB.on) {
   const sig = ws => JSON.stringify(ws.map(w => [w.id, w.a, w.t, w.k, w.kr, w.src, w.srcS, (w.gallery || []).length]));
   CK_SB.works().then(ws => {
-   if (!ws) return;
+   if (!ws) return warm();
    ws = ws.map(x => ({...x, a: x.a || 'artists'}));
    try { localStorage.setItem('ck-works', JSON.stringify(ws)); } catch (e) {}
-   if (sig(ws) === sig(WORKS)) return;            /* same menu: no redraw, no flash */
-   WORKS.splice(0, WORKS.length, ...ws); drawBar(); draw();
+   if (sig(ws) === sig(WORKS)) return warm();     /* same menu: no redraw, no flash */
+   WORKS.splice(0, WORKS.length, ...ws); drawBar(); draw(); warm();
   });
  }
  new MutationObserver(() => { drawBar(); draw(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});

@@ -124,12 +124,13 @@
  const lockOn = () => body.classList.add('lock');
  const lockOff = () => { if (!$('.ckm.open,.menu.open,.cs.open')) body.classList.remove('lock'); };   // a case sheet underneath keeps the page locked
  const closeMenus = () => { const m = $('.menu.open'); if (m) $('#burger')?.click(); const k = $('.ckm.open'); if (k) $('.ckd .m')?.click(); };
- const openBrief = who => {
+ const openBrief = (who, what) => {
   who = {artist: 'artists', label: 'artists', labels: 'artists', brand: 'brands', product: 'brands'}[who] || who;   // ?type=artist works as well as artists
   if (current === brief) return; closeAll(true); closeMenus();
   lastFocus = document.activeElement; current = brief;
   buildBrief();
   if (who) { const r = $(`input[name=who][value="${who}"]`, brief); if (r) { r.checked = true; heat(); } }
+  if (what && !$('input[name=what]:checked', brief)) { const w = $(`input[name=what][value="${what}"]`, brief); if (w) { w.checked = true; heat(); } }   // an article can suggest the dish; a saved draft wins
   $('.sh-done', brief).classList.remove('on');
   brief.classList.add('open'); scrim.classList.add('on'); lockOn();
   pour(true).then(() => { brief.classList.add('ready'); if (!TOUCH) $('.sh-x', brief).focus({preventScroll:true}); else brief.focus({preventScroll:true}); });
@@ -341,7 +342,7 @@
   if (e.button || e.metaKey || e.ctrlKey) return;
   if (e.target.closest('[data-sh-close]') || e.target === scrim) { e.preventDefault(); closeAll(); return; }
   const r = e.target.closest('[data-radio]'); if (r) { e.preventDefault(); e.stopPropagation(); setRadio(!(TOP ? TOP.Shell.radioOn() : radioOn)); return; }
-  const b = e.target.closest('[data-brief]'); if (b) { e.preventDefault(); e.stopPropagation(); openBrief(b.dataset.brief); return; }
+  const b = e.target.closest('[data-brief]'); if (b) { e.preventDefault(); e.stopPropagation(); openBrief(b.dataset.brief, b.dataset.what); return; }
   const l = e.target.closest('[data-legal]'); if (l) { e.preventDefault(); e.stopPropagation(); openLegal(l.dataset.legal); return; }
   const a = e.target.closest('a[href*="#"]');
   if (a) { const u = new URL(a.href, location.href); const h = u.hash.slice(1);

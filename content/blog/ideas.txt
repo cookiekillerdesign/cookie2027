@@ -1,0 +1,22 @@
+artists | poster | Gig poster that sells tickets: what people read first | Афиша, которая продаёт билеты: что читают первым | gig poster design | дизайн афиши концерта
+artists | artist-identity | How to build a visual identity for a band | Как собрать визуальный образ группы | band branding | визуальный стиль группы
+artists | subscription | One look for a whole roster: a system for labels | Единый стиль для ростера: система для лейбла | record label branding | брендинг музыкального лейбла
+artists | band-logo | Rebranding a band without losing fans | Как сменить логотип группы и не потерять фанатов | band rebranding | ребрендинг группы
+artists | artist-site | What to put in a band press kit | Что положить в пресс-кит группы | band epk | пресс-кит группы
+artists | merch | Vinyl and cassette packaging: what to plan ahead | Оформление винила и кассет: что продумать заранее | vinyl packaging design | оформление винила
+artists | band-logo | Case: NØ MØ[RE]MORSE, a logo built around brackets | Кейс: NØ MØ[RE]MORSE, логотип вокруг скобок | band logo case study | кейс логотип группы
+artists | artist-site | Case: a fan website as eras | Кейс: фан-сайт, построенный на эрах | fan website design | дизайн фан-сайта
+brands | landing | Why a landing page does not sell: ten checks | Почему лендинг не продаёт: десять проверок | landing page audit | почему не работает лендинг
+brands | site | Website redesign: what to keep so search traffic survives | Редизайн сайта: что сохранить, чтобы не потерять поиск | website redesign seo | редизайн сайта без потери трафика
+brands | site | QR menu for a restaurant: what guests hate and what works | QR-меню для ресторана: что бесит гостей и что работает | qr menu design | qr меню для ресторана
+brands | product | Marketplace app design: ten screens that decide a purchase | Дизайн маркетплейса: десять экранов, от которых зависит покупка | marketplace app design | дизайн маркетплейса
+brands | product | MVP design: what to draw first and what to skip | Дизайн MVP: что рисовать первым, а что пропустить | mvp design | дизайн mvp
+brands | branding | Packaging and labels: how to stand out on a shelf | Упаковка и этикетка: как не потеряться на полке | packaging design | дизайн упаковки
+brands | product | UX audit: how to find why users leave | UX-аудит: как найти, почему уходят пользователи | ux audit | ux аудит
+process | | How to give feedback to a designer | Как давать правки дизайнеру | design feedback | как давать правки дизайнеру
+process | | How to choose a designer: red flags in a portfolio | Как выбрать дизайнера: тревожные знаки в портфолио | how to choose a designer | как выбрать дизайнера
+process | | How I use AI in design and where I do not | Где я использую ИИ в дизайне, а где нет | ai in graphic design | ии в дизайне
+process | | Fonts and licences: what you can use for free | Шрифты и лицензии: что можно брать бесплатно | font licence | лицензия на шрифт
+life | | Double life: product designer by day, metal logos by night | Двойная жизнь: днём продукты, ночью метал-логотипы | |
+life | | What teaching UX taught me about my own work | Чему преподавание UX научило меня самого | |
+life | | Playlist I draw logos to | Плейлист, под который я рисую логотипы | |

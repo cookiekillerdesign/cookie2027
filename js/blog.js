@@ -1,0 +1,45 @@
+/* cookiekiller® - blog behaviour: filters, reveal, contents highlight, video on click, language, footer motion. The pages work without it. */
+'use strict';
+(() => {
+ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], doc = document.documentElement;
+ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, ru = doc.lang === 'ru';
+ try { if (!localStorage.getItem('ck6-lang')) localStorage.setItem('ck6-lang', ru ? 'ru' : 'en'); } catch (e) {}   // the rest of the site opens in the language of the article
+ $('#lang').addEventListener('click', e => { try { localStorage.setItem('ck6-lang', ru ? 'en' : 'ru'); } catch (x) {} location.href = e.currentTarget.dataset.to; });
+
+ /* topics: ?topic=artists is shareable, the canonical stays the full list */
+ const bar = $('.b-bar'), grid = $('#grid');
+ if (bar) {
+  const pick = (f, push) => { if (!$(`[data-f="${f}"]`, bar)) f = 'all';
+   $$('button', bar).forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
+   const go = () => { $$('.rc-c', grid).forEach(c => { c.hidden = f !== 'all' && c.dataset.c !== f; if (push) c.classList.add('in'); }); grid.classList.toggle('flt', f !== 'all'); };
+   if (push && document.startViewTransition && !RM) document.startViewTransition(go); else go();
+   if (push) history.replaceState(null, '', location.pathname + (f === 'all' ? '' : '?topic=' + f)); };
+  bar.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { pick(b.dataset.f, true); b.scrollIntoView({block: 'nearest', inline: 'center', behavior: RM ? 'auto' : 'smooth'}); } });
+  const q = new URLSearchParams(location.search).get('topic'); if (/^[a-z]+$/.test(q || '')) pick(q);
+ }
+
+ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px', threshold: .08});
+ $$('.rc-c,.stk,.oven,.p-cta').forEach(x => io.observe(x));
+
+ /* contents: folded on phones, follows the reading on desktop */
+ const toc = $('.toc');
+ if (toc) {
+  if (matchMedia('(max-width:1099px)').matches) toc.open = false;
+  const links = new Map($$('a', toc).map(a => [decodeURIComponent(a.hash.slice(1)), a])), hs = $$('.txt h2[id]').filter(h => links.has(h.id));
+  let cur = null, q = false;
+  const mark = () => { q = false; let h = hs[0]; for (const x of hs) if (x.getBoundingClientRect().top < innerHeight * .35) h = x; const a = links.get(h.id); if (a !== cur) { cur && cur.removeAttribute('aria-current'); a.setAttribute('aria-current', 'true'); cur = a; } };
+  addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(mark); } }, {passive: true}); if (hs.length) mark();
+ }
+
+ document.addEventListener('click', async e => {
+  const y = e.target.closest('[data-yt]');   // nothing is loaded from YouTube until the visitor asks for it
+  if (y) { e.preventDefault(); const f = document.createElement('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${y.dataset.yt}?autoplay=1`; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.title = 'YouTube'; y.replaceWith(f); return; }
+  const c = e.target.closest('[data-copy]');
+  if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); window.Shell && Shell.toast ? Shell.toast(c.dataset.ok) : (c.textContent = c.dataset.ok); } catch (x) { prompt('', c.dataset.copy); } }
+ });
+
+ if (!RM) { const bgv = $('#bgv'), ice = $('#ice'), oven = $('#oven'); let q = false;
+  const f = () => { q = false; const max = Math.max(1, doc.scrollHeight - innerHeight); bgv.style.transform = `translate3d(0,${(-Math.min(1, scrollY / max) * innerHeight * .1).toFixed(1)}px,0)`;
+   const r = oven.getBoundingClientRect(); if (r.top < innerHeight) ice.style.transform = `rotate(${(-15.95 + (innerHeight - r.top) * .02).toFixed(2)}deg)`; };
+  addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(f); } }, {passive: true}); f(); }
+})();

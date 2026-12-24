@@ -45,7 +45,49 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/(supabase|content|tools)/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ],
-  "rewrites": []
+  "rewrites": [
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/api/sitemap?f=robots"
+    },
+    {
+      "source": "/blog/rss.xml",
+      "destination": "/api/blog?lang=en&feed=1"
+    },
+    {
+      "source": "/ru/blog/rss.xml",
+      "destination": "/api/blog?lang=ru&feed=1"
+    },
+    {
+      "source": "/blog",
+      "destination": "/api/blog?lang=en"
+    },
+    {
+      "source": "/ru/blog",
+      "destination": "/api/blog?lang=ru"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/api/blog?lang=en&slug=:slug"
+    },
+    {
+      "source": "/ru/blog/:slug",
+      "destination": "/api/blog?lang=ru&slug=:slug"
+    }
+  ]
 }

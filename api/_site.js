@@ -1,0 +1,61 @@
+/* Shared by the blog and the sitemap. When cookiekiller.online is connected, set SITE_URL in Vercel → Settings →
+   Environment Variables and every blog address, the sitemap and robots.txt follow. */
+const URL_ = 'https://ivvxdftcemutnjlcznnz.supabase.co';
+const KEY = 'sb_publishable_VB4r5poYUbmdUVyTigRYFg_mVdjt7sD';   // publishable key, same as js/sb.js: RLS guards the data
+const SITE = (process.env.SITE_URL || 'https://cookie2027-ehqw.vercel.app').replace(/\/+$/, '');
+const PROD = process.env.VERCEL_ENV === 'production';
+
+const rest = async q => {
+ const r = await fetch(`${URL_}/rest/v1/${q}`, {headers: {apikey: KEY}, signal: AbortSignal.timeout(6000)});
+ if (!r.ok) { const e = new Error('supabase ' + r.status); e.status = r.status; throw e; }
+ return r.json();
+};
+
+/* Branch previews (never production) show the starter articles until the table exists and is filled,
+   so the design can be checked before anything is published. */
+const seed = () => require('../supabase/blog.seed.json').filter(p => p.status !== 'idea')
+ .map((p, i) => ({...p, status: 'published', published_at: p.published_at || new Date(Date.UTC(2026, 11, 24) - i * 864e5).toISOString(), updated_at: null}));
+
+const LIGHT = 'id,slug,slug_r,old_slugs,cat,title,title_r,lead,lead_r,cover_url,cover_alt,cover_alt_r,service,works,pinned,published_at,updated_at';
+const now = () => encodeURIComponent(new Date().toISOString());
+/* light list for the index, related posts, feeds and the sitemap */
+const list = async () => {
+ let rows = null, err = null;
+ try { rows = await rest(`posts?select=${LIGHT}&status=eq.published&published_at=lte.${now()}&order=pinned.desc,published_at.desc&limit=500`); } catch (e) { err = e; }
+ if (!PROD && (!rows || !rows.length)) return seed();
+ if (!rows && err.status === 404) return [];          // the table is not created yet: an empty blog, not an error
+ if (!rows) throw err;
+ return rows;
+};
+const full = async p => {
+ if (p.body !== undefined) return p;                  // seed rows are already complete
+ const r = await rest(`posts?select=*&id=eq.${encodeURIComponent(p.id)}&status=eq.published&limit=1`);
+ return r[0] || null;
+};
+const has = (p, ru) => !!(ru ? p.title_r : p.title) && !!(ru ? p.lead_r : p.lead);
+const pathOf = (p, ru) => ru ? `/ru/blog/${p.slug_r}` : `/blog/${p.slug}`;
+
+/* services an article can lead to: brief form presets + price list keys (settings.pricing overrides the built-in amounts) */
+const SERVICES = {
+ 'band-logo':     {k: 'a1p', p: ['€200', '200 €'],     who: 'artists', what: 'logo',     n: ['Band logo', 'Логотип группы']},
+ 'cover':         {k: 'a2p', p: ['€120', '120 €'],     who: 'artists', what: 'cover',    n: ['Cover art', 'Обложка']},
+ 'poster':        {k: 'a3p', p: ['€90', '90 €'],       who: 'artists', what: 'cover',    n: ['Gig poster', 'Афиша']},
+ 'merch':         {k: 'a4p', p: ['€150', '150 €'],     who: 'artists', what: 'merch',    n: ['Merch design', 'Дизайн мерча']},
+ 'release-kit':   {k: 'a5p', p: ['€450', '450 €'],     who: 'artists', what: 'cover',    n: ['Release kit', 'Комплект к релизу']},
+ 'artist-identity': {k: 'a6p', p: ['€1,490', '1 490 €'], who: 'artists', what: 'identity', n: ['Artist identity', 'Айдентика артиста']},
+ 'artist-site':   {k: 'a7p', p: ['€1,900', '1 900 €'], who: 'artists', what: 'site',     n: ['Artist website', 'Сайт артиста']},
+ 'logo':          {k: 'b1p', p: ['€200', '200 €'],     who: 'brands',  what: 'logo',     n: ['Logo', 'Логотип']},
+ 'landing':       {k: 'b4p', p: ['€790', '790 €'],     who: 'brands',  what: 'site',     n: ['Landing page', 'Лендинг']},
+ 'branding':      {k: 'b5p', p: ['€1,490', '1 490 €'], who: 'brands',  what: 'identity', n: ['Branding', 'Брендинг']},
+ 'site':          {k: 'b6p', p: ['€1,690', '1 690 €'], who: 'brands',  what: 'site',     n: ['Multi-page website', 'Многостраничный сайт']},
+ 'product':       {k: 'b7p', p: ['€2,400', '2 400 €'], who: 'brands',  what: 'product',  n: ['Digital product', 'Цифровой продукт']},
+ 'subscription':  {k: 'pl1-cost', p: ['€990', '990 €'], who: '', what: 'unsure', month: true, n: ['Design subscription', 'Дизайн по подписке']},
+ 'subscription-full': {k: 'pl2-cost', p: ['€2,490', '2 490 €'], who: 'brands', what: 'unsure', month: true, n: ['The Full Oven', 'The Full Oven']},
+};
+const AMT = /€\s?[\d][\d\s.,\u00a0]*|[\d][\d\s.,\u00a0]*\s?€/;
+const pricer = (pricing, ru) => k => { const s = SERVICES[k]; if (!s) return '';
+ const o = pricing && pricing[s.k] && pricing[s.k][ru ? 'ru' : 'en'], m = o && String(o).replace(/<[^>]+>/g, '').match(AMT);
+ return (m ? m[0] : s.p[ru ? 1 : 0]).trim(); };
+const pricing = async () => { try { const r = await rest('settings?select=value&key=eq.pricing'); return (r[0] && r[0].value) || {}; } catch (e) { return {}; } };
+
+module.exports = {SITE, PROD, rest, list, full, has, pathOf, SERVICES, pricer, pricing};
