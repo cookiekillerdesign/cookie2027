@@ -409,13 +409,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .lb h1 em{font-style:normal;color:#110B09;display:block}
 .lb-lead{max-width:60ch;margin:26px 0 0;font:600 clamp(18px,1.45vw,24px)/1.4 Onest,"Onest Fallback",sans-serif;color:#110B09}
 .lb-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.lb-cta a,.lb-cta button{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px;border:0;border-radius:99px;font:700 17px/1 Onest,"Onest Fallback",sans-serif;cursor:pointer;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.lb-cta a,.lb-cta button{display:inline-flex;align-items:center;gap:10px;height:64px;padding:0 28px;border:0;border-radius:99px;font:700 17px/1 Onest,"Onest Fallback",sans-serif;cursor:pointer;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
 .lb-cta .p{background:#110B09;color:#FFF4E5}.lb-cta .s{background:#FFF4E5;color:#110B09}
 .lb-cta a:hover,.lb-cta button:hover{transform:translateY(-3px) rotate(-1.5deg)}
-/* the black one is the order button of the package cards (.mc .go): slanted Anton caps, a cream circle with the arrow. Hover is green: the cards' red would vanish on this red page */
-.lb-cta a.p{justify-content:space-between;gap:28px;padding:0 10px 0 22px;font:400 22px/1 Anton,"Anton Fallback",Impact,sans-serif;text-transform:uppercase;white-space:nowrap;transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .25s,color .25s}
+/* the black one is the order button of the package cards (.mc .go), larger here: it is the main action, Telegram beside it is 36px. Hover is green: the cards' red would vanish on this red page */
+.lb-cta a.p{justify-content:space-between;gap:26px;padding:0 9px 0 26px;font:400 30px/1 Anton,"Anton Fallback",Impact,sans-serif;text-transform:uppercase;white-space:nowrap;transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .25s,color .25s}
 .lb-cta .p span{display:inline-block;transform:skewX(-10deg)}
-.lb-cta .p s{flex:none;text-decoration:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#FFF4E5;color:#110B09;font:700 18px/1 Onest,"Onest Fallback",sans-serif;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.lb-cta .p s{flex:none;text-decoration:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#FFF4E5;color:#110B09;font:700 21px/1 Onest,"Onest Fallback",sans-serif;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
 /* the blue one is the Telegram button of the footer (.oven .btn.tg): slanted Anton, lower case, a big plane */
 .lb-cta a.s{gap:4px;padding:0 24px;font:400 36px/1.15 Anton,"Anton Fallback",Onest,Impact,sans-serif}
 .lb-cta .s span{display:inline-block;transform:skewX(-12deg) scaleY(.98)}
@@ -524,8 +524,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes rvNow{from{translate:0 30px}}
 .lb [data-rv].in{opacity:1;translate:none}   /* translate, not transform: the skewed display titles keep their slant */
 @media (max-width:1100px){.pil{grid-template-columns:1fr 1fr}.wyg{grid-template-columns:repeat(6,1fr)}.wyg figure:nth-child(1){grid-column:span 2}.wyg figure:nth-child(2),.wyg figure:nth-child(3){grid-column:span 2}.wyg figure:nth-child(4){grid-column:span 2}.wyg figure:nth-child(5){grid-column:span 4}.lb-pr{grid-template-columns:1fr 1fr}.lb-pr a:nth-child(2){border-right:0}.lb-pr a:nth-child(-n+2){border-bottom:1px dashed rgba(17,11,9,.25)}}
-@media (max-width:640px){.pil{grid-template-columns:1fr}.pil article{min-height:0}.wyg{grid-template-columns:1fr 1fr}.wyg figure:nth-child(n){grid-column:auto}.wyg figure:nth-child(1),.wyg figure:nth-child(5){grid-column:1/-1}.wyg figure:nth-child(1) .pv{max-width:240px}.lb-pr{grid-template-columns:1fr}.lb-pr a{border-right:0;border-bottom:1px dashed rgba(17,11,9,.25)}.lb-cta a,.lb-cta button{flex:1 1 100%;justify-content:center;padding:0 18px;white-space:nowrap;font-size:16px}.lb-cta a.p{gap:12px}.lb-cta a.s{font-size:28px}.lb-cta .s::after{width:28px;height:28px}}
-@media (max-width:359px){.lb-cta a.p{font-size:19px;gap:8px;padding-left:18px}}
+@media (max-width:640px){.pil{grid-template-columns:1fr}.pil article{min-height:0}.wyg{grid-template-columns:1fr 1fr}.wyg figure:nth-child(n){grid-column:auto}.wyg figure:nth-child(1),.wyg figure:nth-child(5){grid-column:1/-1}.wyg figure:nth-child(1) .pv{max-width:240px}.lb-pr{grid-template-columns:1fr}.lb-pr a{border-right:0;border-bottom:1px dashed rgba(17,11,9,.25)}.lb-cta a,.lb-cta button{flex:1 1 100%;justify-content:center;padding:0 18px;white-space:nowrap;font-size:16px}.lb-cta a{height:60px}.lb-cta a.p{gap:8px;padding:0 9px 0 20px;font-size:clamp(20px,calc((100vw - 120px)/9.4),30px)}html[lang=ru] .lb-cta a.p{font-size:clamp(17px,calc((100vw - 120px)/11.1),30px)}.lb-cta .p s{width:42px;height:42px}.lb-cta a.s{font-size:28px}.lb-cta .s::after{width:28px;height:28px}}
+@media (min-width:641px) and (max-width:780px){.lb-cta a{flex:1 1 100%;justify-content:center}}   /* too narrow for both in a row */
 @media (prefers-reduced-motion:reduce){.lb [data-rv]{opacity:1;translate:none;animation:none}}
 </style>
 <link rel="stylesheet" href="css/mobile.css?v=20261225d">
