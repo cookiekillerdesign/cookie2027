@@ -15,14 +15,16 @@ const service = (key, l, price, path, desc) => { const s = SERVICES[key]; return
 const faqLd = rows => ({'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: rows.map(([q, a]) => ({'@type': 'Question', name: q, acceptedAnswer: {'@type': 'Answer', text: a}}))});
 const brief = s => `href="/#brief" data-brief="${s.who || ''}" data-what="${s.what || ''}"`;
 const details = (rows, open) => rows.map(([q, a], i) => `<details${open && !i ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n');
-const offer = (ru, s, price, head) => { const t = W[ru ? 'ru' : 'en'], l = +ru; return `<aside class="p-cta" aria-labelledby="cta-h"><div><h2 class="ln" id="cta-h">${lean(head || t.cta)}</h2><p>${t.ctaP}</p></div>
- <div class="p-cta-r"><p class="pr"><span>${esc(SERVICES[s].n[l])}</span><b><i>${t.from}</i> ${esc(price(s))}</b></p><p class="bt"><a class="go" ${brief(SERVICES[s])}>${LOGOS.go[l]} →</a><a class="tg" href="${TG}" target="_blank" rel="noopener">${t.tg}</a></p><p class="mo"><a href="${loc('/prices', ru)}">${LOGOS.all[l]} →</a></p></div>
+/* the soft step for people who are not ready to write: the release checklist, offered only once the article is published */
+const checklist = (posts, ru) => posts.find(p => p.slug === 'release-artwork-checklist' && has(p, ru));
+const offer = (ru, s, price, posts, head) => { const t = W[ru ? 'ru' : 'en'], l = +ru, soft = checklist(posts, ru); return `<aside class="p-cta" aria-labelledby="cta-h"><div><h2 class="ln" id="cta-h">${lean(head || t.cta)}</h2><p>${t.ctaP}</p></div>
+ <div class="p-cta-r"><p class="pr"><span>${esc(SERVICES[s].n[l])}</span><b><i>${t.from}</i> ${esc(price(s))}</b></p><p class="bt"><a class="go" ${brief(SERVICES[s])}>${LOGOS.go[l]} →</a><a class="tg" href="${TG}" target="_blank" rel="noopener">${t.tg}</a></p><p class="mo"><a href="${loc('/prices', ru)}">${LOGOS.all[l]} →</a></p>${soft ? `<p class="mo"><a href="${pathOf(soft, ru)}">${LOGOS.soft[l]} →</a></p>` : ''}</div>
  <img src="img/s-wink.webp" alt="" width="300" height="300" loading="lazy" aria-hidden="true"></aside>`; };
 /* case card: the same card as in the blog, so the wall keeps one rhythm */
 const card = (w, ru, i) => `<article class="rc-c"><a href="${loc('/work/' + esc(w.id), ru)}"><span class="rc-m"><img src="${esc(w.thumb_url || w.img_url)}" alt="${esc(w.t + ' - ' + (ru ? w.kr || w.k : w.k))}" width="1600" height="900" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span class="bd">${esc(ru ? w.kr || w.k : w.k)}</span></span><h3 class="rc-t">${lean(esc(w.t))}</h3></a>${(ru ? w.dr || w.d : w.d) ? `<p>${esc(cut(ru ? w.dr || w.d : w.d, 130))}</p>` : ''}</article>`;
 
 /* ---------- /prices ---------- */
-const prices = (ru, price) => { const l = +ru, t = W[ru ? 'ru' : 'en'], C = PRICES, path = loc('/prices', ru), m = meta('/prices', ru, price), money = MONEY.map(x => x[l]);
+const prices = (ru, price, posts) => { const l = +ru, soft = checklist(posts, ru), t = W[ru ? 'ru' : 'en'], C = PRICES, path = loc('/prices', ru), m = meta('/prices', ru, price), money = MONEY.map(x => x[l]);
  const cost = k => `<span class="pr" data-i="${SERVICES[k].k}"><i>${t.from}</i>${esc(price(k))}</span>`;
  const plan = (p, cls, mo) => `<article class="plan${p.hot ? ' hot' : ''}${cls || ''}" aria-labelledby="pl-${p.key}"${p.id ? ` id="${p.id}"` : ''}>
   <span class="tag${p.hot ? '' : ' mute'}">${esc(p.tag[l])}</span>
@@ -46,7 +48,8 @@ const prices = (ru, price) => { const l = +ru, t = W[ru ? 'ru' : 'en'], C = PRIC
  <div class="plans">${C.plans.map(p => plan(p, '', true)).join('\n')}</div>
  <div class="rules" id="rules"><h2 class="ln">${lean(C.rulesH[l])}</h2>${details(C.rules.map(x => x[l]))}</div>
  <div class="rules light" id="rights"><h2 class="ln">${lean(C.faqH[l])}</h2>${details(money, true)}</div>
-</div>`}, ru); };
+</div>
+${soft ? `<section class="p-next rd" aria-labelledby="rd"><h2 class="ln" id="rd">${lean(LOGOS.softH[l])}</h2><ul class="rl"><li><a href="${pathOf(soft, ru)}">${LOGOS.soft[l]} →</a></li></ul></section>` : ''}`}, ru); };
 
 /* ---------- /band-logos ---------- */
 const logos = (ru, price, W_, posts) => { const l = +ru, t = W[ru ? 'ru' : 'en'], C = LOGOS, path = loc('/band-logos', ru), m = meta('/band-logos', ru, price);
@@ -68,7 +71,7 @@ ${mine.length ? `<section class="b-grid${mine.length < 3 ? ' few' : ''}" aria-la
  <ol class="how">${C.steps.map(x => `<li><strong>${esc(x[l][0])}</strong><span>${esc(x[l][1])}</span></li>`).join('')}</ol>
  <section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">${lean(C.faqH[l])}</h2>${faq.map(([q, a]) => `<details><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join('')}</section>
 </div></div>
-${offer(ru, 'band-logo', price)}
+${offer(ru, 'band-logo', price, posts)}
 ${read.length ? `<section class="p-next rd" aria-labelledby="rd"><h2 class="ln" id="rd">${lean(C.readH[l])}</h2><ul class="rl">${read.map(p => `<li><a href="${pathOf(p, ru)}">${esc(ru ? p.title_r : p.title)} →</a></li>`).join('')}</ul></section>` : ''}`}, ru); };
 
 /* ---------- /work/<id> ---------- */
@@ -81,7 +84,7 @@ const prose = raw => String(raw).replace(/\r\n?/g, '\n').trim().split(/\n\s*\n/)
  const m = L[0] && L[0].match(/^\d+[.)]\s+(.+)$/);
  return m ? `<h3>${inl(m[1])}</h3>${L.length > 1 ? `<p>${L.slice(1).map(inl).join('<br>')}</p>` : ''}` : `<p>${L.map(inl).join('<br>')}</p>`; }).join('');
 const KIND = w => w.a === 'brands' ? ({logo: 'logo', web: 'product'}[w.f] || 'branding') : ({logo: 'band-logo', art: 'cover', web: 'artist-site'}[w.f] || 'band-logo');
-const caseOf = (w, W_, ru, price) => { const l = +ru, C = CASE, p = '/work/' + w.id, path = loc(p, ru), st = w.story || {}, key = KIND(w), k = (ru ? w.kr || w.k : w.k) || SERVICES[key].n[l];
+const caseOf = (w, W_, ru, price, posts) => { const l = +ru, C = CASE, p = '/work/' + w.id, path = loc(p, ru), st = w.story || {}, key = KIND(w), k = (ru ? w.kr || w.k : w.k) || SERVICES[key].n[l];
  const parts = C.story.map(([f, h]) => [h[l], String((ru ? st[f + '_r'] || st[f] : st[f] || st[f + '_r']) || '').trim()]).filter(x => x[1]), d = String((ru ? w.dr || w.d : w.d || w.dr) || '').trim();
  const lead = d || (parts[0] ? cut(parts[0][1], 260) : ''), gal = (w.gallery || []).filter(u => u !== w.img_url), more = W_.filter(x => x.id !== w.id).sort((a, b) => (b.f === w.f) - (a.f === w.f)).slice(0, 3);
  const s = SERVICES[key], title = `${w.t}: ${k.charAt(0).toLowerCase() + k.slice(1)}`;
@@ -97,7 +100,7 @@ const caseOf = (w, W_, ru, price) => { const l = +ru, C = CASE, p = '/work/' + w
   ${gal.length ? `<div class="shots">${gal.map((u, i) => `<img src="${esc(u)}" alt="${esc(w.t)} - ${i + 2}" loading="lazy" decoding="async">`).join('')}</div>` : ''}
   ${/^https:\/\//.test(w.link || '') ? `<p class="p-share"><a href="${esc(w.link)}" target="_blank" rel="noopener">${C.link[l]} ↗</a></p>` : ''}
  </div>
- ${offer(ru, key, price, C.want[l])}</article>
+ ${offer(ru, key, price, posts, C.want[l])}</article>
 ${more.length ? `<section class="p-next" aria-labelledby="pn"><h2 class="ln" id="pn">${lean(C.more[l])}</h2><div class="b-grid three">${more.map(x => card(x, ru, 9)).join('')}</div></section>` : ''}`}, ru); };
 
 const gone = ru => page({cls: 'b-index', cur: '/work', path: loc('/work', ru), other: loc('/work', !ru), title: '404 · cookiekiller®', desc: '', noindex: true,
@@ -108,10 +111,11 @@ module.exports = async (req, res) => {
  const out = (code, html, cache) => send(res, ru, code, html, cache || CACHE);
  try {
   const amounts = q.base === '1' ? {} : await pricing(), price = pricer(amounts, ru);   // ?base=1: built-in amounts, the admin compares its own against them
-  if (q.p === 'prices') return out(200, prices(ru, price));
+  const posts = list().catch(() => []);   // the articles are a bonus: a page never waits for them alone or fails without them
+  if (q.p === 'prices') return out(200, prices(ru, price, await posts));
   const all = await works();
-  if (q.p === 'band-logos') return out(200, logos(ru, price, all, await list().catch(() => [])));
+  if (q.p === 'band-logos') return out(200, logos(ru, price, all, await posts));
   const w = /^[a-z0-9-]{2,60}$/.test(id) && all.find(x => x.id === id);
-  return w ? out(200, caseOf(w, all, ru, price)) : out(404, gone(ru), 'public, s-maxage=30');
+  return w ? out(200, caseOf(w, all, ru, price, await posts)) : out(404, gone(ru), 'public, s-maxage=30');
  } catch (e) { console.error('pages', e && e.message); res.setHeader('Retry-After', '60'); return out(503, gone(ru), 'no-store'); }
 };

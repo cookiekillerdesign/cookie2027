@@ -115,6 +115,7 @@ const LOGOS = {
  lead: ['Hand-drawn wordmarks and sigils for metal, rock, punk and everything loud. One mark that reads on a 40 px avatar, on a patch and on the backdrop behind your drummer.',
   'Рисованный леттеринг и сигилы для метала, рока, панка и всего громкого. Один знак, который читается на аватарке 40 px, на нашивке и на бэкдропе за барабанщиком.'],
  go: ['Start a project', 'Начать проект'], all: ['All prices', 'Все цены'],
+ softH: ['NOT READY YET?', 'ПОКА РАНО?'], soft: ['Take the release checklist: every file and its deadline', 'Забери чек-лист релиза: все файлы и сроки'],
  whoH: ['WHEN BANDS WRITE TO ME', 'КОГДА МНЕ ПИШУТ'],
  who: [
   [['First release', 'The songs are ready, but the name is still set in a free font that three other bands on the bill use too.'], ['Первый релиз', 'Песни готовы, а название всё ещё набрано бесплатным шрифтом, как у трёх других групп на той же афише.']],

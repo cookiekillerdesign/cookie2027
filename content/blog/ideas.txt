@@ -23,4 +23,4 @@ life | | Playlist I draw logos to | Плейлист, под который я �
 artists | cover | Album cover price: from a €25 gig to a €750 illustration | Сколько стоит обложка альбома: от 25 € до 750 € | album cover design cost | сколько стоит обложка альбома
 artists | subscription | Label design in-house, freelance or monthly: what costs less | Дизайн лейбла: штат, фрилансеры или подписка | record label designer | дизайнер для лейбла
 artists | artist-site | How much does an artist website cost | Сколько стоит сайт артиста | band website cost | сколько стоит сайт для группы
-artists | single | Single release design in three weeks: day by day | Дизайн сингла за три недели: по дням | single release plan | план релиза сингла
+artists | subscription | What a designer needs from a label for every release | Что дизайнеру нужно от лейбла на каждый релиз | label release brief | бриф для дизайнера от лейбла
