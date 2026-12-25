@@ -3,7 +3,7 @@
 (() => {
  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], doc = document.documentElement;
  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, ru = doc.lang === 'ru';
- $('#lang').addEventListener('click', e => { location.href = e.currentTarget.dataset.to; });
+ $('#lang').addEventListener('click', e => { const to = e.currentTarget.dataset.to + location.search; window.CK ? CK.cover(new URL(to, location.href).href) : (location.href = to); });
 
  /* topics: ?topic=artists is shareable, the canonical stays the full list */
  const bar = $('.b-bar'), grid = $('#grid');

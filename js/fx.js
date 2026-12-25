@@ -196,7 +196,7 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
  const item = (href, k, i, n) => `<a href="${href}" style="--i:${i}"${here === n ? ' aria-current="page"' : ''}><span>${T(k)}</span><small>0${i + 1}</small></a>`;
  menu.innerHTML = `<nav>${[['/', 'home', 'index'], ['/work', 'work', 'work'], ['/about', 'about', 'about'], ['/prices', 'prices', 'prices'], ['/labels', 'labels', 'labels'], ['/blog', 'blog', 'blog'], ['/contact', 'contacts', 'contact']].map(([h, k, n], i) => item(at(h), k, i, n)).join('')}</nav>
   <div class="foot"><div class="soc"><a href="https://t.me/cookiekiller_design" target="_blank" rel="noopener">Telegram</a><a href="https://instagram.com/cookiekiller.design" target="_blank" rel="noopener">Instagram</a></div>
-  <div class="lg"><a href="/#privacy">Privacy</a><a href="/#cookies">Cookies</a><a href="/#terms">Terms</a></div></div>`;
+  <div class="lg"><a href="${at('/')}#privacy">${ru() ? 'Приватность' : 'Privacy'}</a><a href="${at('/')}#cookies">Cookies</a><a href="${at('/')}#terms">${ru() ? 'Условия' : 'Terms'}</a></div></div>`;
  document.body.append(menu, dock);
  doc.classList.add('ck-dock');
  const mBtn = mHead, rBtn = dock.querySelector('.r'), gBtn = dock.querySelector('.g'), lBtn = dock.querySelector('.l');

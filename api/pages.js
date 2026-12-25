@@ -20,8 +20,10 @@ const checklist = (posts, ru) => posts.find(p => p.slug === 'release-artwork-che
 const offer = (ru, s, price, posts, head) => { const t = W[ru ? 'ru' : 'en'], l = +ru, soft = checklist(posts, ru); return `<aside class="p-cta" aria-labelledby="cta-h"><div><h2 class="ln" id="cta-h">${lean(head || t.cta)}</h2><p>${t.ctaP}</p></div>
  <div class="p-cta-r"><p class="pr"><span>${esc(SERVICES[s].n[l])}</span><b><i>${t.from}</i> ${esc(price(s))}</b></p><p class="bt"><a class="go" ${brief(SERVICES[s])}>${LOGOS.go[l]} →</a><a class="tg" href="${TG}" target="_blank" rel="noopener">${t.tg}</a></p><p class="mo"><a href="${loc('/prices', ru)}">${LOGOS.all[l]} →</a></p>${soft ? `<p class="mo"><a href="${pathOf(soft, ru)}">${LOGOS.soft[l]} →</a></p>` : ''}</div>
  <img src="img/s-wink.webp" alt="" width="300" height="300" loading="lazy" aria-hidden="true"></aside>`; };
+/* the type of work; an empty field in the admin falls back to the service name instead of an empty badge */
+const kindName = (w, ru) => (ru ? w.kr : w.k) || SERVICES[KIND(w)].n[+ru];
 /* case card: the same card as in the blog, so the wall keeps one rhythm */
-const card = (w, ru, i, tag = 'h3') => `<article class="rc-c"><a href="${loc('/work/' + esc(w.id), ru)}"><span class="rc-m"><img src="${esc(w.thumb_url || w.img_url)}" alt="${esc(w.t + ' - ' + (ru ? w.kr || w.k : w.k))}" width="1600" height="900" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span class="bd">${esc(ru ? w.kr || w.k : w.k)}</span></span><${tag} class="rc-t">${lean(esc(w.t))}</${tag}></a>${(ru ? w.dr || w.d : w.d) ? `<p>${esc(cut(ru ? w.dr || w.d : w.d, 130))}</p>` : ''}</article>`;
+const card = (w, ru, i, tag = 'h3') => `<article class="rc-c"><a href="${loc('/work/' + esc(w.id), ru)}"><span class="rc-m"><img src="${esc(w.thumb_url || w.img_url)}" alt="${esc(w.t + ' - ' + kindName(w, ru))}" width="1600" height="900" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span class="bd">${esc(kindName(w, ru))}</span></span><${tag} class="rc-t">${lean(esc(w.t))}</${tag}></a>${(ru ? w.dr || w.d : w.d) ? `<p>${esc(cut(ru ? w.dr || w.d : w.d, 130))}</p>` : ''}</article>`;
 
 /* ---------- /prices ---------- */
 const prices = (ru, price, posts) => { const l = +ru, soft = checklist(posts, ru), t = W[ru ? 'ru' : 'en'], C = PRICES, path = loc('/prices', ru), m = meta('/prices', ru, price), money = MONEY.map(x => x[l]);
@@ -86,7 +88,7 @@ const prose = raw => String(raw).replace(/\r\n?/g, '\n').trim().split(/\n\s*\n/)
 /* the admin stores every cover twice: full (up to 2400 px) and a 960 px thumbnail */
 const COV = '(max-width:768px) 320px, 1060px';
 const KIND = w => w.a === 'brands' ? ({logo: 'logo', web: 'product'}[w.f] || 'branding') : ({logo: 'band-logo', art: 'cover', web: 'artist-site'}[w.f] || 'band-logo');
-const caseOf = (w, W_, ru, price, posts) => { const l = +ru, C = CASE, p = '/work/' + w.id, path = loc(p, ru), st = w.story || {}, key = KIND(w), k = (ru ? w.kr || w.k : w.k) || SERVICES[key].n[l];
+const caseOf = (w, W_, ru, price, posts) => { const l = +ru, C = CASE, p = '/work/' + w.id, path = loc(p, ru), st = w.story || {}, key = KIND(w), k = kindName(w, ru);
  const parts = C.story.map(([f, h]) => [h[l], String((ru ? st[f + '_r'] || st[f] : st[f] || st[f + '_r']) || '').trim()]).filter(x => x[1]), d = String((ru ? w.dr || w.d : w.d || w.dr) || '').trim();
  const lead = d || (parts[0] ? cut(parts[0][1], 260) : ''), gal = (w.gallery || []).filter(u => u !== w.img_url), more = W_.filter(x => x.id !== w.id).sort((a, b) => (b.f === w.f) - (a.f === w.f)).slice(0, 3);
  const cov = w.thumb_url && w.thumb_url !== w.img_url ? `${esc(w.thumb_url)} 960w, ${esc(w.img_url)} 2000w` : '';

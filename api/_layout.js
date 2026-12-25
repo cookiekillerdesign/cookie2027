@@ -2,7 +2,7 @@
    Used by api/blog.js and api/pages.js. */
 const {SITE} = require('./_site');
 const md = require('../js/md.js'), {esc, lean} = md;
-const V = '20261225c';
+const V = '20261225d';
 
 const W = {
  en: {skip: 'Skip to content', nav: ['Work', 'About', 'Prices', 'For labels', 'Blog', 'Contacts'], go: 'Let’s Work', lang: 'Переключить на русский', home: 'Home', blog: 'Blog',
@@ -73,7 +73,7 @@ ${(o.ld || []).map(json).join('\n')}
  <div class="nav-r">
   <button class="b-lang" type="button" id="lang" data-to="${esc(o.other)}" aria-label="${t.lang}">${ru ? 'EN' : 'RU'}</button>
   <button class="b-radio" type="button" data-radio aria-pressed="false" aria-label="Cursed Radio"><img src="img/ab/fire-fill.svg" alt="" width="20" height="20"><span>Cursed Radio</span></button>
-  <a class="b-go" href="/#brief" data-brief="${o.who || ''}" data-what="${o.what || ''}">${t.go}</a>
+  <a class="b-go" href="${loc('/', ru)}#brief" data-brief="${o.who || ''}" data-what="${o.what || ''}">${t.go}</a>
  </div>
 </header>
 <main id="main">
@@ -85,7 +85,7 @@ ${o.main}
   <h2 class="ln" id="oven-h">${lean(t.f1)} <em>${lean(t.f2)}</em></h2>
   <p>${t.fp}</p>
   <div class="btns">
-   <a class="btn go" href="/#brief" data-brief="${o.who || ''}"><span>${t.fb}</span></a>
+   <a class="btn go" href="${loc('/', ru)}#brief" data-brief="${o.who || ''}"><span>${t.fb}</span></a>
    <a class="btn tg" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener"><span>telegram</span><img src="img/ab/telegram-logo-fill.svg" alt="" width="36" height="36"></a>
    <a class="btn ig" href="https://instagram.com/cookiekiller.design" target="_blank" rel="noopener"><span>instagram</span><img src="img/ab/instagram-logo-fill.svg" alt="" width="36" height="36"></a>
   </div>
@@ -113,4 +113,5 @@ const crumbs = (ru, items) => ({'@context': 'https://schema.org', '@type': 'Brea
 const CACHE = 'public, max-age=0, s-maxage=60, stale-while-revalidate=600';
 const send = (res, ru, code, body, cache, type) => { res.statusCode = code; res.setHeader('Content-Type', type || 'text/html; charset=utf-8'); res.setHeader('Content-Language', ru ? 'ru' : 'en'); res.setHeader('Cache-Control', cache); res.end(body); };
 
-module.exports = {V, W, loc, both, abs, date, cut, page, author, org, crumbs, CACHE, send};
+const local = (o, ru) => ru ? page(o, ru).replace(/href="\/#(brief|privacy|cookies|terms)"/g, 'href="/ru#$1"') : page(o, ru);   // a brief or legal link opened in a new tab stays in the page language
+module.exports = {V, W, loc, both, abs, date, cut, page: local, author, org, crumbs, CACHE, send};

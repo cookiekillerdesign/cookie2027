@@ -41,3 +41,12 @@
 .h-p small{color:#110B09}
 /* Telegram button on Labels: ink like every other Telegram button (2.73 → 6.57:1), the icon stays cream */
 .lb-cta .s{color:#110B09!important}
+
+/* ---------- 25 Dec 2026: small texts that were too faint ---------- */
+.ct-info dt{opacity:.9!important}
+.bake-h p{font-weight:700!important;font-size:max(19px,clamp(18px,1.25vw,24px))!important}
+.mc.c4 .go,.mc.c4 .go>span{color:#110B09!important}
+.fxt p{opacity:.9}.fxt.t7{color:#110B09}
+.pil .n{opacity:.75}
+@media(max-width:999px){.soul p{font-size:clamp(24px,6vw,34px)}}
+@media(pointer:coarse){.ckx-b{min-height:32px}.p-cr a,.hero .facts{display:inline-block;padding:6px 0}}

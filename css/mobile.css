@@ -243,9 +243,12 @@ html.ck-low .pv-bar,html.ck-low .ckd{backdrop-filter:none;-webkit-backdrop-filte
 /* ---------- 321–360: the dock must fit between the screen edges ---------- */
 @media (max-width:360px){
  .ckd{gap:4px;padding:5px;max-width:calc(100vw - 16px)}
- .ckd button,.ckd a{height:48px;padding:0 14px;font-size:14px}
+ .ckd button,.ckd a{height:48px;padding:0 12px;gap:6px;font-size:13px}
+ .ckd .l{min-width:76px;height:48px;padding:0 4px!important}.ckd .l span{width:34px}.ckd .l::before{left:4px;width:34px;height:36px}.ckd .l[data-on=ru]::before{transform:translateX(34px)}
  .ckd .m{width:48px}
- .ckd .g{padding:0 16px}
+ .ckd .g{padding:0 13px}
+ .tk{padding:10px 12px 10px 14px!important}.tk .tk-in{gap:8px!important}.tk b{font-size:19px!important;gap:6px!important;white-space:nowrap}html[lang=ru] .tk b{font-size:17px!important}.tk small{letter-spacing:.06em!important}
+ .ct h1,.lb h1{font-size:44px!important}   /* one line per colour: the slanted title no longer breaks in the middle */
 }
 @media (max-width:1024px){
  html{overflow-x:clip}

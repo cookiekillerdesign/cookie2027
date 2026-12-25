@@ -53,7 +53,7 @@ const article = (p, posts, works, prices, ru) => { const t = W[ru ? 'ru' : 'en']
    ${b.toc.length > 2 ? `<aside class="toc"><details open><summary><span>${lean(t.toc)}</span></summary>
     <ol>${b.toc.map(x => `<li><a href="${esc(path)}#${x.id}"><span>${esc(x.t)}</span></a></li>`).join('')}</ol></details>
     <div class="ht" aria-hidden="true"><span>${t.heat}</span><i></i><b>0°</b></div>${s ? `
-    <a class="tk-go" href="/#brief" data-brief="${s.who}" data-what="${s.what}"><span>${s.n[ru ? 1 : 0]}<small>${t.from} ${esc(price(p.service))}${s.month ? ' ' + t.month : ''}</small></span><b>${t.order} →</b></a>` : ''}</aside>` : ''}
+    <a class="tk-go" href="${loc('/', ru)}#brief" data-brief="${s.who}" data-what="${s.what}"><span>${s.n[ru ? 1 : 0]}<small>${t.from} ${esc(price(p.service))}${s.month ? ' ' + t.month : ''}</small></span><b>${t.order} →</b></a>` : ''}</aside>` : ''}
    <div class="txt">
 ${b.html}
 ${faq.length ? `<section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">${lean(t.faq)}</h2>${faq.map(f => `<details><summary><h3>${md.inline(f[0], o)}</h3></summary><p>${md.inline(f[1], o)}</p></details>`).join('')}</section>` : ''}
@@ -62,7 +62,7 @@ ${faq.length ? `<section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">${le
   </div>
  </div>
  <aside class="p-cta" aria-labelledby="cta-h"><div><h2 class="ln" id="cta-h">${lean(t.cta)}</h2><p>${t.ctaP}</p></div>
-  <div class="p-cta-r">${s ? `<p class="pr"><span>${s.n[ru ? 1 : 0]}</span><b><i>${t.from}</i> ${esc(price(p.service))}${s.month ? ` <i>${t.month}</i>` : ''}</b></p>` : ''}<p class="bt"><a class="go" href="/#brief" data-brief="${s ? s.who : ''}" data-what="${s ? s.what : ''}">${t.order} →</a><a class="tg" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener">${t.tg}</a></p><p class="mo"><a href="${loc(s && s.page || '/prices', ru)}">${s && s.page ? (ru ? 'Подробно об услуге' : 'About this service') : (ru ? 'Все цены' : 'All prices')} →</a></p></div>
+  <div class="p-cta-r">${s ? `<p class="pr"><span>${s.n[ru ? 1 : 0]}</span><b><i>${t.from}</i> ${esc(price(p.service))}${s.month ? ` <i>${t.month}</i>` : ''}</b></p>` : ''}<p class="bt"><a class="go" href="${loc('/', ru)}#brief" data-brief="${s ? s.who : ''}" data-what="${s ? s.what : ''}">${t.order} →</a><a class="tg" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener">${t.tg}</a></p><p class="mo"><a href="${loc(s && s.page || '/prices', ru)}">${s && s.page ? (ru ? 'Подробно об услуге' : 'About this service') : (ru ? 'Все цены' : 'All prices')} →</a></p></div>
   <img src="img/s-wink.webp" alt="" width="300" height="300" loading="lazy" aria-hidden="true"></aside>
  ${works.length ? `<section class="p-works" aria-labelledby="pw"><h2 class="ln" id="pw">${lean(t.works)}</h2><div>${works.map(w => `<a href="${loc('/work/' + esc(w.id), ru)}"><img src="${esc(w.thumb_url || w.img_url)}" alt="${esc(w.t)}" loading="lazy" decoding="async"><b>${esc(w.t)}</b><span>${esc(ru ? w.kr || w.k : w.k)}</span></a>`).join('')}</div></section>` : ''}
 </article>

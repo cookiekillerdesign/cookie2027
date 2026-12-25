@@ -9,6 +9,7 @@ window.CK_SB = {
 
 (() => {
  const C = window.CK_SB;
+ const until = ms => { if (AbortSignal.timeout) return AbortSignal.timeout(ms); const a = new AbortController(); setTimeout(() => a.abort(), ms); return a.signal; };   // iOS 15 has no AbortSignal.timeout
  C.on = !!(C.url && C.anon);
  /* the full client (sign-in, uploads, live updates) is for the admin only: visitors never download it */
  let client = null;
@@ -21,7 +22,7 @@ window.CK_SB = {
  };
  /* public pages need two reads and one insert: plain requests to the same REST API, same row-level rules */
  const rest = async (path, init = {}) => {
-  const r = await fetch(`${C.url}/rest/v1/${path}`, { ...init, headers: { apikey: C.anon, ...init.headers }, signal: AbortSignal.timeout(8000) });
+  const r = await fetch(`${C.url}/rest/v1/${path}`, { ...init, headers: { apikey: C.anon, ...init.headers }, signal: until(8000) });
   if (!r.ok) throw new Error(`rest ${r.status}`);
   return init.method === 'POST' ? true : r.json();
  };
@@ -51,7 +52,7 @@ window.CK_SB = {
     First our own endpoint: it saves the lead and pings Telegram. If it is unreachable, the lead goes straight to the database. */
  C.brief = async b => {
   try {
-   const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b), signal: AbortSignal.timeout(8000) });
+   const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b), signal: until(8000) });
    if (r.ok) return true; if (r.status === 400) return false;
   } catch (e) {}
   try {

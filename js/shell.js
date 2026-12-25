@@ -76,7 +76,7 @@
    <h2 id="sh-bh" class="sh-vh">${t('h').replace(/<[^>]+>/g, '')}</h2>
    ${q('who', 0, num(1) + t('who'))}${q('what', 1, num(2) + t('what'), true, t('whatS'))}${q('when', 2, num(3) + t('when'), false, '', `<label class="sh-f sh-date"><input name="date" type="date" min="${new Date().toISOString().slice(0, 10)}" value="${esc(keep.date || '')}"><span>${t('date')}</span></label>`)}${q('budget', 3, num(4) + t('bud'))}
    <fieldset class="sh-q sh-q-f" style="--d:7"><legend>${num(5)}${R ? 'Подробности' : 'The details'}</legend>
-   <label class="sh-f" style="--d:7"><textarea name="about" rows="3" enterkeyhint="enter" autocapitalize="sentences">${esc(keep.about || '')}</textarea><span>${t('about')}</span></label>
+   <label class="sh-f" style="--d:7"><textarea name="about" rows="3" maxlength="3300" enterkeyhint="enter" autocapitalize="sentences">${esc(keep.about || '')}</textarea><span>${t('about')}</span></label>
    <label class="sh-f" style="--d:8"><input name="music" type="text" inputmode="url" autocapitalize="off" spellcheck="false" enterkeyhint="next" maxlength="300" value="${esc(keep.music || '')}"><span>${t('music')}</span></label>
    <label class="sh-f" style="--d:8"><input name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" value="${esc(keep.name || '')}"><span>${t('name')}</span></label>
    <label class="sh-f" style="--d:9"><input name="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" value="${esc(keep.contact || '')}"><span>${t('contact')}</span></label>
@@ -128,7 +128,7 @@
  let lastFocus = null, current = null;
  const lockOn = () => body.classList.add('lock');
  const lockOff = () => { if (!$('.ckm.open,.menu.open,.cs.open')) body.classList.remove('lock'); };   // a case sheet underneath keeps the page locked
- const closeMenus = () => { const m = $('.menu.open'); if (m) $('#burger')?.click(); const k = $('.ckm.open'); if (k) $('.ckd .m')?.click(); };
+ const closeMenus = () => { const m = $('.menu.open'); if (m) $('#burger')?.click(); const k = $('.ckm.open'); if (k) $('.ckm-x', k)?.click(); };   // its button moved from the dock to the header: the old selector closed nothing and the brief opened under the menu
  const openBrief = (who, what) => {
   who = {artist: 'artists', label: 'labels', brand: 'brands', product: 'brands'}[who] || who;   // ?type=artist works as well as artists
   if (current === brief) return; closeAll(true); closeMenus();
@@ -188,7 +188,8 @@
   const g = gaps(), er = $('.sh-err', brief);
   $('[name=name]', brief).closest('.sh-f').classList.toggle('bad', g.includes('needName')); $('[name=contact]', brief).closest('.sh-f').classList.toggle('bad', g.includes('needContact'));
   er.textContent = g.map(t).join(' ');
-  if (g.length) { brief.classList.remove('shake'); void brief.offsetWidth; brief.classList.add('shake'); navigator.vibrate && navigator.vibrate([10, 40, 10]);
+  $('[name=what]', brief).closest('fieldset').classList.toggle('bad', g.includes('needWhat'));
+  if (g.length) { toast(t(g[0]), true);   // on a phone the message under the form is off the screen: say it at the top too brief.classList.remove('shake'); void brief.offsetWidth; brief.classList.add('shake'); navigator.vibrate && navigator.vibrate([10, 40, 10]);
    $({needWhat: '[name=what]', needName: '[name=name]', needContact: '[name=contact]'}[g[0]], brief).focus(); }
   return !g.length;
  };
@@ -205,7 +206,7 @@
    const rows = [[ru() ? 'Клиент' : 'Client', f.get('name')], [ru() ? 'Что печём' : 'Baking', f.getAll('what').map(v => L('what', v)).join(' + ')], [ru() ? 'Когда' : 'When', f.get('date') || L('when', f.get('when'))], [ru() ? 'Бюджет' : 'Budget', L('budget', f.get('budget'))], [ru() ? 'Время' : 'Time', `${p2(now.getDate())}.${p2(now.getMonth() + 1)}.${now.getFullYear()} ${p2(now.getHours())}:${p2(now.getMinutes())}`]];
    $('[data-rc=rows]', d).innerHTML = rows.filter(r => String(r[1] || '').trim()).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(String(v).trim().slice(0, 80))}</dd></div>`).join(''); } d.classList.add('on'); rain(); navigator.vibrate && navigator.vibrate([12, 60, 24]); setTimeout(() => d.focus({preventScroll:true}), 700); };
  brief.addEventListener('change', heat);
- const recheck = () => { if ($('.sh-err', brief).textContent && !gaps().length) { $('.sh-err', brief).textContent = ''; $$('.sh-f.bad', brief).forEach(x => x.classList.remove('bad')); } };
+ const recheck = () => { if ($('.sh-err', brief).textContent && !gaps().length) { $('.sh-err', brief).textContent = ''; $$('.bad', brief).forEach(x => x.classList.remove('bad')); } };
  brief.addEventListener('input', e => { heat(); filled(); recheck(); const fm = e.target.form; if (fm) draft.save(fm); });
  brief.addEventListener('change', e => { recheck(); const fm = e.target.form; if (fm) draft.save(fm); });
  brief.addEventListener('submit', e => {
@@ -348,7 +349,7 @@
 
  /* ---------- toast ---------- */
  let tt = 0;
- const toast = msg => { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 3200); };
+ const toast = (msg, bad) => { toastEl.textContent = msg; toastEl.classList.toggle('bad', !!bad); toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 3200); };
 
  /* ---------- wiring (capture phase: runs before page transitions) ---------- */
  document.addEventListener('click', e => {

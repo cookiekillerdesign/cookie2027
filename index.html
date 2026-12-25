@@ -327,8 +327,8 @@ html.ck-touch #ld.whitehot .num{filter:none;scale:1;text-shadow:0 0 14px #FFD166
 @media (max-width:700px){.tix{grid-template-columns:minmax(0,1fr)!important}html[lang=ru] .tk b{font-size:22px!important}}
 @media (max-width:999px){.hero .pick{margin-top:18px;font-size:11px}.hero .facts{font-size:13px;margin-top:12px}}
 </style>
-<link rel="stylesheet" href="css/fx.css?v=20261225c">
-<link rel="stylesheet" href="css/shell.css?v=20261225c">
+<link rel="stylesheet" href="css/fx.css?v=20261225d">
+<link rel="stylesheet" href="css/shell.css?v=20261225d">
 <script>try{if(sessionStorage.getItem('ck-t'))document.documentElement.classList.add('ck-in')}catch(e){}</script>
 <style>
 /* Figma 46:382 - hero title in Anton CK, skewed like the rest of the poster type; sizes scale from 90px @1920 */
@@ -350,8 +350,8 @@ html[lang=ru] .hero .h-pos{letter-spacing:0}   /* the longer Russian line stops 
 .pre .hero .h-pos{opacity:0}
 .hero .h-pos{transition:opacity .5s .15s}
 </style>
-<link rel="stylesheet" href="css/mobile.css?v=20261225c">
-<link rel="stylesheet" href="css/a11y.css?v=20261225c">
+<link rel="stylesheet" href="css/mobile.css?v=20261225d">
+<link rel="stylesheet" href="css/a11y.css?v=20261225d">
 <style>
 /* ── Home → Menu: keep scrolling past the hero and the oven floor rises; at full pull the door shuts onto Work ── */
 .pull{position:fixed;left:0;right:0;bottom:0;z-index:60;height:calc(var(--pp,0) * 46vh);pointer-events:none;color:#FFF4E5}
@@ -483,9 +483,9 @@ body.go .hint{opacity:calc(1 - var(--pp,0) * 4);transform:none}
 <div class="cur" id="cur" aria-hidden="true"><i></i></div>
 
 <script src="js/lenis.min.js?v=20261207a"></script>
-<script src="js/fx.js?v=20261225c"></script>
-<script src="js/sb.js?v=20261225c"></script>
-<script src="js/shell.js?v=20261225c"></script>
+<script src="js/fx.js?v=20261225d"></script>
+<script src="js/sb.js?v=20261225d"></script>
+<script src="js/shell.js?v=20261225d"></script>
 <script src="js/mobile.js?v=20261207b" defer></script>
 <script>
 'use strict';
@@ -715,7 +715,7 @@ if ((CKx && CKx.arrived) || RM || !CKx || wentBack) {
   let d = `M0 100V${(w * .5 + Math.sin(t) * w * .3).toFixed(2)}`;
   for (let x = 10; x <= 100; x += 10) d += `L${x} ${(w * (1 - Math.sin(x / 100 * Math.PI)) * .5 + Math.sin(t + x / 14) * w * .35).toFixed(2)}`;
   path.setAttribute('d', d + 'V100Z');
-  if (pull >= 1 && !gone) { gone = true; navigator.vibrate && navigator.vibrate(18); setTimeout(() => window.CK ? CK.cover('/work') : (location.href = '/work'), 120); }
+  if (pull >= 1 && !gone) { gone = true; navigator.vibrate && navigator.vibrate(18); const to = document.documentElement.lang === 'ru' ? '/ru/work' : '/work'; setTimeout(() => window.CK ? CK.cover(to) : (location.href = to), 120); }
   requestAnimationFrame(tick);
  };
  /* say exactly where the pull leads, in the page language */
@@ -742,7 +742,10 @@ if ((CKx && CKx.arrived) || RM || !CKx || wentBack) {
  const egg = document.getElementById('egg'), hero = document.querySelector('.hero') || document.body, cv = document.getElementById('mex'), h = document.getElementById('egg-t');
  if (!egg || !cv) return;
  // headline split into letters for the drop-in; the second line stays cream
- const lines = ['YOU POKED', 'THE COOKIE.'];
+ const RUS = document.documentElement.lang === 'ru', lines = RUS ? ['НЕ НАДО БЫЛО', 'ТЫКАТЬ.'] : ['YOU POKED', 'THE COOKIE.'];
+ if (RUS) { const put = (q, v) => { egg.querySelector(q).textContent = v; };
+  put('.egg-k', 'Секретный рецепт · 10/10'); put('.egg-tx p', 'Десять тычков в шефа. Пряничная бригада всё видела и такого не прощает. Ложись поудобнее - крышка уже едет. Или испеки со мной что-нибудь, и тебя отпустят.');
+  put('.egg-row [data-egg-x]', 'Выпустите меня'); put('[data-egg-brief]', 'Договориться'); egg.querySelector('.egg-x').setAttribute('aria-label', 'Закрыть'); egg.querySelector('.egg-img').alt = 'Два пряничных человечка укладывают человека в гроб'; }
  let i = 0;
  h.innerHTML = lines.map((l, k) => '<b class="el">' + [...l].map(c => c === ' ' ? ' ' : `<span style="--i:${i++}">${k ? `<em>${c}</em>` : c}</span>`).join('') + '</b>').join(' ');   /* each line leans by itself */
  let n = 0, t0 = 0, back = null;
@@ -791,6 +794,6 @@ if ((CKx && CKx.arrived) || RM || !CKx || wentBack) {
  'requestIdleCallback' in window ? requestIdleCallback(run, {timeout: 3000}) : setTimeout(run, 1500);
 })();
 </script>
-<script src="js/track.js?v=20261225c" defer></script>
+<script src="js/track.js?v=20261225d" defer></script>
 </body>
 </html>

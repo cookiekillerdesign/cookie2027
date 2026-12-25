@@ -65,12 +65,12 @@
   const close = () => { const x = $('[data-cs-close]', cs); x && x.click(); };
   new MutationObserver(() => {
    const open = cs.classList.contains('open');
-   if (open && !pushed && mobile()) { pushed = true; history.pushState({ckCase: 1}, '', location.href); }
+   if (open && !pushed) { pushed = true; history.pushState({ckCase: 1}, '', location.href); }
    if (!open && pushed) { pushed = false; skipPop = true; history.back(); }   // closed by ✕/Esc/swipe: drop our entry
    if (!open) { cs.style.translate = ''; cs.style.transition = ''; }
   }).observe(cs, {attributes: true, attributeFilter: ['class']});
   addEventListener('popstate', () => {
-   if (skipPop) { skipPop = false; return; }
+   if (skipPop) { skipPop = false; if (/^#(?!brief|privacy|cookies|terms)[\w-]+$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); return; }   // the entry under ours still carried #case: a reload would reopen it
    if (cs.classList.contains('open')) { pushed = false; close(); }
   });
 

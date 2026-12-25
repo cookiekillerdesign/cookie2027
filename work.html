@@ -97,6 +97,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .top h1 .lt{display:inline-block;overflow:clip;overflow-clip-margin:.1em .02em}
 .top h1 .lt>span{display:inline-block}
 .top h1 sup{font:400 clamp(22px,3vw,54px)/1 Anton,"Anton Fallback",Impact,sans-serif;color:var(--black);margin-left:.15em;margin-top:.1em;transform:none}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .top .row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px 40px;margin-top:clamp(18px,2.4vw,40px)}
 .top p{max-width:40ch;font-size:clamp(17px,1.4vw,24px);line-height:1.35}
 .top p b{color:var(--black)}
@@ -233,8 +234,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  .pv-c .pv-m{box-shadow:0 14px 30px -18px rgba(17,11,9,.6)!important}
 }
 </style>
-<link rel="stylesheet" href="css/fx.css?v=20261225c">
-<link rel="stylesheet" href="css/shell.css?v=20261225c">
+<link rel="stylesheet" href="css/fx.css?v=20261225d">
+<link rel="stylesheet" href="css/shell.css?v=20261225d">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('ck-t'))document.documentElement.classList.add('ck-in')}catch(e){}</script>
 <style>
 /* Case sheet, old layout: slides scroll down on the left, facts stay pinned on the right */
@@ -417,8 +418,8 @@ addEventListener('DOMContentLoaded',()=>{
 .pv-c:hover .pv-cap span{gap:.25em;color:#FFF4E5!important}
 .pv-c:hover .pv-cap span::before{width:.9em}
 </style>
-<link rel="stylesheet" href="css/mobile.css?v=20261225c">
-<link rel="stylesheet" href="css/a11y.css?v=20261225c">
+<link rel="stylesheet" href="css/mobile.css?v=20261225d">
+<link rel="stylesheet" href="css/a11y.css?v=20261225d">
 <style>
 /* case gallery: uploaded slides keep their own proportions - nothing cropped, nothing overlapping */
 .cs-g>figure.gal{aspect-ratio:auto!important;height:auto!important}
@@ -710,8 +711,9 @@ addEventListener('DOMContentLoaded',()=>{
 </header>
 
 <main id="main">
+ <h1 class="vh" data-i="h1v">Work: band logos, covers and websites</h1>
  <section class="top" aria-labelledby="h1">
-  <h1 id="h1" class="ant"><span id="h1t">THE MENU</span><sup id="cnt">12</sup></h1>
+  <div id="h1" class="ant"><span id="h1t">THE MENU</span><sup id="cnt">12</sup></div>
   <div class="row">
    <p data-i="lead">Logos, sigils, covers and sites. <b>Each one drawn for a single band, label or brand.</b> Open any to see what was asked and what I did.</p>
    <div class="flt" role="group" aria-label="Filter" id="flt"><i></i></div>
@@ -745,9 +747,9 @@ addEventListener('DOMContentLoaded',()=>{
 <div class="peek" id="peek" aria-hidden="true"><span data-i="peek">OPEN →</span></div>
 
 <script src="js/lenis.min.js?v=20261207a"></script>
-<script src="js/fx.js?v=20261225c"></script>
-<script src="js/sb.js?v=20261225c"></script>
-<script src="js/shell.js?v=20261225c"></script>
+<script src="js/fx.js?v=20261225d"></script>
+<script src="js/sb.js?v=20261225d"></script>
+<script src="js/shell.js?v=20261225d"></script>
 <script src="js/mobile.js?v=20261207b" defer></script>
 <script>
 'use strict';
@@ -761,11 +763,13 @@ const WORKS = [{"id":"nomoremorse","t":"Nø Mø[RE]morse","k":"Band logo","kr":"
 /* ================= i18n ================= */
 const RU = {'f-logos':'Логотипы групп',skip:'К содержимому', 'n-work':'Работы', 'n-about':'Обо мне','n-prices':'Цены','n-labels':'Лейблам', 'n-blog':'Блог','n-contact':'Контакты', go:'Заказать',
  lead:'Логотипы, сигилы, обложки и сайты. <b>Каждый нарисован для одной группы, лейбла или бренда.</b> Открой любой: внутри задача и что я сделал.',
- 'ov-a':'ГОЛОДЕН', 'ov-b':'ЕЩЁ?', 'ov-p':'50% вперёд, 50% - когда работа подтверждена. Все файлы и все права твои.', l1:'Конфиденциальность', 'b-go':'ЗАКАЗАТЬ', motto:'Испечено, пока горят небеса', terms:'Условия',
+ 'h1v':'Работы: логотипы групп, обложки и сайты','ov-a':'ГОЛОДЕН', 'ov-b':'ЕЩЁ?', 'ov-p':'50% вперёд, 50% - когда работа подтверждена. Все файлы и все права твои.', l1:'Конфиденциальность', 'b-go':'ЗАКАЗАТЬ', motto:'Испечено, пока горят небеса', terms:'Условия',
  'cv-go':'ХОЧУ ТАКОЕ', peek:'СМОТРЕТЬ →'};
 const TITLE = {en:'THE MENU', ru:'МЕНЮ'};
 const FILTERS = [['all', 'All', 'Все'], ['logo', 'Logos', 'Логотипы'], ['art', 'Artwork', 'Арт'], ['web', 'Web', 'Сайты']];
 const LANG = document.documentElement.dataset.loc === 'ru' ? 'ru' : 'en';   // the address decides: /ru/… is Russian (api/ru.js), everything else is English
+/* the type of work under a title; a field left empty in the admin falls back instead of drawing an empty badge */
+const kindOf = (w, ru) => (ru ? w.kr || {logo: 'Логотип', art: 'Арт', web: 'Сайт'}[w.f] || w.k : w.k || {logo: 'Logo', art: 'Artwork', web: 'Website'}[w.f] || w.kr) || '';
 const EN = {}; $$('[data-i]').forEach(el => { EN[el.dataset.i] = el.innerHTML; });
 const t = k => (LANG === 'ru' && RU[k]) || EN[k] || k;
 let filter = 'all';
@@ -782,7 +786,7 @@ const pill = () => { const b = $(`#flt [data-f="${filter}"]`), i = $('#flt i'); 
 const renderGrid = () => {
  $('#grid').innerHTML = WORKS.map((w, i) => `<a class="card" href="${LANG === 'ru' ? '/ru' : ''}/work/${w.id}" data-case="${w.id}" data-f="${w.f}">
   <span class="ph"><span class="num">N°${String(i + 1).padStart(2, '0')}</span><img src="${thumb(w)}" alt="${esc(w.t)}" width="800" height="450" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async"></span>
-  <span class="cap"><h2 class="ant">${esc(w.t)}</h2><span class="k">${esc(LANG === 'ru' ? w.kr : w.k)}</span></span></a>`).join('');
+  <span class="cap"><h2 class="ant">${esc(w.t)}</h2><span class="k">${esc(kindOf(w, LANG === 'ru'))}</span></span></a>`).join('');
  observe(); applyFilter(true);
 };
 const applyLang = () => {
@@ -790,7 +794,7 @@ const applyLang = () => {
  $$('[data-i]').forEach(el => { el.innerHTML = t(el.dataset.i); });
  $$('[data-lang]').forEach(b => { b.textContent = LANG === 'ru' ? 'EN' : 'RU'; b.setAttribute('aria-label', LANG === 'ru' ? 'Switch to English' : 'Переключить на русский'); });
  title(); renderFilters();
- $$('.card').forEach(c => { const w = WORKS.find(x => x.id === c.dataset.case); $('.k', c).textContent = LANG === 'ru' ? w.kr : w.k; });
+ $$('.card').forEach(c => { const w = WORKS.find(x => x.id === c.dataset.case); $('.k', c).textContent = kindOf(w, LANG === 'ru'); });
  if (csOpen) fillCase(csIdx);
  document.body.classList.add('ready');
 };
@@ -857,15 +861,15 @@ const fillCase = (i, swap) => {
  const w = WORKS[i], nx = WORKS[(i + 1) % WORKS.length], c = CROPS[i % CROPS.length], ru = LANG === 'ru';
  $('#cs-n').textContent = String(i + 1).padStart(2, '0'); $('#cs-t').textContent = String(WORKS.length).padStart(2, '0');
  const F = {logo:['Logo', 'Логотип'], art:['Artwork', 'Арт'], web:['Website', 'Сайт']}[w.f] || ['Work', 'Работа'];
- csIn.innerHTML = `<div class="cs-info" data-lenis-prevent><span class="cs-lab">${esc(ru ? w.kr : w.k)}</span>
+ csIn.innerHTML = `<div class="cs-info" data-lenis-prevent><span class="cs-lab">${esc(kindOf(w, ru))}</span>
   <h2 id="cs-h">${CKlean(esc(w.t))}</h2>
   <div class="cs-row"><div><a class="order" href="#brief" data-brief><span>${ru ? 'ЗАКАЗАТЬ' : 'LET’S WORK'} →</span></a></div>
-   <dl><dt>${ru ? 'Что' : 'What'}</dt><dd>${esc(ru ? w.kr : w.k)}</dd><dt>${ru ? 'Раздел' : 'Course'}</dt><dd>${F[ru ? 1 : 0]}</dd><dt>${ru ? 'Студия' : 'Studio'}</dt><dd>cookiekiller®</dd><dt>${ru ? 'Испечено' : 'Baked in'}</dt><dd>${ru ? 'Кишинёв' : 'Chișinău'}</dd></dl></div>
+   <dl><dt>${ru ? 'Что' : 'What'}</dt><dd>${esc(kindOf(w, ru))}</dd><dt>${ru ? 'Раздел' : 'Course'}</dt><dd>${F[ru ? 1 : 0]}</dd><dt>${ru ? 'Студия' : 'Studio'}</dt><dd>cookiekiller®</dd><dt>${ru ? 'Испечено' : 'Baked in'}</dt><dd>${ru ? 'Кишинёв' : 'Chișinău'}</dd></dl></div>
   ${story(w, ru)}
   <button class="cs-next nx3" type="button" data-cs="1" aria-label="${ru ? 'Следующий кейс' : 'Next case'}: ${esc(nx.t)}">
    <span class="nx3-top"><span>${ru ? 'Следующий кейс' : 'Next case'}</span><span>${String((i + 1) % WORKS.length + 1).padStart(2, '0')} / ${String(WORKS.length).padStart(2, '0')}</span></span>
    <span class="nx3-row"><span class="nx3-im"><img src="${thumb(nx)}" alt="" loading="lazy" decoding="async"></span>
-    <span class="nx3-tx"><span class="t">${esc(nx.t)}</span><span class="k">${esc(ru ? nx.kr : nx.k)}</span></span>
+    <span class="nx3-tx"><span class="t">${esc(nx.t)}</span><span class="k">${esc(kindOf(nx, ru))}</span></span>
     <i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>
   </button></div>
   <div class="cs-g" data-lenis-prevent>${(w.gallery && w.gallery.length) ? '' : `<figure class="full"><img id="cs-img" src="${full(w)}" alt="${esc(w.t)}" width="1600" height="900"></figure>`}
@@ -949,7 +953,7 @@ const openCase = (id, card) => {
   list = WORKS.filter(w => (filter === 'all' || w.a === filter) && (ftype === 'any' || w.f === ftype));
   const sg = sig(), fresh = sg !== built;
   if (fresh) { built = sg;
-   g.innerHTML = WORKS.map((w, k) => `<a class="pv-c" href="${LANG === 'ru' ? '/ru' : ''}/work/${esc(w.id)}" data-id="${esc(w.id)}"><div class="pv-m"><img src="${thumb(w)}" alt="${esc(w.t)}" width="800" height="450" ${k < (innerWidth > 700 ? 2 : 1) ? 'fetchpriority="high"' : k > 3 ? 'loading="lazy"' : ''} decoding="async"></div><div class="pv-cap"><span><b class="tt">${CKlean(esc(w.t))}</b></span><small>${esc(L() ? w.kr : w.k)}</small><i>↘</i></div></a>`).join(''); }
+   g.innerHTML = WORKS.map((w, k) => `<a class="pv-c" href="${LANG === 'ru' ? '/ru' : ''}/work/${esc(w.id)}" data-id="${esc(w.id)}"><div class="pv-m"><img src="${thumb(w)}" alt="${esc(w.t)}" width="800" height="450" ${k < (innerWidth > 700 ? 2 : 1) ? 'fetchpriority="high"' : k > 3 ? 'loading="lazy"' : ''} decoding="async"></div><div class="pv-cap"><span><b class="tt">${CKlean(esc(w.t))}</b></span><small>${esc(kindOf(w, L()))}</small><i>↘</i></div></a>`).join(''); }
   const on = new Map(list.map((w, k) => [w.id, k])), SP = [7, 5, 5, 7, 6, 6];
   $$('.pv-c', g).forEach(c => { const k = on.get(c.dataset.id), show = k !== undefined;
    c.hidden = !show; if (show) { c.dataset.s = SP[k % 6]; c.style.setProperty('--d', (k % 2) * .06 + 's'); } });
@@ -988,7 +992,7 @@ const openCase = (id, card) => {
   const gh = $('#pv-ghost'); gh.classList.add('sw');
   $('#pv-bn').innerHTML = String(i + 1).padStart(2, '0'); $('#pv-bt').textContent = '/' + String(list.length).padStart(2, '0');
   $('#pv-bn').animate([{transform: 'translateY(100%)'}, {transform: 'none'}], {duration: 700, easing: 'cubic-bezier(.16,1,.3,1)'});
-  swT = setTimeout(() => { cap.firstElementChild.innerHTML = `${esc(w.t)}<small>${esc(L() ? w.kr : w.k)}</small>`; cap.classList.remove('sw'); gh.textContent = w.t; gh.classList.remove('sw'); }, force ? 0 : 160);
+  swT = setTimeout(() => { cap.firstElementChild.innerHTML = `${esc(w.t)}<small>${esc(kindOf(w, L()))}</small>`; cap.classList.remove('sw'); gh.textContent = w.t; gh.classList.remove('sw'); }, force ? 0 : 160);
  };
  const lay = () => {
   const W = sl.clientWidth, sw = W < 768 ? W * .74 : W < 1025 ? W * .5 : Math.min(W * .32, 520), gap = sw * 1.08;
@@ -1145,6 +1149,6 @@ const deep = location.hash.slice(1); if (WORKS.some(w => w.id === deep)) setTime
  st.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50 && !lb.classList.contains('zoom')) dx < 0 ? show(i + 1, 1) : show(i - 1, -1); });
 })();
 </script>
-<script src="js/track.js?v=20261225c" defer></script>
+<script src="js/track.js?v=20261225d" defer></script>
 </body>
 </html>

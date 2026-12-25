@@ -43,7 +43,7 @@ const render = (name, prices) => {
 };
 
 module.exports = async (req, res) => {
- const q = req.query || Object.fromEntries(new URL(req.url, SITE).searchParams), name = PAGES[q.p] ? q.p : 'index';
+ const q = req.query || Object.fromEntries(new URL(req.url, SITE).searchParams), name = Object.hasOwn(PAGES, q.p || '') ? q.p : 'index';
  try { return send(res, true, 200, render(name, name === 'labels' ? await pricing() : null), CACHE); }
  catch (e) { console.error('ru', e && e.message); res.statusCode = 307; res.setHeader('Location', PAGES[name]); res.setHeader('Cache-Control', 'no-store'); return res.end(); }   // never a dead end: the English page
 };
