@@ -39,8 +39,6 @@
 .lb-h2 p,.price>.sub-h p,.ct-lead{font-size:max(19px,clamp(18px,1.4vw,24px))!important}
 .pg-prices .b-hero p,.pg-logos .b-hero p{font-size:clamp(19px,1.45vw,26px)}
 .h-p small{color:#110B09}
-/* Telegram button on Labels: ink like every other Telegram button (2.73 → 6.57:1), the icon stays cream */
-.lb-cta .s{color:#110B09!important}
 
 /* ---------- 25 Dec 2026: small texts that were too faint ---------- */
 .ct-info dt{opacity:.9!important}
