@@ -53,7 +53,7 @@ ${soft ? `<section class="p-next rd" aria-labelledby="rd"><h2 class="ln" id="rd"
 
 /* ---------- /band-logos ---------- */
 const logos = (ru, price, W_, posts) => { const l = +ru, t = W[ru ? 'ru' : 'en'], C = LOGOS, path = loc('/band-logos', ru), m = meta('/band-logos', ru, price);
- const mine = W_.filter(w => w.f === 'logo' && w.a === 'artists').slice(0, 9), faq = C.faq.map(x => x[l]).concat(MONEY.slice(0, 5).map(x => x[l]));
+ const mine = W_.filter(w => w.f === 'logo' && w.a === 'artists').slice(0, 9), faq = C.faq.map(x => x[l]).concat(MONEY.slice(0, 6).map(x => x[l]));
  const read = ['how-much-does-a-band-logo-cost', 'unreadable-metal-logo', 'what-files-should-a-designer-give-you'].map(s => posts.find(p => p.slug === s && has(p, ru))).filter(Boolean);
  return page({cls: 'b-index pg-logos', cur: '/work', css: 'pages.css', path, other: loc('/band-logos', !ru), alt: both('/band-logos'), ...m, who: 'artists', what: 'logo', img: mine[0] && /^https/.test(mine[0].img_url) ? mine[0].img_url : '',
   ld: [crumbs(ru, [[SERVICES['band-logo'].n[l], path]]), service('band-logo', l, price, path, C.lead[l]), faqLd(faq)],

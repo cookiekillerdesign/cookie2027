@@ -30,6 +30,8 @@ const META = {
 const MONEY = [
  [['How does payment work?', '50% up front to start. The other 50% when you have seen the finished work and approved it. After that I send every file.'],
   ['Как проходит оплата?', '50% предоплаты, и я начинаю. Остальные 50% - когда ты увидел готовую работу и подтвердил её. Сразу после этого присылаю все файлы.']],
+ [['What if I cancel the project?', 'If you cancel before you approve the finished work, I return your prepayment. The sketches and the rights to them stay with me.'],
+  ['А если я отменю проект?', 'Если отменишь до того, как подтвердил готовую работу, верну предоплату. Эскизы и права на них остаются у меня.']],
  [['Who owns the work?', 'You do. After the final payment you get full copyright in the finished work: print it, sell it, animate it, register it. I only keep the right to show it in my portfolio and on my social media.'],
   ['Кому принадлежит работа?', 'Тебе. После полной оплаты все авторские права на готовую работу переходят к тебе: печатай, продавай, анимируй, регистрируй. За мной остаётся только право показывать её в портфолио и соцсетях.']],
  [['Do I get the source files?', 'Yes, always. The working files, plus everything exported for print and screens. You never have to come back to me just to change a size.'],
