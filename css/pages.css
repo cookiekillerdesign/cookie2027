@@ -16,10 +16,10 @@
 .plan{display:flex;flex-direction:column;min-height:clamp(440px,36vw,600px);padding:clamp(24px,2.6vw,44px);border-radius:clamp(20px,1.8vw,28px);background:var(--black);color:var(--white);box-shadow:0 20px 40px rgba(17,11,9,.25);scroll-margin-top:110px}
 .three-up .plan{padding:clamp(22px,2vw,36px)}
 .three-up .plan.hot{background:var(--white);color:var(--black)}
-.plan .tag{align-self:flex-start;margin-bottom:18px;padding:6px 12px;border-radius:99px;background:var(--green);color:var(--black);font:700 13px/1 Onest,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.plan .tag{align-self:flex-start;margin-bottom:18px;padding:6px 12px;border-radius:99px;background:var(--green);color:var(--black);font:700 13px/1 Onest,"Onest Fallback",sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .plan .tag.mute{background:rgba(255,244,229,.14);color:var(--white)}
-.plan h3{font:400 clamp(40px,3.6vw,68px)/var(--lh) var(--display)}
-.three-up .plan h3{font-size:clamp(38px,3vw,58px)}
+.plan :is(h2,h3){font:400 clamp(40px,3.6vw,68px)/var(--lh) var(--display)}
+.three-up .plan h2{font-size:clamp(38px,3vw,58px)}
 .plan .for{margin-top:10px;font-weight:500;line-height:1.4;opacity:.8}
 .plan ul{display:grid;gap:9px;margin:22px 0 0;padding:0;list-style:none;font-size:clamp(16px,1.1vw,19px);line-height:1.35}
 .plan li{display:flex;gap:10px}
@@ -34,7 +34,7 @@
 .cta{display:inline-flex;align-self:flex-start;margin-top:22px;color:var(--white);--line:var(--white);--fill:transparent;--hover:var(--white);--ink:var(--black)}
 .plan.hot .cta{color:var(--black);--line:var(--bg2);--fill:var(--bg2)}
 .three-up .plan.hot .cta{color:var(--white);--line:var(--black);--fill:var(--black);--hover:var(--bg2)}
-.cta-l,.cta-a{display:inline-flex;align-items:center;justify-content:center;height:60px;border:1.5px solid var(--line);border-radius:99px;background:var(--fill);font:700 17px/1 Onest,sans-serif;transition:background .25s,color .25s,border-color .25s,transform .45s var(--e-pop)}
+.cta-l,.cta-a{display:inline-flex;align-items:center;justify-content:center;height:60px;border:1.5px solid var(--line);border-radius:99px;background:var(--fill);font:700 17px/1 Onest,"Onest Fallback",sans-serif;transition:background .25s,color .25s,border-color .25s,transform .45s var(--e-pop)}
 .cta-l{padding:0 28px}.cta-a{width:60px}.cta-a .ar{width:20px;height:20px}
 .cta:hover .cta-l,.cta:hover .cta-a{background:var(--hover);border-color:var(--hover);color:var(--ink)}
 .cta:hover .cta-a{transform:rotate(45deg)}
@@ -48,7 +48,7 @@
 .dish .row{display:contents}
 .dish .nm{grid-column:1;font-weight:700;font-size:clamp(18px,1.35vw,22px);line-height:1.2}
 .dish .pr{grid-area:1/2/span 2;display:flex;flex-direction:column;align-items:flex-end;gap:3px;padding-right:.18em;font:400 clamp(36px,2.8vw,52px)/1 var(--display);white-space:nowrap;transform:skewX(-12deg)}
-.dish .pr i{font:600 12px/1 Onest,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.75;transform:skewX(12deg)}
+.dish .pr i{font:600 12px/1 Onest,"Onest Fallback",sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.75;transform:skewX(12deg)}
 .dish .in{grid-column:1;font-weight:500;font-size:15px;line-height:1.45;opacity:.78}
 .dish .go{position:relative;grid-area:1/3/span 2;width:0;height:48px;border-radius:50%;background:var(--white);color:var(--black);opacity:0;overflow:hidden;transition:width .35s var(--e-out),opacity .25s}
 .dish .go::before{content:"→";position:absolute;inset:0;display:grid;place-items:center;font-size:22px}

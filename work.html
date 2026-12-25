@@ -26,6 +26,11 @@
 <link rel="alternate" hreflang="x-default" href="https://cookie2027-ehqw.vercel.app/work">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="type/antonck.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* the menu and its first pictures start loading before anything else; js/sb.js picks the same answer up */
+window.ckWorks = fetch('/api/works').then(r => r.ok ? r.json() : null).then(w => { (w || []).slice(0, 2).forEach(x => { const i = new Image(); i.fetchPriority = 'high'; i.src = x.thumb_url || x.img_url; }); return w; }).catch(() => null);
+</script>
+<link rel="preconnect" href="https://ivvxdftcemutnjlcznnz.supabase.co">
 <link rel="preload" href="type/onest-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* =====================================================================
@@ -38,11 +43,14 @@
 @font-face{font-family:Onest;src:url(type/onest-var-ext.woff2) format("woff2-variations");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+A720-A7FF}
 @font-face{font-family:Onest;src:url(type/onest-var-cyr.woff2) format("woff2-variations");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Anton;src:url(type/antonck.woff2) format("woff2");font-display:block}
+/* stand-ins with the same widths and heights as our fonts: when the real ones arrive, nothing on the page moves */
+@font-face{font-family:"Anton Fallback";src:local("Arial"),local("Roboto"),local("Helvetica"),local("Liberation Sans");size-adjust:70%;ascent-override:168%;descent-override:47%;line-gap-override:0%;unicode-range:U+0020-007E,U+00A0-024F,U+0400-04FF,U+2010-2026,U+20AC}
+@font-face{font-family:"Onest Fallback";src:local("Arial"),local("Roboto"),local("Helvetica"),local("Liberation Sans");font-weight:100 900;size-adjust:107%;ascent-override:90.7%;descent-override:28.5%;line-gap-override:0%;unicode-range:U+0020-007E,U+00A0-024F,U+0400-04FF,U+2010-2026,U+20AC}
 :root{--bg:#F42D16;--bg2:#F65B43;--white:#FFF4E5;--black:#110B09;--green:#80F566;--orange:#F58634;--tg:#279FDB;
  --pad:clamp(18px,6.25vw,120px);--e-out:cubic-bezier(.16,1,.3,1);--e-io:cubic-bezier(.76,0,.24,1);--e-pop:cubic-bezier(.34,1.56,.64,1)}
 *,*::before,*::after{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%;overflow-x:clip}
-body{background:var(--bg);color:var(--white);font:400 16px/1.4 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{background:var(--bg);color:var(--white);font:400 16px/1.4 Onest,"Onest Fallback",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 body.lock{overflow:hidden}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
@@ -50,7 +58,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:3px solid var(--white);outline-offset:3px}
 .skip{position:fixed;left:12px;top:-60px;z-index:300;padding:12px 16px;border-radius:99px;background:var(--black);font-weight:600}
 .skip:focus{top:12px}
-.ant{font-family:Anton,Impact,sans-serif;font-weight:400;transform:skewX(-12deg);transform-origin:0 100%}
+.ant{font-family:Anton,"Anton Fallback",Impact,sans-serif;font-weight:400;transform:skewX(-12deg);transform-origin:0 100%}
 /* ================= nav ================= */
 .nav{position:fixed;top:12px;left:12px;right:12px;z-index:60;margin:0 auto;max-width:1114px;display:flex;align-items:center;gap:24px;height:64px;padding:10px 10px 10px 20px;border-radius:99px;background:var(--black)}
 .nav .logo img{width:150px;height:auto}
@@ -88,7 +96,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .top h1{display:flex;align-items:flex-start;gap:.06em;font-size:clamp(84px,17vw,330px);line-height:.84;white-space:nowrap}
 .top h1 .lt{display:inline-block;overflow:clip;overflow-clip-margin:.1em .02em}
 .top h1 .lt>span{display:inline-block}
-.top h1 sup{font:400 clamp(22px,3vw,54px)/1 Anton,Impact,sans-serif;color:var(--black);margin-left:.15em;margin-top:.1em;transform:none}
+.top h1 sup{font:400 clamp(22px,3vw,54px)/1 Anton,"Anton Fallback",Impact,sans-serif;color:var(--black);margin-left:.15em;margin-top:.1em;transform:none}
 .top .row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px 40px;margin-top:clamp(18px,2.4vw,40px)}
 .top p{max-width:40ch;font-size:clamp(17px,1.4vw,24px);line-height:1.35}
 .top p b{color:var(--black)}
@@ -109,7 +117,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .card .ph{position:relative;display:block;aspect-ratio:16/9;border-radius:clamp(14px,1.4vw,24px);overflow:hidden;background:var(--black);transform-style:preserve-3d;will-change:transform;
  transition:transform .6s var(--e-out),box-shadow .6s;box-shadow:0 20px 40px rgba(17,11,9,.25)}
 .card .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.28);transition:transform 1.4s var(--e-out)}
-.card .num{position:absolute;left:14px;top:14px;z-index:2;padding:6px 10px;border-radius:8px;background:var(--white);color:var(--black);font:400 16px/1 Anton,Impact,sans-serif}
+.card .num{position:absolute;left:14px;top:14px;z-index:2;padding:6px 10px;border-radius:8px;background:var(--white);color:var(--black);font:400 16px/1 Anton,"Anton Fallback",Impact,sans-serif}
 .card .cap{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:16px}
 .card h2{font-size:clamp(30px,3vw,56px);line-height:1}
 .card .k{flex:none;font-weight:700;font-size:14px;color:var(--black);padding:6px 12px;border-radius:99px;background:rgba(255,244,229,.85)}
@@ -127,7 +135,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .card h2{transition:color .3s}
 /* cursor label that follows the pointer over a card */
 .peek{position:fixed;left:0;top:0;z-index:250;width:110px;height:110px;margin:-55px 0 0 -55px;display:grid;place-items:center;border-radius:50%;background:var(--green);color:var(--black);
- font:400 22px/1 Anton,Impact,sans-serif;pointer-events:none;transform:translate3d(var(--x,-200px),var(--y,-200px),0) scale(0);transition:transform .45s var(--e-pop)}
+ font:400 22px/1 Anton,"Anton Fallback",Impact,sans-serif;pointer-events:none;transform:translate3d(var(--x,-200px),var(--y,-200px),0) scale(0);transition:transform .45s var(--e-pop)}
 .peek span{transform:skewX(-12deg)}
 .peek.on{transform:translate3d(var(--x),var(--y),0) scale(1)}
 .empty{grid-column:1/-1;padding:80px 0;text-align:center;font-size:20px;display:none}
@@ -145,7 +153,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cs{position:fixed;inset:0;z-index:305;overflow-y:auto;overscroll-behavior:contain;background:var(--black);color:var(--white);clip-path:inset(100% 0 0 0);visibility:hidden;transition:clip-path .85s var(--e-io),visibility 0s .85s}
 .cs.open{clip-path:inset(0);visibility:visible;transition:clip-path .85s var(--e-io)}
 .cs-bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:14px clamp(14px,3vw,40px);background:linear-gradient(var(--black) 55%,rgba(17,11,9,0))}
-.cs-bar .cnt{font:400 24px/1 Anton,Impact,sans-serif;transform:skewX(-12deg);color:var(--orange)}
+.cs-bar .cnt{font:400 24px/1 Anton,"Anton Fallback",Impact,sans-serif;transform:skewX(-12deg);color:var(--orange)}
 .cs-bar .cnt b{color:var(--white)}
 .cs-bar .sp{flex:1}
 .cs-bar button{width:52px;height:52px;flex:none;border-radius:50%;border:1.5px solid rgba(255,244,229,.25);font-size:20px;transition:background .25s,color .25s,transform .45s var(--e-pop)}
@@ -157,13 +165,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cs-in.swap{animation:csSwap .7s var(--e-out)}
 @keyframes csSwap{from{opacity:0;transform:translate3d(0,60px,0)}}
 .cs-lab{display:inline-block;padding:8px 14px;border-radius:99px;background:var(--green);color:var(--black);font-weight:700;font-size:14px}
-.cs h2{margin-top:18px;font:400 clamp(64px,10vw,200px)/.96 Anton,Impact,sans-serif;transform:skewX(-12deg);transform-origin:0 100%;overflow-wrap:anywhere}
+.cs h2{margin-top:18px;font:400 clamp(64px,10vw,200px)/.96 Anton,"Anton Fallback",Impact,sans-serif;transform:skewX(-12deg);transform-origin:0 100%;overflow-wrap:anywhere}
 .cs-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,80px);margin-top:clamp(26px,3vw,50px);align-items:start}
 .cs-row p{font-size:clamp(19px,1.7vw,28px);line-height:1.4}
 .cs dl{display:grid;grid-template-columns:auto 1fr;gap:12px 24px;font-size:16px}
 .cs dt{opacity:.5;text-transform:uppercase;letter-spacing:.08em;font-size:13px;padding-top:2px}
 .cs dd{margin:0;font-weight:600}
-.cs .order{display:inline-flex;align-items:center;margin-top:24px;height:62px;padding:0 30px;border-radius:99px;background:var(--bg2);font:400 26px/1 Anton,Impact,sans-serif;transition:transform .45s var(--e-pop)}
+.cs .order{display:inline-flex;align-items:center;margin-top:24px;height:62px;padding:0 30px;border-radius:99px;background:var(--bg2);font:400 26px/1 Anton,"Anton Fallback",Impact,sans-serif;transition:transform .45s var(--e-pop)}
 .cs .order span{display:inline-block;transform:skewX(-12deg)}
 .cs .order:hover{transform:translate3d(0,-4px,0) rotate(-2deg)}
 .cs-g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,28px);margin-top:clamp(40px,5vw,90px)}
@@ -180,7 +188,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cs-next::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--black),rgba(17,11,9,.2) 60%,var(--black))}
 .cs-next>span{position:relative;z-index:1;display:block}
 .cs-next .l{font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:13px;opacity:.7}
-.cs-next .t{margin-top:10px;font:400 clamp(56px,9vw,180px)/.96 Anton,Impact,sans-serif;transform:skewX(-12deg);transform-origin:0 100%}
+.cs-next .t{margin-top:10px;font:400 clamp(56px,9vw,180px)/.96 Anton,"Anton Fallback",Impact,sans-serif;transform:skewX(-12deg);transform-origin:0 100%}
 .cs-next .t i{font-style:normal;color:var(--orange);display:inline-block;transition:transform .5s var(--e-pop)}
 .cs-next:hover .t i{transform:translateX(.2em)}
 .fly{position:fixed;z-index:306;object-fit:cover;border-radius:18px;pointer-events:none;transform-origin:0 0;will-change:transform}
@@ -192,13 +200,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 /* ================= oven CTA ================= */
 .oven{position:relative;overflow:hidden;background:var(--black);text-align:center;padding:clamp(80px,10vw,170px) var(--pad) clamp(30px,3vw,50px)}
-.oven::before{content:"";position:absolute;left:50%;top:-20%;width:min(70vw,1100px);aspect-ratio:847/1540;background:url(img/tex-icecream.webp) center/contain no-repeat;opacity:.12;transform:translateX(-10%) rotate(12deg)}
+.oven::before{content:"";position:absolute;left:50%;top:-20%;width:min(70vw,1100px);aspect-ratio:847/1540;background:url(img/tx-ice-847.webp) center/contain no-repeat;opacity:.12;transform:translateX(-10%) rotate(12deg)}
 .oven>*{position:relative}
 .oven h2{font-size:clamp(64px,11vw,200px);line-height:.9;display:inline-block}
 .oven h2 em{font-style:normal;color:var(--orange)}
 .oven p{margin:20px auto 0;max-width:40ch;font-size:clamp(17px,1.5vw,24px)}
 .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:clamp(26px,3vw,46px)}
-.btn{display:inline-flex;align-items:center;gap:12px;height:clamp(58px,4vw,72px);padding:0 clamp(24px,2vw,34px);border-radius:99px;font:400 clamp(26px,2.2vw,40px)/1 Anton,Impact,sans-serif;transition:transform .45s var(--e-pop),filter .3s}
+.btn{display:inline-flex;align-items:center;gap:12px;height:clamp(58px,4vw,72px);padding:0 clamp(24px,2vw,34px);border-radius:99px;font:400 clamp(26px,2.2vw,40px)/1 Anton,"Anton Fallback",Impact,sans-serif;transition:transform .45s var(--e-pop),filter .3s}
 .btn span{display:inline-block;transform:skewX(-12deg)}
 .btn:hover{transform:translate3d(0,-4px,0) rotate(-2deg)}
 .btn.go{background:var(--bg2)}.btn.tg{background:var(--tg)}
@@ -225,8 +233,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  .pv-c .pv-m{box-shadow:0 14px 30px -18px rgba(17,11,9,.6)!important}
 }
 </style>
-<link rel="stylesheet" href="css/fx.css?v=20261225a">
-<link rel="stylesheet" href="css/shell.css?v=20261225a">
+<link rel="stylesheet" href="css/fx.css?v=20261225b">
+<link rel="stylesheet" href="css/shell.css?v=20261225b">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('ck-t'))document.documentElement.classList.add('ck-in')}catch(e){}</script>
 <style>
 /* Case sheet, old layout: slides scroll down on the left, facts stay pinned on the right */
@@ -253,7 +261,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
    and a curved 3D slider (inside of a cylinder). Toolbar: filter + view toggle. ── */
 main .top,#grid,.show,.all-h,.sw-hud{display:none!important}
 .pv-bar{position:sticky;top:clamp(76px,6vw,96px);z-index:30;display:flex;justify-content:center;align-items:center;gap:clamp(18px,3vw,44px);width:max-content;margin:clamp(110px,11vw,150px) auto clamp(18px,2vw,28px);padding:10px 22px;border-radius:99px;background:rgba(17,11,9,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.pv-f{display:flex;gap:18px;font:600 16px/1 Onest,sans-serif}
+.pv-f{display:flex;gap:18px;font:600 16px/1 Onest,"Onest Fallback",sans-serif}
 .pv-f button,.pv-v button{background:none;border:0;padding:6px 0;color:rgba(255,244,229,.55);cursor:pointer;transition:color .3s}
 .pv-f button sup{font-size:.6em;margin-left:2px;opacity:.7}
 .pv-f button:hover,.pv-v button:hover{color:#FFF4E5}
@@ -268,7 +276,7 @@ main .top,#grid,.show,.all-h,.sw-hud{display:none!important}
  }
 .pv-m img{width:100%;height:100%;object-fit:cover;transition:scale 1.1s cubic-bezier(.16,1,.3,1),filter .6s}
 .pv-c:hover .pv-m img{scale:1.06}
-.pv-cap{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 12px;padding:10px 0 14px;border-bottom:1px solid rgba(255,244,229,.18);font:600 15px/1.3 Onest,sans-serif}
+.pv-cap{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 12px;padding:10px 0 14px;border-bottom:1px solid rgba(255,244,229,.18);font:600 15px/1.3 Onest,"Onest Fallback",sans-serif}
 .pv-cap small{grid-column:1;font-weight:500;color:rgba(255,244,229,.55);font-size:14px}
 .pv-cap i{grid-column:2;grid-row:1/3;font-style:normal;color:rgba(255,244,229,.55);transition:transform .5s cubic-bezier(.16,1,.3,1),color .3s}
 .pv-c:hover .pv-cap i{transform:translate(3px,3px);color:#80F566}
@@ -285,11 +293,11 @@ main .top,#grid,.show,.all-h,.sw-hud{display:none!important}
 .pv-fr b::before,.pv-fr b::after{content:"";position:absolute;background:#FFF4E5;left:50%;top:50%;translate:-50% -50%}
 .pv-fr b::before{width:14px;height:1px}.pv-fr b::after{width:1px;height:14px}
 .pv-fr b:nth-child(1){left:-7px;top:-7px}.pv-fr b:nth-child(2){right:-7px;top:-7px}.pv-fr b:nth-child(3){left:-7px;bottom:-7px}.pv-fr b:nth-child(4){right:-7px;bottom:-7px}
-.pv-cap2{position:absolute;left:50%;bottom:4%;translate:-50% 0;text-align:center;color:#FFF4E5;font:600 clamp(18px,1.4vw,24px)/1.25 Onest,sans-serif;pointer-events:none}
+.pv-cap2{position:absolute;left:50%;bottom:4%;translate:-50% 0;text-align:center;color:#FFF4E5;font:600 clamp(18px,1.4vw,24px)/1.25 Onest,"Onest Fallback",sans-serif;pointer-events:none}
 .pv-cap2 small{display:block;font-size:.72em;font-weight:500;color:rgba(255,244,229,.55)}
 .pv-cap2 span{display:block;transition:opacity .35s,transform .45s cubic-bezier(.16,1,.3,1)}
 .pv-cap2.sw span{opacity:0;transform:translateY(8px)}
-.pv-hint{position:absolute;left:50%;bottom:0;translate:-50% 0;font:500 12px/1 Onest,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,244,229,.4)}
+.pv-hint{position:absolute;left:50%;bottom:0;translate:-50% 0;font:500 12px/1 Onest,"Onest Fallback",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,244,229,.4)}
 /* polish: reveal, parallax, smoother motion */
 .pv-c .pv-m{clip-path:inset(100% 0 0 0 round 6px)}
 .pv-c .pv-m img{scale:1.35;translate:0 var(--py,0px)}
@@ -321,13 +329,13 @@ main .top,#grid,.show,.all-h,.sw-hud{display:none!important}
 .pv-c .pv-m::after{content:"";position:absolute;inset:0;background:radial-gradient(600px circle at var(--gx,50%) var(--gy,50%),rgba(255,244,229,.22),transparent 45%);opacity:0;transition:opacity .4s;mix-blend-mode:overlay;pointer-events:none}
 .pv-c:hover .pv-m::after{opacity:1}
 .pv-c:hover .pv-m img{filter:saturate(1.25) contrast(1.06)}
-.pv-cur{position:fixed;left:0;top:0;z-index:600;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;display:grid;place-items:center;background:#80F566;color:#110B09;font:400 18px/1 Anton,Impact,sans-serif;letter-spacing:.02em;pointer-events:none;scale:0;transition:scale .45s cubic-bezier(.34,1.56,.64,1),background .3s,color .3s}
+.pv-cur{position:fixed;left:0;top:0;z-index:600;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;display:grid;place-items:center;background:#80F566;color:#110B09;font:400 18px/1 Anton,"Anton Fallback",Impact,sans-serif;letter-spacing:.02em;pointer-events:none;scale:0;transition:scale .45s cubic-bezier(.34,1.56,.64,1),background .3s,color .3s}
 .pv-cur.on{scale:1}.pv-cur.drag{background:#FFF4E5}.pv-cur.down{scale:.8}
 .pv-cur span{transform:skewX(-12deg)}
-.pv-ghost{position:absolute;left:0;right:0;top:44%;translate:0 -50%;z-index:0;pointer-events:none;white-space:nowrap;text-align:center;font:400 clamp(120px,19vw,340px)/.8 Anton,Impact,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px rgba(255,244,229,.45);transform:translateX(var(--gx,0px)) skewX(-12deg);transition:opacity .5s,filter .5s}
+.pv-ghost{position:absolute;left:0;right:0;top:44%;translate:0 -50%;z-index:0;pointer-events:none;white-space:nowrap;text-align:center;font:400 clamp(120px,19vw,340px)/.8 Anton,"Anton Fallback",Impact,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px rgba(255,244,229,.45);transform:translateX(var(--gx,0px)) skewX(-12deg);transition:opacity .5s,filter .5s}
 .pv-ghost.sw{opacity:0;filter:blur(10px)}
 .pv-s .pv-t{z-index:1}
-.pv-big{position:absolute;right:clamp(16px,3vw,56px);top:8%;z-index:2;font:400 clamp(60px,7vw,130px)/.85 Anton,Impact,sans-serif;color:#FFF4E5;transform:skewX(-12deg);display:flex;align-items:flex-start;gap:6px;pointer-events:none}
+.pv-big{position:absolute;right:clamp(16px,3vw,56px);top:8%;z-index:2;font:400 clamp(60px,7vw,130px)/.85 Anton,"Anton Fallback",Impact,sans-serif;color:#FFF4E5;transform:skewX(-12deg);display:flex;align-items:flex-start;gap:6px;pointer-events:none}
 .pv-big .roll{display:inline-block;height:.85em;overflow:hidden}
 .pv-big .roll b{display:block;font-weight:400;transition:transform .8s cubic-bezier(.16,1,.3,1)}
 .pv-big small{font-size:.3em;opacity:.6;margin-top:.3em}
@@ -340,16 +348,16 @@ main .top,#grid,.show,.all-h,.sw-hud{display:none!important}
 <style>
 /* Footer per Figma 48:4591 - Anton Regular (400, never synthetic bold), skewed titles/buttons, Anton 24 bottom line with faint slashes */
 .oven{padding:48px var(--pad) 12px!important}
-.oven h2{font:400 clamp(58px,8.33vw,160px)/1.15 Anton,Impact,sans-serif!important;transform:skewX(-12deg) scaleY(.98);margin-top:48px}
+.oven h2{font:400 clamp(58px,8.33vw,160px)/1.15 Anton,"Anton Fallback",Impact,sans-serif!important;transform:skewX(-12deg) scaleY(.98);margin-top:48px}
 .oven h2 em{font-style:normal;color:#F58634}
-.oven p{margin:12px auto 0!important;max-width:963px!important;font:600 clamp(18px,1.25vw,24px)/1.15 Onest,sans-serif!important}
+.oven p{margin:12px auto 0!important;max-width:963px!important;font:600 clamp(18px,1.25vw,24px)/1.15 Onest,"Onest Fallback",sans-serif!important}
 .oven .btns{display:flex;justify-content:center;flex-wrap:wrap;gap:0!important;margin:48px 0}
-.oven .btn{height:auto!important;padding:8px 24px!important;gap:4px!important;font:400 36px/1.15 Anton,Impact,sans-serif!important}
+.oven .btn{height:auto!important;padding:8px 24px!important;gap:4px!important;font:400 36px/1.15 Anton,"Anton Fallback",Impact,sans-serif!important}
 .oven .btn span{display:inline-block;transform:skewX(-12deg) scaleY(.98)}
 .oven .btn img{width:36px;height:36px}
 .oven .btn.tg{background:#279FDB}
 .oven .btn.ig{background:linear-gradient(90deg,#FF00FB,#FF5666 52.6%,#FF9000);color:#FFF4E5}
-.oven .foot{display:flex!important;justify-content:space-between;align-items:flex-start;gap:50px;margin-top:50px!important;padding:0!important;border:0!important;text-align:left;font:400 24px/1.15 Anton,Impact,sans-serif!important;color:#FFF4E5;opacity:1!important}
+.oven .foot{display:flex!important;justify-content:space-between;align-items:flex-start;gap:50px;margin-top:50px!important;padding:0!important;border:0!important;text-align:left;font:400 24px/1.15 Anton,"Anton Fallback",Impact,sans-serif!important;color:#FFF4E5;opacity:1!important}
 .oven .foot span,.oven .foot a{font:inherit!important;letter-spacing:0!important;color:inherit;opacity:1!important}
 .oven .foot nav{display:flex;gap:16px;align-items:center;text-transform:uppercase;white-space:nowrap}
 .oven .foot nav i{font-style:normal;opacity:.24}
@@ -375,21 +383,21 @@ main .top,#grid,.show,.all-h,.sw-hud{display:none!important}
 .pv-c[hidden]{display:none!important}
 .pv-c .pv-m{aspect-ratio:16/9;height:auto;border-radius:18px!important}
 /* type of work as a badge on the image */
-.pv-c .pv-m .bd{position:absolute;right:16px;top:16px;z-index:2;padding:9px 16px 8px;border-radius:99px;background:#FFF4E5;color:#110B09;font:400 17px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;box-shadow:0 6px 20px -6px rgba(17,11,9,.5);transition:background .35s,color .35s,transform .5s cubic-bezier(.34,1.56,.64,1)}
+.pv-c .pv-m .bd{position:absolute;right:16px;top:16px;z-index:2;padding:9px 16px 8px;border-radius:99px;background:#FFF4E5;color:#110B09;font:400 17px/1 Anton,"Anton Fallback",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;box-shadow:0 6px 20px -6px rgba(17,11,9,.5);transition:background .35s,color .35s,transform .5s cubic-bezier(.34,1.56,.64,1)}
 .pv-c .pv-m .bd b{display:inline-block;font-weight:400;transform:skewX(-12deg)}
 .pv-c:hover .pv-m .bd{background:#80F566;transform:rotate(-4deg) scale(1.06)}
 .pv-c .pv-cap small{display:none}
 .pv-g:has(.pv-c:hover) .pv-c:not(:hover){opacity:.35;filter:grayscale(1)}
 .pv-c.in:hover .pv-m img{scale:1.2!important}
-.pv-c .pv-m .tk{position:absolute;left:0;right:0;bottom:0;z-index:2;overflow:hidden;background:#110B09;color:#80F566;font:400 20px/1 Anton,Impact,sans-serif;padding:12px 0;transform:translateY(101%);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.pv-c .pv-m .tk{position:absolute;left:0;right:0;bottom:0;z-index:2;overflow:hidden;background:#110B09;color:#80F566;font:400 20px/1 Anton,"Anton Fallback",Impact,sans-serif;padding:12px 0;transform:translateY(101%);transition:transform .5s cubic-bezier(.16,1,.3,1)}
 .pv-c:hover .pv-m .tk{transform:none}
 .pv-c .pv-m .tk div{display:flex;gap:28px;width:max-content;animation:tk 9s linear infinite}
 .pv-c .pv-m .tk span{transform:skewX(-12deg)}
 @keyframes tk{to{transform:translateX(-50%)}}
-.pv-c .pv-m .no{position:absolute;left:18px;top:14px;z-index:2;font:400 clamp(40px,4vw,72px)/1 Anton,Impact,sans-serif;color:#FFF4E5;transform:skewX(-12deg) translateY(-20px);opacity:0;transition:all .5s cubic-bezier(.16,1,.3,1);text-shadow:0 4px 20px rgba(0,0,0,.4)}
+.pv-c .pv-m .no{position:absolute;left:18px;top:14px;z-index:2;font:400 clamp(40px,4vw,72px)/1 Anton,"Anton Fallback",Impact,sans-serif;color:#FFF4E5;transform:skewX(-12deg) translateY(-20px);opacity:0;transition:all .5s cubic-bezier(.16,1,.3,1);text-shadow:0 4px 20px rgba(0,0,0,.4)}
 .pv-c:hover .pv-m .no{transform:skewX(-12deg);opacity:1}
 .pv-c .pv-cap{border:0;padding-top:12px}
-.pv-c .pv-cap span{font:400 clamp(26px,2.2vw,40px)/1 Anton,Impact,sans-serif;text-transform:uppercase;transform:skewX(-12deg);transform-origin:0 100%}
+.pv-c .pv-cap span{font:400 clamp(26px,2.2vw,40px)/1 Anton,"Anton Fallback",Impact,sans-serif;text-transform:uppercase;transform:skewX(-12deg);transform-origin:0 100%}
 @media (max-width:800px){.pv-c,.pv-c:nth-child(n){grid-column:span 12}}
 </style>
 <script>
@@ -409,8 +417,8 @@ addEventListener('DOMContentLoaded',()=>{
 .pv-c:hover .pv-cap span{gap:.25em;color:#FFF4E5!important}
 .pv-c:hover .pv-cap span::before{width:.9em}
 </style>
-<link rel="stylesheet" href="css/mobile.css?v=20261225a">
-<link rel="stylesheet" href="css/a11y.css?v=20261225a">
+<link rel="stylesheet" href="css/mobile.css?v=20261225b">
+<link rel="stylesheet" href="css/a11y.css?v=20261225b">
 <style>
 /* case gallery: uploaded slides keep their own proportions - nothing cropped, nothing overlapping */
 .cs-g>figure.gal{aspect-ratio:auto!important;height:auto!important}
@@ -425,9 +433,9 @@ addEventListener('DOMContentLoaded',()=>{
 .lb{position:fixed;inset:0;z-index:9500;display:grid;grid-template-rows:auto 1fr auto;background:rgba(10,6,5,.96);color:#FFF4E5;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 .lb.on{opacity:1;visibility:visible;transition:opacity .35s}
 .lb-top{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,3vw,40px)}
-.lb-n{font:400 28px/1 Anton,Impact,sans-serif;transform:skewX(-12deg)}
+.lb-n{font:400 28px/1 Anton,"Anton Fallback",Impact,sans-serif;transform:skewX(-12deg)}
 .lb-n b{font-weight:400;color:#F58634}
-.lb-t{font:600 15px/1.2 Onest,sans-serif;opacity:.7;max-width:50vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-t{font:600 15px/1.2 Onest,"Onest Fallback",sans-serif;opacity:.7;max-width:50vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lb-x,.lb-a{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,244,229,.25);background:rgba(17,11,9,.5);color:#FFF4E5;font-size:22px;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .4s cubic-bezier(.34,1.56,.64,1)}
 .lb-x:hover{background:#FFF4E5;color:#110B09;transform:rotate(90deg)}
 .lb-st{position:relative;overflow:hidden;touch-action:pan-y}
@@ -490,13 +498,13 @@ addEventListener('DOMContentLoaded',()=>{
 /* ── two-level filter: a segmented switch for the kitchen, chips for the kind of work ── */
 .pv-bar{flex-wrap:wrap;row-gap:10px;max-width:calc(100% - 24px);border-radius:28px!important;padding:10px 12px!important}
 .pv-f{position:relative;gap:0!important;padding:4px;border-radius:99px;background:rgba(255,244,229,.08)}
-.pv-f button{position:relative;z-index:1;padding:10px 18px!important;border-radius:99px;font:600 15px/1 Onest,sans-serif;white-space:nowrap;color:rgba(255,244,229,.65)!important;transition:color .3s}
+.pv-f button{position:relative;z-index:1;padding:10px 18px!important;border-radius:99px;font:600 15px/1 Onest,"Onest Fallback",sans-serif;white-space:nowrap;color:rgba(255,244,229,.65)!important;transition:color .3s}
 .pv-f button[aria-pressed=true]{color:#110B09!important;text-decoration:none!important}
 .pv-f button sup{opacity:.6}
 .pv-ind{position:absolute;left:0;top:4px;bottom:4px;z-index:0;border-radius:99px;background:#FFF4E5;transition:transform .5s cubic-bezier(.34,1.3,.64,1),width .5s cubic-bezier(.34,1.3,.64,1);pointer-events:none}
 .pv-f button::after,.pv-f button::before{display:none!important}
 .pv-ty{order:3;flex-basis:100%;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
-.pv-ty button{padding:8px 14px;border:1px solid rgba(255,244,229,.22);border-radius:99px;background:none;color:rgba(255,244,229,.7);font:600 13px/1 Onest,sans-serif;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.pv-ty button{padding:8px 14px;border:1px solid rgba(255,244,229,.22);border-radius:99px;background:none;color:rgba(255,244,229,.7);font:600 13px/1 Onest,"Onest Fallback",sans-serif;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
 .pv-ty button:hover{border-color:#FFF4E5;color:#FFF4E5}
 .pv-ty button[aria-pressed=true]{background:#80F566;border-color:#80F566;color:#110B09}
 .pv-ty button sup{font-size:.7em;opacity:.65}
@@ -515,11 +523,11 @@ addEventListener('DOMContentLoaded',()=>{
  .pv-f .lg,.pv-ty .lg{display:none}.pv-f .sh,.pv-ty .sh{display:inline}
  .pv-bar{grid-template-columns:1fr auto!important;padding:6px!important;gap:6px!important;height:auto!important;border-radius:24px!important}
  .pv-f{-webkit-mask-image:none!important;mask-image:none!important;display:grid!important;grid-template-columns:repeat(3,1fr);overflow:visible!important;padding:4px!important;gap:0!important;border-radius:99px}
- .pv-f button{flex:none!important;min-width:0!important;min-height:40px!important;padding:0 4px!important;font:600 14px/1 Onest,sans-serif!important;letter-spacing:0}
+ .pv-f button{flex:none!important;min-width:0!important;min-height:40px!important;padding:0 4px!important;font:600 14px/1 Onest,"Onest Fallback",sans-serif!important;letter-spacing:0}
  .pv-v{display:none!important}   /* on phones the slider renders as the same stacked deck as the grid, so the toggle did nothing visible: gone */
  .pv-bar{grid-template-columns:1fr!important}
  .pv-ty{display:grid!important;grid-template-columns:repeat(var(--n,4),1fr);gap:4px!important;padding:4px!important;border-radius:99px;background:rgba(255,244,229,.06);overflow:visible!important}
- .pv-ty button{min-width:0;min-height:36px;padding:0 4px!important;border:0!important;font:600 13px/1 Onest,sans-serif!important;display:inline-flex;align-items:center;justify-content:center;gap:3px}
+ .pv-ty button{min-width:0;min-height:36px;padding:0 4px!important;border:0!important;font:600 13px/1 Onest,"Onest Fallback",sans-serif!important;display:inline-flex;align-items:center;justify-content:center;gap:3px}
  .pv-ty button[aria-pressed=true]{background:#80F566}
  .pv-ty button sup{font-size:10px;position:static}
 }
@@ -527,11 +535,11 @@ addEventListener('DOMContentLoaded',()=>{
 @media (min-width:701px){
  .pv-bar{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:8px!important;width:max-content!important;max-width:calc(100% - 48px);height:auto!important;padding:6px!important;border-radius:99px!important}
  .pv-f,.pv-ty,.pv-v{-webkit-mask-image:none!important;mask-image:none!important;overflow:visible!important;display:flex!important;align-items:center;gap:2px!important;height:44px;padding:4px!important;border-radius:99px;background:rgba(255,244,229,.07);flex:none;order:0!important;flex-basis:auto!important}
- .pv-f button,.pv-ty button{height:36px;min-height:0!important;padding:0 16px!important;border:0!important;border-radius:99px;background:none;display:inline-flex;align-items:center;gap:6px;font:600 14px/1 Onest,sans-serif!important;color:rgba(255,244,229,.72)!important;text-decoration:none!important;white-space:nowrap}
+ .pv-f button,.pv-ty button{height:36px;min-height:0!important;padding:0 16px!important;border:0!important;border-radius:99px;background:none;display:inline-flex;align-items:center;gap:6px;font:600 14px/1 Onest,"Onest Fallback",sans-serif!important;color:rgba(255,244,229,.72)!important;text-decoration:none!important;white-space:nowrap}
  .pv-ty button:hover,.pv-f button:hover{color:#FFF4E5!important}
  .pv-f button[aria-pressed=true]{color:#110B09!important}
  .pv-ty button[aria-pressed=true]{background:#80F566!important;color:#110B09!important}
- .pv-f button sup,.pv-ty button sup{position:static;vertical-align:baseline;font:600 11px/1 Onest,sans-serif;opacity:.55;top:0}
+ .pv-f button sup,.pv-ty button sup{position:static;vertical-align:baseline;font:600 11px/1 Onest,"Onest Fallback",sans-serif;opacity:.55;top:0}
  .pv-ind{top:4px;bottom:4px}
  .pv-v button{width:36px;height:36px;padding:0!important;border-radius:99px;display:grid!important;place-items:center;color:rgba(255,244,229,.65)!important;text-decoration:none!important;transition:background .25s,color .25s}
  .pv-v button[aria-pressed=true]{background:#FFF4E5;color:#110B09!important}
@@ -550,7 +558,7 @@ addEventListener('DOMContentLoaded',()=>{
 /* lightbox: opaque stage; arrows sit with the counter under the image, never over it */
 .lb{background:#060404!important;grid-template-rows:auto 1fr auto auto!important}
 .lb-top{min-height:76px;align-items:center}
-.lb-t{font:600 15px/1.2 Onest,sans-serif}
+.lb-t{font:600 15px/1.2 Onest,"Onest Fallback",sans-serif}
 .lb-x{width:48px!important;height:48px!important;margin-left:auto;border-radius:50%;background:#FFF4E5!important;color:#110B09!important;border:0!important}
 .lb-x:hover{transform:rotate(90deg)}
 .lb-x svg{width:20px;height:20px}
@@ -559,7 +567,7 @@ addEventListener('DOMContentLoaded',()=>{
 .lb-a{position:static!important;translate:none!important;width:52px!important;height:52px!important;border-radius:50%;border:1.5px solid rgba(255,244,229,.28)!important;background:none!important;color:#FFF4E5!important}
 .lb-a:hover{background:#80F566!important;border-color:#80F566!important;color:#110B09!important}
 .lb-a:active{transform:scale(.9)!important}
-.lb-n{min-width:96px;text-align:center;font:400 26px/1 Anton,Impact,sans-serif;transform:skewX(-12deg)}
+.lb-n{min-width:96px;text-align:center;font:400 26px/1 Anton,"Anton Fallback",Impact,sans-serif;transform:skewX(-12deg)}
 @media (max-width:700px){
  .lb-top{min-height:64px;padding:10px 14px!important}
  .lb-x{width:44px!important;height:44px!important}
@@ -594,13 +602,13 @@ addEventListener('DOMContentLoaded',()=>{
 .cs-next.nx2::after{display:none}
 .cs-next.nx2:hover{transform:translateY(-4px);background:#F65B43}
 .nx2 .nx-tx{display:flex;flex-direction:column;gap:8px;min-width:0}
-.nx2 .l{font:700 11px/1 Onest,sans-serif!important;letter-spacing:.16em;text-transform:uppercase;opacity:.85!important;color:#110B09}
-.nx2 .t{margin:0!important;font:400 clamp(30px,2.4vw,46px)/.96 Anton,Impact,sans-serif!important;text-transform:uppercase;transform:skewX(-12deg);transform-origin:0 100%;overflow-wrap:anywhere}
-.nx2 .k{font:600 13px/1.2 Onest,sans-serif;color:#110B09;opacity:.75}
+.nx2 .l{font:700 11px/1 Onest,"Onest Fallback",sans-serif!important;letter-spacing:.16em;text-transform:uppercase;opacity:.85!important;color:#110B09}
+.nx2 .t{margin:0!important;font:400 clamp(30px,2.4vw,46px)/.96 Anton,"Anton Fallback",Impact,sans-serif!important;text-transform:uppercase;transform:skewX(-12deg);transform-origin:0 100%;overflow-wrap:anywhere}
+.nx2 .k{font:600 13px/1.2 Onest,"Onest Fallback",sans-serif;color:#110B09;opacity:.75}
 .nx2 .nx-im{position:relative;display:block;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#110B09}
 .nx2 .nx-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1!important;transform:none;transition:transform .8s cubic-bezier(.16,1,.3,1)!important}
 .cs-next.nx2:hover .nx-im img{transform:scale(1.07)}
-.nx2 .nx-im i{position:absolute;right:10px;bottom:10px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#FFF4E5;color:#110B09;font:700 20px/1 Onest,sans-serif;font-style:normal;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.nx2 .nx-im i{position:absolute;right:10px;bottom:10px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#FFF4E5;color:#110B09;font:700 20px/1 Onest,"Onest Fallback",sans-serif;font-style:normal;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
 .cs-next.nx2:hover .nx-im i{transform:rotate(-35deg) scale(1.08)}
 /* next case v2: the next cover fills the whole card, the name sits on it big; hover pushes into the cover */
 .cs-next.nx2{position:relative;display:block!important;min-height:clamp(200px,16vw,280px);padding:0!important;background:#110B09!important;border-radius:24px;isolation:isolate}
@@ -617,13 +625,13 @@ addEventListener('DOMContentLoaded',()=>{
 .cs-story{list-style:none;margin:clamp(28px,3vw,44px) 0 0;padding:0;display:grid;gap:0;counter-reset:none}
 .cs-story li{display:grid;grid-template-columns:44px 1fr;column-gap:16px;padding:18px 0;border-top:1px solid rgba(255,244,229,.14)}
 .cs-story li:last-child{border-bottom:1px solid rgba(255,244,229,.14)}
-.cs-story .n{grid-row:span 2;font:400 22px/1 Anton,Impact,sans-serif;color:#F42D16;padding-top:2px}
-.cs-story h3{font:700 12px/1.2 Onest,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin:0 0 8px}
+.cs-story .n{grid-row:span 2;font:400 22px/1 Anton,"Anton Fallback",Impact,sans-serif;color:#F42D16;padding-top:2px}
+.cs-story h3{font:700 12px/1.2 Onest,"Onest Fallback",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin:0 0 8px}
 .cs-story .tx{display:grid;gap:12px;font-size:clamp(15px,1vw,18px);line-height:1.5}
 .cs-story .tx p{margin:0}
 .cs-story .tx b{font-weight:700;color:#FFF4E5}
-.cs-story .tx h4{display:flex;gap:10px;align-items:baseline;margin:6px 0 -6px;font:700 clamp(16px,1.1vw,19px)/1.3 Onest,system-ui,sans-serif}
-.cs-story .tx h4 span{font:400 18px/1 Anton,Impact,sans-serif;color:#80F566}
+.cs-story .tx h4{display:flex;gap:10px;align-items:baseline;margin:6px 0 -6px;font:700 clamp(16px,1.1vw,19px)/1.3 Onest,"Onest Fallback",system-ui,sans-serif}
+.cs-story .tx h4 span{font:400 18px/1 Anton,"Anton Fallback",Impact,sans-serif;color:#80F566}
 .cs-story .tx ol,.cs-story .tx ul{margin:0;padding-left:1.3em;display:grid;gap:6px}
 .cs-story .tx ol li,.cs-story .tx ul li{display:list-item;padding:0;border:0!important;grid-template-columns:none}
 .cs-story li:last-child .n{color:#80F566}
@@ -633,14 +641,14 @@ addEventListener('DOMContentLoaded',()=>{
 .cs-next.nx3:hover{box-shadow:inset 0 0 0 1px #F42D16}
 .cs-next.nx3:hover::after{transform:scaleX(1)}
 .cs-next.nx3:focus-visible{outline:3px solid #80F566;outline-offset:3px}
-.cs-next.nx3>.nx3-top{display:flex;justify-content:space-between;font:700 11px/1 Onest,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.6;margin-bottom:14px}
+.cs-next.nx3>.nx3-top{display:flex;justify-content:space-between;font:700 11px/1 Onest,"Onest Fallback",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.6;margin-bottom:14px}
 .cs-next.nx3>.nx3-row{display:grid;grid-template-columns:clamp(84px,7vw,120px) minmax(0,1fr) auto;align-items:center;gap:clamp(14px,1.4vw,22px)}
 .nx3-im{position:relative;display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#000}
 .cs-next.nx3 .nx3-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;transform:none;transition:transform .8s cubic-bezier(.16,1,.3,1)}
 .cs-next.nx3:hover .nx3-im img{transform:scale(1.08)}
 .nx3-tx{display:flex;flex-direction:column;gap:6px;min-width:0}
-.cs-next.nx3 .t{margin:0;font:400 clamp(26px,2.2vw,40px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;transform:none;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.nx3-tx .k{font:600 14px/1.2 Onest,system-ui,sans-serif;opacity:.7}
+.cs-next.nx3 .t{margin:0;font:400 clamp(26px,2.2vw,40px)/.95 Anton,"Anton Fallback",Impact,sans-serif;text-transform:uppercase;transform:none;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nx3-tx .k{font:600 14px/1.2 Onest,"Onest Fallback",system-ui,sans-serif;opacity:.7}
 .nx3-row i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#FFF4E5;color:#110B09;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
 .cs-next.nx3:hover .nx3-row i{transform:translateX(4px)}
 @media (min-width:1100px){.cs-info .cs-next.nx3{margin-top:auto!important}.cs-info .cs-story+.cs-next.nx3{margin-top:clamp(32px,3vw,48px)!important}}
@@ -656,10 +664,40 @@ addEventListener('DOMContentLoaded',()=>{
 @media(max-width:768px){.pv-wait #pv-g::before{width:100%;height:58vw}.pv-wait #pv-g::after{display:none}}
 @media(prefers-reduced-motion:reduce){.pv-wait #pv-g::before,.pv-wait #pv-g::after{animation:none}}
 </style>
+<style>
+/* phone case sheet: compact bar, slides full-bleed on the dark like a feed, no red strip, no stray focus ring */
+@media (max-width:1099px){
+ .cs-bar{padding-top:calc(14px + env(safe-area-inset-top))!important;padding-bottom:6px!important;gap:8px!important}
+ .cs-bar button{width:44px!important;height:44px!important}
+ .cs-bar button:focus{outline:none!important;box-shadow:none!important}
+ .cs-in{padding-top:0!important}
+ .cs-info>h2{font-size:clamp(44px,13vw,72px)!important;line-height:.9!important;margin-top:12px}
+ .cs-g{background:none!important;margin:22px calc(-1 * var(--pad)) 0!important;padding:0!important;gap:4px!important}
+ .cs-g>figure{border-radius:0!important}
+ .cs-g>figure::after{display:none}
+}
+</style>
+<style>.pv-hint{display:none!important}</style>
+<style>
+/* rhythm (site scale, css/fx.css): filter bar under the header, grid gaps, grid → footer */
+.pv-bar{margin-top:var(--s-top)!important;margin-bottom:var(--s-5)!important}
+.pv-g{gap:var(--s-5) var(--s-3)!important;margin-bottom:var(--s-8)!important}   /* rows carry titles under the image: a row step, not a gutter */
+/* this page's footer is built differently: give it the same rhythm as the others */
+.oven{padding:var(--s-7) var(--pad) var(--s-4)!important}
+.oven>h2{margin-top:0!important}
+.oven>p{margin-top:var(--s-3)!important}
+.oven>.btns{margin-top:var(--s-5)!important}
+.oven>.foot{margin-top:var(--s-6)!important}
+</style>
+<style>
+/* the menu arrives after the first paint: its room is kept in advance, so nothing on the page moves */
+@media(max-width:700px){.pv-bar{min-height:110px}}
+#main{min-height:100vh;min-height:100svh}   /* a short menu never lets the footer jump into the first screen */
+</style>
 </head>
 <body>
 <a class="skip" href="#main" data-i="skip">Skip to content</a>
-<div class="bgv" aria-hidden="true"><img class="a" src="img/tex-icecream.webp" alt="" width="847" height="1540"><img class="b" src="img/tex-cookie.webp" alt="" width="1000" height="1000"></div>
+<div class="bgv" aria-hidden="true"><img class="a" src="img/tx-ice-847.webp" srcset="img/tx-ice-500.webp 500w, img/tx-ice-847.webp 847w" sizes="(max-width:600px) 260px, 62vw" alt="" width="847" height="1540"><img class="b" src="img/tx-cookie-1000.webp" srcset="img/tx-cookie-600.webp 600w, img/tx-cookie-1000.webp 1000w" sizes="(max-width:600px) 330px, 80vw" alt="" width="1000" height="1000"></div>
 
 <header class="nav" id="nav">
  <a class="logo" href="/" aria-label="cookiekiller® - home"><img src="img/logo.svg" alt="cookiekiller® - Too Sweet For Salvation" width="177" height="52"></a>
@@ -707,9 +745,9 @@ addEventListener('DOMContentLoaded',()=>{
 <div class="peek" id="peek" aria-hidden="true"><span data-i="peek">OPEN →</span></div>
 
 <script src="js/lenis.min.js?v=20261207a"></script>
-<script src="js/fx.js?v=20261225a"></script>
-<script src="js/sb.js?v=20261225a"></script>
-<script src="js/shell.js?v=20261225a"></script>
+<script src="js/fx.js?v=20261225b"></script>
+<script src="js/sb.js?v=20261225b"></script>
+<script src="js/shell.js?v=20261225b"></script>
 <script src="js/mobile.js?v=20261207b" defer></script>
 <script>
 'use strict';
@@ -731,7 +769,7 @@ const LANG = document.documentElement.dataset.loc === 'ru' ? 'ru' : 'en';   // t
 const EN = {}; $$('[data-i]').forEach(el => { EN[el.dataset.i] = el.innerHTML; });
 const t = k => (LANG === 'ru' && RU[k]) || EN[k] || k;
 let filter = 'all';
-const thumb = w => w.srcS || `work/${w.img}${w.img === 'dora' ? '' : 's'}.webp`, full = w => w.src || `work/${w.img}.webp`;
+const thumb = w => w.srcS || `work/${w.img}s.webp`, full = w => w.src || `work/${w.img}.webp`;
 const title = () => {
  const h = $('#h1t'); h.innerHTML = [...TITLE[LANG]].map((c, i) => c === ' ' ? '<span class="lt">&nbsp;</span>' : `<span class="lt"><span style="--i:${i}">${esc(c)}</span></span>`).join('');
 };
@@ -911,7 +949,7 @@ const openCase = (id, card) => {
   list = WORKS.filter(w => (filter === 'all' || w.a === filter) && (ftype === 'any' || w.f === ftype));
   const sg = sig(), fresh = sg !== built;
   if (fresh) { built = sg;
-   g.innerHTML = WORKS.map((w, k) => `<a class="pv-c" href="${LANG === 'ru' ? '/ru' : ''}/work/${esc(w.id)}" data-id="${esc(w.id)}"><div class="pv-m"><img src="${thumb(w)}" alt="${esc(w.t)}" width="800" height="450" ${k < 4 ? 'fetchpriority="high"' : ''} decoding="async"></div><div class="pv-cap"><span><b class="tt">${CKlean(esc(w.t))}</b></span><small>${esc(L() ? w.kr : w.k)}</small><i>↘</i></div></a>`).join(''); }
+   g.innerHTML = WORKS.map((w, k) => `<a class="pv-c" href="${LANG === 'ru' ? '/ru' : ''}/work/${esc(w.id)}" data-id="${esc(w.id)}"><div class="pv-m"><img src="${thumb(w)}" alt="${esc(w.t)}" width="800" height="450" ${k < 2 ? 'fetchpriority="high"' : k > 3 ? 'loading="lazy"' : ''} decoding="async"></div><div class="pv-cap"><span><b class="tt">${CKlean(esc(w.t))}</b></span><small>${esc(L() ? w.kr : w.k)}</small><i>↘</i></div></a>`).join(''); }
   const on = new Map(list.map((w, k) => [w.id, k])), SP = [7, 5, 5, 7, 6, 6];
   $$('.pv-c', g).forEach(c => { const k = on.get(c.dataset.id), show = k !== undefined;
    c.hidden = !show; if (show) { c.dataset.s = SP[k % 6]; c.style.setProperty('--d', (k % 2) * .06 + 's'); } });
@@ -1107,31 +1145,6 @@ const deep = location.hash.slice(1); if (WORKS.some(w => w.id === deep)) setTime
  st.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50 && !lb.classList.contains('zoom')) dx < 0 ? show(i + 1, 1) : show(i - 1, -1); });
 })();
 </script>
-<style>
-/* phone case sheet: compact bar, slides full-bleed on the dark like a feed, no red strip, no stray focus ring */
-@media (max-width:1099px){
- .cs-bar{padding-top:calc(14px + env(safe-area-inset-top))!important;padding-bottom:6px!important;gap:8px!important}
- .cs-bar button{width:44px!important;height:44px!important}
- .cs-bar button:focus{outline:none!important;box-shadow:none!important}
- .cs-in{padding-top:0!important}
- .cs-info>h2{font-size:clamp(44px,13vw,72px)!important;line-height:.9!important;margin-top:12px}
- .cs-g{background:none!important;margin:22px calc(-1 * var(--pad)) 0!important;padding:0!important;gap:4px!important}
- .cs-g>figure{border-radius:0!important}
- .cs-g>figure::after{display:none}
-}
-</style>
-<style>.pv-hint{display:none!important}</style>
-<style>
-/* rhythm (site scale, css/fx.css): filter bar under the header, grid gaps, grid → footer */
-.pv-bar{margin-top:var(--s-top)!important;margin-bottom:var(--s-5)!important}
-.pv-g{gap:var(--s-5) var(--s-3)!important;margin-bottom:var(--s-8)!important}   /* rows carry titles under the image: a row step, not a gutter */
-/* this page's footer is built differently: give it the same rhythm as the others */
-.oven{padding:var(--s-7) var(--pad) var(--s-4)!important}
-.oven>h2{margin-top:0!important}
-.oven>p{margin-top:var(--s-3)!important}
-.oven>.btns{margin-top:var(--s-5)!important}
-.oven>.foot{margin-top:var(--s-6)!important}
-</style>
-<script src="js/track.js?v=20261225a" defer></script>
+<script src="js/track.js?v=20261225b" defer></script>
 </body>
 </html>

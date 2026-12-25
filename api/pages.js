@@ -21,14 +21,14 @@ const offer = (ru, s, price, posts, head) => { const t = W[ru ? 'ru' : 'en'], l 
  <div class="p-cta-r"><p class="pr"><span>${esc(SERVICES[s].n[l])}</span><b><i>${t.from}</i> ${esc(price(s))}</b></p><p class="bt"><a class="go" ${brief(SERVICES[s])}>${LOGOS.go[l]} →</a><a class="tg" href="${TG}" target="_blank" rel="noopener">${t.tg}</a></p><p class="mo"><a href="${loc('/prices', ru)}">${LOGOS.all[l]} →</a></p>${soft ? `<p class="mo"><a href="${pathOf(soft, ru)}">${LOGOS.soft[l]} →</a></p>` : ''}</div>
  <img src="img/s-wink.webp" alt="" width="300" height="300" loading="lazy" aria-hidden="true"></aside>`; };
 /* case card: the same card as in the blog, so the wall keeps one rhythm */
-const card = (w, ru, i) => `<article class="rc-c"><a href="${loc('/work/' + esc(w.id), ru)}"><span class="rc-m"><img src="${esc(w.thumb_url || w.img_url)}" alt="${esc(w.t + ' - ' + (ru ? w.kr || w.k : w.k))}" width="1600" height="900" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span class="bd">${esc(ru ? w.kr || w.k : w.k)}</span></span><h3 class="rc-t">${lean(esc(w.t))}</h3></a>${(ru ? w.dr || w.d : w.d) ? `<p>${esc(cut(ru ? w.dr || w.d : w.d, 130))}</p>` : ''}</article>`;
+const card = (w, ru, i, tag = 'h3') => `<article class="rc-c"><a href="${loc('/work/' + esc(w.id), ru)}"><span class="rc-m"><img src="${esc(w.thumb_url || w.img_url)}" alt="${esc(w.t + ' - ' + (ru ? w.kr || w.k : w.k))}" width="1600" height="900" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span class="bd">${esc(ru ? w.kr || w.k : w.k)}</span></span><${tag} class="rc-t">${lean(esc(w.t))}</${tag}></a>${(ru ? w.dr || w.d : w.d) ? `<p>${esc(cut(ru ? w.dr || w.d : w.d, 130))}</p>` : ''}</article>`;
 
 /* ---------- /prices ---------- */
 const prices = (ru, price, posts) => { const l = +ru, soft = checklist(posts, ru), t = W[ru ? 'ru' : 'en'], C = PRICES, path = loc('/prices', ru), m = meta('/prices', ru, price), money = MONEY.map(x => x[l]);
  const cost = k => `<span class="pr" data-i="${SERVICES[k].k}"><i>${t.from}</i>${esc(price(k))}</span>`;
- const plan = (p, cls, mo) => `<article class="plan${p.hot ? ' hot' : ''}${cls || ''}" aria-labelledby="pl-${p.key}"${p.id ? ` id="${p.id}"` : ''}>
+ const plan = (p, cls, mo, tag = mo ? 'h3' : 'h2') => `<article class="plan${p.hot ? ' hot' : ''}${cls || ''}" aria-labelledby="pl-${p.key}"${p.id ? ` id="${p.id}"` : ''}>
   <span class="tag${p.hot ? '' : ' mute'}">${esc(p.tag[l])}</span>
-  <h3 id="pl-${p.key}" data-i="n-${SERVICES[p.key].k}">${lean(typeof p.n === 'string' ? p.n : p.n[l])}</h3>
+  <${tag} id="pl-${p.key}" data-i="n-${SERVICES[p.key].k}">${lean(typeof p.n === 'string' ? p.n : p.n[l])}</${tag}>
   <p class="for">${esc(p.for[l])}</p>
   <ul>${p.li[l].map(x => `<li>${esc(x)}</li>`).join('')}</ul>
   ${mo ? `<a class="terms" href="${path}#rules">${C.terms[l]}</a>` : ''}
@@ -60,7 +60,7 @@ const logos = (ru, price, W_, posts) => { const l = +ru, t = W[ru ? 'ru' : 'en']
   main: `<section class="b-hero" aria-labelledby="bh"><h1 id="bh" class="ln"><span>${lean(C.h[l][0])}</span> <span class="k">${lean(C.h[l][1])}</span></h1><p>${C.lead[l]}</p>
  <div class="h-go"><a class="h-b" ${brief(SERVICES['band-logo'])}>${C.go[l]} →</a><a class="h-p" href="${loc('/prices', ru)}"><small>${t.from}</small><b>${esc(price('band-logo'))}</b></a></div>
  <span class="stk s1" aria-hidden="true"><img src="img/ab/tag-poisoned.webp" alt="" width="361" height="142"></span></section>
-${mine.length ? `<section class="b-grid${mine.length < 3 ? ' few' : ''}" aria-label="${C.worksH[l]}">${mine.map((w, i) => card(w, ru, i)).join('\n')}</section>` : ''}
+${mine.length ? `<section class="b-grid${mine.length < 3 ? ' few' : ''}" aria-label="${C.worksH[l]}">${mine.map((w, i) => card(w, ru, i, 'h2')).join('\n')}</section>` : ''}
 <div class="sheet flat"><div class="txt">
  <h2>${lean(C.whoH[l])}</h2>
  <ul class="who">${C.who.map(x => `<li><b>${esc(x[l][0])}</b><span>${esc(x[l][1])}</span></li>`).join('')}</ul>
@@ -83,18 +83,21 @@ const prose = raw => String(raw).replace(/\r\n?/g, '\n').trim().split(/\n\s*\n/)
  if (L.length && L.every(x => /^[-•*]\s+/.test(x))) return li(/^[-•*]\s+/, 'ul');
  const m = L[0] && L[0].match(/^\d+[.)]\s+(.+)$/);
  return m ? `<h3>${inl(m[1])}</h3>${L.length > 1 ? `<p>${L.slice(1).map(inl).join('<br>')}</p>` : ''}` : `<p>${L.map(inl).join('<br>')}</p>`; }).join('');
+/* the admin stores every cover twice: full (up to 2400 px) and a 960 px thumbnail */
+const COV = '(max-width:768px) 320px, 1060px';
 const KIND = w => w.a === 'brands' ? ({logo: 'logo', web: 'product'}[w.f] || 'branding') : ({logo: 'band-logo', art: 'cover', web: 'artist-site'}[w.f] || 'band-logo');
 const caseOf = (w, W_, ru, price, posts) => { const l = +ru, C = CASE, p = '/work/' + w.id, path = loc(p, ru), st = w.story || {}, key = KIND(w), k = (ru ? w.kr || w.k : w.k) || SERVICES[key].n[l];
  const parts = C.story.map(([f, h]) => [h[l], String((ru ? st[f + '_r'] || st[f] : st[f] || st[f + '_r']) || '').trim()]).filter(x => x[1]), d = String((ru ? w.dr || w.d : w.d || w.dr) || '').trim();
  const lead = d || (parts[0] ? cut(parts[0][1], 260) : ''), gal = (w.gallery || []).filter(u => u !== w.img_url), more = W_.filter(x => x.id !== w.id).sort((a, b) => (b.f === w.f) - (a.f === w.f)).slice(0, 3);
+ const cov = w.thumb_url && w.thumb_url !== w.img_url ? `${esc(w.thumb_url)} 960w, ${esc(w.img_url)} 2000w` : '';
  const s = SERVICES[key], title = `${w.t}: ${k.charAt(0).toLowerCase() + k.slice(1)}`;
- return page({cls: 'b-post pg-case', cur: '/work', css: 'pages.css', path, other: loc(p, !ru), alt: both(p), title: title.length > 45 ? title : title + ' · cookiekiller®', og: title, desc: cut(lead || `${title}. ${ru ? 'Дизайн' : 'Design by'} cookiekiller®.`, 160), img: w.img_url, noindex: !lead,   // a case without a word of text is not worth a search result yet
+ return page({cls: 'b-post pg-case', cur: '/work', css: 'pages.css', path, other: loc(p, !ru), alt: both(p), title: title.length > 45 ? title : title + ' · cookiekiller®', og: title, desc: cut(lead || `${title}. ${ru ? 'Дизайн' : 'Design by'} cookiekiller®.`, 160), img: w.img_url, preload: `href="${esc(w.img_url)}"${cov ? ` imagesrcset="${cov}" imagesizes="${COV}"` : ''}`, noindex: !lead,   // a case without a word of text is not worth a search result yet
   who: s.who, what: s.what,
   ld: [crumbs(ru, [[C.work[l], loc('/work', ru)], [w.t, path]]), {'@context': 'https://schema.org', '@type': 'CreativeWork', name: w.t, genre: k, description: lead || title, url: SITE + path, image: [abs(w.img_url)], creator: author, publisher: org, inLanguage: ru ? 'ru' : 'en', ...(w.year ? {dateCreated: String(w.year)} : {})}],
   main: `<article class="post"><header class="p-head">
   <nav class="p-cr" aria-label="Breadcrumbs"><a href="${loc('/', ru)}">${W[ru ? 'ru' : 'en'].home}</a><i aria-hidden="true">/</i><a href="${loc('/work', ru)}">${C.work[l]}</a></nav>
   <h1>${lean(esc(w.t))}</h1><p class="p-meta"><span>${esc(k)}</span>${w.year ? `<span>${esc(w.year)}</span>` : ''}</p></header>
- <div class="sheet"><div class="p-cov"><img src="${esc(w.img_url)}" alt="${esc(w.t + ' - ' + k)}" width="1600" height="900" fetchpriority="high"></div>
+ <div class="sheet"><div class="p-cov"><img src="${esc(w.img_url)}"${cov ? ` srcset="${cov}" sizes="${COV}"` : ''} alt="${esc(w.t + ' - ' + k)}" width="1600" height="900" fetchpriority="high"></div>
   ${lead ? `<div class="p-short"><b>${C.short[l]}</b><p>${inl(lead)}</p></div>` : ''}
   ${parts.length ? `<div class="p-body no-toc"><div class="txt">${parts.map(([h, v]) => `<h2>${lean(h)}</h2>${prose(v)}`).join('')}</div></div>` : ''}
   ${gal.length ? `<div class="shots">${gal.map((u, i) => `<img src="${esc(u)}" alt="${esc(w.t)} - ${i + 2}" loading="lazy" decoding="async">`).join('')}</div>` : ''}

@@ -570,7 +570,7 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
 
 <div class="dlg" id="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlg-h"><div><h4 id="dlg-h"></h4><p id="dlg-p"></p><footer><button class="btn" id="dlg-no">Отмена</button><button class="btn go" id="dlg-yes">Да</button></footer></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="js/sb.js?v=20261224a"></script>
+<script src="js/sb.js?v=20261225b"></script>
 <script src="js/md.js?v=20261224c"></script>
 <script>
 'use strict';
@@ -789,7 +789,7 @@ $('#w-seed').addEventListener('click', async () => {
  if (!seed) return toast('Не нашёл supabase/works.seed.json', true);
  const have = new Set(works.map(w => w.id));
  const rows = seed.filter(w => !have.has(w.id)).map((w, i) => ({ id: w.id, sort: works.length + i, a: w.a || 'artists', f: w.f, t: w.t, k: w.k, kr: w.kr, d: w.d, dr: w.dr,
-  img_url: `work/${w.img}.webp`, thumb_url: `work/${w.img}${w.img === 'dora' ? '' : 's'}.webp`, published: true }));
+  img_url: `work/${w.img}.webp`, thumb_url: `work/${w.img}s.webp`, published: true }));
  if (!rows.length) return toast('Все встроенные уже в базе');
  const { error } = await sb.from('works').insert(rows); if (error) return toast(error.message, true);
  toast(`Импортировано: ${rows.length}`); await loadWorks(); drawHome();

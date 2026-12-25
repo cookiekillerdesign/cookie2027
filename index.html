@@ -28,7 +28,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="type/onest-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="type/antonck.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/me2.webp" as="image" fetchpriority="high">
+<link rel="preload" href="img/me2.webp" as="image" imagesrcset="img/me2-1200.webp 1200w, img/me2.webp 1625w" imagesizes="(max-width:600px) 600px, 88vw" fetchpriority="high">
 <style>
 /* =====================================================================
    cookiekiller® - home (Figma 46:382). One screen: the heading block.
@@ -45,6 +45,9 @@
 @font-face{font-family:Onest;src:url(type/onest-var-ext.woff2) format("woff2-variations");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+A720-A7FF}
 @font-face{font-family:Onest;src:url(type/onest-var-cyr.woff2) format("woff2-variations");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Anton;src:url(type/antonck.woff2) format("woff2");font-display:block}
+/* stand-ins with the same widths and heights as our fonts: when the real ones arrive, nothing on the page moves */
+@font-face{font-family:"Anton Fallback";src:local("Arial"),local("Roboto"),local("Helvetica"),local("Liberation Sans");size-adjust:70%;ascent-override:168%;descent-override:47%;line-gap-override:0%;unicode-range:U+0020-007E,U+00A0-024F,U+0400-04FF,U+2010-2026,U+20AC}
+@font-face{font-family:"Onest Fallback";src:local("Arial"),local("Roboto"),local("Helvetica"),local("Liberation Sans");font-weight:100 900;size-adjust:107%;ascent-override:90.7%;descent-override:28.5%;line-gap-override:0%;unicode-range:U+0020-007E,U+00A0-024F,U+0400-04FF,U+2010-2026,U+20AC}
 :root{
  --bg:#F42D16;--bg2:#F65B43;--white:#FFF4E5;--black:#110B09;--green:#80F566;--orange:#F58634;
  --pad:clamp(18px,6.25vw,120px);
@@ -52,7 +55,7 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%;overflow-x:clip}
-body{background:var(--bg);color:var(--white);font:400 16px/1.4 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{background:var(--bg);color:var(--white);font:400 16px/1.4 Onest,"Onest Fallback",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 body.lock{overflow:hidden}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
@@ -70,7 +73,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #ld .ice{position:absolute;left:2.7vw;top:-134.8vh;width:94.6vw;max-width:none;opacity:.2;animation:ldIce 3s var(--e-out) both}
 @keyframes ldIce{from{transform:scale(1.12) rotate(-4deg);opacity:0}}
 /* the number: Anton 459 px (23.9 vw) white, tracking 18.36 px, centred at (49 %, 52.9 %) */
-#ld .num{position:absolute;left:50%;top:50%;font-variant-numeric:tabular-nums;z-index:2;display:inline-flex;align-items:center;font:400 min(23.9vw,50vh)/1 Anton,Impact,sans-serif;letter-spacing:.04em;color:#fff;transform:translate(-50%,-50%) skewX(-12deg) scaleY(.98);will-change:translate}   /* centring lives in transform: JS uses `translate` for the heat tremble */
+#ld .num{position:absolute;left:50%;top:50%;font-variant-numeric:tabular-nums;z-index:2;display:inline-flex;align-items:center;font:400 min(23.9vw,50vh)/1 Anton,"Anton Fallback",Impact,sans-serif;letter-spacing:.04em;color:#fff;transform:translate(-50%,-50%) skewX(-12deg) scaleY(.98);will-change:translate}   /* centring lives in transform: JS uses `translate` for the heat tremble */
 /* one column per digit; each glyph sits in a 1.3em cell so Anton's tall figures never bleed into neighbours */
 #ld .dg{display:block;height:1.3em;overflow:hidden}
 #ld .dg>span{display:flex;flex-direction:column;will-change:transform}
@@ -93,7 +96,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* phase label: centred under the number, each new phase flips in from below */
 /* phase label: Anton 40 px cream, centre ≈ (46 %, 83 %) */
 #ld .bar{position:absolute;left:0;right:0;top:79%;padding-right:8%;text-align:center;z-index:3;display:flex;justify-content:center;overflow:hidden;padding:.2em 0}
-#ld .bar b{display:inline-block;text-align:center;font:400 clamp(20px,2.08vw,40px)/1.15 Anton,Impact,sans-serif;letter-spacing:0;color:#FFF4E5;transform:skewX(-12deg);color:var(--white)}
+#ld .bar b{display:inline-block;text-align:center;font:400 clamp(20px,2.08vw,40px)/1.15 Anton,"Anton Fallback",Impact,sans-serif;letter-spacing:0;color:#FFF4E5;transform:skewX(-12deg);color:var(--white)}
 #ld .bar b.flip{animation:phFlip .55s cubic-bezier(.22,1.3,.36,1)}
 @keyframes phFlip{from{transform:translate3d(0,120%,0) skewX(-12deg) rotate(6deg);opacity:0}}
 #ld .track{position:absolute;left:0;bottom:0;height:6px;width:100%;background:rgba(17,11,9,.2)}
@@ -144,7 +147,7 @@ html.ck-touch #ld.whitehot .num{filter:none;scale:1;text-shadow:0 0 14px #FFD166
 @media(min-width:1000px){.nav{height:75px;padding:12px 12px 12px 24px}.nav .logo img{width:177px}.nav-l{display:flex}.nav-r{margin-left:0}.b-radio,.b-go{display:inline-flex}.burger{display:none}}
 .menu{position:fixed;inset:0;z-index:55;background:var(--black);padding:110px var(--pad) 30px;display:flex;flex-direction:column;gap:6px;clip-path:circle(0 at calc(100% - 44px) 44px);transition:clip-path .7s var(--e-io);visibility:hidden}
 .menu.open{clip-path:circle(150% at calc(100% - 44px) 44px);visibility:visible}
-.menu a.big{font:400 clamp(60px,18vw,110px)/1.05 Anton,Impact,sans-serif;transform:skewX(-12deg);transform-origin:0 100%;width:max-content}
+.menu a.big{font:400 clamp(60px,18vw,110px)/1.05 Anton,"Anton Fallback",Impact,sans-serif;transform:skewX(-12deg);transform-origin:0 100%;width:max-content}
 .menu .m-row{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
 .menu .m-row>*{height:46px}
 .menu .m-row .b-radio,.menu .m-row .b-go{display:inline-flex}
@@ -283,12 +286,12 @@ html.ck-touch #ld.whitehot .num{filter:none;scale:1;text-shadow:0 0 14px #FFD166
 .tk{border-radius:22px;box-shadow:0 14px 30px -18px rgba(17,11,9,.6);padding:14px 16px 14px 20px!important;min-height:76px!important;
  transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
 .tk .tk-in{width:100%;justify-content:space-between;gap:14px}
-.tk b{display:inline-flex;align-items:center;gap:10px;font:400 clamp(22px,2vw,30px)/.95 Anton,Impact,sans-serif!important;text-transform:uppercase;letter-spacing:.01em;transform:skewX(-10deg);transform-origin:0 100%}
-.tk b::after{content:"→";font-family:Onest,sans-serif;font-weight:700;font-size:.7em;transform:skewX(10deg);transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.tk b{display:inline-flex;align-items:center;gap:10px;font:400 clamp(22px,2vw,30px)/.95 Anton,"Anton Fallback",Impact,sans-serif!important;text-transform:uppercase;letter-spacing:.01em;transform:skewX(-10deg);transform-origin:0 100%}
+.tk b::after{content:"→";font-family:Onest,"Onest Fallback",sans-serif;font-weight:700;font-size:.7em;transform:skewX(10deg);transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
 .tk:hover{transform:translateY(-4px)}
 .tk:hover b::after{transform:skewX(10deg) translateX(6px)}
 .tk i{height:44px!important;opacity:.4}
-.tk small{writing-mode:vertical-rl;transform:rotate(180deg);font:700 8px/1 Onest,sans-serif!important;letter-spacing:.16em}
+.tk small{writing-mode:vertical-rl;transform:rotate(180deg);font:700 8px/1 Onest,"Onest Fallback",sans-serif!important;letter-spacing:.16em}
 .tk::after{display:none}
 @media (max-width:700px){ .tk{min-height:68px!important;padding:12px 12px 12px 16px!important;}
  .tix{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}
@@ -312,21 +315,21 @@ html.ck-touch #ld.whitehot .num{filter:none;scale:1;text-shadow:0 0 14px #FFD166
 .hero p.sub{color:#FFF4E5!important;font-weight:400!important;line-height:1.3!important;max-width:46ch}
 .hero p.sub b{font-weight:inherit;color:inherit}
 /* what's on offer, said plainly: who the doors are for, and the two facts people ask first */
-.hero .pick{margin-top:clamp(28px,3vw,44px);font:700 12px/1 Onest,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#FFF4E5;opacity:.75}
+.hero .pick{margin-top:clamp(28px,3vw,44px);font:700 12px/1 Onest,"Onest Fallback",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#FFF4E5;opacity:.75}
 .hero .pick+.tix{margin-top:14px!important}
-.hero .facts{display:inline-block;margin-top:18px;font:600 14px/1.3 Onest,system-ui,sans-serif;color:#FFF4E5;text-decoration:underline;text-decoration-color:rgba(255,244,229,.4);text-underline-offset:4px}
+.hero .facts{display:inline-block;margin-top:18px;font:600 14px/1.3 Onest,"Onest Fallback",system-ui,sans-serif;color:#FFF4E5;text-decoration:underline;text-decoration-color:rgba(255,244,229,.4);text-underline-offset:4px}
 .hero .facts:hover{text-decoration-color:#FFF4E5}
 .pre .hero .pick,.pre .hero .facts{opacity:0}
 .hero .pick,.hero .facts{transition:opacity .8s .9s}
 @media (max-width:700px){.tix{grid-template-columns:minmax(0,1fr)!important}html[lang=ru] .tk b{font-size:22px!important}}
 @media (max-width:999px){.hero .pick{margin-top:18px;font-size:11px}.hero .facts{font-size:13px;margin-top:12px}}
 </style>
-<link rel="stylesheet" href="css/fx.css?v=20261225a">
-<link rel="stylesheet" href="css/shell.css?v=20261225a">
+<link rel="stylesheet" href="css/fx.css?v=20261225b">
+<link rel="stylesheet" href="css/shell.css?v=20261225b">
 <script>try{if(sessionStorage.getItem('ck-t'))document.documentElement.classList.add('ck-in')}catch(e){}</script>
 <style>
 /* Figma 46:382 - hero title in Anton CK, skewed like the rest of the poster type; sizes scale from 90px @1920 */
-.hero h1{font-family:Anton,Impact,sans-serif!important;font-weight:400!important;letter-spacing:0!important;line-height:1.15!important;text-transform:none;color:#FFF4E5;
+.hero h1{font-family:Anton,"Anton Fallback",Impact,sans-serif!important;font-weight:400!important;letter-spacing:0!important;line-height:1.15!important;text-transform:none;color:#FFF4E5;
  font-size:clamp(46px,4.69vw,90px)!important;max-width:683px;text-box:none;line-height:1.02!important}
 /* skew each word, not the block: a skewed block pushes every upper line further right */
 .hero h1 .w{transform:skewX(-12deg) scaleY(.98);padding-right:.06em}
@@ -339,26 +342,102 @@ html[lang=ru] .hero h1{max-width:820px;font-size:clamp(42px,4.3vw,82px)!importan
 .hero p.sub{text-wrap:balance}
 /* 'design at the door.' in capitals is 7.85em wide: this keeps it on one line inside the text column, clear of the portrait */
 @media (min-width:1000px){.hero h1{font-size:clamp(42px,4.3vw,82px)!important}}
-.hero .h-pos{margin-bottom:clamp(14px,1.25vw,24px);font:600 clamp(11px,.7vw,14px)/1.35 Onest,system-ui,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#FFF4E5;text-wrap:balance}
+.hero .h-pos{margin-bottom:clamp(14px,1.25vw,24px);font:600 clamp(11px,.7vw,14px)/1.35 Onest,"Onest Fallback",system-ui,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#FFF4E5;text-wrap:balance}
 html[lang=ru] .hero .h-pos{letter-spacing:0}   /* the longer Russian line stops before the hair on laptops */
 .pre .hero .h-pos{opacity:0}
 .hero .h-pos{transition:opacity .8s .3s}
 </style>
-<link rel="stylesheet" href="css/mobile.css?v=20261225a">
-<link rel="stylesheet" href="css/a11y.css?v=20261225a">
+<link rel="stylesheet" href="css/mobile.css?v=20261225b">
+<link rel="stylesheet" href="css/a11y.css?v=20261225b">
+<style>
+/* ── Home → Menu: keep scrolling past the hero and the oven floor rises; at full pull the door shuts onto Work ── */
+.pull{position:fixed;left:0;right:0;bottom:0;z-index:60;height:calc(var(--pp,0) * 46vh);pointer-events:none;color:#FFF4E5}
+.pull svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;display:block}
+.pull .pw{position:absolute;left:50%;bottom:calc(16px + var(--pp,0) * 11vh);translate:-50% calc((1 - min(1, var(--pp,0) * 2.4)) * 40px);display:flex;flex-direction:column;align-items:center;gap:14px;opacity:min(1, calc(var(--pp,0) * 3));white-space:nowrap}
+/* three real covers fan out of the floor like a hand of cards - a peek at what's behind the door */
+.pull .fan{position:relative;width:240px;height:120px;margin-bottom:16px}
+.pull .fan img{position:absolute;left:50%;bottom:0;width:104px;aspect-ratio:16/10;object-fit:cover;border-radius:10px;border:2px solid #FFF4E5;box-shadow:0 14px 30px rgba(0,0,0,.55);transform-origin:50% 140%;
+ translate:-50% calc((1 - var(--pp,0)) * 70px);transition:none}
+.pull .fan img:nth-child(1){rotate:calc(var(--pp,0) * -16deg);translate:calc(-50% - var(--pp,0) * 70px) calc((1 - var(--pp,0)) * 70px + 10px)}
+.pull .fan img:nth-child(2){z-index:2;width:118px}
+.pull .fan img:nth-child(3){rotate:calc(var(--pp,0) * 16deg);translate:calc(-50% + var(--pp,0) * 70px) calc((1 - var(--pp,0)) * 70px + 10px)}
+/* oven gauge: pulling heats the oven 20° → 220°; the bar glows from ember to lime and the door opens at the top */
+.pull .pw .gauge{position:relative;z-index:2;display:grid;grid-template-columns:auto 120px auto;align-items:center;gap:12px;padding:9px 16px 9px 18px;border-radius:99px;background:#110B09;box-shadow:0 0 0 1px rgba(255,244,229,.12),0 10px 30px -8px rgba(0,0,0,.6);font:700 11px/1 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#FFF4E5}
+.pull .gauge .gt{opacity:.7}
+.pull .gauge .gb{position:relative;height:6px;border-radius:3px;background:rgba(255,244,229,.16);overflow:hidden}
+.pull .pw .gauge .gb i{display:block;position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--pp,0));background:linear-gradient(90deg,#F42D16,#F58634 55%,#80F566);box-shadow:0 0 12px rgba(245,134,52,.7)}
+.pull .pw .gauge .gv{-webkit-text-stroke:0;paint-order:normal;background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#F58634;min-width:4.2ch;font:400 22px/1 Anton,"Anton Fallback",Impact,sans-serif;letter-spacing:0;color:#F58634;text-align:left;transform:skewX(-12deg)}
+@keyframes pullDot{50%{opacity:.25}}
+.pull .pw b{position:relative;font:400 clamp(64px,calc(9vw + var(--pp,0) * 5vw),170px)/.86 Anton,"Anton Fallback",Impact,sans-serif;transform:skewX(-10deg);letter-spacing:.01em;color:transparent;-webkit-text-stroke:2px #FFF4E5;
+ background:linear-gradient(90deg,#FFF4E5 calc(var(--pp,0) * 100%),transparent 0) no-repeat;-webkit-background-clip:text;background-clip:text}
+.pull .pw .pull-s{font:600 16px/1.3 Onest,"Onest Fallback",sans-serif;color:#FFF4E5;text-align:center;white-space:normal;max-width:300px}
+.pull .pw i{display:none}
+
+.hint{position:fixed;left:50%;bottom:22px;z-index:59;translate:-50% 0;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:99px;background:rgba(17,11,9,.55);backdrop-filter:blur(8px);color:#FFF4E5;font:600 13px/1 Onest,"Onest Fallback",sans-serif;letter-spacing:.04em;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+body.go .hint{opacity:calc(1 - var(--pp,0) * 4);transform:none}
+.hint span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#80F566;color:#110B09;font-size:13px;animation:hintB 1.6s ease-in-out infinite}
+@keyframes hintB{50%{transform:translateY(4px)}}
+.hero{transform:translateY(calc(var(--pp,0) * -7vh)) scale(calc(1 - var(--pp,0) * .04));transform-origin:50% 0}
+@media (max-width:1180px){.hint{display:none}}   /* touch: the dock owns the bottom edge; the pull still works */
+@media (prefers-reduced-motion:reduce){.hint span{animation:none}}
+</style>
+<style>
+/* ── Easter egg: 10 silent clicks on the hero photo ── */
+.egg{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:clamp(14px,3vw,40px);background:radial-gradient(120% 90% at 50% 60%,rgba(60,10,4,.0),rgba(5,3,2,.0));visibility:hidden;transition:background .6s,visibility 0s .6s}
+.egg.on{visibility:visible;background:radial-gradient(120% 90% at 50% 60%,rgba(70,12,5,.86),rgba(5,3,2,.97));transition:background .6s}
+.egg-box{position:relative;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:clamp(16px,3vw,48px);width:min(100%,1120px);max-height:min(560px,88vh);padding:clamp(18px,2.6vw,36px) clamp(22px,3.2vw,52px) clamp(18px,2.6vw,36px) clamp(10px,1.4vw,20px);border-radius:32px;overflow:hidden;color:#FFF4E5;
+ background:radial-gradient(70% 90% at 28% 55%,#2b1410 0%,#161111 55%,#0d0908 100%);box-shadow:0 0 0 1px rgba(255,244,229,.06),0 50px 140px rgba(0,0,0,.8),inset 0 -120px 140px -60px rgba(244,45,22,.22);
+ opacity:0;transform:translateY(40px) scale(.94);transition:opacity .3s,transform .7s cubic-bezier(.34,1.4,.64,1)}
+.egg.on .egg-box{opacity:1;transform:none}
+/* oven glow breathing from below + film grain */
+.egg-box::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;background:radial-gradient(50% 60% at 50% 100%,rgba(244,45,22,.45),transparent 70%);pointer-events:none;animation:eggGlow 3.4s ease-in-out infinite alternate}
+.egg-box::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes eggGlow{from{opacity:.55;transform:scaleX(.9)}to{opacity:1;transform:scaleX(1.08)}}
+.egg-art{position:relative;z-index:1;height:100%;display:grid;place-items:center;min-height:0}
+.egg-img{display:block;width:100%;height:auto;max-height:calc(min(560px,88vh) - 40px);object-fit:contain;-webkit-mask:radial-gradient(62% 64% at 50% 52%,#000 62%,transparent 100%);mask:radial-gradient(62% 64% at 50% 52%,#000 62%,transparent 100%);transform-origin:50% 80%}
+.egg.on .egg-img{animation:eggNudge 3.2s 1s ease-in-out infinite}
+@keyframes eggNudge{0%,86%,100%{transform:none}90%{transform:rotate(-1.2deg) translateY(-3px)}94%{transform:rotate(1deg)}}
+.egg-tx{position:relative;z-index:1;text-align:left}
+.egg-k{display:inline-flex;align-items:center;gap:8px;color:#80F566;font:600 12px/1 Onest,"Onest Fallback",sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.egg-k::before{content:"";width:8px;height:8px;border-radius:50%;background:#80F566;box-shadow:0 0 12px #80F566;animation:eggBlink 1.2s steps(2) infinite}
+@keyframes eggBlink{50%{opacity:.2}}
+.egg h2{margin:14px 0 0;font:400 clamp(38px,4.6vw,76px)/.9 Anton,"Anton Fallback",Impact,sans-serif;text-transform:uppercase;transform:skewX(-8deg);transform-origin:0 100%}
+.egg h2 span{display:inline-block;color:#F42D16;text-shadow:0 0 28px rgba(244,45,22,.45);opacity:0;transform:translateY(-.6em) rotate(-8deg)}
+.egg.on h2 span{opacity:1;transform:none;transition:opacity .2s calc(.4s + var(--i)*.035s),transform .5s cubic-bezier(.34,1.8,.64,1) calc(.4s + var(--i)*.035s)}
+
+.egg h2 .el{display:block;font-weight:400;transform:skewX(-8deg);transform-origin:0 100%}
+.egg h2 em{font-style:normal;color:#FFF4E5;text-shadow:none}
+.egg p{max-width:420px;margin:16px 0 0;font:400 clamp(14px,1.05vw,17px)/1.5 Onest,"Onest Fallback",sans-serif;color:#cbbcad}
+.egg-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.egg-row button{cursor:pointer;padding:14px 24px;border-radius:99px;font:600 15px/1 Onest,"Onest Fallback",sans-serif;border:1px solid rgba(255,244,229,.35);background:none;color:#FFF4E5;transition:background .2s,color .2s,border-color .2s}
+.egg-row button:hover{background:#FFF4E5;border-color:#FFF4E5;color:#110B09}
+.egg-row .go{background:#F42D16;border-color:#F42D16;box-shadow:0 10px 30px -8px rgba(244,45,22,.7)}
+.egg-row .go:hover{background:#80F566;border-color:#80F566;color:#110B09;box-shadow:0 10px 30px -8px rgba(128,245,102,.6)}
+.egg-x{position:absolute;top:16px;right:16px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,244,229,.2);background:rgba(17,11,9,.5);color:#FFF4E5;font-size:18px;cursor:pointer;transition:transform .3s,border-color .2s}
+.egg-x:hover{transform:rotate(90deg);border-color:#FFF4E5}
+@media (max-width:760px){
+ .egg-box{grid-template-columns:1fr;gap:6px;max-height:92vh;padding:18px 20px 22px;border-radius:24px}
+ .egg-img{max-height:32vh;width:auto;margin:0 auto}
+ .egg-tx{text-align:center}.egg p{margin-inline:auto}.egg-row{justify-content:center}
+ .egg h2 .el{transform-origin:50% 100%}
+}
+@media (prefers-reduced-motion:reduce){.egg-box,.egg h2 span{transition:none!important}.egg.on .egg-img,.egg-box::before,.egg-k::before{animation:none}}
+</style>
+<style>/* Anton caps: one line-height for every multi-line title, so lines breathe and commas clear the next line */
+.egg-tx h2{line-height:.96!important}</style>
 </head>
 <body class="lock pre">
 <a class="skip" href="#main" data-i="skip">Skip to content</a>
 
 <div id="ld" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="666" aria-valuenow="0">
- <img class="ice" src="img/tex-icecream.webp" alt="" width="847" height="1540">
+ <img class="ice" src="img/tx-ice-847.webp" srcset="img/tx-ice-500.webp 500w, img/tx-ice-847.webp 847w" sizes="(max-width:600px) 260px, 62vw" alt="" width="847" height="1540">
  <span class="num" id="ldn" aria-hidden="true">000</span>
  <div class="heat"></div>
  <!-- Figma 59:67 (1920×920): monster top-left, drip top-right, POISONED bottom-right -->
  <img class="st" src="img/s-king.webp" alt="" width="360" height="336" style="--w:clamp(150px,22vw,420px);--r:-16deg;left:25%;top:32%;--lt:3.2s;--dx:6px;--dy:8px;--dr:3deg">
- <img class="st" src="img/s-wink.webp" alt="" width="360" height="360" style="--w:clamp(90px,13vw,250px);--r:14deg;left:74%;top:25%;--lt:2.6s;--dx:8px;--dy:-10px;--dr:6deg">
- <img class="st tape" src="img/tag-poisoned.webp" alt="" width="600" height="300" style="--w:clamp(220px,36vw,680px);--r:-9deg;left:62%;top:65%;--lt:3.4s;--dx:-10px;--dy:6px;--dr:-2deg">
- <img class="st" src="img/ab/st-star.webp" alt="" style="--w:clamp(40px,4.4vw,84px);--r:20deg;left:80%;top:52%;--lt:1.8s;--dx:4px;--dy:-6px;--dr:24deg">
+ <img class="st" src="img/s-wink.webp" alt="" width="360" height="366" style="--w:clamp(90px,13vw,250px);--r:14deg;left:74%;top:25%;--lt:2.6s;--dx:8px;--dy:-10px;--dr:6deg">
+ <img class="st tape" src="img/tag-poisoned.webp" alt="" width="360" height="108" style="--w:clamp(220px,36vw,680px);--r:-9deg;left:62%;top:65%;--lt:3.4s;--dx:-10px;--dy:6px;--dr:-2deg">
+ <img class="st" src="img/ab/st-star.webp" alt="" width="183" height="192" style="--w:clamp(40px,4.4vw,84px);--r:20deg;left:80%;top:52%;--lt:1.8s;--dx:4px;--dy:-6px;--dr:24deg">
  <div class="bar"><b id="ldphase">PREHEATING THE OVEN</b></div>
 </div>
 </div>
@@ -382,8 +461,8 @@ html[lang=ru] .hero .h-pos{letter-spacing:0}   /* the longer Russian line stops 
 
 <main id="main">
 <section class="hero" id="top" aria-labelledby="h1">
- <div class="lay" data-depth="-16" aria-hidden="true"><img class="t1" src="img/tex-icecream.webp" alt="" width="847" height="1540" fetchpriority="low" decoding="async"><img class="t2" src="img/tex-cookie.webp" alt="" width="1000" height="1000" fetchpriority="low" decoding="async"></div>
- <div class="lay lay-me" data-depth="7" data-tilt aria-hidden="true"><img class="me" id="me" src="img/me2.webp" alt="" width="1625" height="879" fetchpriority="high"><canvas class="me me-x" id="mex" width="1625" height="879"></canvas></div>
+ <div class="lay" data-depth="-16" aria-hidden="true"><img class="t1" src="img/tx-ice-847.webp" srcset="img/tx-ice-500.webp 500w, img/tx-ice-847.webp 847w" sizes="(max-width:600px) 260px, 62vw" alt="" width="847" height="1540" fetchpriority="low" decoding="async"><img class="t2" src="img/tx-cookie-1000.webp" srcset="img/tx-cookie-600.webp 600w, img/tx-cookie-1000.webp 1000w" sizes="(max-width:600px) 330px, 80vw" alt="" width="1000" height="1000" fetchpriority="low" decoding="async"></div>
+ <div class="lay lay-me" data-depth="7" data-tilt aria-hidden="true"><img class="me" id="me" src="img/me2.webp" srcset="img/me2-1200.webp 1200w, img/me2.webp 1625w" sizes="(max-width:600px) 600px, 88vw" alt="" width="1625" height="879" fetchpriority="high"><canvas class="me me-x" id="mex" width="1625" height="879"></canvas></div>
  <div class="lay" data-depth="20" aria-hidden="true"><div class="gr"><img src="img/graffiti2.webp" alt="" width="923" height="478"></div></div>
  <div class="hero-c">
   <p class="h-pos" data-i="kick">Independent graphic &amp; web design for the music industry</p>
@@ -401,9 +480,9 @@ html[lang=ru] .hero .h-pos{letter-spacing:0}   /* the longer Russian line stops 
 <div class="cur" id="cur" aria-hidden="true"><i></i></div>
 
 <script src="js/lenis.min.js?v=20261207a"></script>
-<script src="js/fx.js?v=20261225a"></script>
-<script src="js/sb.js?v=20261225a"></script>
-<script src="js/shell.js?v=20261225a"></script>
+<script src="js/fx.js?v=20261225b"></script>
+<script src="js/sb.js?v=20261225b"></script>
+<script src="js/shell.js?v=20261225b"></script>
 <script src="js/mobile.js?v=20261207b" defer></script>
 <script>
 'use strict';
@@ -434,7 +513,7 @@ $$('[data-lang]').forEach(b => b.addEventListener('click', () => CK.lang()));
 applyLang();
 
 /* ================= motion loop: parallax, tilt, magnets, cursor ================= */
-const lays = $$('.lay'), me = $('#me'), cur = $('#cur');
+const lays = $$('.lay'), me = $('#me'), cur = $('#cur'); let igniteBurn = () => {};
 
 /* ================= the demon under the photo =================
    The canvas sits exactly over the photo and stays transparent except where it burns: the original photo
@@ -443,7 +522,7 @@ const lays = $$('.lay'), me = $('#me'), cur = $('#cur');
    person's silhouette (destination-in with the photo), so nothing spills onto the red background. */
 {
  const cv = $('#mex'), cx = cv.getContext('2d'), BLUR = (() => { cx.filter = 'blur(1px)'; const ok = cx.filter === 'blur(1px)'; cx.filter = 'none'; return ok; })(), goth = new Image(), base = me;
- let ok = 0, rad = 0, last = -1e9, flare = 0, lastFrame = 0;
+ let ok = 0, lit = false, rad = 0, last = -1e9, flare = 0, lastFrame = 0;
  const P = {x:.5, y:.35, tx:.5, ty:.35}, trail = [];
  let mask = null, tmp = null, tmpx = null;
  const fit = () => { const r = cv.getBoundingClientRect(); if (!r.width) return; const k = Math.min(matchMedia('(pointer:coarse)').matches ? 1.25 : 2, devicePixelRatio || 1); cv.width = Math.round(r.width * k); cv.height = Math.round(r.width * k * 879 / 1625);
@@ -453,8 +532,10 @@ const lays = $$('.lay'), me = $('#me'), cur = $('#cur');
   if (ok >= 2) { mx.drawImage(base, 0, 0, cv.width, cv.height); mx.drawImage(goth, 0, 0, cv.width, cv.height); } };
  goth.onload = () => { ok++; start(); }; goth.src = 'img/goth.webp';
  (base.complete ? Promise.resolve() : new Promise(r => base.addEventListener('load', r, {once:true}))).then(() => { ok++; start(); });
- const start = () => { if (ok < 2) return; /* reduced motion keeps the burn, but only where the cursor/finger asks for it (no autopilot) */ fit(); cx.imageSmoothingQuality = 'high'; cv.classList.add('on'); requestAnimationFrame(draw); };
- addEventListener('resize', fit);
+ /* the canvas is the heaviest thing on the page: it waits for both photos and for the end of the opening (intro calls it) */
+ const start = () => { if (ok < 2 || !lit) return; /* reduced motion keeps the burn, but only where the cursor/finger asks for it (no autopilot) */ fit(); cx.imageSmoothingQuality = 'high'; cv.classList.add('on'); requestAnimationFrame(draw); };
+ igniteBurn = () => { if (lit) return; lit = true; start(); };
+ addEventListener('resize', () => { if (lit) fit(); });
  const aim = (x, y) => { const r = cv.getBoundingClientRect(); P.tx = (x - r.left) / r.width; P.ty = (y - r.top) / r.height; last = performance.now(); };
  const hero = $('.hero');
  hero.addEventListener('pointermove', e => aim(e.clientX, e.clientY), {passive:true});
@@ -476,7 +557,7 @@ const lays = $$('.lay'), me = $('#me'), cur = $('#cur');
  const holes = t => { const p = new Path2D(); trail.forEach(h => blobPath(p, h.x, h.y, h.r, t, h.s)); return p; };
  const draw = now => {
   requestAnimationFrame(draw);
-  if (document.hidden || now - lastFrame < 15) return; lastFrame = now;
+  if (document.hidden || now - lastFrame < (FINE ? 15 : 30)) return; lastFrame = now;
   autopilot(now);
   const W = cv.width, H = cv.height, t = now / 1000;
   const target = now - last < 900 ? W * .085 : 0;
@@ -562,6 +643,7 @@ const ld = $('#ld'), ldn = $('#ldn'), phase = $('#ldphase'), stickers = $$('#ld 
 const PHASES = [[0, 'PREHEATING THE OVEN', 'РАЗОГРЕВАЮ ПЕЧЬ'], [180, 'SUGAR IS CARAMELISING', 'САХАР КАРАМЕЛИЗУЕТСЯ'], [420, 'IT’S GETTING HOT IN HERE', 'СТАНОВИТСЯ ЖАРКО'], [600, 'HELL MODE', 'АДСКИЙ РЕЖИМ']];
 const intro = () => {
  document.body.classList.remove('pre', 'lock');
+ setTimeout(() => igniteBurn(), 1500);   // the photo has risen: now it may burn
  setTimeout(() => document.body.classList.add('go'), 2400);
  window.Shell && Shell.route();
 };
@@ -583,7 +665,7 @@ if ((CKx && CKx.arrived) || RM || !CKx) {
  const step = now => {
   const target = (done / total) * MAX, floor = Math.min((now - t0) / SHOW, 1) * MAX;
   shown += (Math.min(target, floor) - shown) * .3;
-  const n = Math.min(MAX, Math.round(shown + .45)), p = n / MAX;
+  const n = Math.max(0, Math.min(MAX, Math.round(shown + .45))), p = n / MAX;
   if (n !== lastN) {
    lastN = n; ld.setAttribute('aria-valuenow', n);
    while (slapped < stickers.length && n >= (slapped + 1) * 200) stickers[slapped++].classList.add('on');
@@ -599,44 +681,12 @@ if ((CKx && CKx.arrived) || RM || !CKx) {
   ldn.style.translate = '';
   // white-hot: the number glows white-gold and swells, then the oven door slams shut with the logo on it and opens on the hero
   ld.classList.add('whitehot');
-   setTimeout(() => { CKx.slam('@logo'); ld.classList.add('gone'); setTimeout(() => { CKx.reveal(); intro(); }, 220); }, 90);   // the door slams shut in one frame, shows the logo, opens on the hero
+   setTimeout(() => { CKx.slam('@logo', innerWidth <= 768); ld.classList.add('gone'); setTimeout(() => { CKx.reveal(); intro(); }, 220); }, 90);   // the door slams shut in one frame, shows the logo, opens on the hero
  };
  requestAnimationFrame(step);
 }
 }
 </script>
-<style>
-/* ── Home → Menu: keep scrolling past the hero and the oven floor rises; at full pull the door shuts onto Work ── */
-.pull{position:fixed;left:0;right:0;bottom:0;z-index:60;height:calc(var(--pp,0) * 46vh);pointer-events:none;color:#FFF4E5}
-.pull svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;display:block}
-.pull .pw{position:absolute;left:50%;bottom:calc(16px + var(--pp,0) * 11vh);translate:-50% calc((1 - min(1, var(--pp,0) * 2.4)) * 40px);display:flex;flex-direction:column;align-items:center;gap:14px;opacity:min(1, calc(var(--pp,0) * 3));white-space:nowrap}
-/* three real covers fan out of the floor like a hand of cards - a peek at what's behind the door */
-.pull .fan{position:relative;width:240px;height:120px;margin-bottom:16px}
-.pull .fan img{position:absolute;left:50%;bottom:0;width:104px;aspect-ratio:16/10;object-fit:cover;border-radius:10px;border:2px solid #FFF4E5;box-shadow:0 14px 30px rgba(0,0,0,.55);transform-origin:50% 140%;
- translate:-50% calc((1 - var(--pp,0)) * 70px);transition:none}
-.pull .fan img:nth-child(1){rotate:calc(var(--pp,0) * -16deg);translate:calc(-50% - var(--pp,0) * 70px) calc((1 - var(--pp,0)) * 70px + 10px)}
-.pull .fan img:nth-child(2){z-index:2;width:118px}
-.pull .fan img:nth-child(3){rotate:calc(var(--pp,0) * 16deg);translate:calc(-50% + var(--pp,0) * 70px) calc((1 - var(--pp,0)) * 70px + 10px)}
-/* oven gauge: pulling heats the oven 20° → 220°; the bar glows from ember to lime and the door opens at the top */
-.pull .pw .gauge{position:relative;z-index:2;display:grid;grid-template-columns:auto 120px auto;align-items:center;gap:12px;padding:9px 16px 9px 18px;border-radius:99px;background:#110B09;box-shadow:0 0 0 1px rgba(255,244,229,.12),0 10px 30px -8px rgba(0,0,0,.6);font:700 11px/1 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#FFF4E5}
-.pull .gauge .gt{opacity:.7}
-.pull .gauge .gb{position:relative;height:6px;border-radius:3px;background:rgba(255,244,229,.16);overflow:hidden}
-.pull .pw .gauge .gb i{display:block;position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--pp,0));background:linear-gradient(90deg,#F42D16,#F58634 55%,#80F566);box-shadow:0 0 12px rgba(245,134,52,.7)}
-.pull .pw .gauge .gv{-webkit-text-stroke:0;paint-order:normal;background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#F58634;min-width:4.2ch;font:400 22px/1 Anton,Impact,sans-serif;letter-spacing:0;color:#F58634;text-align:left;transform:skewX(-12deg)}
-@keyframes pullDot{50%{opacity:.25}}
-.pull .pw b{position:relative;font:400 clamp(64px,calc(9vw + var(--pp,0) * 5vw),170px)/.86 Anton,Impact,sans-serif;transform:skewX(-10deg);letter-spacing:.01em;color:transparent;-webkit-text-stroke:2px #FFF4E5;
- background:linear-gradient(90deg,#FFF4E5 calc(var(--pp,0) * 100%),transparent 0) no-repeat;-webkit-background-clip:text;background-clip:text}
-.pull .pw .pull-s{font:600 16px/1.3 Onest,sans-serif;color:#FFF4E5;text-align:center;white-space:normal;max-width:300px}
-.pull .pw i{display:none}
-
-.hint{position:fixed;left:50%;bottom:22px;z-index:59;translate:-50% 0;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:99px;background:rgba(17,11,9,.55);backdrop-filter:blur(8px);color:#FFF4E5;font:600 13px/1 Onest,sans-serif;letter-spacing:.04em;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
-body.go .hint{opacity:calc(1 - var(--pp,0) * 4);transform:none}
-.hint span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#80F566;color:#110B09;font-size:13px;animation:hintB 1.6s ease-in-out infinite}
-@keyframes hintB{50%{transform:translateY(4px)}}
-.hero{transform:translateY(calc(var(--pp,0) * -7vh)) scale(calc(1 - var(--pp,0) * .04));transform-origin:50% 0}
-@media (max-width:1180px){.hint{display:none}}   /* touch: the dock owns the bottom edge; the pull still works */
-@media (prefers-reduced-motion:reduce){.hint span{animation:none}}
-</style>
 <div class="pull" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path id="pullp" fill="#110B09" d=""/></svg><div class="pw"><span class="fan"><img src="work/05s.webp" alt="" loading="lazy" decoding="async"><img src="work/01s.webp" alt="" loading="lazy" decoding="async"><img src="work/02s.webp" alt="" loading="lazy" decoding="async"></span><small id="pull-k" class="gauge"><span class="gt" id="pull-kt">PREHEATING</span><span class="gb"><i></i></span><b class="gv" id="pull-kv">20°</b></small><b id="pull-t">WORK</b><span class="pull-s" id="pull-s">Portfolio · logos, artwork, websites</span><i></i></div></div>
 <script>
 (() => {
@@ -672,48 +722,6 @@ body.go .hint{opacity:calc(1 - var(--pp,0) * 4);transform:none}
  addEventListener('pageshow', e => { if (e.persisted) { gone = false; pull = shown = 0; } });
 })();
 </script>
-<style>
-/* ── Easter egg: 10 silent clicks on the hero photo ── */
-.egg{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:clamp(14px,3vw,40px);background:radial-gradient(120% 90% at 50% 60%,rgba(60,10,4,.0),rgba(5,3,2,.0));visibility:hidden;transition:background .6s,visibility 0s .6s}
-.egg.on{visibility:visible;background:radial-gradient(120% 90% at 50% 60%,rgba(70,12,5,.86),rgba(5,3,2,.97));transition:background .6s}
-.egg-box{position:relative;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:clamp(16px,3vw,48px);width:min(100%,1120px);max-height:min(560px,88vh);padding:clamp(18px,2.6vw,36px) clamp(22px,3.2vw,52px) clamp(18px,2.6vw,36px) clamp(10px,1.4vw,20px);border-radius:32px;overflow:hidden;color:#FFF4E5;
- background:radial-gradient(70% 90% at 28% 55%,#2b1410 0%,#161111 55%,#0d0908 100%);box-shadow:0 0 0 1px rgba(255,244,229,.06),0 50px 140px rgba(0,0,0,.8),inset 0 -120px 140px -60px rgba(244,45,22,.22);
- opacity:0;transform:translateY(40px) scale(.94);transition:opacity .3s,transform .7s cubic-bezier(.34,1.4,.64,1)}
-.egg.on .egg-box{opacity:1;transform:none}
-/* oven glow breathing from below + film grain */
-.egg-box::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;background:radial-gradient(50% 60% at 50% 100%,rgba(244,45,22,.45),transparent 70%);pointer-events:none;animation:eggGlow 3.4s ease-in-out infinite alternate}
-.egg-box::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-@keyframes eggGlow{from{opacity:.55;transform:scaleX(.9)}to{opacity:1;transform:scaleX(1.08)}}
-.egg-art{position:relative;z-index:1;height:100%;display:grid;place-items:center;min-height:0}
-.egg-img{display:block;width:100%;height:auto;max-height:calc(min(560px,88vh) - 40px);object-fit:contain;-webkit-mask:radial-gradient(62% 64% at 50% 52%,#000 62%,transparent 100%);mask:radial-gradient(62% 64% at 50% 52%,#000 62%,transparent 100%);transform-origin:50% 80%}
-.egg.on .egg-img{animation:eggNudge 3.2s 1s ease-in-out infinite}
-@keyframes eggNudge{0%,86%,100%{transform:none}90%{transform:rotate(-1.2deg) translateY(-3px)}94%{transform:rotate(1deg)}}
-.egg-tx{position:relative;z-index:1;text-align:left}
-.egg-k{display:inline-flex;align-items:center;gap:8px;color:#80F566;font:600 12px/1 Onest,sans-serif;letter-spacing:.18em;text-transform:uppercase}
-.egg-k::before{content:"";width:8px;height:8px;border-radius:50%;background:#80F566;box-shadow:0 0 12px #80F566;animation:eggBlink 1.2s steps(2) infinite}
-@keyframes eggBlink{50%{opacity:.2}}
-.egg h2{margin:14px 0 0;font:400 clamp(38px,4.6vw,76px)/.9 Anton,Impact,sans-serif;text-transform:uppercase;transform:skewX(-8deg);transform-origin:0 100%}
-.egg h2 span{display:inline-block;color:#F42D16;text-shadow:0 0 28px rgba(244,45,22,.45);opacity:0;transform:translateY(-.6em) rotate(-8deg)}
-.egg.on h2 span{opacity:1;transform:none;transition:opacity .2s calc(.4s + var(--i)*.035s),transform .5s cubic-bezier(.34,1.8,.64,1) calc(.4s + var(--i)*.035s)}
-
-.egg h2 .el{display:block;font-weight:400;transform:skewX(-8deg);transform-origin:0 100%}
-.egg h2 em{font-style:normal;color:#FFF4E5;text-shadow:none}
-.egg p{max-width:420px;margin:16px 0 0;font:400 clamp(14px,1.05vw,17px)/1.5 Onest,sans-serif;color:#cbbcad}
-.egg-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.egg-row button{cursor:pointer;padding:14px 24px;border-radius:99px;font:600 15px/1 Onest,sans-serif;border:1px solid rgba(255,244,229,.35);background:none;color:#FFF4E5;transition:background .2s,color .2s,border-color .2s}
-.egg-row button:hover{background:#FFF4E5;border-color:#FFF4E5;color:#110B09}
-.egg-row .go{background:#F42D16;border-color:#F42D16;box-shadow:0 10px 30px -8px rgba(244,45,22,.7)}
-.egg-row .go:hover{background:#80F566;border-color:#80F566;color:#110B09;box-shadow:0 10px 30px -8px rgba(128,245,102,.6)}
-.egg-x{position:absolute;top:16px;right:16px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,244,229,.2);background:rgba(17,11,9,.5);color:#FFF4E5;font-size:18px;cursor:pointer;transition:transform .3s,border-color .2s}
-.egg-x:hover{transform:rotate(90deg);border-color:#FFF4E5}
-@media (max-width:760px){
- .egg-box{grid-template-columns:1fr;gap:6px;max-height:92vh;padding:18px 20px 22px;border-radius:24px}
- .egg-img{max-height:32vh;width:auto;margin:0 auto}
- .egg-tx{text-align:center}.egg p{margin-inline:auto}.egg-row{justify-content:center}
- .egg h2 .el{transform-origin:50% 100%}
-}
-@media (prefers-reduced-motion:reduce){.egg-box,.egg h2 span{transition:none!important}.egg.on .egg-img,.egg-box::before,.egg-k::before{animation:none}}
-</style>
 <div class="egg" id="egg" role="dialog" aria-modal="true" aria-labelledby="egg-t" aria-hidden="true">
  <div class="egg-box">
   <button class="egg-x" type="button" data-egg-x aria-label="Close">✕</button>
@@ -780,8 +788,6 @@ body.go .hint{opacity:calc(1 - var(--pp,0) * 4);transform:none}
  'requestIdleCallback' in window ? requestIdleCallback(run, {timeout: 3000}) : setTimeout(run, 1500);
 })();
 </script>
-<style>/* Anton caps: one line-height for every multi-line title, so lines breathe and commas clear the next line */
-.egg-tx h2{line-height:.96!important}</style>
-<script src="js/track.js?v=20261225a" defer></script>
+<script src="js/track.js?v=20261225b" defer></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:\.html)?(?:\/|$)/) || [, 'index'])[1];
 /* =====================================================================
    cookiekiller® - shared motion layer. Load after js/lenis.min.js, at the end of <body>.
-   window.CK = { lenis, cover(href), close(label), slam(label), reveal(), lang(), arrived }
+   window.CK = { lenis, cover(href), close(label), slam(label, hot), reveal(), lang(), arrived }
    - Lenis smooth scroll (off for reduced motion), paused while a dialog locks the body
    - Page transitions: four slats + a ticket naming the destination; the next page rises in under them
    - Scroll progress hairline, film grain, velocity skew on [data-skew], parallax on [data-speed],
@@ -42,7 +42,9 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
 
  const label = v => { if (v === '@logo') tagB.innerHTML = '<img class="lg" src="img/logo.svg" alt="cookiekiller®" width="177" height="52">'; else tagB.textContent = v; };
  // shut in one frame: the home loader ends on it
- const slam = v => { label(v); ov.className = 'ckt on'; heatP.setAttribute('d', 'M0 0H100V100H0Z'); inkP.setAttribute('d', 'M0 0H100V100H0Z'); word(0, 1, 0); };
+ // hot: a red door instead of the black one (home on phones), so the loader melts into it and the hero follows sooner
+ let tone = '';
+ const slam = (v, hot) => { label(v); tone = hot ? ' hot' : ''; ov.className = 'ckt on' + tone; heatP.setAttribute('d', 'M0 0H100V100H0Z'); inkP.setAttribute('d', 'M0 0H100V100H0Z'); word(0, 1, 0); };
  // close the door: heat runs ahead, ink follows with a bulge that flattens as it lands; the word climbs in
  const close = v => {
   label(v);   // '@logo' puts the logo on the door instead of a word
@@ -65,7 +67,7 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
  };
  // open the door on the new page: word flies up and out, the panel lifts with a sagging edge, the page rises
  const reveal = () => {
-  ov.className = 'ckt on';
+  ov.className = 'ckt on' + tone;
   heatP.setAttribute('d', 'M0 0H100V100H0Z'); inkP.setAttribute('d', 'M0 0H100V100H0Z');
   if (RM) { doc.classList.remove('ck-in'); ov.className = 'ckt'; return Promise.resolve(); }
   word(0, 1, 0);
@@ -76,7 +78,7 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
    const tk = ease(Math.max(0, (t - .12) / .88)), th = ease(Math.max(0, (t - .2) / .8));
    inkP.setAttribute('d', leaving(100 - 100 * tk, Math.sin(Math.PI * tk) * 24));
    heatP.setAttribute('d', leaving(100 - 100 * th, Math.sin(Math.PI * th) * 20));
-  }).then(() => { ov.className = 'ckt'; doc.classList.remove('ck-rise'); });
+  }).then(() => { ov.className = 'ckt'; tone = ''; doc.classList.remove('ck-rise'); });
  };
  const arrived = doc.classList.contains('ck-in');
  if (arrived) {
@@ -350,12 +352,13 @@ document.querySelectorAll('.nav').forEach(n => {
 })();
 
 
-/* Warm the portfolio: on any other page, once idle, fetch work.html and its thumbnails so the jump to Work is instant. */
+/* Warm the portfolio: on any other page, once idle, fetch the Work page and the first thumbnails of its menu so the jump to Work is instant. */
 (() => {
  if (pageOf(location.pathname) === 'work' || navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''))) return;
  const go = () => {
   const l = document.createElement('link'); l.rel = 'prefetch'; l.href = document.documentElement.lang === 'ru' ? '/ru/work' : '/work'; document.head.append(l);
-  ['01','02','03','04','05','06','07','08','09','10','11'].map(n => `work/${n}s.webp`).concat('work/dora.webp').forEach((u, i) => setTimeout(() => { const im = new Image(); im.decoding = 'async'; im.src = u; }, i * 60));
+  let ws = []; try { ws = JSON.parse(localStorage.getItem('ck-works') || '[]') || []; } catch (e) {}   // the live menu remembered from the last visit to Work
+  ws.slice(0, 6).forEach((w, i) => w.srcS && setTimeout(() => { const im = new Image(); im.decoding = 'async'; im.src = w.srcS; }, i * 60));
  };
  'requestIdleCallback' in window ? requestIdleCallback(go, {timeout: 4000}) : setTimeout(go, 2500);
 })();

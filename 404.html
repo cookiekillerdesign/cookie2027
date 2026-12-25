@@ -19,10 +19,13 @@
 @font-face{font-family:Onest;src:url(type/onest-var-ext.woff2) format("woff2-variations");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+A720-A7FF}
 @font-face{font-family:Onest;src:url(type/onest-var-cyr.woff2) format("woff2-variations");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Anton;src:url(type/antonck.woff2) format("woff2");font-display:block}
+/* stand-ins with the same widths and heights as our fonts: when the real ones arrive, nothing on the page moves */
+@font-face{font-family:"Anton Fallback";src:local("Arial"),local("Roboto"),local("Helvetica"),local("Liberation Sans");size-adjust:70%;ascent-override:168%;descent-override:47%;line-gap-override:0%;unicode-range:U+0020-007E,U+00A0-024F,U+0400-04FF,U+2010-2026,U+20AC}
+@font-face{font-family:"Onest Fallback";src:local("Arial"),local("Roboto"),local("Helvetica"),local("Liberation Sans");font-weight:100 900;size-adjust:107%;ascent-override:90.7%;descent-override:28.5%;line-gap-override:0%;unicode-range:U+0020-007E,U+00A0-024F,U+0400-04FF,U+2010-2026,U+20AC}
 :root{--bg:#F42D16;--bg2:#F65B43;--white:#FFF4E5;--black:#110B09;--green:#80F566;--orange:#F58634;--e-out:cubic-bezier(.16,1,.3,1);--e-pop:cubic-bezier(.34,1.56,.64,1)}
 *,*::before,*::after{box-sizing:border-box;margin:0}
 html,body{height:100%}
-body{display:grid;place-items:center;overflow:hidden;background:var(--black);color:var(--white);font:400 16px/1.4 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-align:center}
+body{display:grid;place-items:center;overflow:hidden;background:var(--black);color:var(--white);font:400 16px/1.4 Onest,"Onest Fallback",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-align:center}
 a{color:inherit;text-decoration:none}
 .glow{position:fixed;left:var(--gx,50%);top:var(--gy,70%);width:120vmax;height:120vmax;margin:-60vmax 0 0 -60vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(245,134,52,.55),rgba(244,45,22,.25) 45%,transparent 70%);pointer-events:none;transition:left 1.2s var(--e-out),top 1.2s var(--e-out);animation:breath 3.2s ease-in-out infinite alternate}
 @keyframes breath{to{opacity:.7}}
@@ -30,17 +33,17 @@ a{color:inherit;text-decoration:none}
 main{position:relative;z-index:2;padding:24px}
 .logo{display:inline-block;margin-bottom:clamp(20px,4vh,40px)}
 .logo img{width:170px;height:auto}
-.num{height:.82em;display:flex;justify-content:center;align-items:center;gap:.02em;font:400 clamp(150px,34vw,460px)/.82 Anton,Impact,sans-serif;transform:skewX(-12deg)}
+.num{height:.82em;display:flex;justify-content:center;align-items:center;gap:.02em;font:400 clamp(150px,34vw,460px)/.82 Anton,"Anton Fallback",Impact,sans-serif;transform:skewX(-12deg)}
 .num span{display:inline-block;color:var(--white);animation:wob 2.6s ease-in-out infinite;animation-delay:calc(var(--i) * -.6s);will-change:transform}
 .num span:nth-child(2){position:relative;color:transparent}
 .num span:nth-child(2) img{position:absolute;left:50%;top:50%;width:.82em;transform:translate(-50%,-50%);animation:spin 9s linear infinite;will-change:transform;opacity:.9}
 @keyframes wob{50%{transform:translate3d(0,-.03em,0)}}
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-h1{margin-top:clamp(14px,3vh,30px);font:400 clamp(40px,6vw,90px)/.95 Anton,Impact,sans-serif;transform:skewX(-12deg)}
+h1{margin-top:clamp(14px,3vh,30px);font:400 clamp(40px,6vw,90px)/.95 Anton,"Anton Fallback",Impact,sans-serif;transform:skewX(-12deg)}
 h1 em{font-style:normal;color:var(--orange)}
 p{max-width:38ch;margin:14px auto 0;font-size:clamp(16px,1.4vw,20px);opacity:.75}
 .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:clamp(24px,4vh,40px)}
-.btn{display:inline-flex;align-items:center;height:62px;padding:0 30px;border-radius:99px;font:400 26px/1 Anton,Impact,sans-serif;transition:transform .45s var(--e-pop)}
+.btn{display:inline-flex;align-items:center;height:62px;padding:0 30px;border-radius:99px;font:400 26px/1 Anton,"Anton Fallback",Impact,sans-serif;transition:transform .45s var(--e-pop)}
 .btn span{display:inline-block;transform:skewX(-12deg)}
 .btn:hover{transform:translateY(-4px) rotate(-2deg)}.btn:active{transform:scale(.94)}
 .btn.go{background:var(--bg2)}.btn.ln{box-shadow:inset 0 0 0 1.5px rgba(255,244,229,.4)}
@@ -56,12 +59,12 @@ p{max-width:38ch;margin:14px auto 0;font-size:clamp(16px,1.4vw,20px);opacity:.75
 .go p,.go .btns{transform:none;transition-delay:.65s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.num span,h1,p,.btns,.logo{opacity:1}}
 </style>
-<link rel="stylesheet" href="css/mobile.css?v=20261224a">
-<link rel="stylesheet" href="css/a11y.css?v=20261224a">
+<link rel="stylesheet" href="css/mobile.css?v=20261225b">
+<link rel="stylesheet" href="css/a11y.css?v=20261225b">
 </head>
 <body>
 <div class="glow" id="glow" aria-hidden="true"></div>
-<img class="ice" src="img/tex-icecream.webp" alt="" aria-hidden="true">
+<img class="ice" src="img/tx-ice-847.webp" srcset="img/tx-ice-500.webp 500w, img/tx-ice-847.webp 847w" sizes="(max-width:600px) 260px, 62vw" alt="" aria-hidden="true">
 <main>
  <a class="logo" href="/" aria-label="cookiekiller® - home"><img src="img/logo.svg" alt="cookiekiller®" width="177" height="52"></a>
  <div class="num" aria-label="404"><span style="--i:0">4</span><span style="--i:1">0<img src="img/s-wink.webp" alt=""></span><span style="--i:2">4</span></div>

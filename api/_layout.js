@@ -2,7 +2,7 @@
    Used by api/blog.js and api/pages.js. */
 const {SITE} = require('./_site');
 const md = require('../js/md.js'), {esc, lean} = md;
-const V = '20261225a';
+const V = '20261225b';
 
 const W = {
  en: {skip: 'Skip to content', nav: ['Work', 'About', 'Prices', 'For labels', 'Blog', 'Contacts'], go: 'Let’s Work', lang: 'Переключить на русский', home: 'Home', blog: 'Blog',
@@ -53,7 +53,7 @@ ${(o.alt || []).map(([l, h]) => `<link rel="alternate" hreflang="${l}" href="${e
 ${o.article ? `<meta property="article:published_time" content="${esc(o.article.at)}">\n${o.article.mod ? `<meta property="article:modified_time" content="${esc(o.article.mod)}">\n` : ''}` : ''}<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F42D16">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="type/antonck.woff2" as="font" type="font/woff2" crossorigin>
+${o.preload ? `<link rel="preload" as="image" ${o.preload} fetchpriority="high">\n` : ''}<link rel="preload" href="type/antonck.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="type/onest-var${ru ? '-cyr' : ''}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/blog.css?v=${V}">${o.css ? `\n<link rel="stylesheet" href="css/${o.css}?v=${V}">` : ''}
 <link rel="stylesheet" href="css/fx.css?v=${V}">
@@ -80,7 +80,7 @@ ${(o.ld || []).map(json).join('\n')}
 ${o.main}
 </main>
 <footer class="oven" id="oven" aria-labelledby="oven-h">
- <img class="ice" id="ice" src="img/tex-icecream.webp" alt="" width="847" height="1540" aria-hidden="true" loading="lazy">
+ <img class="ice" id="ice" src="img/tx-ice-847.webp" srcset="img/tx-ice-500.webp 500w, img/tx-ice-847.webp 847w" sizes="(max-width:600px) 260px, 62vw" alt="" width="847" height="1540" aria-hidden="true" loading="lazy">
  <div class="oven-c">
   <h2 class="ln" id="oven-h">${lean(t.f1)} <em>${lean(t.f2)}</em></h2>
   <p>${t.fp}</p>

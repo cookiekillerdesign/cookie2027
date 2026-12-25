@@ -37,15 +37,18 @@
 @font-face{font-family:Onest;src:url(type/onest-var.woff2) format("woff2-variations");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Onest;src:url(type/onest-var-ext.woff2) format("woff2-variations");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+A720-A7FF}
 @font-face{font-family:Onest;src:url(type/onest-var-cyr.woff2) format("woff2-variations");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+/* stand-ins with the same widths and heights as our fonts: when the real ones arrive, nothing on the page moves */
+@font-face{font-family:"Anton Fallback";src:local("Arial"),local("Roboto"),local("Helvetica"),local("Liberation Sans");size-adjust:70%;ascent-override:168%;descent-override:47%;line-gap-override:0%;unicode-range:U+0020-007E,U+00A0-024F,U+0400-04FF,U+2010-2026,U+20AC}
+@font-face{font-family:"Onest Fallback";src:local("Arial"),local("Roboto"),local("Helvetica"),local("Liberation Sans");font-weight:100 900;size-adjust:107%;ascent-override:90.7%;descent-override:28.5%;line-gap-override:0%;unicode-range:U+0020-007E,U+00A0-024F,U+0400-04FF,U+2010-2026,U+20AC}
 :root{
  --bg:#F42D16;--bg2:#F65B43;--white:#FFF4E5;--black:#110B09;--green:#80F566;--orange:#F58634;--tg:#279FDB;
  --pad:clamp(18px,6.25vw,120px);
- --display:Anton,"Onest",Impact,sans-serif;
+ --display:Anton,"Anton Fallback","Onest",Impact,sans-serif;
  --e-out:cubic-bezier(.16,1,.3,1);--e-io:cubic-bezier(.76,0,.24,1);--e-pop:cubic-bezier(.34,1.56,.64,1);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%;overflow-x:clip}
-body{background:var(--bg);color:var(--white);font:600 16px/1.15 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{background:var(--bg);color:var(--white);font:600 16px/1.15 Onest,"Onest Fallback",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -199,7 +202,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  .btns{flex-direction:column;align-items:stretch;width:100%;max-width:420px;margin:0 auto}
  .btn{justify-content:center;font-size:32px;padding:10px 24px}
  .foot{flex-direction:column;align-items:flex-start;gap:12px}
- .foot,.foot nav{font:600 12px/1.3 Onest,system-ui,sans-serif;letter-spacing:.04em}
+ .foot,.foot nav{font:600 12px/1.3 Onest,"Onest Fallback",system-ui,sans-serif;letter-spacing:.04em}
  .foot nav{gap:8px 14px}.foot nav i{display:none}
  [data-skew]{transform:none}
  .oven{min-height:0!important;padding-bottom:calc(110px + env(safe-area-inset-bottom))!important;gap:28px}
@@ -257,7 +260,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ct-c::before{content:"";position:absolute;right:-8%;bottom:-14%;z-index:-1;width:62%;aspect-ratio:1;background:currentColor;opacity:.16;
  -webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat;transition:transform .7s cubic-bezier(.16,1,.3,1),opacity .4s;rotate:-12deg}
 .ct-c.tg{--ico:url(img/ab/telegram-logo-fill.svg)}.ct-c.ig{--ico:url(img/ab/instagram-logo-fill.svg)}
-.ct-c.ml::before{content:"@";-webkit-mask:none;mask:none;background:none;opacity:.12;font:400 clamp(180px,16vw,300px)/.8 Anton,Impact,sans-serif;width:auto;aspect-ratio:auto;right:-2%;bottom:-6%}
+.ct-c.ml::before{content:"@";-webkit-mask:none;mask:none;background:none;opacity:.12;font:400 clamp(180px,16vw,300px)/.8 Anton,"Anton Fallback",Impact,sans-serif;width:auto;aspect-ratio:auto;right:-2%;bottom:-6%}
 .ct-c:hover::before{transform:scale(1.12) rotate(14deg);opacity:.28}
 .ct-c:hover{transform:translateY(-8px)}
 .ct-c span{opacity:.9}
@@ -279,8 +282,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ct h1{transform:none!important}
 .ct h1>span,.ct h1>em{display:block;transform:skewX(-12deg) scaleY(.98);transform-origin:0 100%}
 </style>
-<link rel="stylesheet" href="css/fx.css?v=20261225a">
-<link rel="stylesheet" href="css/shell.css?v=20261225a">
+<link rel="stylesheet" href="css/fx.css?v=20261225b">
+<link rel="stylesheet" href="css/shell.css?v=20261225b">
 <script>try{if(sessionStorage.getItem('ck-t'))document.documentElement.classList.add('ck-in')}catch(e){}</script>
 <style>/* Figma 48:4591: Anton is Regular only - no faux bold; buttons sit edge to edge */
 .oven .foot,.oven .foot *,.oven .btn,.oven .btn span,.oven h2{font-weight:400!important}
@@ -292,18 +295,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <style>
 /* ── Contacts ── */
 .ct{position:relative;padding:clamp(130px,13vw,200px) var(--pad) clamp(60px,8vw,120px);max-width:1680px;margin:0 auto}
-.ct h1{margin:0;font:400 clamp(70px,11vw,220px)/.86 Anton,Impact,sans-serif;text-transform:uppercase;transform:skewX(-12deg) scaleY(.98);transform-origin:0 100%;color:#FFF4E5}
+.ct h1{margin:0;font:400 clamp(70px,11vw,220px)/.86 Anton,"Anton Fallback",Impact,sans-serif;text-transform:uppercase;transform:skewX(-12deg) scaleY(.98);transform-origin:0 100%;color:#FFF4E5}
 .ct h1 em{font-style:normal;color:#110B09;display:block}
-.ct-lead{max-width:640px;margin:28px 0 0;font:600 clamp(18px,1.4vw,24px)/1.35 Onest,sans-serif;color:#FFF4E5}
+.ct-lead{max-width:640px;margin:28px 0 0;font:600 clamp(18px,1.4vw,24px)/1.35 Onest,"Onest Fallback",sans-serif;color:#FFF4E5}
 .ct-g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(44px,5vw,80px)}
 .ct-c{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:260px;padding:28px;border-radius:24px;color:#FFF4E5;text-decoration:none;overflow:hidden;isolation:isolate;transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s}
 .ct-c::after{content:"";position:absolute;inset:0;z-index:-1;background:#80F566;transform:translateY(101%);transition:transform .55s cubic-bezier(.7,0,.2,1)}
 .ct-c:hover{transform:translateY(-6px);box-shadow:0 30px 60px -24px rgba(17,11,9,.6)}
 .ct-c:hover::after{transform:none}
 .ct-c:hover,.ct-c:hover small{color:#110B09}
-.ct-c small{font:700 12px/1 Onest,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.7;transition:color .3s}
-.ct-c b{display:block;font:400 clamp(40px,3.6vw,68px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;transform:skewX(-12deg);transform-origin:0 100%}
-.ct-c span{font:600 17px/1.3 Onest,sans-serif;word-break:break-word}
+.ct-c small{font:700 12px/1 Onest,"Onest Fallback",sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.7;transition:color .3s}
+.ct-c b{display:block;font:400 clamp(40px,3.6vw,68px)/.95 Anton,"Anton Fallback",Impact,sans-serif;text-transform:uppercase;transform:skewX(-12deg);transform-origin:0 100%}
+.ct-c span{font:600 17px/1.3 Onest,"Onest Fallback",sans-serif;word-break:break-word}
 .ct-c i{position:absolute;right:24px;top:22px;font-style:normal;font-size:28px;transition:transform .5s cubic-bezier(.16,1,.3,1)}
 .ct-c i .ar{display:block;width:26px;height:26px}
 .ct-c:hover i{transform:translate(4px,-4px) rotate(-8deg)}
@@ -311,22 +314,34 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ct-b{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:16px}
 .ct-brief{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 32px;border-radius:24px;background:#FFF4E5;color:#110B09;cursor:pointer;border:0;text-align:left;transition:transform .5s cubic-bezier(.16,1,.3,1)}
 .ct-brief:hover{transform:translateY(-4px)}
-.ct-brief b{font:400 clamp(34px,3vw,56px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;transform:skewX(-12deg);transform-origin:0 100%}
-.ct-brief span{font:600 16px/1.35 Onest,sans-serif;max-width:30ch;opacity:.75}
+.ct-brief b{font:400 clamp(34px,3vw,56px)/.95 Anton,"Anton Fallback",Impact,sans-serif;text-transform:uppercase;transform:skewX(-12deg);transform-origin:0 100%}
+.ct-brief span{font:600 16px/1.35 Onest,"Onest Fallback",sans-serif;max-width:30ch;opacity:.75}
 .ct-brief em{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#F42D16;color:#FFF4E5;font-style:normal;font-size:26px;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
 .ct-brief:hover em{transform:rotate(-45deg) scale(1.1)}
 .ct-info{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;padding:26px 28px;border-radius:24px;background:rgba(17,11,9,.28);color:#FFF4E5}
-.ct-info dt{font:700 11px/1 Onest,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.65;margin-bottom:6px}
-.ct-info dd{margin:0;font:400 clamp(22px,1.8vw,32px)/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.ct-info dt{font:700 11px/1 Onest,"Onest Fallback",sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.65;margin-bottom:6px}
+.ct-info dd{margin:0;font:400 clamp(22px,1.8vw,32px)/1 Anton,"Anton Fallback",Impact,sans-serif;text-transform:uppercase}
 .ct-info .live::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:#80F566;box-shadow:0 0 12px #80F566;vertical-align:4px;animation:ctB 1.4s steps(2) infinite}
 @keyframes ctB{50%{opacity:.25}}
 .ct [data-rv]{opacity:0;translate:0 30px;transition:opacity .8s,translate 1s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s;transition-delay:calc(var(--d,0) * 80ms)}
+.ct [data-rv=now]{opacity:1;translate:none;transition:none;animation:rvNow 1s cubic-bezier(.16,1,.3,1) calc(var(--d,0) * 80ms) backwards}   /* first screen: painted at once, it only glides */
+@keyframes rvNow{from{translate:0 30px}}
 .ct [data-rv].in{opacity:1;translate:none}   /* translate, so skewed titles and card hovers keep their own transform */
 @media (max-width:900px){.ct-g{grid-template-columns:1fr}.ct-c{min-height:170px}.ct-b{grid-template-columns:1fr}.ct-brief{padding:24px}}
-@media (prefers-reduced-motion:reduce){.ct [data-rv]{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ct [data-rv]{opacity:1;translate:none;animation:none}}
 </style>
-<link rel="stylesheet" href="css/mobile.css?v=20261225a">
-<link rel="stylesheet" href="css/a11y.css?v=20261225a">
+<link rel="stylesheet" href="css/mobile.css?v=20261225b">
+<link rel="stylesheet" href="css/a11y.css?v=20261225b">
+<style>
+/* rhythm (site scale, css/fx.css) */
+.ct{padding-top:var(--s-top)!important;padding-bottom:var(--s-8)!important}
+.ct-lead{margin-top:var(--s-4)!important}
+.ct-g{margin-top:var(--s-6)!important;gap:var(--s-3)!important}
+.ct-b{margin-top:var(--s-3)!important}
+@media(max-width:999px){.ct-stk{margin:var(--s-4) 0 0!important}.ct-lead{margin-top:var(--s-4)!important}}
+</style>
+<style>/* Anton caps: one line-height for every multi-line title, so lines breathe and commas clear the next line */
+.ct h1{line-height:.96!important}</style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -345,9 +360,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <main id="main">
  <section class="ct" aria-labelledby="ct-h">
-  <h1 id="ct-h" data-rv><span data-i="ct-a">GOT A BAND</span> <em data-i="ct-b">OR A BRAND?</em></h1>
+  <h1 id="ct-h" data-rv="now"><span data-i="ct-a">GOT A BAND</span> <em data-i="ct-b">OR A BRAND?</em></h1>
   <div class="ct-stk" aria-hidden="true"><img class="a" src="img/ld-monster.webp" alt="" width="506" height="605"><img class="b" src="img/ab/tag-poisoned.webp" alt="" width="361" height="142"></div>
-  <p class="ct-lead" data-rv style="--d:1" data-i="ct-lead">Send the brief or write in Telegram. Within 48 hours, usually much faster, you get scope, date and price. If we both say yes: 50% up front, and I start.</p>
+  <p class="ct-lead" data-rv="now" style="--d:1" data-i="ct-lead">Send the brief or write in Telegram. Within 48 hours, usually much faster, you get scope, date and price. If we both say yes: 50% up front, and I start.</p>
   <div class="ct-g">
    <a class="ct-c tg" data-rv style="--d:2" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener"><small data-i="ct-tg">Fastest</small><div><b>Telegram</b><span>@cookiekiller_design</span></div><i aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
    <a class="ct-c ig" data-rv style="--d:3" href="https://instagram.com/cookiekiller.design" target="_blank" rel="noopener"><small data-i="ct-ig">Process &amp; drops</small><div><b>Instagram</b><span>@cookiekiller.design</span></div><i aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
@@ -366,7 +381,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </main>
 
 <footer class="oven" id="oven" aria-labelledby="oven-h">
- <img class="ice" id="ice" src="img/tex-icecream.webp" alt="" width="847" height="1540" aria-hidden="true" loading="lazy">
+ <img class="ice" id="ice" src="img/tx-ice-847.webp" srcset="img/tx-ice-500.webp 500w, img/tx-ice-847.webp 847w" sizes="(max-width:600px) 260px, 62vw" alt="" width="847" height="1540" aria-hidden="true" loading="lazy">
  <div class="oven-c">
   <h2 class="ant" id="oven-h"><span data-i="ov-a">HUNGRY FOR</span> <em data-i="ov-b">MORE?</em></h2>
   <p data-i="oven-p">50% up front, 50% when you approve the work. All files and all rights are yours.</p>
@@ -384,9 +399,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <script>{const z=()=>{const w=document.documentElement.clientWidth;document.body.style.zoom=w>1920?(w/1920).toFixed(4):''};z();addEventListener('resize',z)}</script>
 <script src="js/lenis.min.js?v=20261207a"></script>
-<script src="js/fx.js?v=20261225a"></script>
-<script src="js/sb.js?v=20261225a"></script>
-<script src="js/shell.js?v=20261225a"></script>
+<script src="js/fx.js?v=20261225b"></script>
+<script src="js/sb.js?v=20261225b"></script>
+<script src="js/shell.js?v=20261225b"></script>
 <script src="js/mobile.js?v=20261207b" defer></script>
 <script>
 'use strict';
@@ -411,7 +426,7 @@ const apply = () => {
 lb.addEventListener('click', () => CK.lang());
 apply();
 const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold: .15});
-$$('[data-rv]').forEach(el => io.observe(el));
+$$('[data-rv=""]').forEach(el => io.observe(el));
 }
 </script>
 <script>
@@ -420,16 +435,6 @@ $$('[data-rv]').forEach(el => io.observe(el));
  const f = new Intl.DateTimeFormat('en-GB', {hour:'2-digit', minute:'2-digit', timeZone:'Europe/Chisinau'});
  const tick = () => { el.textContent = f.format(new Date()); }; tick(); setInterval(tick, 15000); })();
 </script>
-<style>
-/* rhythm (site scale, css/fx.css) */
-.ct{padding-top:var(--s-top)!important;padding-bottom:var(--s-8)!important}
-.ct-lead{margin-top:var(--s-4)!important}
-.ct-g{margin-top:var(--s-6)!important;gap:var(--s-3)!important}
-.ct-b{margin-top:var(--s-3)!important}
-@media(max-width:999px){.ct-stk{margin:var(--s-4) 0 0!important}.ct-lead{margin-top:var(--s-4)!important}}
-</style>
-<style>/* Anton caps: one line-height for every multi-line title, so lines breathe and commas clear the next line */
-.ct h1{line-height:.96!important}</style>
-<script src="js/track.js?v=20261225a" defer></script>
+<script src="js/track.js?v=20261225b" defer></script>
 </body>
 </html>

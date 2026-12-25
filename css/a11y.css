@@ -24,9 +24,20 @@
 .sh-btn.tg svg,.ckd .g::after{color:#110B09}
 
 /* ---------- About ---------- */
-.soul p em{color:#80F566;text-shadow:0 2px 0 rgba(17,11,9,.35)}   /* "boring is the only real bug": green as designed; the thin dark shadow lifts it off the red (large text) */
+.soul p em{color:#8CFF70;text-shadow:0 2px 0 rgba(17,11,9,.35)}   /* "boring is the only real bug": the brand green one step lighter, 2.90 → 3.18:1 (large text); the thin dark shadow lifts it off the red */
 .step:nth-child(2){--cfg:#B01E0C}                                    /* Directions card: red on cream 2.97 → 6.36:1 */
 
 /* ---------- filter bar: idle filters were cream at 55% over the dark glass (3.98:1) ---------- */
 .pv-f button,.pv-v button{color:rgba(255,244,229,.8)}                /* ≈6.2:1 */
 .pv-f button[aria-pressed=true],.pv-v button[aria-pressed=true]{color:#FFF4E5;text-decoration:underline 2px #80F566;text-underline-offset:6px}
+
+/* ---------- filter counters: they inherit the button colour instead of fading ---------- */
+.pv-f button sup,.pv-ty button sup,.b-bar sup{opacity:1!important}
+
+/* ---------- lead texts on red: cream stays, as large text (19px bold and up) ---------- */
+.lb-lead,.lb-h2 p,.ct-lead,.b-hero p,.price>.sub-h p{font-weight:700!important;opacity:1!important}
+.lb-h2 p,.price>.sub-h p,.ct-lead{font-size:max(19px,clamp(18px,1.4vw,24px))!important}
+.pg-prices .b-hero p,.pg-logos .b-hero p{font-size:clamp(19px,1.45vw,26px)}
+.h-p small{color:#110B09}
+/* Telegram button on Labels: ink like every other Telegram button (2.73 → 6.57:1), the icon stays cream */
+.lb-cta .s{color:#110B09!important}
