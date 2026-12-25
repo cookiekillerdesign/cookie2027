@@ -4,7 +4,7 @@ cat: brands
 service: site
 seo_q: how much does a website cost, website design price, custom website cost
 seo_qr: сколько стоит сайт, цена разработки сайта, сайт под ключ цена
-seo_t: How much does a website cost? What moves the price up and down
+seo_t: How much does a website cost and what moves the price
 seo_tr: Сколько стоит сайт: что поднимает и снижает цену
 cover_alt: Price in angle brackets like a code tag
 cover_alt_r: Цена в угловых скобках, как тег в коде

@@ -4,7 +4,7 @@ cat: artists
 service: cover
 seo_q: album cover size, spotify cover art size, album cover dimensions
 seo_qr: размер обложки альбома, размер обложки для spotify, обложка трека размер
-seo_t: Album cover size in pixels: formats for streaming, print and socials
+seo_t: Album cover size in pixels for streaming, print, socials
 seo_tr: Размер обложки альбома в пикселях: стриминг, печать, соцсети
 cover_alt: Nested square crop frames marked 3000
 cover_alt_r: Вложенные квадратные рамки кадра с отметкой 3000

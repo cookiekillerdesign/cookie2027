@@ -3,8 +3,7 @@
 (() => {
  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], doc = document.documentElement;
  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, ru = doc.lang === 'ru';
- try { if (!localStorage.getItem('ck6-lang')) localStorage.setItem('ck6-lang', ru ? 'ru' : 'en'); } catch (e) {}   // the rest of the site opens in the language of the article
- $('#lang').addEventListener('click', e => { try { localStorage.setItem('ck6-lang', ru ? 'en' : 'ru'); } catch (x) {} location.href = e.currentTarget.dataset.to; });
+ $('#lang').addEventListener('click', e => { location.href = e.currentTarget.dataset.to; });
 
  /* topics: ?topic=artists is shareable, the canonical stays the full list */
  const bar = $('.b-bar'), grid = $('#grid');
@@ -16,6 +15,16 @@
    if (push) history.replaceState(null, '', location.pathname + (f === 'all' ? '' : '?topic=' + f)); };
   bar.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { pick(b.dataset.f, true); b.scrollIntoView({block: 'nearest', inline: 'center', behavior: RM ? 'auto' : 'smooth'}); } });
   const q = new URLSearchParams(location.search).get('topic'); if (/^[a-z]+$/.test(q || '')) pick(q);
+ }
+
+ /* prices on a phone: the two price lists become tabs, so it is one short card instead of fourteen rows in a row */
+ const tabs = $$('.c-tabs [role=tab]');
+ if (tabs.length) {
+  const mq = matchMedia('(max-width:760px)'); let cur = 0;
+  const pick = n => { cur = n; tabs.forEach((t, i) => { const on = i === n, p = document.getElementById(t.getAttribute('aria-controls')); t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; p.hidden = mq.matches && !on; mq.matches ? p.setAttribute('role', 'tabpanel') : p.removeAttribute('role'); }); };
+  tabs.forEach((t, i) => t.addEventListener('click', () => pick(i)));
+  $('.c-tabs').addEventListener('keydown', e => { if (!/^Arrow(Left|Right)$/.test(e.key)) return; pick(1 - cur); tabs[cur].focus(); });
+  mq.addEventListener('change', () => pick(cur)); pick(0);
  }
 
  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px', threshold: .08});

@@ -692,14 +692,15 @@ $('#s-date').addEventListener('click', () => { const d = new Date(), M = ['Janua
 
 /* ---------- prices: discovered from the live pages, only the amount is editable ---------- */
 const AMT = /€\s?[\d][\d\s.,  ]*\+?|[\d][\d\s.,  ]*\s?€\+?/;
-const PAGES = [['/about', 'About · меню и подписки'], ['/labels', 'For labels · цены']];
+const PAGES = [['/prices?base=1', 'Цены · пакеты, прайс и подписки'], ['/labels', 'For labels · цены']];   // base=1: the built-in amounts, so an edited price is always compared with the original
 let priceRows = [];
-const PNAME = { 'pl1-cost': 'Подписка The Batch · в месяц', 'pl2-cost': 'Подписка The Full Oven · в месяц', 'r4n': 'Label retainer · в месяц', 'p1b': 'Retainer · строка в «How it works»' };
+const PNAME = { 'p1p': 'Пакет «Сингл»', 'a5p': 'Релизный кит', 'p3p': 'Пакет «Артист под ключ»', 'pl1-cost': 'Подписка The Batch · в месяц', 'pl2-cost': 'Подписка The Full Oven · в месяц', 'r4n': 'Label retainer · в месяц', 'p1b': 'Retainer · строка в «How it works»' };
 const loadPrices = async () => {
  const box = $('#s-prices'); priceRows = [];
  for (const [url, title] of PAGES) {
-  const src = await fetch(url + '?v=' + Date.now()).then(r => r.text()).catch(() => ''); if (!src) continue;
-  const doc = new DOMParser().parseFromString(src, 'text/html'), ru = k => { const m = src.match(new RegExp(`'${k.replace(/[-]/g, '\\-')}'\\s*:\\s*'([^']*)'`)); return m ? m[1] : ''; };
+  const get = u => fetch(u + (u.includes('?') ? '&' : '?') + 'v=' + Date.now()).then(r => r.ok ? r.text() : '').catch(() => ''), src = await get(url); if (!src) continue;
+  const twin = url.startsWith('/prices') ? new DOMParser().parseFromString(await get('/ru' + url), 'text/html') : null;   // /prices is rendered on the server: the Russian amounts live on /ru/prices
+  const doc = new DOMParser().parseFromString(src, 'text/html'), ru = k => { if (twin) { const e = twin.querySelector(`[data-i="${k}"]`); return e ? e.innerHTML.trim() : ''; } const m = src.match(new RegExp(`'${k.replace(/[-]/g, '\\-')}'\\s*:\\s*'([^']*)'`)); return m ? m[1] : ''; };
   const seen = new Set();
   doc.querySelectorAll('[data-i]').forEach(el => {
    const k = el.dataset.i, en = el.innerHTML.trim(); if (seen.has(k) || !AMT.test(el.textContent) || el.textContent.length > 40) return; seen.add(k);
@@ -808,7 +809,7 @@ const openWork = w => {
  fw.elements.id.readOnly = !isNew; img = null; gal = [...(cur.gallery || [])];
  setDrop(cur.img_url); drawGal(); $('#w-pub').setAttribute('aria-pressed', !!cur.published); setLang('en'); counters();
  $('#dw-h').textContent = isNew ? 'Новая работа' : cur.t; $('#w-del').classList.toggle('hide', isNew); $('#w-msg').textContent = '';
- const v = $('#w-view'); v.classList.toggle('hide', isNew || !cur.published); v.href = `/work#${encodeURIComponent(cur.id)}`;
+ const v = $('#w-view'); v.classList.toggle('hide', isNew || !cur.published); v.href = `/work/${encodeURIComponent(cur.id)}`;
  $('#w-prog').classList.add('hide'); setDirty(false);
  dw.classList.add('on'); $('#scrim').classList.add('on'); fw.scrollTop = 0; setTimeout(() => fw.elements.t.focus(), 320);
 };
@@ -876,7 +877,7 @@ $('#w-del').addEventListener('click', async () => {
 
 /* ---------- briefs ---------- */
 let briefs = [], bf = 'open', bq = '', sel = null;
-const LBL = { who: {artists: 'Артист / группа / лейбл', brands: 'Бренд / продукт', other: 'Другое'} };
+const LBL = { who: {artists: 'Артист / группа', labels: 'Лейбл / менеджер', brands: 'Бренд / продукт', other: 'Другое'} };
 const GROUPS = [['open', 'Активные', b => !['done', 'spam'].includes(b.status)], ['new', 'Новые', b => b.status === 'new'], ['done', 'Готово', b => b.status === 'done'], ['spam', 'Спам', b => b.status === 'spam'], ['all', 'Все', () => true]];
 const loadBriefs = async () => {
  const { data, error } = await sb.from('briefs').select('*').order('created_at', { ascending: false }).limit(500);

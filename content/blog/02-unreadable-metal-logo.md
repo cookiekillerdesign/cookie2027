@@ -5,7 +5,7 @@ service: band-logo
 works: nomoreremorse
 seo_q: unreadable metal band logo, death metal logo design, black metal logo
 seo_qr: нечитаемый логотип метал группы, дэт метал логотип, блэк метал логотип
-seo_t: Unreadable metal logos: when they work and when they cost you fans
+seo_t: Unreadable metal logos: when they work, when they do not
 seo_tr: Нечитаемый метал-логотип: когда работает, а когда мешает
 cover_alt: Spiked lettering that is impossible to read
 cover_alt_r: Шипастая надпись, которую невозможно прочитать

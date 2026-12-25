@@ -25,6 +25,8 @@ A logo looks like one picture. The work behind it is a set of decisions: what th
 | Small version | An avatar and a favicon that still read |
 | Files | Vector for print, PNG for screens, one-colour for patches |
 
+What I draw, what you get and the full price list are on the [band logos page](/band-logos).
+
 ## What makes it more expensive
 - **Long names.** Fourteen letters take longer to balance than five.
 - **Symmetry.** Black and death metal logos often mirror left and right. The two halves are never the same letters, so each side is redrawn until they pretend to be.
@@ -64,6 +66,8 @@ The last one sounds like a joke until it happens.
 | Отрисовка | Буквы, которые принадлежат тебе, а не шрифту из магазина |
 | Малая версия | Аватарка и иконка, которые читаются |
 | Файлы | Вектор для печати, PNG для экрана, один цвет для нашивок |
+
+Что я рисую, что ты получаешь и все условия - на странице [логотипы групп](/ru/band-logos).
 
 ## Что делает логотип дороже
 - **Длинное название.** Четырнадцать букв уравновесить дольше, чем пять.

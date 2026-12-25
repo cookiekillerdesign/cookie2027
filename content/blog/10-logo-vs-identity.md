@@ -4,7 +4,7 @@ cat: brands
 service: branding
 seo_q: logo vs brand identity, difference between logo and branding, do I need branding
 seo_qr: логотип или айдентика, чем логотип отличается от фирменного стиля, что входит в брендинг
-seo_t: Logo or brand identity: what is the difference and what to order first
+seo_t: Logo or brand identity: what to order first
 seo_tr: Логотип или айдентика: в чём разница и что заказать первым
 cover_alt: Registered mark is not equal to identity
 cover_alt_r: Знак регистрации не равен айдентике

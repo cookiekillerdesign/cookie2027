@@ -3,7 +3,7 @@
   "trailingSlash": false,
   "headers": [
     {
-      "source": "/(img|work|type)/(.*)",
+      "source": "/(img|work|type)/(.*)\\.(webp|avif|jpg|jpeg|png|svg|mp4|woff2|txt)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -88,6 +88,65 @@
     {
       "source": "/ru/blog/:slug",
       "destination": "/api/blog?lang=ru&slug=:slug"
+    },
+    {
+      "source": "/ru",
+      "destination": "/api/ru?p=index"
+    },
+    {
+      "source": "/ru/:p(work|about|labels|contact)",
+      "destination": "/api/ru?p=:p"
+    },
+    {
+      "source": "/prices",
+      "destination": "/api/pages?p=prices&lang=en"
+    },
+    {
+      "source": "/band-logos",
+      "destination": "/api/pages?p=band-logos&lang=en"
+    },
+    {
+      "source": "/work/:id([a-z0-9-]+)",
+      "destination": "/api/pages?p=case&lang=en&id=:id"
+    },
+    {
+      "source": "/ru/prices",
+      "destination": "/api/pages?p=prices&lang=ru"
+    },
+    {
+      "source": "/ru/band-logos",
+      "destination": "/api/pages?p=band-logos&lang=ru"
+    },
+    {
+      "source": "/ru/work/:id([a-z0-9-]+)",
+      "destination": "/api/pages?p=case&lang=ru&id=:id"
+    }
+  ],
+  "functions": {
+    "api/ru.js": {
+      "includeFiles": "{index,work,about,labels,contact}.html"
+    }
+  },
+  "redirects": [
+    {
+      "source": "/portfolio",
+      "destination": "/work",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/:path*",
+      "destination": "/work",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy",
+      "destination": "/#privacy",
+      "statusCode": 301
+    },
+    {
+      "source": "/price",
+      "destination": "/prices",
+      "statusCode": 301
     }
   ]
 }

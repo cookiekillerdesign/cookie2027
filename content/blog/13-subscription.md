@@ -10,7 +10,7 @@ cover_alt: Three design tasks in a queue, one in the oven
 cover_alt_r: Очередь из трёх задач, одна в печи
 === EN
 # Design subscription or a single project: which costs less?
-> A subscription pays off from about four tasks a month. If you need one logo or one website, order a project. If you release something every month, a flat fee is cheaper than a new quote for each cover, and the designer already knows your style.
+> A subscription makes sense when something ships every week: about eight small tasks a month cost the same as ordering them one by one. If you need one logo or one website, order a project. Below eight you pay for calm, not for savings.
 
 ## How each one works
 | | Project | Subscription |
@@ -24,14 +24,14 @@ cover_alt_r: Очередь из трёх задач, одна в печи
 ## Do the maths before you subscribe
 Write down the design you needed in the last two months. Real things, not wishes.
 
-- **One or two tasks a month:** projects are cheaper
-- **Three:** about the same, choose what is calmer for you
-- **Four or more:** a subscription, and every next task lowers the price of the previous one
+- **One to four tasks a month:** projects are cheaper
+- **Five to seven:** count the prices of your exact tasks, logos tip it towards a month faster than posters
+- **Eight or more:** a subscription, and one queue instead of eight quotes
 
-Example for a small label in one month: a single cover, a pack of stories, a gig poster and a shirt design. That is four separate quotes, four approvals and four invoices, or one line in the budget.
+Example for a label with two releases a month: two covers, two Canvas loops, two packs of stories, a gig poster and a shirt design. That is eight quotes, eight approvals and eight invoices, or one line in the budget.
 
 ## The word "unlimited" needs small print
-Unlimited tasks does not mean all of them at once. With me tasks stand in a queue and one is in work. When it is approved, the next one starts. Changes to a delivered task go into the same queue.
+Unlimited tasks does not mean all of them at once. With me tasks stand in a queue and one is in work, so a month has room for seven to ten of them. When it is approved, the next one starts. Changes to a delivered task go into the same queue.
 
 That is the honest part of the deal: you always know what is being made right now, and nobody promises ten things by tomorrow.
 
@@ -51,7 +51,7 @@ That is the honest part of the deal: you always know what is being made right no
 For labels the queue is easiest to build from the calendar: take the [release checklist](/blog/release-artwork-checklist) and place it on the dates of every artist.
 === RU
 # Дизайн по подписке или отдельный проект: что выгоднее?
-> Подписка окупается примерно с четырёх задач в месяц. Если нужен один логотип или один сайт, бери проект. Если что-то выходит каждый месяц, твёрдая сумма дешевле нового расчёта за каждую обложку, а дизайнер уже знает твой стиль.
+> Подписка имеет смысл, когда что-то выходит каждую неделю: около восьми небольших задач в месяц стоят столько же, сколько по отдельности. Нужен один логотип или один сайт - бери проект. Если задач меньше восьми, ты платишь за спокойствие, а не за экономию.
 
 ## Как это работает
 | | Проект | Подписка |
@@ -65,14 +65,14 @@ For labels the queue is easiest to build from the calendar: take the [release ch
 ## Посчитай до подписки
 Выпиши дизайн, который понадобился за последние два месяца. Настоящие задачи, а не мечты.
 
-- **Одна-две задачи в месяц:** дешевле проекты
-- **Три:** примерно одинаково, выбирай, как спокойнее
-- **Четыре и больше:** подписка, и каждая следующая задача удешевляет предыдущие
+- **От одной до четырёх задач в месяц:** дешевле проекты
+- **Пять-семь:** посчитай цены своих задач, логотипы склоняют к подписке быстрее, чем афиши
+- **Восемь и больше:** подписка, и одна очередь вместо восьми расчётов
 
-Пример небольшого лейбла за месяц: обложка сингла, набор сторис, афиша и принт на футболку. Это четыре расчёта, четыре согласования и четыре счёта. Или одна строка в бюджете.
+Пример лейбла с двумя релизами в месяц: две обложки, два лупа для Canvas, два набора сторис, афиша и принт на футболку. Это восемь расчётов, восемь согласований и восемь счетов. Или одна строка в бюджете.
 
 ## У слова «безлимит» есть мелкий шрифт
-Безлимит задач не значит, что все сразу. У меня задачи стоят в очереди, в работе одна. Утвердили её, начинается следующая. Правки к сданной задаче идут в ту же очередь.
+Безлимит задач не значит, что все сразу. У меня задачи стоят в очереди, в работе одна, поэтому в месяц помещается семь-десять. Утвердили её, начинается следующая. Правки к сданной задаче идут в ту же очередь.
 
 Это честная часть сделки: всегда понятно, что делается прямо сейчас, и никто не обещает десять вещей к завтрашнему дню.
 

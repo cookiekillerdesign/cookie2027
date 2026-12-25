@@ -5,7 +5,7 @@ service: landing
 pinned: false
 seo_q: landing page or website, landing page vs multi-page website, one page website
 seo_qr: лендинг или многостраничный сайт, что выбрать лендинг или сайт, одностраничный сайт
-seo_t: Landing page or multi-page website: how to choose in five questions
+seo_t: Landing page or multi-page website: how to choose
 seo_tr: Лендинг или многостраничный сайт: как выбрать за пять вопросов
 cover_alt: One page against a stack of pages
 cover_alt_r: Одна страница против стопки страниц

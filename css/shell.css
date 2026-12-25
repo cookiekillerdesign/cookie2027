@@ -407,3 +407,9 @@ html.ck-radio-blind .sh-radio .sh-eq i{animation:shEq .9s ease-in-out infinite a
 .sh-done.on .sh-send .sh-btn.ghost svg *{fill:none!important}
 .sh-done.on .sh-send .sh-btn:focus-visible{outline:2px solid #80F566;outline-offset:3px}
 @media (max-width:760px){.sh-done.on .sh-send .sh-btn{flex:1 1 100%!important;height:58px!important;font-size:24px!important}}
+
+/* brief: date field under the "when" chips, and a trap field people never see */
+.sh-date{max-width:320px;margin-top:14px!important}
+.sh-date input{color-scheme:dark}
+.sh-date>span{transform:translateY(-20px) scale(.78);opacity:.9}
+.sh-hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}

@@ -1,8 +1,8 @@
-/* page key from a path: clean URLs (/work) and legacy ones (/work.html) */
-const pageOf = path => /^\/(ru\/)?blog(\/|$)/.test(path) ? 'blog' : (path.match(/\/([\w-]+?)(?:\.html)?\/?$/) || [, 'index'])[1];
+/* page key from a path: /work, /ru/work, /work/<case> and legacy /work.html are all "work"; / and /ru are "index" */
+const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:\.html)?(?:\/|$)/) || [, 'index'])[1];
 /* =====================================================================
    cookiekiller® - shared motion layer. Load after js/lenis.min.js, at the end of <body>.
-   window.CK = { lenis, cover(href), close(label), reveal(), arrived }
+   window.CK = { lenis, cover(href), close(label), slam(label), reveal(), lang(), arrived }
    - Lenis smooth scroll (off for reduced motion), paused while a dialog locks the body
    - Page transitions: four slats + a ticket naming the destination; the next page rises in under them
    - Scroll progress hairline, film grain, velocity skew on [data-skew], parallax on [data-speed],
@@ -19,7 +19,11 @@ const pageOf = path => /^\/(ru\/)?blog(\/|$)/.test(path) ? 'blog' : (path.match(
  const DUR = () => (window.CKDevice && (CKDevice.touch || CKDevice.narrow)) ? .68 : 1;
  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
  const ru = () => (doc.lang || '').startsWith('ru');
- const NAMES = {index:['HOME', 'ГЛАВНАЯ'], about:['ABOUT', 'ОБО МНЕ'], work:['WORK', 'РАБОТЫ'], labels:['LABELS', 'ЛЕЙБЛАМ'], blog:['RECIPES', 'РЕЦЕПТЫ'], contact:['CONTACTS', 'КОНТАКТЫ']};
+ const NAMES = {index:['HOME', 'ГЛАВНАЯ'], about:['ABOUT', 'ОБО МНЕ'], work:['WORK', 'РАБОТЫ'], labels:['LABELS', 'ЛЕЙБЛАМ'], blog:['RECIPES', 'РЕЦЕПТЫ'], contact:['CONTACTS', 'КОНТАКТЫ'], prices:['PRICES', 'ЦЕНЫ'], 'band-logos':['LOGOS', 'ЛОГОТИПЫ']};
+ /* one address per language: at('/work') is /work or /ru/work, lang() opens the twin of this page */
+ const at = path => !ru() ? path : path === '/' ? '/ru' : '/ru' + path;
+ const lang = () => { const p = location.pathname.replace(/\.html$/, ''), l = document.querySelector(`link[rel=alternate][hreflang=${ru() ? 'en' : 'ru'}]`);
+  location.href = (l ? new URL(l.href).pathname : /^\/ru(\/|$)/.test(p) ? p.slice(3) || '/' : '/ru' + (p === '/' ? '' : p)) + location.search + location.hash; };
  const nameOf = href => { const m = [, pageOf(new URL(href, location.href).pathname)]; const k = m ? m[1] : 'index'; return (NAMES[k] || NAMES.index)[ru() ? 1 : 0]; };
 
  /* ---------- transition overlay: the oven door ---------- */
@@ -36,10 +40,12 @@ const pageOf = path => /^\/(ru\/)?blog(\/|$)/.test(path) ? 'blog' : (path.match(
  const run = (ms, fn) => new Promise(res => { const t0 = performance.now(); const f = now => { const t = Math.min(1, (now - t0) / ms); fn(t); t < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
  const word = (y, o, sk) => { tagB.style.setProperty('--wy', y + '%'); tagB.style.setProperty('--wo', o); tagB.style.setProperty('--ws', sk + 'deg'); };
 
+ const label = v => { if (v === '@logo') tagB.innerHTML = '<img class="lg" src="img/logo.svg" alt="cookiekiller®" width="177" height="52">'; else tagB.textContent = v; };
+ // shut in one frame: the home loader ends on it
+ const slam = v => { label(v); ov.className = 'ckt on'; heatP.setAttribute('d', 'M0 0H100V100H0Z'); inkP.setAttribute('d', 'M0 0H100V100H0Z'); word(0, 1, 0); };
  // close the door: heat runs ahead, ink follows with a bulge that flattens as it lands; the word climbs in
- const close = label => {
-  // '@logo' puts the cookiekiller® logo on the door instead of a word (used by the home loader's finale)
-  if (label === '@logo') tagB.innerHTML = '<img class="lg" src="img/logo.svg" alt="cookiekiller®" width="177" height="52">'; else tagB.textContent = label;
+ const close = v => {
+  label(v);   // '@logo' puts the logo on the door instead of a word
   ov.className = 'ckt on';
   if (RM) { heatP.setAttribute('d', 'M0 0H100V100H0Z'); inkP.setAttribute('d', 'M0 0H100V100H0Z'); word(0, 1, 0); return Promise.resolve(); }
   return run(900 * DUR(), t => {
@@ -86,7 +92,7 @@ const pageOf = path => /^\/(ru\/)?blog(\/|$)/.test(path) ? 'blog' : (path.match(
   if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const a = e.target.closest('a[href]'); if (!a || a.target || a.hasAttribute('download') || a.closest('[data-no-ck]')) return;
   const url = new URL(a.href, location.href);
-  if (url.origin !== location.origin || !/^\/([\w-]+(\.html)?)?$/.test(url.pathname)) return;
+  if (url.origin !== location.origin || !/^\/(ru\/?)?([\w-]+(\.html)?)?$/.test(url.pathname)) return;
   if (url.pathname === location.pathname) return;           // same page: hashes are handled by the page
   e.preventDefault(); cover(url.href);
  });
@@ -173,7 +179,7 @@ const pageOf = path => /^\/(ru\/)?blog(\/|$)/.test(path) ? 'blog' : (path.match(
  dock.className = 'ckd'; dock.setAttribute('role', 'toolbar'); dock.setAttribute('aria-label', 'Quick actions');
  const pageLang = document.querySelector('.nav .b-lang');
  dock.innerHTML = (pageRadio ? `<button class="r" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.5c.4 2.6-1 4-2.3 5.4C6.4 8.4 5 9.9 5 12.4a5 5 0 0 0 10 0c0-1.9-.9-3.2-1.9-4.3.1 1.3-.4 2.4-1.4 2.9.4-2.3-.4-4.6-1.7-6.3-.3-1.1 0-2.2 0-3.2Z"/></svg><span>${T('radio')}</span></button>` : '')
-  + `<a class="g" href="/#brief">${T('go')} </a>`
+  + `<a class="g" href="${at('/')}#brief">${T('go')} </a>`
   + (pageLang ? `<button class="l" type="button" aria-label="Language"><span class="a">EN</span><span class="b">RU</span></button>` : '');
  /* the menu button lives in the header now (white, top-right); the language switch moved down into the dock */
  const mHead = document.createElement('button'); mHead.className = 'm ckm-b'; mHead.type = 'button'; mHead.setAttribute('aria-expanded', 'false'); mHead.setAttribute('aria-controls', 'ckm'); mHead.setAttribute('aria-label', T('menu')); mHead.innerHTML = '<i></i>';
@@ -181,7 +187,7 @@ const pageOf = path => /^\/(ru\/)?blog(\/|$)/.test(path) ? 'blog' : (path.match(
  const menu = document.createElement('div');
  menu.className = 'ckm'; menu.id = 'ckm'; menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-modal', 'true'); menu.setAttribute('aria-label', T('menu'));
  const item = (href, k, i, n) => `<a href="${href}" style="--i:${i}"${here === n ? ' aria-current="page"' : ''}><span>${T(k)}</span><small>0${i + 1}</small></a>`;
- menu.innerHTML = `<nav>${item('/', 'home', 0, 'index')}${item('/work', 'work', 1, 'work')}${item('/about', 'about', 2, 'about')}${item('/about#price', 'prices', 3, '_prices')}${item('/labels', 'labels', 4, 'labels')}${item(ru() ? '/ru/blog' : '/blog', 'blog', 5, 'blog')}${item('/contact', 'contacts', 6, 'contact')}</nav>
+ menu.innerHTML = `<nav>${[['/', 'home', 'index'], ['/work', 'work', 'work'], ['/about', 'about', 'about'], ['/prices', 'prices', 'prices'], ['/labels', 'labels', 'labels'], ['/blog', 'blog', 'blog'], ['/contact', 'contacts', 'contact']].map(([h, k, n], i) => item(at(h), k, i, n)).join('')}</nav>
   <div class="foot"><div class="soc"><a href="https://t.me/cookiekiller_design" target="_blank" rel="noopener">Telegram</a><a href="https://instagram.com/cookiekiller.design" target="_blank" rel="noopener">Instagram</a></div>
   <div class="lg"><a href="/#privacy">Privacy</a><a href="/#cookies">Cookies</a><a href="/#terms">Terms</a></div></div>`;
  document.body.append(menu, dock);
@@ -237,7 +243,7 @@ const pageOf = path => /^\/(ru\/)?blog(\/|$)/.test(path) ? 'blog' : (path.match(
   addEventListener('pointerup', up, {passive:true}); addEventListener('pointercancel', up, {passive:true});
  }
 
- window.CK = {lenis, cover, close, reveal, arrived};
+ window.CK = {lenis, cover, close, slam, reveal, lang, arrived};
  // pages without their own loader lift the curtain straight away
  if (arrived && !document.getElementById('ld')) reveal();
 })();
@@ -348,7 +354,7 @@ document.querySelectorAll('.nav').forEach(n => {
 (() => {
  if (pageOf(location.pathname) === 'work' || navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''))) return;
  const go = () => {
-  const l = document.createElement('link'); l.rel = 'prefetch'; l.href = '/work'; document.head.append(l);
+  const l = document.createElement('link'); l.rel = 'prefetch'; l.href = document.documentElement.lang === 'ru' ? '/ru/work' : '/work'; document.head.append(l);
   ['01','02','03','04','05','06','07','08','09','10','11'].map(n => `work/${n}s.webp`).concat('work/dora.webp').forEach((u, i) => setTimeout(() => { const im = new Image(); im.decoding = 'async'; im.src = u; }, i * 60));
  };
  'requestIdleCallback' in window ? requestIdleCallback(go, {timeout: 4000}) : setTimeout(go, 2500);
@@ -357,12 +363,6 @@ document.querySelectorAll('.nav').forEach(n => {
 (() => { const o = document.getElementById('oven'); if (!o) return;
  if (!('IntersectionObserver' in window)) { o.classList.add('in'); return; }
  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { o.classList.add('in'); io.disconnect(); } }, {threshold: .15}); io.observe(o); })();
-
-/* the blog has its own address per language: every link to it follows the language of the page */
-(() => {
- const sync = () => { const to = document.documentElement.lang === 'ru' ? '/ru/blog' : '/blog'; document.querySelectorAll('.nav a[href="/blog"],.nav a[href="/ru/blog"],.menu a[href="/blog"],.menu a[href="/ru/blog"],.ckm a[href="/blog"],.ckm a[href="/ru/blog"]').forEach(a => a.setAttribute('href', to)); };
- sync(); new MutationObserver(sync).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
-})();
 
 /* slanted titles: every word leans on its own baseline, so all lines of a wrapped title keep one left edge.
    CKlean(html) for templates; [data-lean] for elements whose text the page sets itself (language switch included). */

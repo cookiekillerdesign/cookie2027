@@ -17,21 +17,23 @@
 
  /* ---------- words ---------- */
  const W = {
-  en:{h:'Order a <em>batch</em>', lead:'Five quick answers. The brief lands in my inbox - I usually answer within a day, 48 hours at most.', who:'Who is it for?', what:'What do you need?', whatS:'pick any', when:'How soon?', bud:'Budget',
-   about:'Tell me about it - name, genre or niche, links, references', name:'Your name', contact:'Email or Telegram', send:'Send the brief', tg:'Telegram', copy:'Copy for Telegram',
-   need:'Pick what you need and leave your name and a contact.', baked:'BAKED.', done:'Your mail app opened with the brief. Press send there - and it’s in the oven. Rather chat?', copied:'Brief copied - paste it into the chat.', clip:'Clipboard is blocked - use “Send the brief”.',
+  en:{h:'Start a <em>project</em>', lead:'Five minutes. I answer with scope, date and price, usually within a day, 48 hours at most. 50% up front, 50% when you approve. All files and rights are yours.', who:'Who is it for?', what:'What do you need?', whatS:'pick any', when:'When is the release or show?', date:'Exact date, if there is one', bud:'Budget', music:'Link to the music, Instagram or website', src:'Where did you find me?', opt:'optional',
+   about:'Band name, genre, references you like and hate', name:'Your name', contact:'Email or Telegram', send:'Send the brief', tg:'Telegram', copy:'Copy for Telegram',
+   needWhat:'Pick at least one thing you need.', needName:'How should I call you?', needContact:'I need an email or a Telegram handle to answer.', baked:'BAKED.', done:'Your mail app opened with the brief. Press send there - and it’s in the oven. Rather chat?', copied:'Brief copied - paste it into the chat.', clip:'Clipboard is blocked - use “Send the brief”.',
    tabs:['Privacy', 'Cookies', 'Terms'], ruNote:'', radio:'Cursed Radio', onAir:'ON AIR · SPOTIFY', close:'Close', heat:'Heat'},
-  ru:{h:'Заказать <em>партию</em>', lead:'Пять быстрых ответов. Бриф придёт мне на почту - обычно отвечаю в течение суток, максимум за 48 часов.', who:'Для кого?', what:'Что нужно?', whatS:'можно несколько', when:'Как скоро?', bud:'Бюджет',
-   about:'Расскажи подробнее - название, жанр или ниша, ссылки, референсы', name:'Как тебя зовут', contact:'Почта или Telegram', send:'Отправить бриф', tg:'Telegram', copy:'Скопировать для Telegram',
-   need:'Выбери, что нужно, и оставь имя и контакт.', baked:'ИСПЕЧЕНО.', done:'Открылась почта с брифом. Нажми «отправить» - и он в печи. Удобнее в чате?', copied:'Бриф скопирован - вставь его в чат.', clip:'Буфер обмена недоступен - нажми «Отправить бриф».',
+  ru:{h:'Начать <em>проект</em>', lead:'Пять минут. Отвечу объёмом, сроком и ценой, обычно за сутки, максимум за 48 часов. 50% вперёд, 50% - когда работа подтверждена. Все файлы и права твои.', who:'Для кого?', what:'Что нужно?', whatS:'можно несколько', when:'Когда релиз или концерт?', date:'Точная дата, если есть', bud:'Бюджет', music:'Ссылка на музыку, Instagram или сайт', src:'Откуда узнал обо мне?', opt:'по желанию',
+   about:'Название, жанр, референсы: что нравится и что бесит', name:'Как тебя зовут', contact:'Почта или Telegram', send:'Отправить бриф', tg:'Telegram', copy:'Скопировать для Telegram',
+   needWhat:'Выбери хотя бы одно, что нужно.', needName:'Как к тебе обращаться?', needContact:'Нужна почта или Telegram, чтобы ответить.', baked:'ИСПЕЧЕНО.', done:'Открылась почта с брифом. Нажми «отправить» - и он в печи. Удобнее в чате?', copied:'Бриф скопирован - вставь его в чат.', clip:'Буфер обмена недоступен - нажми «Отправить бриф».',
    tabs:['Конфиденциальность', 'Cookies', 'Условия'], ruNote:'Русская версия готовится; действует английский текст.', radio:'Cursed Radio', onAir:'В ЭФИРЕ · SPOTIFY', close:'Закрыть', heat:'Жар'},
  };
  const t = k => W[ru() ? 'ru' : 'en'][k];
+ /* [value stored with the lead, EN, RU]; the values are plain words, so the inbox reads without a legend */
  const OPTS = {
-  who:[['artists', 'Artist / band / label', 'Артист / группа / лейбл'], ['brands', 'Brand / product', 'Бренд / продукт'], ['other', 'Something else', 'Другое']],
-  what:[['logo', 'Logo', 'Логотип'], ['identity', 'Brand identity', 'Айдентика'], ['cover', 'Cover / artwork', 'Обложка / арт'], ['merch', 'Merch', 'Мерч'], ['site', 'Website', 'Сайт'], ['product', 'App / product', 'Приложение / продукт'], ['unsure', 'Not sure yet', 'Пока не знаю']],
-  when:[['asap', 'ASAP', 'Горит'], ['month', 'Within a month', 'В течение месяца'], ['later', 'No rush', 'Не горит']],
-  budget:[['s', 'Under €500', 'До €500'], ['m', '€500–1,500', '€500–1 500'], ['l', '€1,500–4,000', '€1 500–4 000'], ['xl', '€4,000+', '€4 000+'], ['?', 'Let’s discuss', 'Обсудим']],
+  who:[['artists', 'Artist / band', 'Артист / группа'], ['labels', 'Label / manager', 'Лейбл / менеджер'], ['brands', 'Brand / product', 'Бренд / продукт'], ['other', 'Something else', 'Другое']],
+  what:[['logo', 'Band logo', 'Логотип'], ['cover', 'Cover art', 'Обложка'], ['canvas', 'Spotify Canvas', 'Spotify Canvas'], ['release', 'Release kit', 'Релиз целиком'], ['merch', 'Merch', 'Мерч'], ['poster', 'Gig poster', 'Афиша'], ['identity', 'Identity', 'Айдентика'], ['site', 'Website', 'Сайт'], ['product', 'App / product', 'Приложение / продукт'], ['unsure', 'Not sure yet', 'Пока не знаю']],
+  when:[['2 weeks', 'Within 2 weeks', 'В течение 2 недель'], ['1 month', 'Within a month', 'В течение месяца'], ['2-3 months', 'In 2-3 months', 'Через 2-3 месяца'], ['no date', 'No date yet', 'Даты пока нет']],
+  budget:[['90-200', '€90-200', '90-200 €'], ['200-500', '€200-500', '200-500 €'], ['500-1500', '€500-1,500', '500-1 500 €'], ['1500-4000', '€1,500-4,000', '1 500-4 000 €'], ['4000+', '€4,000+', '4 000 €+'], ['not sure', 'Help me decide', 'Помоги решить']],
+  src:[['google', 'Google', 'Google / Яндекс'], ['blog', 'Your blog', 'Блог'], ['instagram', 'Instagram', 'Instagram'], ['behance', 'Behance', 'Behance'], ['friend', 'A friend', 'Посоветовали'], ['message', 'You wrote to me', 'Ты мне написал'], ['other', 'Elsewhere', 'Другое']],
  };
  const TG_SVG = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M228.88 26.19a9 9 0 0 0-9.16-1.57L17.06 103.93a14.22 14.22 0 0 0 2.43 27.21L72 141.45V200a15.92 15.92 0 0 0 10 14.83 15.91 15.91 0 0 0 17.51-3.73l25.32-26.26L165 220a15.88 15.88 0 0 0 10.51 4 16.3 16.3 0 0 0 5-.79 15.85 15.85 0 0 0 10.67-11.63L231.77 35a9 9 0 0 0-2.89-8.81Z"/></svg>';
 
@@ -49,7 +51,7 @@
  const draft = {
   key: 'ck-brief-draft',
   load() { try { const d = JSON.parse(localStorage.getItem(this.key) || '{}'); return d && typeof d === 'object' ? d : {}; } catch (e) { return {}; } },
-  save(form) { try { const d = {}; for (const [k, v] of new FormData(form)) { const x = String(v).slice(0, 4000); if (k === 'who' || k === 'what' || k === 'when' || k === 'budget') (d[k] = d[k] || []).push(x); else d[k] = x; }
+  save(form) { try { const d = {}; for (const [k, v] of new FormData(form)) { const x = String(v).slice(0, 4000); if (OPTS[k]) (d[k] = d[k] || []).push(x); else d[k] = x; }
    localStorage.setItem(this.key, JSON.stringify(d)); } catch (e) {} },
   clear() { try { localStorage.removeItem(this.key); } catch (e) {} }
  };
@@ -57,8 +59,8 @@
   const keep = {}; $$('input', brief).forEach(i => { if (i.type === 'checkbox' || i.type === 'radio') { if (i.checked) (keep[i.name] = keep[i.name] || []).push(i.value); } else keep[i.name] = i.value; });
   const ta = $('textarea', brief); if (ta) keep.about = ta.value;
   if (!Object.values(keep).some(v => v && v.length)) Object.assign(keep, draft.load());   // first build of this visit: bring back what was typed last time
-  const q = (name, n, label, multi, sub) => `<fieldset class="sh-q" style="--d:${n + 3}"><legend>${label}${sub ? ` <small>${sub}</small>` : ''}</legend><div class="sh-ch">${
-   OPTS[name].map(o => `<label><input type="${multi ? 'checkbox' : 'radio'}" name="${name}" value="${o[0]}"${(keep[name] || []).includes(o[0]) ? ' checked' : ''}><span>${esc(ru() ? o[2] : o[1])}</span></label>`).join('')}</div></fieldset>`;
+  const q = (name, n, label, multi, sub, extra) => `<fieldset class="sh-q" style="--d:${n + 3}"><legend>${label}${sub ? ` <small>${sub}</small>` : ''}</legend><div class="sh-ch">${
+   OPTS[name].map(o => `<label><input type="${multi ? 'checkbox' : 'radio'}" name="${name}" value="${o[0]}"${(keep[name] || []).includes(o[0]) ? ' checked' : ''}><span>${esc(ru() ? o[2] : o[1])}</span></label>`).join('')}</div>${extra || ''}</fieldset>`;
   const R = ru(), num = k => `<b class="sh-n">0${k}</b>`;
   brief.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="o" fill="#F58634" d=""/><path class="k" fill="#110B09" d=""/></svg>
   <button class="sh-x" type="button" data-sh-close aria-label="${t('close')}">✕</button>
@@ -72,11 +74,14 @@
   </div>
   <form class="in sh-form" novalidate>
    <h2 id="sh-bh" class="sh-vh">${t('h').replace(/<[^>]+>/g, '')}</h2>
-   ${q('who', 0, num(1) + t('who'))}${q('what', 1, num(2) + t('what'), true, t('whatS'))}${q('when', 2, num(3) + t('when'))}${q('budget', 3, num(4) + t('bud'))}
+   ${q('who', 0, num(1) + t('who'))}${q('what', 1, num(2) + t('what'), true, t('whatS'))}${q('when', 2, num(3) + t('when'), false, '', `<label class="sh-f sh-date"><input name="date" type="date" min="${new Date().toISOString().slice(0, 10)}" value="${esc(keep.date || '')}"><span>${t('date')}</span></label>`)}${q('budget', 3, num(4) + t('bud'))}
    <fieldset class="sh-q sh-q-f" style="--d:7"><legend>${num(5)}${R ? 'Подробности' : 'The details'}</legend>
    <label class="sh-f" style="--d:7"><textarea name="about" rows="3" enterkeyhint="enter" autocapitalize="sentences">${esc(keep.about || '')}</textarea><span>${t('about')}</span></label>
+   <label class="sh-f" style="--d:8"><input name="music" type="text" inputmode="url" autocapitalize="off" spellcheck="false" enterkeyhint="next" maxlength="300" value="${esc(keep.music || '')}"><span>${t('music')}</span></label>
    <label class="sh-f" style="--d:8"><input name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" value="${esc(keep.name || '')}"><span>${t('name')}</span></label>
-   <label class="sh-f" style="--d:9"><input name="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" value="${esc(keep.contact || '')}"><span>${t('contact')}</span></label></fieldset>
+   <label class="sh-f" style="--d:9"><input name="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" value="${esc(keep.contact || '')}"><span>${t('contact')}</span></label>
+   <input class="sh-hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></fieldset>
+   ${q('src', 8, t('src'), false, t('opt'))}
    <p class="sh-err" role="alert" style="--d:10"></p>
    <p class="sh-consent" style="--d:11">${ru() ? 'Отправляя бриф, ты соглашаешься с <a href="#privacy" data-legal="privacy">политикой конфиденциальности</a>: данные нужны только чтобы ответить тебе. Черновик сохраняется в твоём браузере.' : 'By sending the brief you agree to the <a href="#privacy" data-legal="privacy">privacy policy</a>: your details are used only to reply to you. The draft is kept in your browser.'}</p>
    <div class="sh-send" style="--d:11"><button class="sh-btn go" type="submit"><span>${t('send')} →</span></button><button class="sh-btn tg" type="button" data-sh-copy aria-label="${t('copy')}"><span class="l">${t('copy')}</span><span class="s">Telegram</span>${TG_SVG}</button></div>
@@ -86,7 +91,7 @@
     <header class="rc-h"><b>cookiekiller®</b><span>${ru() ? 'пекарня дизайна · Кишинёв' : 'design bakery · Chișinău'}</span></header>
     <div class="rc-no"><span>${ru() ? 'заказ' : 'order'}</span><b data-rc="no">#CK-0000</b></div>
     <dl class="rc-dl" data-rc="rows"></dl>
-    <ol class="sh-next">${(ru() ? ['Читаю бриф сегодня', 'Объём, сроки и цена - обычно за сутки', 'Печём после твоего «да»'] : ['I read the brief today', 'Scope, timeline & price - usually within a day', 'We bake after your “yes”']).map((x, i) => `<li><b>0${i + 1}</b><span>${x}</span></li>`).join('')}</ol>
+    <ol class="sh-next">${(ru() ? ['Читаю бриф и слушаю музыку', 'Присылаю объём, срок и цену, обычно за сутки', 'Ты говоришь «да», платишь 50%, и я начинаю'] : ['I read the brief and listen to the music', 'You get scope, date and price, usually within a day', 'You say yes, pay 50%, and I start']).map((x, i) => `<li><b>0${i + 1}</b><span>${x}</span></li>`).join('')}</ol>
     <div class="rc-bar" aria-hidden="true"></div><div class="rc-ty">${ru() ? 'спасибо, что выбрал печь, а не скуку' : 'thanks for choosing the oven over boring'}</div>
     <div class="st">${t('baked')}</div>
    </article></div></div>
@@ -96,10 +101,10 @@
  };
  const filled = () => $$('.sh-f', brief).forEach(f => f.classList.toggle('filled', !!$('input,textarea', f).value.trim()));
  const heat = () => {
-  const f = new FormData($('form', brief)); const n = ['who', 'what', 'when', 'budget'].filter(k => f.getAll(k).length).length + ['name', 'contact'].filter(k => String(f.get(k) || '').trim()).length;
+  const f = new FormData($('form', brief)); const n = ['who', 'what', 'when', 'budget'].filter(k => f.getAll(k).length || k === 'when' && f.get('date')).length + ['name', 'contact'].filter(k => String(f.get(k) || '').trim()).length;
   const h = n / 6; $('.sh-heat', brief).style.setProperty('--h', h.toFixed(3)); brief.style.setProperty('--h', h.toFixed(3)); brief.dataset.n = n; $('.sh-heat b', brief).textContent = Math.round(h * 666) + '°';
   const R = ru(), L = (n, v) => { const o = OPTS[n].find(o => o[0] === v); return o ? (R ? o[2] : o[1]) : v; };
-  const rows = [[R ? 'Для кого' : 'For', f.getAll('who').map(v => L('who', v))], [R ? 'Блюдо' : 'Dish', f.getAll('what').map(v => L('what', v))], [R ? 'Срок' : 'When', f.getAll('when').map(v => L('when', v))], [R ? 'Бюджет' : 'Budget', f.getAll('budget').map(v => L('budget', v))], [R ? 'Кто' : 'Name', [String(f.get('name') || '').trim()].filter(Boolean)]];
+  const rows = [[R ? 'Для кого' : 'For', f.getAll('who').map(v => L('who', v))], [R ? 'Блюдо' : 'Dish', f.getAll('what').map(v => L('what', v))], [R ? 'Срок' : 'When', f.get('date') ? [f.get('date')] : f.getAll('when').map(v => L('when', v))], [R ? 'Бюджет' : 'Budget', f.getAll('budget').map(v => L('budget', v))], [R ? 'Кто' : 'Name', [String(f.get('name') || '').trim()].filter(Boolean)]];
   const ul = $('.sh-tk-l', brief);
   if (ul) ul.innerHTML = rows.map(([k, v]) => `<li class="${v.length ? 'on' : ''}"><span>${esc(k)}</span><i></i><b>${v.length ? esc(v.join(', ')) : '-'}</b></li>`).join('');
  };
@@ -125,7 +130,7 @@
  const lockOff = () => { if (!$('.ckm.open,.menu.open,.cs.open')) body.classList.remove('lock'); };   // a case sheet underneath keeps the page locked
  const closeMenus = () => { const m = $('.menu.open'); if (m) $('#burger')?.click(); const k = $('.ckm.open'); if (k) $('.ckd .m')?.click(); };
  const openBrief = (who, what) => {
-  who = {artist: 'artists', label: 'artists', labels: 'artists', brand: 'brands', product: 'brands'}[who] || who;   // ?type=artist works as well as artists
+  who = {artist: 'artists', label: 'labels', brand: 'brands', product: 'brands'}[who] || who;   // ?type=artist works as well as artists
   if (current === brief) return; closeAll(true); closeMenus();
   lastFocus = document.activeElement; current = brief;
   buildBrief();
@@ -133,6 +138,7 @@
   if (what && !$('input[name=what]:checked', brief)) { const w = $(`input[name=what][value="${what}"]`, brief); if (w) { w.checked = true; heat(); } }   // an article can suggest the dish; a saved draft wins
   $('.sh-done', brief).classList.remove('on');
   brief.classList.add('open'); scrim.classList.add('on'); lockOn();
+  window.CKtrack && CKtrack('brief_open', who || '');
   pour(true).then(() => { brief.classList.add('ready'); if (!TOUCH) $('.sh-x', brief).focus({preventScroll:true}); else brief.focus({preventScroll:true}); });
  };
  const openLegal = key => {
@@ -173,14 +179,17 @@
  const label = (n, v) => { const o = OPTS[n].find(o => o[0] === v); return o ? o[1] : v; };
  const briefText = () => {
   const f = new FormData($('form', brief)), what = f.getAll('what').map(v => label('what', v)).join(', ') || '-';
-  return {f, what, text:`BRIEF · cookiekiller®\n\nFor: ${f.get('who') ? label('who', f.get('who')) : '-'}\nNeeds: ${what}\nWhen: ${f.get('when') ? label('when', f.get('when')) : '-'}\nBudget: ${f.get('budget') ? label('budget', f.get('budget')) : '-'}\n\n${String(f.get('about') || '').trim() || '-'}\n\nName: ${f.get('name')}\nContact: ${f.get('contact')}\n`};
+  return {f, what, text:`BRIEF · cookiekiller®\n\nFor: ${f.get('who') ? label('who', f.get('who')) : '-'}\nNeeds: ${what}\nWhen: ${f.get('date') || (f.get('when') ? label('when', f.get('when')) : '-')}\nBudget: ${f.get('budget') ? label('budget', f.get('budget')) : '-'}\n\n${String(f.get('about') || '').trim() || '-'}\nMusic: ${f.get('music') || '-'}\n\nName: ${f.get('name')}\nContact: ${f.get('contact')}\n`};
  };
+ /* what is missing, in the order of the form: one plain sentence and the cursor in the right place */
+ const gaps = () => { const {f} = briefText(), v = k => String(f.get(k) || '').trim(); return [!f.getAll('what').length && 'needWhat', !v('name') && 'needName', v('contact').length < 4 && 'needContact'].filter(Boolean); };
  const valid = () => {
-  const {f} = briefText(), okWhat = f.getAll('what').length, okN = String(f.get('name') || '').trim(), okC = String(f.get('contact') || '').trim();
-  $('[name=name]', brief).closest('.sh-f').classList.toggle('bad', !okN); $('[name=contact]', brief).closest('.sh-f').classList.toggle('bad', !okC);
-  const ok = okWhat && okN && okC; $('.sh-err', brief).textContent = ok ? '' : t('need');
-  if (!ok) { brief.classList.remove('shake'); void brief.offsetWidth; brief.classList.add('shake'); navigator.vibrate && navigator.vibrate([10, 40, 10]); }
-  return ok;
+  const g = gaps(), er = $('.sh-err', brief);
+  $('[name=name]', brief).closest('.sh-f').classList.toggle('bad', g.includes('needName')); $('[name=contact]', brief).closest('.sh-f').classList.toggle('bad', g.includes('needContact'));
+  er.textContent = g.map(t).join(' ');
+  if (g.length) { brief.classList.remove('shake'); void brief.offsetWidth; brief.classList.add('shake'); navigator.vibrate && navigator.vibrate([10, 40, 10]);
+   $({needWhat: '[name=what]', needName: '[name=name]', needContact: '[name=contact]'}[g[0]], brief).focus(); }
+  return !g.length;
  };
  const rain = () => {
   if (RM) return; const box = $('.sh-done', brief), pics = ['img/ab/st-drip.webp', 'img/ab/st-star.webp', 'img/s-wink.webp', 'img/s-king.webp', 'img/ab/tag-poisoned.webp'];
@@ -192,10 +201,10 @@
   if (f) { const now = new Date(), p2 = n => String(n).padStart(2, '0');
    $('[data-rc=no]', d).textContent = `#CK-${p2(now.getDate())}${p2(now.getMonth() + 1)}-${String(Math.floor(Math.random() * 900) + 100)}`;
    const L = (n, v) => { const o = (OPTS[n] || []).find(o => o[0] === v); return o ? o[ru() ? 2 : 1] : v; };   // human labels on the receipt, not form codes
-   const rows = [[ru() ? 'Клиент' : 'Client', f.get('name')], [ru() ? 'Что печём' : 'Baking', f.getAll('what').map(v => L('what', v)).join(' + ')], [ru() ? 'Когда' : 'When', L('when', f.get('when'))], [ru() ? 'Бюджет' : 'Budget', L('budget', f.get('budget'))], [ru() ? 'Время' : 'Time', `${p2(now.getDate())}.${p2(now.getMonth() + 1)}.${now.getFullYear()} ${p2(now.getHours())}:${p2(now.getMinutes())}`]];
+   const rows = [[ru() ? 'Клиент' : 'Client', f.get('name')], [ru() ? 'Что печём' : 'Baking', f.getAll('what').map(v => L('what', v)).join(' + ')], [ru() ? 'Когда' : 'When', f.get('date') || L('when', f.get('when'))], [ru() ? 'Бюджет' : 'Budget', L('budget', f.get('budget'))], [ru() ? 'Время' : 'Time', `${p2(now.getDate())}.${p2(now.getMonth() + 1)}.${now.getFullYear()} ${p2(now.getHours())}:${p2(now.getMinutes())}`]];
    $('[data-rc=rows]', d).innerHTML = rows.filter(r => String(r[1] || '').trim()).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(String(v).trim().slice(0, 80))}</dd></div>`).join(''); } d.classList.add('on'); rain(); navigator.vibrate && navigator.vibrate([12, 60, 24]); setTimeout(() => d.focus({preventScroll:true}), 700); };
  brief.addEventListener('change', heat);
- const recheck = () => { if (!$('.sh-err', brief).textContent) return; const {f} = briefText(); const ok = f.getAll('what').length && String(f.get('name') || '').trim() && String(f.get('contact') || '').trim(); if (ok) { $('.sh-err', brief).textContent = ''; $$('.sh-f.bad', brief).forEach(x => x.classList.remove('bad')); } };
+ const recheck = () => { if ($('.sh-err', brief).textContent && !gaps().length) { $('.sh-err', brief).textContent = ''; $$('.sh-f.bad', brief).forEach(x => x.classList.remove('bad')); } };
  brief.addEventListener('input', e => { heat(); filled(); recheck(); const fm = e.target.form; if (fm) draft.save(fm); });
  brief.addEventListener('change', e => { recheck(); const fm = e.target.form; if (fm) draft.save(fm); });
  brief.addEventListener('submit', e => {
@@ -213,12 +222,14 @@
   if (!(window.CK_SB && CK_SB.on)) return fail(true);
   const btn = $('.sh-btn.go', brief); btn.disabled = true; btn.setAttribute('aria-busy', 'true');
   const timeout = new Promise(r => setTimeout(() => r(false), 15000));   // a hung request must not leave the button dead
-  Promise.race([CK_SB.brief({ who: String(f.get('who') || ''), what: f.getAll('what').map(String), when: String(f.get('when') || ''), budget: String(f.get('budget') || ''),
-   about: String(f.get('about') || '').slice(0, 4000), name: String(f.get('name')).trim().slice(0, 120), contact: String(f.get('contact')).trim().slice(0, 200), lang: ru() ? 'ru' : 'en' }).catch(() => false), timeout])
+  /* date, music and source travel inside the text, so the briefs table stays as it is */
+  const x = k => String(f.get(k) || '').trim(), extra = [['Release / show date', x('date')], ['Music', x('music')], ['Found me', x('src')], ['Page', location.pathname], ['Campaign', new URLSearchParams(location.search).get('utm_source') || '']].filter(r => r[1]).map(r => r.join(': ')).join('\n');
+  Promise.race([CK_SB.brief({ hp: x('website'), who: x('who'), what: f.getAll('what').map(String), when: x('date') || x('when'), budget: x('budget'),
+   about: `${x('about').slice(0, 3300)}\n\n${extra}`.trim().slice(0, 4000), name: String(f.get('name')).trim().slice(0, 120), contact: String(f.get('contact')).trim().slice(0, 200), lang: ru() ? 'ru' : 'en' }).catch(() => false), timeout])
    .then(ok => { btn.disabled = false; btn.removeAttribute('aria-busy');
     if (!ok) return fail(false);
-    $('.sh-done p', brief).textContent = ru() ? 'Бриф уже у меня. Обычно отвечаю в течение суток, максимум за 48 часов. Хочешь быстрее - пиши в Telegram.' : 'The brief is in my inbox. I usually answer within a day, 48 hours at most. Faster? Ping me on Telegram.';
-    baked(f); draft.clear(); e.target.reset(); heat(); filled(); });
+    $('.sh-done p', brief).textContent = ru() ? 'Бриф у меня. Обычно отвечаю за сутки, максимум за 48 часов: объём, срок и цена. Горит? Напиши в Telegram.' : 'The brief is with me. I usually answer within a day, 48 hours at most: scope, date and price. On fire? Write in Telegram.';
+    window.CKtrack && CKtrack('lead', 'brief'); baked(f); draft.clear(); e.target.reset(); heat(); filled(); });
  });
  brief.addEventListener('click', async e => {
   if (!e.target.closest('[data-sh-copy]')) return;

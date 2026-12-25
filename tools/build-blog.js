@@ -12,7 +12,7 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.md')).sort()) {
   service: h.service || '', works: (h.works || '').split(',').map(x => x.trim()).filter(Boolean), pinned: h.pinned === 'true', old_slugs: []});
 }
 /* checks: no long dashes, every internal link and price key exists, both languages have the same structure */
-const urls = new Set(out.flatMap(p => ['/blog/' + p.slug, '/ru/blog/' + p.slug_r])), {SERVICES} = require('../api/_site.js');
+const urls = new Set(out.flatMap(p => ['/blog/' + p.slug, '/ru/blog/' + p.slug_r]).concat(['/band-logos', '/prices', '/labels', '/work', '/contact'].flatMap(p => [p, '/ru' + p]))), {SERVICES} = require('../api/_site.js');
 out.forEach(p => { const all = JSON.stringify(p); if (/[—–]/.test(all)) throw new Error(p.slug + ': long dash');
  [...all.matchAll(/\]\((\/[^)]+)\)/g)].forEach(m => { if (!urls.has(m[1])) throw new Error(p.slug + ': link ' + m[1]); });
  [...all.matchAll(/\{\{price:([^}]+)\}\}/g)].forEach(m => { if (!SERVICES[m[1]]) throw new Error(p.slug + ': price ' + m[1]); });

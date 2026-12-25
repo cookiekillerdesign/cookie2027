@@ -5,7 +5,7 @@
  const A = window.CK_ADMIN, {sb, toast, ask} = A, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], {esc, slug: slugify, plain} = CKmd;
  const CATS = {artists: 'Артисты и лейблы', brands: 'Бренды и продукты', process: 'Процесс', life: 'Жизнь'};
  const ST = {idea: 'Идея', draft: 'Черновик', scheduled: 'По расписанию', published: 'На сайте', archived: 'Архив'};
- const SERVICES = {'': 'Без услуги', 'band-logo': 'Логотип группы', cover: 'Обложка', poster: 'Афиша', merch: 'Мерч', 'release-kit': 'Комплект к релизу', 'artist-identity': 'Айдентика артиста', 'artist-site': 'Сайт артиста', logo: 'Логотип (бренд)', landing: 'Лендинг', branding: 'Брендинг', site: 'Многостраничный сайт', product: 'Цифровой продукт', subscription: 'Подписка The Batch', 'subscription-full': 'Подписка The Full Oven'};
+ const SERVICES = {'': 'Без услуги', 'band-logo': 'Логотип группы', cover: 'Обложка', canvas: 'Spotify Canvas', single: 'Пакет «Сингл»', turnkey: 'Артист под ключ', poster: 'Афиша', merch: 'Мерч', 'release-kit': 'Комплект к релизу', 'artist-identity': 'Айдентика артиста', 'artist-site': 'Сайт артиста', logo: 'Логотип (бренд)', landing: 'Лендинг', branding: 'Брендинг', site: 'Многостраничный сайт', product: 'Цифровой продукт', subscription: 'Подписка The Batch', 'subscription-full': 'Подписка The Full Oven'};
  const root = $('#p-blog');
  let posts = [], ready = false, fs = 'all', fc = 'all', q = '', picked = new Set();
  const state = p => p.status === 'published' && new Date(p.published_at) > new Date() ? 'scheduled' : p.status;
@@ -21,7 +21,7 @@
    [!!(s['q' + e]), 'Указан поисковый запрос'],
    [m.toc.length >= 3, `От трёх подзаголовков (${m.toc.length})`],
    [m.words >= 260, `От 260 слов (${m.words})`],
-   [/\]\(\/(ru\/)?(blog|work|about|labels|contact)/.test(g('body')), 'Есть ссылка на другую страницу сайта'],
+   [/\]\(\/(ru\/)?(blog|work|about|labels|contact|prices|band-logos)/.test(g('body')), 'Есть ссылка на другую страницу сайта'],
    [(p.faq || []).some(f => r ? f.qr && f.ar : f.q && f.a), 'Есть хотя бы один вопрос с ответом'],
    [!!p.cover_url && !!(p['cover_alt' + r]), 'Обложка с описанием'],
    [!!p.service || p.cat === 'life' || p.cat === 'process', 'Выбрана услуга для кнопки'],

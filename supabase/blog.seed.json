@@ -8,8 +8,8 @@
   "title_r": "Сколько стоит логотип группы?",
   "lead": "A hand-drawn band logo costs from {{price:band-logo}} with me. The price depends on three things: how much of it is drawn by hand, how many versions you need, and whether a sigil comes with the wordmark. Cheaper usually means a font with effects, and that fails on a patch or an avatar.",
   "lead_r": "Рисованный логотип группы у меня стоит от {{price:band-logo}}. Цена зависит от трёх вещей: сколько в нём ручной работы, сколько нужно версий и идёт ли к надписи отдельный знак. Дешевле обычно значит «шрифт с эффектами», а он разваливается на нашивке и в аватарке.",
-  "body": "## What you actually pay for\nA logo looks like one picture. The work behind it is a set of decisions: what the genre expects, where you break that expectation, how the letters lock together, and what survives when the thing is 40 pixels wide.\n\n| Part of the work | What it gives you |\n| --- | --- |\n| Research | A mark that does not look like three other bands on the same bill |\n| Sketches | A choice between directions before anyone polishes anything |\n| Drawing | Letters that belong to you, not to a font everybody can buy |\n| Small version | An avatar and a favicon that still read |\n| Files | Vector for print, PNG for screens, one-colour for patches |\n\n## What makes it more expensive\n- **Long names.** Fourteen letters take longer to balance than five.\n- **Symmetry.** Black and death metal logos often mirror left and right. The two halves are never the same letters, so each side is redrawn until they pretend to be.\n- **A sigil.** A separate symbol for the drum skin, the avatar and the back of the shirt is a second logo, not a crop of the first.\n- **A deadline this week.** Rush work pushes other bands back.\n\n## What makes it cheaper without making it worse\n1. Come with references. Five logos you like and two you hate save a whole round.\n2. Decide who approves. One person with a yes beats a chat of five.\n3. Name the first use. \"We need it on a poster on the 14th\" is a better brief than \"something brutal\".\n4. Plan the release around it. When the logo is ready together with the cover, the socials and the merch, nothing is redrawn twice. See the [release checklist](/blog/release-artwork-checklist).\n\n## When a cheap logo is fine\nIf you have one demo and no gigs booked, set the name in a good typeface and move on. Spend the money when people start asking for a shirt. That is the moment a logo begins to earn.\n\n!> **Check before you pay anyone:** ask for a vector file, a one-colour version and written permission to print it on merch. If one of the three is missing, the price is not the real price.\n\n## Questions to ask a designer\n- [ ] Do you draw the letters or modify a font? Which one?\n- [ ] How many directions do I see, and how many rounds of changes are included?\n- [ ] Do I get the source file?\n- [ ] Can I register it as a trademark?\n- [ ] What happens if we change a member and the name changes with them?\n\nThe last one sounds like a joke until it happens.",
-  "body_r": "## За что ты платишь на самом деле\nЛоготип выглядит как одна картинка. За ней стоит набор решений: чего ждут от жанра, где это ожидание сломать, как буквы держатся друг за друга и что останется от знака шириной 40 пикселей.\n\n| Часть работы | Что она даёт |\n| --- | --- |\n| Разбор жанра | Знак, который не путают с тремя другими группами на той же афише |\n| Эскизы | Выбор направления до того, как кто-то начнёт полировать |\n| Отрисовка | Буквы, которые принадлежат тебе, а не шрифту из магазина |\n| Малая версия | Аватарка и иконка, которые читаются |\n| Файлы | Вектор для печати, PNG для экрана, один цвет для нашивок |\n\n## Что делает логотип дороже\n- **Длинное название.** Четырнадцать букв уравновесить дольше, чем пять.\n- **Симметрия.** В блэке и дэте логотип часто зеркальный. Но буквы слева и справа разные, и каждую сторону перерисовывают, пока они не притворятся одинаковыми.\n- **Отдельный знак.** Символ для бочки, аватарки и спины футболки - это второй логотип, а не вырезанный кусок первого.\n- **Срок «на этой неделе».** Срочная работа двигает чужие заказы.\n\n## Как сэкономить и не испортить\n1. Приходи с референсами. Пять логотипов, которые нравятся, и два, которые бесят, экономят целый круг правок.\n2. Реши, кто утверждает. Один человек с правом сказать «да» лучше чата из пяти.\n3. Назови первое применение. «Нужно на афишу к 14-му» - бриф лучше, чем «что-нибудь брутальное».\n4. Планируй вокруг него релиз. Если логотип готов вместе с обложкой, соцсетями и мерчем, ничего не перерисовывают дважды. Смотри [чек-лист релиза](/ru/blog/oformlenie-reliza-chek-list).\n\n## Когда хватит дешёвого\nЕсли у вас одно демо и ни одного концерта, набери название хорошим шрифтом и играй дальше. Трать деньги, когда люди начнут спрашивать футболку. С этого момента логотип начинает зарабатывать.\n\n!> **Проверь до оплаты у любого дизайнера:** векторный файл, версия в один цвет и письменное разрешение печатать на мерче. Если чего-то из трёх нет, цена ненастоящая.\n\n## Что спросить у дизайнера\n- [ ] Буквы рисуются или переделывается шрифт? Какой?\n- [ ] Сколько направлений я увижу и сколько кругов правок входит?\n- [ ] Получу ли я исходник?\n- [ ] Можно ли зарегистрировать знак?\n- [ ] Что будет, если сменится участник, а с ним и название?\n\nПоследний пункт кажется шуткой, пока не случится.",
+  "body": "## What you actually pay for\nA logo looks like one picture. The work behind it is a set of decisions: what the genre expects, where you break that expectation, how the letters lock together, and what survives when the thing is 40 pixels wide.\n\n| Part of the work | What it gives you |\n| --- | --- |\n| Research | A mark that does not look like three other bands on the same bill |\n| Sketches | A choice between directions before anyone polishes anything |\n| Drawing | Letters that belong to you, not to a font everybody can buy |\n| Small version | An avatar and a favicon that still read |\n| Files | Vector for print, PNG for screens, one-colour for patches |\n\nWhat I draw, what you get and the full price list are on the [band logos page](/band-logos).\n\n## What makes it more expensive\n- **Long names.** Fourteen letters take longer to balance than five.\n- **Symmetry.** Black and death metal logos often mirror left and right. The two halves are never the same letters, so each side is redrawn until they pretend to be.\n- **A sigil.** A separate symbol for the drum skin, the avatar and the back of the shirt is a second logo, not a crop of the first.\n- **A deadline this week.** Rush work pushes other bands back.\n\n## What makes it cheaper without making it worse\n1. Come with references. Five logos you like and two you hate save a whole round.\n2. Decide who approves. One person with a yes beats a chat of five.\n3. Name the first use. \"We need it on a poster on the 14th\" is a better brief than \"something brutal\".\n4. Plan the release around it. When the logo is ready together with the cover, the socials and the merch, nothing is redrawn twice. See the [release checklist](/blog/release-artwork-checklist).\n\n## When a cheap logo is fine\nIf you have one demo and no gigs booked, set the name in a good typeface and move on. Spend the money when people start asking for a shirt. That is the moment a logo begins to earn.\n\n!> **Check before you pay anyone:** ask for a vector file, a one-colour version and written permission to print it on merch. If one of the three is missing, the price is not the real price.\n\n## Questions to ask a designer\n- [ ] Do you draw the letters or modify a font? Which one?\n- [ ] How many directions do I see, and how many rounds of changes are included?\n- [ ] Do I get the source file?\n- [ ] Can I register it as a trademark?\n- [ ] What happens if we change a member and the name changes with them?\n\nThe last one sounds like a joke until it happens.",
+  "body_r": "## За что ты платишь на самом деле\nЛоготип выглядит как одна картинка. За ней стоит набор решений: чего ждут от жанра, где это ожидание сломать, как буквы держатся друг за друга и что останется от знака шириной 40 пикселей.\n\n| Часть работы | Что она даёт |\n| --- | --- |\n| Разбор жанра | Знак, который не путают с тремя другими группами на той же афише |\n| Эскизы | Выбор направления до того, как кто-то начнёт полировать |\n| Отрисовка | Буквы, которые принадлежат тебе, а не шрифту из магазина |\n| Малая версия | Аватарка и иконка, которые читаются |\n| Файлы | Вектор для печати, PNG для экрана, один цвет для нашивок |\n\nЧто я рисую, что ты получаешь и все условия - на странице [логотипы групп](/ru/band-logos).\n\n## Что делает логотип дороже\n- **Длинное название.** Четырнадцать букв уравновесить дольше, чем пять.\n- **Симметрия.** В блэке и дэте логотип часто зеркальный. Но буквы слева и справа разные, и каждую сторону перерисовывают, пока они не притворятся одинаковыми.\n- **Отдельный знак.** Символ для бочки, аватарки и спины футболки - это второй логотип, а не вырезанный кусок первого.\n- **Срок «на этой неделе».** Срочная работа двигает чужие заказы.\n\n## Как сэкономить и не испортить\n1. Приходи с референсами. Пять логотипов, которые нравятся, и два, которые бесят, экономят целый круг правок.\n2. Реши, кто утверждает. Один человек с правом сказать «да» лучше чата из пяти.\n3. Назови первое применение. «Нужно на афишу к 14-му» - бриф лучше, чем «что-нибудь брутальное».\n4. Планируй вокруг него релиз. Если логотип готов вместе с обложкой, соцсетями и мерчем, ничего не перерисовывают дважды. Смотри [чек-лист релиза](/ru/blog/oformlenie-reliza-chek-list).\n\n## Когда хватит дешёвого\nЕсли у вас одно демо и ни одного концерта, набери название хорошим шрифтом и играй дальше. Трать деньги, когда люди начнут спрашивать футболку. С этого момента логотип начинает зарабатывать.\n\n!> **Проверь до оплаты у любого дизайнера:** векторный файл, версия в один цвет и письменное разрешение печатать на мерче. Если чего-то из трёх нет, цена ненастоящая.\n\n## Что спросить у дизайнера\n- [ ] Буквы рисуются или переделывается шрифт? Какой?\n- [ ] Сколько направлений я увижу и сколько кругов правок входит?\n- [ ] Получу ли я исходник?\n- [ ] Можно ли зарегистрировать знак?\n- [ ] Что будет, если сменится участник, а с ним и название?\n\nПоследний пункт кажется шуткой, пока не случится.",
   "faq": [
    {
     "q": "How long does a band logo take?",
@@ -75,7 +75,7 @@
    }
   ],
   "seo": {
-   "t": "Unreadable metal logos: when they work and when they cost you fans",
+   "t": "Unreadable metal logos: when they work, when they do not",
    "tr": "Нечитаемый метал-логотип: когда работает, а когда мешает",
    "d": "",
    "dr": "",
@@ -161,7 +161,7 @@
    }
   ],
   "seo": {
-   "t": "Album cover size in pixels: formats for streaming, print and socials",
+   "t": "Album cover size in pixels for streaming, print, socials",
    "tr": "Размер обложки альбома в пикселях: стриминг, печать, соцсети",
    "d": "",
    "dr": "",
@@ -329,7 +329,7 @@
    }
   ],
   "seo": {
-   "t": "Landing page or multi-page website: how to choose in five questions",
+   "t": "Landing page or multi-page website: how to choose",
    "tr": "Лендинг или многостраничный сайт: как выбрать за пять вопросов",
    "d": "",
    "dr": "",
@@ -371,7 +371,7 @@
    }
   ],
   "seo": {
-   "t": "How much does a website cost? What moves the price up and down",
+   "t": "How much does a website cost and what moves the price",
    "tr": "Сколько стоит сайт: что поднимает и снижает цену",
    "d": "",
    "dr": "",
@@ -413,7 +413,7 @@
    }
   ],
   "seo": {
-   "t": "Logo or brand identity: what is the difference and what to order first",
+   "t": "Logo or brand identity: what to order first",
    "tr": "Логотип или айдентика: в чём разница и что заказать первым",
    "d": "",
    "dr": "",
@@ -522,10 +522,10 @@
   "cat": "process",
   "title": "Design subscription or a single project: which costs less?",
   "title_r": "Дизайн по подписке или отдельный проект: что выгоднее?",
-  "lead": "A subscription pays off from about four tasks a month. If you need one logo or one website, order a project. If you release something every month, a flat fee is cheaper than a new quote for each cover, and the designer already knows your style.",
-  "lead_r": "Подписка окупается примерно с четырёх задач в месяц. Если нужен один логотип или один сайт, бери проект. Если что-то выходит каждый месяц, твёрдая сумма дешевле нового расчёта за каждую обложку, а дизайнер уже знает твой стиль.",
-  "body": "## How each one works\n| | Project | Subscription |\n| --- | --- | --- |\n| Price | Fixed for one result | The same every month, from {{price:subscription}} |\n| Best for | One large thing with an end | A steady stream of small and medium tasks |\n| Changes | Two rounds are included | Not limited within one brief |\n| Speed | A plan by weeks | 2-3 business days for a task |\n| Stop | When the work is delivered | Pause or cancel any time |\n\n## Do the maths before you subscribe\nWrite down the design you needed in the last two months. Real things, not wishes.\n\n- **One or two tasks a month:** projects are cheaper\n- **Three:** about the same, choose what is calmer for you\n- **Four or more:** a subscription, and every next task lowers the price of the previous one\n\nExample for a small label in one month: a single cover, a pack of stories, a gig poster and a shirt design. That is four separate quotes, four approvals and four invoices, or one line in the budget.\n\n## The word \"unlimited\" needs small print\nUnlimited tasks does not mean all of them at once. With me tasks stand in a queue and one is in work. When it is approved, the next one starts. Changes to a delivered task go into the same queue.\n\nThat is the honest part of the deal: you always know what is being made right now, and nobody promises ten things by tomorrow.\n\n!> Ask any subscription service three questions: how many tasks run at the same time, what counts as one task, and who exactly will draw. The answers explain the price.\n\n## When a subscription is a bad idea\n1. You need a large website and nothing after it\n2. Nobody on your side can give answers during the week. The queue will stand and the month will pass\n3. You have not decided what you are doing yet. Start with a [brief](/blog/how-to-write-a-design-brief)\n\n## How to get the most out of a month\n- [ ] Put tasks in the queue in advance, not on the evening they are needed\n- [ ] One task, one brief, one person who approves\n- [ ] Split large things: first the idea, then the pages\n- [ ] Quiet month ahead? Pause it\n\nFor labels the queue is easiest to build from the calendar: take the [release checklist](/blog/release-artwork-checklist) and place it on the dates of every artist.",
-  "body_r": "## Как это работает\n| | Проект | Подписка |\n| --- | --- | --- |\n| Цена | Фиксированная за один результат | Одинаковая каждый месяц, от {{price:subscription}} |\n| Для чего | Одна большая вещь с концом | Ровный поток мелких и средних задач |\n| Правки | Входят два круга | Без лимита в рамках одного брифа |\n| Скорость | План по неделям | 2-3 рабочих дня на задачу |\n| Остановка | Когда работа сдана | Пауза или отмена в любой момент |\n\n## Посчитай до подписки\nВыпиши дизайн, который понадобился за последние два месяца. Настоящие задачи, а не мечты.\n\n- **Одна-две задачи в месяц:** дешевле проекты\n- **Три:** примерно одинаково, выбирай, как спокойнее\n- **Четыре и больше:** подписка, и каждая следующая задача удешевляет предыдущие\n\nПример небольшого лейбла за месяц: обложка сингла, набор сторис, афиша и принт на футболку. Это четыре расчёта, четыре согласования и четыре счёта. Или одна строка в бюджете.\n\n## У слова «безлимит» есть мелкий шрифт\nБезлимит задач не значит, что все сразу. У меня задачи стоят в очереди, в работе одна. Утвердили её, начинается следующая. Правки к сданной задаче идут в ту же очередь.\n\nЭто честная часть сделки: всегда понятно, что делается прямо сейчас, и никто не обещает десять вещей к завтрашнему дню.\n\n!> Задай любому сервису по подписке три вопроса: сколько задач идёт одновременно, что считается одной задачей и кто именно рисует. Ответы объяснят цену.\n\n## Когда подписка - плохая идея\n1. Нужен большой сайт и ничего после него\n2. С твоей стороны некому отвечать в течение недели. Очередь встанет, а месяц пройдёт\n3. Ещё не решено, что вообще делать. Начни с [брифа](/ru/blog/kak-napisat-brif-dizayneru)\n\n## Как выжать из месяца максимум\n- [ ] Ставь задачи в очередь заранее, а не вечером, когда они нужны\n- [ ] Одна задача, один бриф, один согласующий\n- [ ] Дели крупное: сначала идея, потом страницы\n- [ ] Впереди тихий месяц? Поставь на паузу\n\nЛейблу проще всего собрать очередь по календарю: возьми [чек-лист релиза](/ru/blog/oformlenie-reliza-chek-list) и разложи его по датам каждого артиста.",
+  "lead": "A subscription makes sense when something ships every week: about eight small tasks a month cost the same as ordering them one by one. If you need one logo or one website, order a project. Below eight you pay for calm, not for savings.",
+  "lead_r": "Подписка имеет смысл, когда что-то выходит каждую неделю: около восьми небольших задач в месяц стоят столько же, сколько по отдельности. Нужен один логотип или один сайт - бери проект. Если задач меньше восьми, ты платишь за спокойствие, а не за экономию.",
+  "body": "## How each one works\n| | Project | Subscription |\n| --- | --- | --- |\n| Price | Fixed for one result | The same every month, from {{price:subscription}} |\n| Best for | One large thing with an end | A steady stream of small and medium tasks |\n| Changes | Two rounds are included | Not limited within one brief |\n| Speed | A plan by weeks | 2-3 business days for a task |\n| Stop | When the work is delivered | Pause or cancel any time |\n\n## Do the maths before you subscribe\nWrite down the design you needed in the last two months. Real things, not wishes.\n\n- **One to four tasks a month:** projects are cheaper\n- **Five to seven:** count the prices of your exact tasks, logos tip it towards a month faster than posters\n- **Eight or more:** a subscription, and one queue instead of eight quotes\n\nExample for a label with two releases a month: two covers, two Canvas loops, two packs of stories, a gig poster and a shirt design. That is eight quotes, eight approvals and eight invoices, or one line in the budget.\n\n## The word \"unlimited\" needs small print\nUnlimited tasks does not mean all of them at once. With me tasks stand in a queue and one is in work, so a month has room for seven to ten of them. When it is approved, the next one starts. Changes to a delivered task go into the same queue.\n\nThat is the honest part of the deal: you always know what is being made right now, and nobody promises ten things by tomorrow.\n\n!> Ask any subscription service three questions: how many tasks run at the same time, what counts as one task, and who exactly will draw. The answers explain the price.\n\n## When a subscription is a bad idea\n1. You need a large website and nothing after it\n2. Nobody on your side can give answers during the week. The queue will stand and the month will pass\n3. You have not decided what you are doing yet. Start with a [brief](/blog/how-to-write-a-design-brief)\n\n## How to get the most out of a month\n- [ ] Put tasks in the queue in advance, not on the evening they are needed\n- [ ] One task, one brief, one person who approves\n- [ ] Split large things: first the idea, then the pages\n- [ ] Quiet month ahead? Pause it\n\nFor labels the queue is easiest to build from the calendar: take the [release checklist](/blog/release-artwork-checklist) and place it on the dates of every artist.",
+  "body_r": "## Как это работает\n| | Проект | Подписка |\n| --- | --- | --- |\n| Цена | Фиксированная за один результат | Одинаковая каждый месяц, от {{price:subscription}} |\n| Для чего | Одна большая вещь с концом | Ровный поток мелких и средних задач |\n| Правки | Входят два круга | Без лимита в рамках одного брифа |\n| Скорость | План по неделям | 2-3 рабочих дня на задачу |\n| Остановка | Когда работа сдана | Пауза или отмена в любой момент |\n\n## Посчитай до подписки\nВыпиши дизайн, который понадобился за последние два месяца. Настоящие задачи, а не мечты.\n\n- **От одной до четырёх задач в месяц:** дешевле проекты\n- **Пять-семь:** посчитай цены своих задач, логотипы склоняют к подписке быстрее, чем афиши\n- **Восемь и больше:** подписка, и одна очередь вместо восьми расчётов\n\nПример лейбла с двумя релизами в месяц: две обложки, два лупа для Canvas, два набора сторис, афиша и принт на футболку. Это восемь расчётов, восемь согласований и восемь счетов. Или одна строка в бюджете.\n\n## У слова «безлимит» есть мелкий шрифт\nБезлимит задач не значит, что все сразу. У меня задачи стоят в очереди, в работе одна, поэтому в месяц помещается семь-десять. Утвердили её, начинается следующая. Правки к сданной задаче идут в ту же очередь.\n\nЭто честная часть сделки: всегда понятно, что делается прямо сейчас, и никто не обещает десять вещей к завтрашнему дню.\n\n!> Задай любому сервису по подписке три вопроса: сколько задач идёт одновременно, что считается одной задачей и кто именно рисует. Ответы объяснят цену.\n\n## Когда подписка - плохая идея\n1. Нужен большой сайт и ничего после него\n2. С твоей стороны некому отвечать в течение недели. Очередь встанет, а месяц пройдёт\n3. Ещё не решено, что вообще делать. Начни с [брифа](/ru/blog/kak-napisat-brif-dizayneru)\n\n## Как выжать из месяца максимум\n- [ ] Ставь задачи в очередь заранее, а не вечером, когда они нужны\n- [ ] Одна задача, один бриф, один согласующий\n- [ ] Дели крупное: сначала идея, потом страницы\n- [ ] Впереди тихий месяц? Поставь на паузу\n\nЛейблу проще всего собрать очередь по календарю: возьми [чек-лист релиза](/ru/blog/oformlenie-reliza-chek-list) и разложи его по датам каждого артиста.",
   "faq": [
    {
     "q": "What counts as one task in a design subscription?",
@@ -566,8 +566,8 @@
   "title_r": "Какие файлы должен отдать дизайнер?",
   "lead": "For a logo ask for vector files (SVG and PDF), PNG with a transparent background, a one-colour version and the source file. For anything printed, a PDF with bleed. For a website, access to the code, domain and hosting in your name. If you only have a JPG, you do not have the logo yet.",
   "lead_r": "Для логотипа проси вектор (SVG и PDF), PNG с прозрачным фоном, версию в один цвет и исходник. Для печати - PDF с вылетами. Для сайта - доступ к коду, а домен и хостинг на твоё имя. Если у тебя есть только JPG, логотипа у тебя ещё нет.",
-  "body": "## The formats in plain words\n| File | What it is for |\n| --- | --- |\n| SVG | Websites and any size without losing quality |\n| PDF, vector | Print shops, sign makers, cutters |\n| PNG | Screens, posts, presentations. Has transparency |\n| JPG | Photos and covers. No transparency, white box around a logo |\n| AI, FIG, PSD | Source files. They let another designer continue |\n\nA simple test for a vector: zoom in to 3000%. If the edge is still clean, it is a vector. If you see squares, someone put a picture inside a PDF.\n\n## Checklist by project\n### Logo\n- [ ] Main version, small version, sigil if there is one\n- [ ] Each in full colour, black, white\n- [ ] SVG, PDF and PNG of all of them\n- [ ] Exact colours: HEX for screen, CMYK or Pantone for print\n- [ ] The name of the typeface and a link to its licence\n\n### Cover or poster\n- [ ] Layered source\n- [ ] Version without text\n- [ ] All crops: square, vertical, horizontal\n- [ ] Print PDF with 3 mm bleed\n\n### Website\n- [ ] Domain and hosting in your account, not the designer's\n- [ ] Repository with the code\n- [ ] Admin access and a short instruction\n- [ ] Design file with components\n- [ ] A list of paid services and who pays for them\n\n!> Ask for the files on the day of the final payment, not in a year. People change laptops, studios close, and folders called \"final_final2\" disappear first.\n\n## Who owns the work\nFiles and rights are different things. A folder can be yours and the right to print still not. Your agreement should say in writing:\n\n1. What is transferred: all rights or permission to use\n2. Where and for how long: ideally everywhere and forever\n3. What the designer keeps: usually the right to show it in a portfolio\n4. What happens to rejected sketches: normally they stay with the author\n\nI am a designer, not a lawyer. For a trademark or a large contract, show the text to one.\n\n## A folder you will not get lost in\n```\nBrand/\n  Logo/ svg, pdf, png\n  Colours and type.pdf\n  Templates/\n  Source/\n```\nPut it in cloud storage that belongs to the company, not to a person. Then send the link to everyone who makes anything in your name. If you are just choosing what to order, read [logo or brand identity](/blog/logo-vs-brand-identity).",
-  "body_r": "## Форматы человеческим языком\n| Файл | Для чего |\n| --- | --- |\n| SVG | Сайты и любой размер без потери качества |\n| PDF, векторный | Типография, вывески, резка |\n| PNG | Экран, посты, презентации. Бывает прозрачным |\n| JPG | Фото и обложки. Без прозрачности, вокруг логотипа белый квадрат |\n| AI, FIG, PSD | Исходники. С ними может продолжить другой дизайнер |\n\nПростая проверка вектора: увеличь до 3000%. Если край чистый, это вектор. Если видны квадратики, кто-то положил картинку внутрь PDF.\n\n## Чек-лист по проектам\n### Логотип\n- [ ] Главная версия, малая версия, знак, если он есть\n- [ ] Каждая в цвете, чёрная и белая\n- [ ] Всё в SVG, PDF и PNG\n- [ ] Точные цвета: HEX для экрана, CMYK или Pantone для печати\n- [ ] Название шрифта и ссылка на лицензию\n\n### Обложка или афиша\n- [ ] Исходник со слоями\n- [ ] Версия без текста\n- [ ] Все кадры: квадрат, вертикаль, горизонталь\n- [ ] PDF для печати с вылетами 3 мм\n\n### Сайт\n- [ ] Домен и хостинг в твоём аккаунте, а не у дизайнера\n- [ ] Репозиторий с кодом\n- [ ] Доступ в админку и короткая инструкция\n- [ ] Файл дизайна с компонентами\n- [ ] Список платных сервисов и кто за них платит\n\n!> Забирай файлы в день последней оплаты, а не через год. Люди меняют ноутбуки, студии закрываются, а папки «финал_финал2» пропадают первыми.\n\n## Кому принадлежит работа\nФайлы и права - разные вещи. Папка может быть твоей, а право печатать ещё нет. В договорённости должно быть письменно:\n\n1. Что передаётся: все права или разрешение пользоваться\n2. Где и на какой срок: в идеале везде и навсегда\n3. Что остаётся дизайнеру: обычно право показать работу в портфолио\n4. Что с отклонёнными эскизами: как правило, они остаются автору\n\nЯ дизайнер, а не юрист. Для товарного знака или большого договора покажи текст юристу.\n\n## Папка, в которой не потеряешься\n```\nБренд/\n  Логотип/ svg, pdf, png\n  Цвета и шрифты.pdf\n  Шаблоны/\n  Исходники/\n```\nПоложи её в облако компании, а не одного человека. И отправь ссылку всем, кто что-то делает от твоего имени. Если только выбираешь, что заказать, прочти [логотип или айдентика](/ru/blog/logotip-ili-aidentika).",
+  "body": "## The formats in plain words\n| File | What it is for |\n| --- | --- |\n| SVG | Websites and any size without losing quality |\n| PDF, vector | Print shops, sign makers, cutters |\n| PNG | Screens, posts, presentations. Has transparency |\n| JPG | Photos and covers. No transparency, white box around a logo |\n| AI, FIG, PSD | Source files. They let another designer continue |\n\nA simple test for a vector: zoom in to 3000%. If the edge is still clean, it is a vector. If you see squares, someone put a picture inside a PDF.\n\n## Checklist by project\n### Logo\n- [ ] Main version, small version, sigil if there is one\n- [ ] Each in full colour, black, white\n- [ ] SVG, PDF and PNG of all of them\n- [ ] Exact colours: HEX for screen, CMYK or Pantone for print\n- [ ] The name of the typeface and a link to its licence\n\n### Cover or poster\n- [ ] Layered source\n- [ ] Version without text\n- [ ] All crops: square, vertical, horizontal\n- [ ] Print PDF with 3 mm bleed\n\n### Website\n- [ ] Domain and hosting in your account, not the designer's\n- [ ] Repository with the code\n- [ ] Admin access and a short instruction\n- [ ] Design file with components\n- [ ] A list of paid services and who pays for them\n\n!> Ask for the files on the day of the final payment, not in a year. People change laptops, studios close, and folders called \"final_final2\" disappear first.\n\n## Who owns the work\nFiles and rights are different things. A folder can be yours and the right to print still not. Your agreement should say in writing:\n\n1. What is transferred: all rights or permission to use\n2. Where and for how long: ideally everywhere and forever\n3. What the designer keeps: usually the right to show it in a portfolio\n4. What happens to rejected sketches: normally they stay with the author\n\nMore about this in [who owns the artwork](/blog/who-owns-album-artwork-and-band-logo). I am a designer, not a lawyer. For a trademark or a large contract, show the text to one.\n\n## A folder you will not get lost in\n```\nBrand/\n  Logo/ svg, pdf, png\n  Colours and type.pdf\n  Templates/\n  Source/\n```\nPut it in cloud storage that belongs to the company, not to a person. Then send the link to everyone who makes anything in your name. If you are just choosing what to order, read [logo or brand identity](/blog/logo-vs-brand-identity).",
+  "body_r": "## Форматы человеческим языком\n| Файл | Для чего |\n| --- | --- |\n| SVG | Сайты и любой размер без потери качества |\n| PDF, векторный | Типография, вывески, резка |\n| PNG | Экран, посты, презентации. Бывает прозрачным |\n| JPG | Фото и обложки. Без прозрачности, вокруг логотипа белый квадрат |\n| AI, FIG, PSD | Исходники. С ними может продолжить другой дизайнер |\n\nПростая проверка вектора: увеличь до 3000%. Если край чистый, это вектор. Если видны квадратики, кто-то положил картинку внутрь PDF.\n\n## Чек-лист по проектам\n### Логотип\n- [ ] Главная версия, малая версия, знак, если он есть\n- [ ] Каждая в цвете, чёрная и белая\n- [ ] Всё в SVG, PDF и PNG\n- [ ] Точные цвета: HEX для экрана, CMYK или Pantone для печати\n- [ ] Название шрифта и ссылка на лицензию\n\n### Обложка или афиша\n- [ ] Исходник со слоями\n- [ ] Версия без текста\n- [ ] Все кадры: квадрат, вертикаль, горизонталь\n- [ ] PDF для печати с вылетами 3 мм\n\n### Сайт\n- [ ] Домен и хостинг в твоём аккаунте, а не у дизайнера\n- [ ] Репозиторий с кодом\n- [ ] Доступ в админку и короткая инструкция\n- [ ] Файл дизайна с компонентами\n- [ ] Список платных сервисов и кто за них платит\n\n!> Забирай файлы в день последней оплаты, а не через год. Люди меняют ноутбуки, студии закрываются, а папки «финал_финал2» пропадают первыми.\n\n## Кому принадлежит работа\nФайлы и права - разные вещи. Папка может быть твоей, а право печатать ещё нет. В договорённости должно быть письменно:\n\n1. Что передаётся: все права или разрешение пользоваться\n2. Где и на какой срок: в идеале везде и навсегда\n3. Что остаётся дизайнеру: обычно право показать работу в портфолио\n4. Что с отклонёнными эскизами: как правило, они остаются автору\n\nПодробнее в статье [кому принадлежит обложка](/ru/blog/komu-prinadlezhit-oblozhka-i-logotip-gruppy). Я дизайнер, а не юрист. Для товарного знака или большого договора покажи текст юристу.\n\n## Папка, в которой не потеряешься\n```\nБренд/\n  Логотип/ svg, pdf, png\n  Цвета и шрифты.pdf\n  Шаблоны/\n  Исходники/\n```\nПоложи её в облако компании, а не одного человека. И отправь ссылку всем, кто что-то делает от твоего имени. Если только выбираешь, что заказать, прочти [логотип или айдентика](/ru/blog/logotip-ili-aidentika).",
   "faq": [
    {
     "q": "The designer will not give me the source file. Is that normal?",
@@ -595,6 +595,54 @@
   "cover_alt": "Folder with SVG, PDF and PNG files",
   "cover_alt_r": "Папка с файлами SVG, PDF и PNG",
   "service": "logo",
+  "works": [],
+  "pinned": false,
+  "old_slugs": []
+ },
+ {
+  "slug": "who-owns-album-artwork-and-band-logo",
+  "slug_r": "komu-prinadlezhit-oblozhka-i-logotip-gruppy",
+  "status": "draft",
+  "cat": "artists",
+  "title": "Who owns the album artwork and the band logo?",
+  "title_r": "Кому принадлежит обложка альбома и логотип группы?",
+  "lead": "Usually the designer, until a signed text says otherwise. Paying the invoice buys you the picture and some permission to use it, not automatically the copyright. Fix it with four lines in writing: what is transferred, when, for which uses, and what the designer may still do with it.",
+  "lead_r": "Чаще всего дизайнеру, пока подписанный текст не говорит другого. Оплаченный счёт даёт картинку и какое-то право ей пользоваться, но не авторские права сами по себе. Спасают четыре строки: что передаётся, когда, для чего и что остаётся за дизайнером.",
+  "body": "## Why paying is not the same as owning\nCopyright appears the moment somebody draws the thing, and it starts with the person who drew it. The rules differ from country to country, but two of the biggest music markets say it clearly.\n\n| Country | What the official source says |\n| --- | --- |\n| United Kingdom | Commissioning a work does not necessarily transfer ownership. Without a contract you may end up with a limited licence. [GOV.UK](https://www.gov.uk/ownership-of-copyright-works) |\n| United States | A transfer of copyright generally has to be in writing and signed by the owner of the rights. [Copyright Office, Circular 1](https://www.copyright.gov/circs/circ01.pdf) |\n\nCourts sometimes help a client who forgot the paperwork, especially with logos. But “a judge may agree with us later” is a bad release plan.\n\n## Where it hurts a band\nNobody thinks about rights while the cover is new. The question comes back at the worst moment:\n\n- **Merch.** You print the cover on a shirt, and the agreement only mentioned streaming\n- **Vinyl.** The label wants the art for a gatefold and asks who can sign for it\n- **A new label or distributor.** They ask for proof that you control the artwork\n- **A new designer.** You want to change the logo, and changing it is a right of its own\n- **A split.** Two members leave and both think the logo is theirs. That one is between you, so write down who holds it\n\n## Licence or full transfer\n| | Licence | Full transfer |\n| --- | --- | --- |\n| Who is the owner | The designer | You |\n| Merch, vinyl, tour | Only if it is listed | Yes |\n| Changes later | Ask first | Yes |\n| Usually costs | Less | More, or included |\n\nA licence is not a trick. For a one-off poster it is often enough. For a logo you want the full transfer: it will be on everything you do for years.\n\n## Four lines to put in writing\nCopy them into a contract, or even into an email that both sides confirm. A signed document is stronger.\n\n1. **What.** “All copyright in the final logo and its versions, worldwide, for the full term of protection.”\n2. **When.** “The rights pass to the client after the final payment.”\n3. **What for.** “Any use, including merch, print, video, stage and changes to the work.”\n4. **What stays with the designer.** “The designer may show the work in a portfolio and on social media.”\n\n!> Check fonts, photos and samples too. A designer can only transfer what is theirs. If the cover uses a stock photo or a licensed font, ask for the name of the licence.\n\n## How I do it\nYou pay half up front and half when you approve the work. After the second payment all copyright in the finished work is yours, and you get the source files. I keep one thing: the right to show it in my portfolio and on my social media. The rest is in the [price list](/prices).\n\n## Before you pay anyone\n- [ ] The agreement says “transfer” or “assignment”, not just “you can use it”\n- [ ] It names the moment when the rights pass to you\n- [ ] Merch and changes are allowed in plain words\n- [ ] You get the [source files](/blog/what-files-should-a-designer-give-you)\n- [ ] You know who in the band signs, and who holds the logo if the band splits\n\nI am a designer, not a lawyer. If a label deal or a trademark depends on it, show the text to someone who does this for a living.",
+  "body_r": "## Почему «заплатил» не значит «моё»\nАвторское право появляется в тот момент, когда вещь нарисовали, и сначала оно у того, кто рисовал. В разных странах правила отличаются, но два больших музыкальных рынка говорят об этом прямо.\n\n| Страна | Что говорит официальный источник |\n| --- | --- |\n| Великобритания | Заказ работы сам по себе не всегда передаёт права. Без договора у заказчика может остаться ограниченная лицензия. [GOV.UK](https://www.gov.uk/ownership-of-copyright-works) |\n| США | Передача авторских прав, как правило, должна быть письменной и подписанной их владельцем. [Copyright Office, Circular 1](https://www.copyright.gov/circs/circ01.pdf) |\n\nИногда суд встаёт на сторону заказчика, который забыл про бумаги, особенно с логотипами. Но «может, судья потом согласится» - плохой план релиза. Законы твоей страны проверь отдельно.\n\n## Где это больно группе\nПока обложка новая, о правах никто не думает. Вопрос возвращается в самый неудобный момент:\n\n- **Мерч.** Печатаешь обложку на футболке, а в договорённости был только стриминг\n- **Винил.** Лейбл хочет арт на разворот и спрашивает, кто может это подписать\n- **Новый лейбл или дистрибьютор.** Просят подтвердить, что арт под вашим контролем\n- **Новый дизайнер.** Хочешь изменить логотип, а право на изменения - отдельное право\n- **Распад.** Двое уходят, и оба считают логотип своим. Это уже между вами, поэтому запишите, чей он\n\n## Лицензия или полная передача\n| | Лицензия | Полная передача |\n| --- | --- | --- |\n| Кто владелец | Дизайнер | Ты |\n| Мерч, винил, тур | Только если перечислено | Да |\n| Изменения потом | Сначала спросить | Да |\n| Цена обычно | Ниже | Выше или уже входит |\n\nЛицензия - это не обман. Для одной афиши её часто хватает. А для логотипа нужна полная передача: он годами будет на всём, что вы делаете.\n\n## Четыре строки, которые нужно записать\nВставь их в договор или хотя бы в письмо, которое подтвердят обе стороны. Подписанный документ надёжнее.\n\n1. **Что.** «Все авторские права на финальный логотип и его версии, во всём мире, на весь срок охраны».\n2. **Когда.** «Права переходят к заказчику после полной оплаты».\n3. **Для чего.** «Любое использование, включая мерч, печать, видео, сцену и изменение работы».\n4. **Что остаётся дизайнеру.** «Дизайнер может показывать работу в портфолио и соцсетях».\n\n!> Проверь ещё шрифты, фото и чужие элементы. Дизайнер может передать только своё. Если на обложке стоковое фото или платный шрифт, спроси, какая у них лицензия.\n\n## Как это у меня\nПоловина вперёд, половина, когда ты подтвердил работу. После второй оплаты все авторские права на готовую работу твои, и ты получаешь исходники. За мной остаётся одно: показывать её в портфолио и соцсетях. Остальное есть в [ценах](/ru/prices).\n\n## Проверь до оплаты у любого дизайнера\n- [ ] В тексте есть слово «передача» или «отчуждение», а не только «можно пользоваться»\n- [ ] Назван момент, когда права переходят к тебе\n- [ ] Мерч и изменения разрешены прямыми словами\n- [ ] Ты получаешь [исходники](/ru/blog/kakie-faily-dolzhen-otdat-dizayner)\n- [ ] Решено, кто в группе подписывает и у кого логотип, если группа распадётся\n\nЯ дизайнер, а не юрист. Если от этого зависит контракт с лейблом или товарный знак, покажи текст тому, кто занимается этим каждый день.",
+  "faq": [
+   {
+    "q": "Can the designer sell my logo to another band?",
+    "a": "If you only have a licence and it is not exclusive, that risk is real. After a full transfer the rights are yours, so ask for the transfer in writing.",
+    "qr": "Может ли дизайнер продать мой логотип другой группе?",
+    "ar": "Если у тебя только лицензия и она не исключительная, такой риск есть. После полной передачи права твои, поэтому проси передачу письменно."
+   },
+   {
+    "q": "Is an email enough to transfer copyright?",
+    "a": "It depends on the country. An email is much better than nothing, a signed document is better than an email. For a label deal use a signed one.",
+    "qr": "Хватит ли письма, чтобы передать права?",
+    "ar": "Зависит от страны. Письмо гораздо лучше, чем ничего, подписанный документ лучше письма. Для контракта с лейблом нужен подписанный."
+   },
+   {
+    "q": "Can the designer show our cover before the release?",
+    "a": "Agree on it in the brief. The usual deal: nothing goes public before release day.",
+    "qr": "Может ли дизайнер показать обложку до релиза?",
+    "ar": "Договоритесь об этом в брифе. Обычная договорённость: до дня релиза ничего не публикуется."
+   }
+  ],
+  "seo": {
+   "t": "Who owns album artwork and a band logo?",
+   "tr": "Кому принадлежат обложка и логотип группы?",
+   "d": "",
+   "dr": "",
+   "q": "who owns album artwork, band logo copyright, album cover rights, designer copyright transfer",
+   "qr": "кому принадлежит обложка альбома, авторские права на логотип группы, передача прав от дизайнера"
+  },
+  "cover_url": "/work/blog/15-who-owns-artwork.webp",
+  "og_url": "/work/blog/15-who-owns-artwork-og.jpg",
+  "cover_alt": "Copyright sign with a red tag that says yours",
+  "cover_alt_r": "Знак авторского права с красной биркой «твоё»",
+  "service": "cover",
   "works": [],
   "pinned": false,
   "old_slugs": []
@@ -1233,6 +1281,122 @@
   "cover_alt": "",
   "cover_alt_r": "",
   "service": "",
+  "works": [],
+  "pinned": false,
+  "old_slugs": []
+ },
+ {
+  "slug": "album-cover-price-from-a-25-gig-to-a-750-illustration",
+  "slug_r": "skolko-stoit-oblozhka-alboma-ot-25-do-750",
+  "status": "idea",
+  "cat": "artists",
+  "title": "Album cover price: from a €25 gig to a €750 illustration",
+  "title_r": "Сколько стоит обложка альбома: от 25 € до 750 €",
+  "lead": "",
+  "lead_r": "",
+  "body": "",
+  "body_r": "",
+  "faq": [],
+  "seo": {
+   "t": "",
+   "tr": "",
+   "d": "",
+   "dr": "",
+   "q": "album cover design cost",
+   "qr": "сколько стоит обложка альбома"
+  },
+  "cover_url": "",
+  "og_url": "",
+  "cover_alt": "",
+  "cover_alt_r": "",
+  "service": "cover",
+  "works": [],
+  "pinned": false,
+  "old_slugs": []
+ },
+ {
+  "slug": "label-design-in-house-freelance-or-monthly-what-costs-less",
+  "slug_r": "dizayn-leybla-shtat-frilansery-ili-podpiska",
+  "status": "idea",
+  "cat": "artists",
+  "title": "Label design in-house, freelance or monthly: what costs less",
+  "title_r": "Дизайн лейбла: штат, фрилансеры или подписка",
+  "lead": "",
+  "lead_r": "",
+  "body": "",
+  "body_r": "",
+  "faq": [],
+  "seo": {
+   "t": "",
+   "tr": "",
+   "d": "",
+   "dr": "",
+   "q": "record label designer",
+   "qr": "дизайнер для лейбла"
+  },
+  "cover_url": "",
+  "og_url": "",
+  "cover_alt": "",
+  "cover_alt_r": "",
+  "service": "subscription",
+  "works": [],
+  "pinned": false,
+  "old_slugs": []
+ },
+ {
+  "slug": "how-much-does-an-artist-website-cost",
+  "slug_r": "skolko-stoit-sayt-artista",
+  "status": "idea",
+  "cat": "artists",
+  "title": "How much does an artist website cost",
+  "title_r": "Сколько стоит сайт артиста",
+  "lead": "",
+  "lead_r": "",
+  "body": "",
+  "body_r": "",
+  "faq": [],
+  "seo": {
+   "t": "",
+   "tr": "",
+   "d": "",
+   "dr": "",
+   "q": "band website cost",
+   "qr": "сколько стоит сайт для группы"
+  },
+  "cover_url": "",
+  "og_url": "",
+  "cover_alt": "",
+  "cover_alt_r": "",
+  "service": "artist-site",
+  "works": [],
+  "pinned": false,
+  "old_slugs": []
+ },
+ {
+  "slug": "single-release-design-in-three-weeks-day-by-day",
+  "slug_r": "dizayn-singla-za-tri-nedeli-po-dnyam",
+  "status": "idea",
+  "cat": "artists",
+  "title": "Single release design in three weeks: day by day",
+  "title_r": "Дизайн сингла за три недели: по дням",
+  "lead": "",
+  "lead_r": "",
+  "body": "",
+  "body_r": "",
+  "faq": [],
+  "seo": {
+   "t": "",
+   "tr": "",
+   "d": "",
+   "dr": "",
+   "q": "single release plan",
+   "qr": "план релиза сингла"
+  },
+  "cover_url": "",
+  "og_url": "",
+  "cover_alt": "",
+  "cover_alt_r": "",
+  "service": "single",
   "works": [],
   "pinned": false,
   "old_slugs": []

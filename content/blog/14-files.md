@@ -54,7 +54,7 @@ Files and rights are different things. A folder can be yours and the right to pr
 3. What the designer keeps: usually the right to show it in a portfolio
 4. What happens to rejected sketches: normally they stay with the author
 
-I am a designer, not a lawyer. For a trademark or a large contract, show the text to one.
+More about this in [who owns the artwork](/blog/who-owns-album-artwork-and-band-logo). I am a designer, not a lawyer. For a trademark or a large contract, show the text to one.
 
 ## A folder you will not get lost in
 ```
@@ -111,7 +111,7 @@ Put it in cloud storage that belongs to the company, not to a person. Then send 
 3. Что остаётся дизайнеру: обычно право показать работу в портфолио
 4. Что с отклонёнными эскизами: как правило, они остаются автору
 
-Я дизайнер, а не юрист. Для товарного знака или большого договора покажи текст юристу.
+Подробнее в статье [кому принадлежит обложка](/ru/blog/komu-prinadlezhit-oblozhka-i-logotip-gruppy). Я дизайнер, а не юрист. Для товарного знака или большого договора покажи текст юристу.
 
 ## Папка, в которой не потеряешься
 ```
