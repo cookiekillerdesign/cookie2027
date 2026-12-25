@@ -1373,12 +1373,12 @@
   "old_slugs": []
  },
  {
-  "slug": "single-release-design-in-three-weeks-day-by-day",
-  "slug_r": "dizayn-singla-za-tri-nedeli-po-dnyam",
+  "slug": "what-a-designer-needs-from-a-label-for-every-release",
+  "slug_r": "chto-dizayneru-nuzhno-ot-leybla-na-kazhdyy-reliz",
   "status": "idea",
   "cat": "artists",
-  "title": "Single release design in three weeks: day by day",
-  "title_r": "Дизайн сингла за три недели: по дням",
+  "title": "What a designer needs from a label for every release",
+  "title_r": "Что дизайнеру нужно от лейбла на каждый релиз",
   "lead": "",
   "lead_r": "",
   "body": "",
@@ -1389,14 +1389,14 @@
    "tr": "",
    "d": "",
    "dr": "",
-   "q": "single release plan",
-   "qr": "план релиза сингла"
+   "q": "label release brief",
+   "qr": "бриф для дизайнера от лейбла"
   },
   "cover_url": "",
   "og_url": "",
   "cover_alt": "",
   "cover_alt_r": "",
-  "service": "single",
+  "service": "subscription",
   "works": [],
   "pinned": false,
   "old_slugs": []
