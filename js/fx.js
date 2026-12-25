@@ -2,7 +2,7 @@
 const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:\.html)?(?:\/|$)/) || [, 'index'])[1];
 /* =====================================================================
    cookiekiller® - shared motion layer. Load after js/lenis.min.js, at the end of <body>.
-   window.CK = { lenis, cover(href), close(label), slam(label, hot), reveal(), lang(), arrived }
+   window.CK = { lenis, cover(href), close(label), slam(label), reveal(), lang(), arrived }
    - Lenis smooth scroll (off for reduced motion), paused while a dialog locks the body
    - Page transitions: four slats + a ticket naming the destination; the next page rises in under them
    - Scroll progress hairline, film grain, velocity skew on [data-skew], parallax on [data-speed],
@@ -23,13 +23,13 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
  /* one address per language: at('/work') is /work or /ru/work, lang() opens the twin of this page */
  const at = path => !ru() ? path : path === '/' ? '/ru' : '/ru' + path;
  const lang = () => { const p = location.pathname.replace(/\.html$/, ''), l = document.querySelector(`link[rel=alternate][hreflang=${ru() ? 'en' : 'ru'}]`);
-  location.href = (l ? new URL(l.href).pathname : /^\/ru(\/|$)/.test(p) ? p.slice(3) || '/' : '/ru' + (p === '/' ? '' : p)) + location.search + location.hash; };
- const nameOf = href => { const m = [, pageOf(new URL(href, location.href).pathname)]; const k = m ? m[1] : 'index'; return (NAMES[k] || NAMES.index)[ru() ? 1 : 0]; };
+  cover((l ? new URL(l.href).pathname : /^\/ru(\/|$)/.test(p) ? p.slice(3) || '/' : '/ru' + (p === '/' ? '' : p)) + location.search + location.hash); };
+ const nameOf = href => { const m = [, pageOf(new URL(href, location.href).pathname)]; const k = m ? m[1] : 'index'; return (NAMES[k] || NAMES.index)[/^\/ru(\/|$)/.test(new URL(href, location.href).pathname) ? 1 : 0]; };
 
  /* ---------- transition overlay: the oven door ---------- */
  const ov = document.createElement('div');
  ov.className = 'ckt'; ov.setAttribute('aria-hidden', 'true');
- ov.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="h" fill="#F58634" d="M0 0H100V100H0Z"/><path class="k" fill="#060404" d="M0 0H100V100H0Z"/></svg><div class="w"><b></b><small>COOKIEKILLER® · 666°</small></div>';
+ ov.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="h" fill="#F58634" d=""/><path class="k" fill="#060404" d=""/></svg><div class="w"><b></b><small>COOKIEKILLER® · 666°</small></div>';
  document.body.append(ov);
  const tagB = ov.querySelector('b'), heatP = ov.querySelector('.h'), inkP = ov.querySelector('.k');
  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;          // in-out cubic
@@ -37,19 +37,24 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
  // a panel whose edge sits at y (0 top … 100 bottom) and bulges by b at the centre
  const rising = (y, b) => `M0 100V${y.toFixed(2)}Q50 ${(y - b).toFixed(2)} 100 ${y.toFixed(2)}V100Z`;
  const leaving = (y, b) => `M0 0H100V${y.toFixed(2)}Q50 ${(y + b).toFixed(2)} 0 ${y.toFixed(2)}Z`;
+ const FULL = 'M0 0H100V100H0Z', shut = d => { heatP.setAttribute('d', d); inkP.setAttribute('d', d); };
  const run = (ms, fn) => new Promise(res => { const t0 = performance.now(); const f = now => { const t = Math.min(1, (now - t0) / ms); fn(t); t < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
  const word = (y, o, sk) => { tagB.style.setProperty('--wy', y + '%'); tagB.style.setProperty('--wo', o); tagB.style.setProperty('--ws', sk + 'deg'); };
 
  const label = v => { if (v === '@logo') tagB.innerHTML = '<img class="lg" src="img/logo.svg" alt="cookiekiller®" width="177" height="52">'; else tagB.textContent = v; };
- // shut in one frame: the home loader ends on it
- // hot: a red door instead of the black one (home on phones), so the loader melts into it and the hero follows sooner
- let tone = '';
- const slam = (v, hot) => { label(v); tone = hot ? ' hot' : ''; ov.className = 'ckt on' + tone; heatP.setAttribute('d', 'M0 0H100V100H0Z'); inkP.setAttribute('d', 'M0 0H100V100H0Z'); word(0, 1, 0); };
+ // the home loader ends on it: the door drops from the top like a guillotine, heat first, and the logo jumps as it lands
+ const slam = v => {
+  label(v); word(0, 0, 0); shut(leaving(0, 0)); ov.className = 'ckt on';
+  return run(300, t => { const f = Math.min(1, t / .86), k = Math.max(0, (t - .12) / .88);
+   heatP.setAttribute('d', leaving(100 * f * f, Math.sin(Math.PI * f) * 10)); inkP.setAttribute('d', leaving(100 * k * k, Math.sin(Math.PI * k) * 12));
+  }).then(() => { shut(FULL); word(0, 1, 0);
+   tagB.animate && tagB.animate([{scale: 1.18, opacity: 0}, {scale: .97, opacity: 1, offset: .55}, {scale: 1, opacity: 1}], {duration: 260, easing: 'ease-out'}); });
+ };
  // close the door: heat runs ahead, ink follows with a bulge that flattens as it lands; the word climbs in
  const close = v => {
   label(v);   // '@logo' puts the logo on the door instead of a word
   ov.className = 'ckt on';
-  if (RM) { heatP.setAttribute('d', 'M0 0H100V100H0Z'); inkP.setAttribute('d', 'M0 0H100V100H0Z'); word(0, 1, 0); return Promise.resolve(); }
+  if (RM) { shut(FULL); word(0, 1, 0); return Promise.resolve(); }
   return run(900 * DUR(), t => {
    const th = ease(Math.min(1, t / .82)), tk = ease(Math.max(0, (t - .1) / .9));
    heatP.setAttribute('d', rising(100 - 100 * th, Math.sin(Math.PI * th) * 22));
@@ -67,8 +72,8 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
  };
  // open the door on the new page: word flies up and out, the panel lifts with a sagging edge, the page rises
  const reveal = () => {
-  ov.className = 'ckt on' + tone;
-  heatP.setAttribute('d', 'M0 0H100V100H0Z'); inkP.setAttribute('d', 'M0 0H100V100H0Z');
+  ov.className = 'ckt on';
+  shut(FULL);
   if (RM) { doc.classList.remove('ck-in'); ov.className = 'ckt'; return Promise.resolve(); }
   word(0, 1, 0);
   doc.classList.add('ck-rise');
@@ -78,12 +83,12 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
    const tk = ease(Math.max(0, (t - .12) / .88)), th = ease(Math.max(0, (t - .2) / .8));
    inkP.setAttribute('d', leaving(100 - 100 * tk, Math.sin(Math.PI * tk) * 24));
    heatP.setAttribute('d', leaving(100 - 100 * th, Math.sin(Math.PI * th) * 20));
-  }).then(() => { ov.className = 'ckt'; tone = ''; doc.classList.remove('ck-rise'); });
+  }).then(() => { ov.className = 'ckt'; doc.classList.remove('ck-rise'); });
  };
  const arrived = doc.classList.contains('ck-in');
  if (arrived) {
   try { tagB.textContent = sessionStorage.getItem('ck-t') || ''; sessionStorage.removeItem('ck-t'); } catch (e) {}
-  ov.className = 'ckt on';
+  shut(FULL); ov.className = 'ckt on';
   doc.classList.add('ck-ready');   // the real door is up: drop the first-paint cover
  }
  window.ckResetDoor = () => { leavingNow = false; ov.className = 'ckt'; doc.classList.remove('ck-in', 'ck-rise'); lenis && lenis.start(); };
@@ -199,7 +204,10 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
  let menuOn = false;
  const setMenu = on => {
   menuOn = on; const r = mBtn.getBoundingClientRect();
+  // the circle starts at the button: move the closed circle there first, without animating the move
+  if (on) menu.style.transition = 'none';
   menu.style.setProperty('--ox', `${r.left + r.width / 2}px`); menu.style.setProperty('--oy', `${r.top + r.height / 2}px`);
+  if (on) { void menu.offsetWidth; getComputedStyle(menu).clipPath; menu.style.transition = ''; }
   menu.classList.toggle('open', on); mBtn.setAttribute('aria-expanded', on);
   /* the header can sit in another stacking context, so the menu carries its own close icon right over the header one */
   let mx = menu.querySelector('.ckm-x');
@@ -223,7 +231,7 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
  gBtn.addEventListener('click', e => { if (pageBrief) { e.preventDefault(); e.stopPropagation(); pageBrief.click(); } });
  // the dock slides in once the page has settled; it tucks in a little while you scroll down
  const showDock = () => dock.classList.add('on');
- if (document.getElementById('ld') && !arrived) { const ld = document.getElementById('ld'); new MutationObserver((_, o) => { if (ld.classList.contains('gone')) { o.disconnect(); setTimeout(showDock, 1400); } }).observe(ld, {attributes:true}); }
+ if (document.getElementById('ld') && !arrived) { const ld = document.getElementById('ld'); new MutationObserver((_, o) => { if (ld.classList.contains('gone')) { o.disconnect(); setTimeout(showDock, 1150); } }).observe(ld, {attributes:true}); }
  else setTimeout(showDock, arrived ? 1100 : 500);
  // drawers and sheets of the page own the screen: the dock steps out of their way
  new MutationObserver(() => dock.classList.toggle('hid', document.body.classList.contains('lock') && !menuOn)).observe(document.body, {attributes:true, attributeFilter:['class']});

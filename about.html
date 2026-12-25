@@ -264,8 +264,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:899px){.dish .pr{font-size:34px!important}.course h3{font-size:40px!important}}
 .menu-foot{color:#FFF4E5!important;border-color:rgba(255,244,229,.35)!important}
 </style>
-<link rel="stylesheet" href="css/fx.css?v=20261225b">
-<link rel="stylesheet" href="css/shell.css?v=20261225b">
+<link rel="stylesheet" href="css/fx.css?v=20261225c">
+<link rel="stylesheet" href="css/shell.css?v=20261225c">
 <script>if(/^#(price|rules|ct-\d)$/.test(location.hash))location.replace(location.pathname.replace('/about','/prices')+(location.hash==='#rules'?'#rules':''))</script>
 <script>try{if(sessionStorage.getItem('ck-t'))document.documentElement.classList.add('ck-in')}catch(e){}</script>
 <style>/* Figma 48:4591: Anton is Regular only - no faux bold; buttons sit edge to edge */
@@ -351,8 +351,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:899px){.courses{grid-template-columns:1fr}.course h3{flex-direction:column;align-items:flex-start;gap:8px}.course h3 small{order:-1}}
 @media (max-width:480px){.dish .pr{font-size:26px}.menu-card::before{inset:6px}}
 </style>
-<link rel="stylesheet" href="css/mobile.css?v=20261225b">
-<link rel="stylesheet" href="css/a11y.css?v=20261225b">
+<link rel="stylesheet" href="css/mobile.css?v=20261225c">
+<link rel="stylesheet" href="css/a11y.css?v=20261225c">
 <style>
 /* ── vertical rhythm: three steps, used everywhere on the page ──
    --gap-sec  between chapters (who I am → how it's baked → the menu → the footer)
@@ -452,10 +452,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <script>{const z=()=>{const w=document.documentElement.clientWidth;document.body.style.zoom=w>1920?(w/1920).toFixed(4):''};z();addEventListener('resize',z)}</script>
 <script src="js/lenis.min.js?v=20261207a"></script>
-<script src="js/fx.js?v=20261225b"></script>
-<script src="js/sb.js?v=20261225b"></script>
-<script src="js/proof.js?v=20261225b" defer></script>
-<script src="js/shell.js?v=20261225b"></script>
+<script src="js/fx.js?v=20261225c"></script>
+<script src="js/sb.js?v=20261225c"></script>
+<script src="js/proof.js?v=20261225c" defer></script>
+<script src="js/shell.js?v=20261225c"></script>
 <script src="js/mobile.js?v=20261207b" defer></script>
 <script>
 'use strict';
@@ -511,7 +511,7 @@ apply();
     const low = Math.max(...$$('.soul .stk').map(e => e.offsetTop + e.offsetHeight)); sec.style.setProperty('--sb', low + 'px'); }); };
   const ro = new ResizeObserver(pb); [sec, $('.soul-g'), sp].forEach(el => ro.observe(el));
   addEventListener('resize', pb); document.fonts && document.fonts.ready.then(pb); addEventListener('load', pb); pb(); }
-setTimeout(() => { document.body.classList.add('ready'); $$('.stk').forEach(s => s.classList.add('in')); }, RM ? 0 : 450);
+setTimeout(() => { document.body.classList.add('ready'); $$('.stk').forEach(s => s.classList.add('in')); }, RM ? 0 : CK.arrived ? 420 : 80);   // behind the door it waits for the door, otherwise it starts at once
 
 /* reveal on enter */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -12% 0px', threshold:.15});
@@ -586,6 +586,6 @@ addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimatio
  });
 })();
 </script>
-<script src="js/track.js?v=20261225b" defer></script>
+<script src="js/track.js?v=20261225c" defer></script>
 </body>
 </html>

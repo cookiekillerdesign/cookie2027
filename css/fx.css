@@ -18,7 +18,6 @@ html.lenis,html.lenis body{height:auto}
 .ckt{position:fixed;inset:0;z-index:400;pointer-events:none;visibility:hidden;contain:strict}
 .ckt.on{visibility:visible;pointer-events:auto}
 .ckt svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.ckt.hot .k{fill:#F42D16}
 .ckt .w{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
 .ckt .w b{display:block;font:400 clamp(68px,15vw,260px)/.86 Anton,"Anton Fallback",Impact,sans-serif;color:#FFF4E5;letter-spacing:.005em;white-space:nowrap;
  transform:translate3d(0,var(--wy,120%),0) skewX(-12deg) skewY(var(--ws,0deg));opacity:var(--wo,0);will-change:transform}
@@ -93,11 +92,12 @@ html.ck-staged .ckc,html.ck-staged #cur{display:none!important}
  .ckm::before{content:"";position:absolute;right:-30%;bottom:-10%;width:110%;aspect-ratio:1;background:url(../img/tx-ice-847.webp) center/contain no-repeat;opacity:.08;transform:rotate(-16deg)}
  .ckm nav{display:flex;flex-direction:column;gap:2px}
  .ckm nav a{position:relative;display:flex;align-items:baseline;gap:14px;width:max-content;font:400 clamp(58px,17vw,96px)/1.02 Anton,"Anton Fallback",Impact,sans-serif;transform:skewX(-12deg);transform-origin:0 100%;color:#FFF4E5}
- .ckm nav a small{font:600 12px/1 Onest,"Onest Fallback",sans-serif;opacity:.45;transform:skewX(12deg)}
+ .ckm nav a small{font:600 12px/1 Onest,"Onest Fallback",sans-serif;opacity:0;transform:skewX(12deg);transition:opacity .2s}
+ .ckm.open nav a small{opacity:.45;transition:opacity .4s calc(.4s + var(--i) * 55ms)}
  .ckm nav a[aria-current=page]{color:#F65B43}
- .ckm nav a>span{display:inline-block;transform:translate3d(0,110%,0) rotate(8deg);transition:transform .7s cubic-bezier(.16,1,.3,1)}
+ .ckm nav a>span{display:inline-block;transform:translate3d(0,135%,0) rotate(8deg);transition:transform .7s cubic-bezier(.16,1,.3,1)}
  .ckm nav a{overflow:clip;overflow-clip-margin:.12em;padding-right:.1em}
- .ckm.open nav a>span{transform:none;transition-delay:calc(.22s + var(--i) * 70ms)}
+ .ckm.open nav a>span{transform:none;transition-delay:calc(.2s + var(--i) * 50ms)}
  .ckm .foot{margin-top:auto;display:flex;flex-direction:column;gap:14px;opacity:0;transform:translate3d(0,20px,0);transition:opacity .4s,transform .6s cubic-bezier(.16,1,.3,1)}
  .ckm.open .foot{opacity:1;transform:none;transition-delay:.5s}
  .ckm .soc{display:flex;gap:10px}

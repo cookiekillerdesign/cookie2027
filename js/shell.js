@@ -139,7 +139,8 @@
   $('.sh-done', brief).classList.remove('on');
   brief.classList.add('open'); scrim.classList.add('on'); lockOn();
   window.CKtrack && CKtrack('brief_open', who || '');
-  pour(true).then(() => { brief.classList.add('ready'); if (!TOUCH) $('.sh-x', brief).focus({preventScroll:true}); else brief.focus({preventScroll:true}); });
+  setTimeout(() => { if (current === brief) brief.classList.add('ready'); }, RM ? 0 : 430);   // the questions slide in on the tail of the ink, not after it
+  pour(true).then(() => { if (current !== brief) return; brief.classList.add('full'); if (!TOUCH) $('.sh-x', brief).focus({preventScroll:true}); else brief.focus({preventScroll:true}); });
  };
  const openLegal = key => {
   const show = () => {
@@ -168,7 +169,7 @@
  const closeAll = quiet => {
   const was = current; current = null;
   if (was === brief) { const d = $('.sh-done.on', brief); if (d) setTimeout(() => { d.classList.remove('on'); const f = $('form', brief); if (f) f.reset(); draft.clear(); const er = $('.sh-err', brief); if (er) er.textContent = ''; heat(); filled(); }, 700); }   // wait for the close animation
-  if (was === brief) { brief.classList.remove('ready'); scrim.classList.remove('on'); pour(false).then(() => { if (current !== brief) brief.classList.remove('open'); }); }
+  if (was === brief) { brief.classList.remove('ready', 'full'); scrim.classList.remove('on'); pour(false).then(() => { if (current !== brief) brief.classList.remove('open'); }); }
   if (was === legal) legal.classList.remove('open');
   lockOff();
   if (/^#(brief|privacy|cookies|terms)(\?.*)?$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);

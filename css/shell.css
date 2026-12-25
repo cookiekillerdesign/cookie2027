@@ -129,8 +129,8 @@
 @media(max-width:999px){.sh-radio{left:50%;margin-left:calc(min(390px,100% - 24px) / -2);bottom:calc(84px + env(safe-area-inset-bottom))}}
 
 /* ---------- toast ---------- */
-.sh-toast{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top));z-index:420;display:flex;align-items:center;gap:10px;max-width:calc(100% - 24px);padding:12px 18px;border-radius:99px;background:var(--sh-green);color:var(--sh-ink);font:700 15px/1.3 Onest,"Onest Fallback",system-ui,sans-serif;box-shadow:0 14px 30px rgba(17,11,9,.3);transform:translate3d(-50%,-160%,0);transition:transform .6s var(--sh-pop)}
-.sh-toast.on{transform:translate3d(-50%,0,0)}
+.sh-toast{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top));z-index:420;display:flex;align-items:center;gap:10px;max-width:calc(100% - 24px);padding:12px 18px;border-radius:99px;background:var(--sh-green);color:var(--sh-ink);font:700 15px/1.3 Onest,"Onest Fallback",system-ui,sans-serif;transform:translate3d(-50%,calc(-100% - 60px - env(safe-area-inset-top)),0);transition:transform .6s var(--sh-pop)}   /* fully off the screen, and no shadow while it waits */
+.sh-toast.on{transform:translate3d(-50%,0,0);box-shadow:0 14px 30px rgba(17,11,9,.3)}
 
 @media(max-width:640px){
  .sh-brief .in{padding-top:20px}
@@ -197,7 +197,8 @@
  .sh-brief .in.sh-form{left:0;padding-top:22px}
  .sh-brief .sh-vh{position:static!important;width:auto;height:auto;overflow:visible;clip-path:none;margin:0 70px 26px 0!important;font:400 clamp(50px,15vw,80px)/.96 Anton,"Anton Fallback",Impact,sans-serif;text-transform:uppercase;transform:skewX(-12deg);transform-origin:0 100%}
 }
-.sh-brief .in.sh-form{background:#110B09}   /* full-width page: the form panel must be opaque */
+.sh-brief.full .in.sh-form{background:#110B09}   /* full-width page: opaque once the ink has poured in; before that it hid the whole pour behind a black screen */
+.sh-brief .sh-x{opacity:0;transition:transform .5s var(--sh-pop),opacity .25s}.sh-brief.ready .sh-x{opacity:1}
 
 /* brief: links inside the error line */
 .sh-err a{color:inherit;text-decoration:underline;text-underline-offset:3px}
