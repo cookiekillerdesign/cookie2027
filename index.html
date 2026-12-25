@@ -70,7 +70,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #ld{position:fixed;inset:0;z-index:200;background:var(--bg);overflow:hidden;display:grid;place-items:center}
 #ld.gone{display:none}
 /* ice cream texture: 1816×3304 at (52,−1240) on the 1920×920 frame, 20 % */
-#ld .ice{position:absolute;left:2.7vw;top:-134.8vh;width:94.6vw;max-width:none;opacity:0}
+#ld .ice{position:absolute;left:2.7vw;top:-134.8vh;width:94.6vw;max-width:none;height:auto;opacity:0}
 #ld .ice.in{opacity:.2;animation:ldIce 1.4s var(--e-out)}   /* starts when the picture is here, so it grows in instead of popping up half-way */
 @keyframes ldIce{from{transform:scale(1.12) rotate(-4deg);opacity:0}}
 /* the number: Anton 459 px (23.9 vw) white, tracking 18.36 px, centred at (49 %, 52.9 %) */
@@ -433,7 +433,8 @@ body.go .hint{opacity:calc(1 - var(--pp,0) * 4);transform:none}
 <a class="skip" href="#main" data-i="skip">Skip to content</a>
 
 <div id="ld" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="666" aria-valuenow="0">
- <img class="ice" onload="this.classList.add('in')" src="img/tx-ice-847.webp" srcset="img/tx-ice-500.webp 500w, img/tx-ice-847.webp 847w" sizes="(max-width:600px) 260px, 62vw" alt="" width="847" height="1540">
+ <canvas class="ice" aria-hidden="true" width="847" height="1540"></canvas>
+ <script>(() => { const c = document.querySelector('#ld .ice'), i = new Image(); i.onload = () => { c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext('2d').drawImage(i, 0, 0); c.classList.add('in'); }; i.src = innerWidth <= 600 ? 'img/tx-ice-500.webp' : 'img/tx-ice-847.webp'; })()</script><!-- a canvas: the faint backdrop is never mistaken for the main picture of the page, and it loads after the portrait -->
  <span class="num" id="ldn" aria-hidden="true"><b>0</b><b>0</b><b>0</b></span>
  <div class="heat"></div>
  <!-- Figma 59:67 (1920×920): monster top-left, drip top-right, POISONED bottom-right -->
