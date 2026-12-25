@@ -409,9 +409,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .lb h1 em{font-style:normal;color:#110B09;display:block}
 .lb-lead{max-width:60ch;margin:26px 0 0;font:600 clamp(18px,1.45vw,24px)/1.4 Onest,"Onest Fallback",sans-serif;color:#110B09}
 .lb-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.lb-cta a,.lb-cta button{display:inline-flex;align-items:center;gap:10px;height:60px;padding:0 28px;border:0;border-radius:99px;font:700 17px/1 Onest,"Onest Fallback",sans-serif;cursor:pointer;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.lb-cta a,.lb-cta button{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px;border:0;border-radius:99px;font:700 17px/1 Onest,"Onest Fallback",sans-serif;cursor:pointer;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
 .lb-cta .p{background:#110B09;color:#FFF4E5}.lb-cta .s{background:#FFF4E5;color:#110B09}
 .lb-cta a:hover,.lb-cta button:hover{transform:translateY(-3px) rotate(-1.5deg)}
+/* the black one is the order button of the package cards (.mc .go): slanted Anton caps, a cream circle with the arrow. Hover is green: the cards' red would vanish on this red page */
+.lb-cta a.p{justify-content:space-between;gap:28px;padding:0 10px 0 22px;font:400 22px/1 Anton,"Anton Fallback",Impact,sans-serif;text-transform:uppercase;white-space:nowrap;transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .25s,color .25s}
+.lb-cta .p span{display:inline-block;transform:skewX(-10deg)}
+.lb-cta .p s{flex:none;text-decoration:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#FFF4E5;color:#110B09;font:700 18px/1 Onest,"Onest Fallback",sans-serif;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.lb-cta .p:hover{background:#80F566;color:#110B09}.lb-cta .p:hover s{transform:translateX(4px) rotate(-30deg)}
 .lb-h2{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 40px;margin:clamp(70px,9vw,150px) 0 clamp(20px,2.4vw,36px)}
 .lb-h2 h2{font:400 clamp(48px,6vw,110px)/.9 Anton,"Anton Fallback",Impact,sans-serif;text-transform:uppercase;transform:skewX(-12deg);transform-origin:0 100%;color:#FFF4E5}
 .lb-h2 p{max-width:48ch;font:600 clamp(16px,1.2vw,20px)/1.4 Onest,"Onest Fallback",sans-serif;color:#110B09}
@@ -516,7 +521,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes rvNow{from{translate:0 30px}}
 .lb [data-rv].in{opacity:1;translate:none}   /* translate, not transform: the skewed display titles keep their slant */
 @media (max-width:1100px){.pil{grid-template-columns:1fr 1fr}.wyg{grid-template-columns:repeat(6,1fr)}.wyg figure:nth-child(1){grid-column:span 2}.wyg figure:nth-child(2),.wyg figure:nth-child(3){grid-column:span 2}.wyg figure:nth-child(4){grid-column:span 2}.wyg figure:nth-child(5){grid-column:span 4}.lb-pr{grid-template-columns:1fr 1fr}.lb-pr a:nth-child(2){border-right:0}.lb-pr a:nth-child(-n+2){border-bottom:1px dashed rgba(17,11,9,.25)}}
-@media (max-width:640px){.pil{grid-template-columns:1fr}.pil article{min-height:0}.wyg{grid-template-columns:1fr 1fr}.wyg figure:nth-child(n){grid-column:auto}.wyg figure:nth-child(1),.wyg figure:nth-child(5){grid-column:1/-1}.wyg figure:nth-child(1) .pv{max-width:240px}.lb-pr{grid-template-columns:1fr}.lb-pr a{border-right:0;border-bottom:1px dashed rgba(17,11,9,.25)}.lb-cta a,.lb-cta button{flex:1 1 auto;justify-content:center;padding:0 18px;white-space:nowrap;font-size:16px}}
+@media (max-width:640px){.pil{grid-template-columns:1fr}.pil article{min-height:0}.wyg{grid-template-columns:1fr 1fr}.wyg figure:nth-child(n){grid-column:auto}.wyg figure:nth-child(1),.wyg figure:nth-child(5){grid-column:1/-1}.wyg figure:nth-child(1) .pv{max-width:240px}.lb-pr{grid-template-columns:1fr}.lb-pr a{border-right:0;border-bottom:1px dashed rgba(17,11,9,.25)}.lb-cta a,.lb-cta button{flex:1 1 100%;justify-content:center;padding:0 18px;white-space:nowrap;font-size:16px}.lb-cta a.p{gap:12px}}
+@media (max-width:359px){.lb-cta a.p{font-size:19px;gap:8px;padding-left:18px}}
 @media (prefers-reduced-motion:reduce){.lb [data-rv]{opacity:1;translate:none;animation:none}}
 </style>
 <link rel="stylesheet" href="css/mobile.css?v=20261225d">
@@ -916,7 +922,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  <section class="lb" aria-labelledby="lb-h">
   <h1 id="lb-h" data-rv="now" style="--d:1"><span data-i="h-a">YOUR ROSTER,</span> <em data-i="h-b">ONE OVEN.</em></h1>
   <p class="lb-lead" data-rv="now" style="--d:2" data-i="lead">Design for labels that release every month. One person answers for the look of every artist, assets are ready before the release, and all files and rights belong to you.</p>
-  <div class="lb-cta" data-rv="now" style="--d:3"><a class="p" href="#audit" data-i="c1">Get a free roster audit →</a><a class="s" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener" data-i="c2">Write in Telegram</a><img class="lb-smile" src="img/ab/ic-files.webp" alt="" width="160" height="160" aria-hidden="true"></div>
+  <div class="lb-cta" data-rv="now" style="--d:3"><a class="p" href="#audit"><span data-i="c1">Get a free roster audit</span><s aria-hidden="true">→</s></a><a class="s" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener" data-i="c2">Write in Telegram</a><img class="lb-smile" src="img/ab/ic-files.webp" alt="" width="160" height="160" aria-hidden="true"></div>
   <div class="lb-stk" aria-hidden="true"><img class="a" src="img/ab/tag-bakery.webp" alt="" width="361" height="142" loading="lazy"><img class="b" src="img/ab/ic-files.webp" alt="" width="160" height="160" loading="lazy"></div>
 
   <div class="lb-h2"><h2 data-rv data-i="ck-h">WHERE YOUR ROSTER LEAKS ATTENTION</h2><p data-rv style="--d:1" data-i="ck-p">Ten questions, two minutes. Every “no” is a place where fans scroll past.</p></div>
@@ -1016,7 +1022,7 @@ const RU = {'f-logos':'Логотипы групп',
  'skip':'К содержимому','n-work':'Работы','n-about':'Обо мне','n-prices':'Цены','n-labels':'Лейблам','n-blog':'Блог','n-contact':'Контакты','go':'Заказать',
  'k':'Лейблам и менеджменту','h-a':'ВЕСЬ РОСТЕР -','h-b':'В ОДНОЙ ПЕЧИ.',
  'lead':'Дизайн для лейблов, которые выпускают релизы каждый месяц. Один человек отвечает за облик каждого артиста, материалы готовы до релиза, все файлы и права ваши.',
- 'c1':'Бесплатный аудит ростера →','c2':'Написать в Telegram',
+ 'c1':'Бесплатный аудит ростера','c2':'Написать в Telegram',
  'ck-h':'ГДЕ РОСТЕР ТЕРЯЕТ ВНИМАНИЕ','ck-p':'Десять вопросов, две минуты. Каждое «нет» - место, где фанаты пролистывают мимо.','yes':'Да','no':'Нет','ck-sc':'СЧЁТ',
  'q1h':'Логотип читается на аватарке','q1p':'Чаще всего фанаты видят артиста кружком 40 px в ленте или плейлисте.','q1f':'Логотип превращается в пятно на 40 px: фанаты не понимают, кто это.',
  'q2h':'У каждого релиза есть Spotify Canvas','q2p':'Луп играет там же, где трек, на каждом телефоне.','q2f':'Без Canvas самый просматриваемый экран релиза остаётся статичной картинкой.',

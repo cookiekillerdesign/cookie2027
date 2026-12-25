@@ -19,7 +19,7 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
  const DUR = () => (window.CKDevice && (CKDevice.touch || CKDevice.narrow)) ? .68 : 1;
  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
  const ru = () => (doc.lang || '').startsWith('ru');
- const NAMES = {index:['HOME', 'ГЛАВНАЯ'], about:['ABOUT', 'ОБО МНЕ'], work:['WORK', 'РАБОТЫ'], labels:['LABELS', 'ЛЕЙБЛАМ'], blog:['RECIPES', 'РЕЦЕПТЫ'], contact:['CONTACTS', 'КОНТАКТЫ'], prices:['PRICES', 'ЦЕНЫ'], 'band-logos':['LOGOS', 'ЛОГОТИПЫ']};
+ const NAMES = {index:['HOME', 'ГЛАВНАЯ'], about:['ABOUT', 'ОБО МНЕ'], work:['WORK', 'РАБОТЫ'], labels:['LABELS', 'ЛЕЙБЛАМ'], blog:['BLOG', 'БЛОГ'], contact:['CONTACTS', 'КОНТАКТЫ'], prices:['PRICES', 'ЦЕНЫ'], 'band-logos':['LOGOS', 'ЛОГОТИПЫ']};
  /* one address per language: at('/work') is /work or /ru/work, lang() opens the twin of this page */
  const at = path => !ru() ? path : path === '/' ? '/ru' : '/ru' + path;
  const lang = () => { const p = location.pathname.replace(/\.html$/, ''), l = document.querySelector(`link[rel=alternate][hreflang=${ru() ? 'en' : 'ru'}]`);
