@@ -79,21 +79,23 @@ module.exports = async (req, res) => {
  const send = (code, body, cache, type) => reply(res, ru, code, body, cache, type);
  try {
   const posts = await list();
-  if (q.feed) return send(200, rss(posts, ru), CACHE, 'application/rss+xml; charset=utf-8');
+  const keep = posts.down ? 'public, s-maxage=60' : CACHE;
+  if (q.feed) return send(200, rss(posts, ru), keep, 'application/rss+xml; charset=utf-8');
   /* prices inside the short answers on cards follow the price list too */
   const prices = await pricing(), P = [pricer(prices, false), pricer(prices, true)], fill = p => ({...p, lead: String(p.lead).replace(/\{\{price:([a-z-]+)\}\}/g, (m, k) => P[0](k)), lead_r: String(p.lead_r).replace(/\{\{price:([a-z-]+)\}\}/g, (m, k) => P[1](k))});
   const L = posts.map(fill);
-  if (!slug) return send(200, index(L, ru), CACHE);
+  if (!slug) return send(200, index(L, ru), keep);
   if (!/^[a-z0-9-]{2,80}$/.test(slug)) return send(404, note(ru, 404), 'public, s-maxage=60');
   let p = posts.find(x => (ru ? x.slug_r : x.slug) === slug && has(x, ru));
   if (!p) {
    const moved = posts.find(x => has(x, ru) && ((x.old_slugs || []).includes(slug) || x.slug === slug || x.slug_r === slug));
    if (moved) { res.statusCode = 301; res.setHeader('Location', pathOf(moved, ru)); res.setHeader('Cache-Control', 'public, s-maxage=300'); return res.end(); }
+   if (posts.down) throw new Error('unknown address while the database is silent');   // it may be an article that lives only there: 503, not 404
    return send(404, note(ru, 404), 'public, s-maxage=30');
   }
   p = await full(p); if (!p) return send(404, note(ru, 404), 'public, s-maxage=30');
   const ids = (p.works || []).filter(x => /^[a-z0-9-]{2,60}$/.test(x)).slice(0, 6);
   let works = []; if (ids.length) try { works = await require('./_site').rest(`works?select=id,t,k,kr,img_url,thumb_url&published=eq.true&id=in.(${ids.join(',')})`); } catch (e) {}
-  return send(200, article(p, L, works, prices, ru), CACHE);
+  return send(200, article(p, L, works, prices, ru), keep);
  } catch (e) { console.error('blog', e && e.message); res.setHeader('Retry-After', '60'); return send(503, note(ru, 503), 'no-store'); }
 };

@@ -27,7 +27,7 @@ const now = () => encodeURIComponent(new Date().toISOString());
 const list = async () => {
  let rows = null, err = null;
  try { rows = await rest(`posts?select=${LIGHT}&status=eq.published&published_at=lte.${now()}&order=pinned.desc,published_at.desc&limit=500`); } catch (e) { err = e; }
- if (!rows && PROD && err.status !== 404) throw err;
+ if (!rows && PROD && err.status !== 404) { console.error('list', err.message); return Object.assign(order(seed()), {down: true}); }   // the database is silent: the articles from the project file stay online
  rows = rows || [];                                   // 404 = the table is not created yet
  return adopted(rows) ? rows : order(rows.concat(seed().filter(p => !rows.some(r => r.slug_r === p.slug_r))));
 };
