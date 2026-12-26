@@ -8,6 +8,7 @@ seo_t: Band merch design: how to prepare a shirt that prints well
 seo_tr: Дизайн мерча группы: как подготовить принт к печати
 cover_alt: T-shirt with colour separation marks
 cover_alt_r: Футболка с метками цветоделения
+at: 2026-12-26T09:47:00Z
 === EN
 # Band merch design: a shirt people buy and a file that prints
 > Good band merch is a drawing first and a logo second. For print, prepare vector artwork or 300 dpi at real size, split it into two or three flat colours, and ask the print shop for its minimum line thickness before you draw, not after.

@@ -144,7 +144,7 @@ html:not(.ck-nav-away) .b-bar{top:99px}
 .txt a{color:var(--green);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .txt a:hover{text-decoration-thickness:2px}
 .txt code{padding:2px 7px;border-radius:7px;background:rgba(255,244,229,.1);font:500 .9em ui-monospace,Menlo,monospace}
-.txt pre{overflow-x:auto;padding:20px 24px;border-radius:18px;background:rgba(255,244,229,.06);font:500 .88em/1.7 ui-monospace,Menlo,monospace}
+.txt pre{overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:20px 24px;border-radius:18px;background:rgba(255,244,229,.06);font:500 .88em/1.7 ui-monospace,Menlo,monospace}
 .txt ul,.txt ol{padding:0;list-style:none}
 .txt li{position:relative;padding-left:34px}
 .txt li+li{margin-top:.55em}

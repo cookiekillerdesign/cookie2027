@@ -9,6 +9,7 @@ seo_t: Unreadable metal logos: when they work, when they do not
 seo_tr: Нечитаемый метал-логотип: когда работает, а когда мешает
 cover_alt: Spiked lettering that is impossible to read
 cover_alt_r: Шипастая надпись, которую невозможно прочитать
+at: 2026-12-26T09:49:00Z
 === EN
 # Unreadable metal logo: when it works
 > An unreadable logo works when people already know they are looking at your genre and the shape itself is memorable. It fails when the logo is the only place your name appears: a playlist, an avatar, a festival app. The fix is not a cleaner logo. It is a second version.

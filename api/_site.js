@@ -12,10 +12,14 @@ const rest = async (q, o = {}) => {
  return o.method === 'POST' ? null : r.json();
 };
 
-/* Branch previews (never production) show the starter articles until the table exists and is filled,
-   so the design can be checked before anything is published. */
-const seed = () => require('../supabase/blog.seed.json').filter(p => p.status !== 'idea')
- .map((p, i) => ({...p, status: 'published', published_at: p.published_at || new Date(Date.UTC(2026, 11, 24) - i * 864e5).toISOString(), updated_at: null}));
+/* Articles from content/blog (built by tools/build-blog.js). Previews also show the scheduled ones,
+   so the design can be checked before their day comes. */
+const FILE = require('../supabase/blog.seed.json').filter(p => p.status === 'published');
+const seed = () => { const t = new Date().toISOString(); return FILE.filter(p => p.published_at <= t || !PROD).map(p => ({...p, updated_at: null})); };   // previews show scheduled articles too
+/* Articles live in the project file until the admin has them. As soon as one of them is published from the database, the database is the only source,
+   so unpublishing or deleting an article in the admin really takes it off the site. */
+const inFile = new Set(FILE.map(p => p.slug)), adopted = rows => rows.some(p => inFile.has(p.slug) || (p.old_slugs || []).some(x => inFile.has(x)));
+const order = L => L.sort((a, b) => (b.pinned === true) - (a.pinned === true) || (a.published_at < b.published_at ? 1 : -1));
 
 const LIGHT = 'id,slug,slug_r,old_slugs,cat,title,title_r,lead,lead_r,cover_url,cover_alt,cover_alt_r,service,works,pinned,published_at,updated_at';
 const now = () => encodeURIComponent(new Date().toISOString());
@@ -23,10 +27,9 @@ const now = () => encodeURIComponent(new Date().toISOString());
 const list = async () => {
  let rows = null, err = null;
  try { rows = await rest(`posts?select=${LIGHT}&status=eq.published&published_at=lte.${now()}&order=pinned.desc,published_at.desc&limit=500`); } catch (e) { err = e; }
- if (!PROD && (!rows || !rows.length)) return seed();
- if (!rows && err.status === 404) return [];          // the table is not created yet: an empty blog, not an error
- if (!rows) throw err;
- return rows;
+ if (!rows && PROD && err.status !== 404) throw err;
+ rows = rows || [];                                   // 404 = the table is not created yet
+ return adopted(rows) ? rows : order(rows.concat(seed().filter(p => !rows.some(r => r.slug_r === p.slug_r))));
 };
 const full = async p => {
  if (p.body !== undefined) return p;                  // seed rows are already complete

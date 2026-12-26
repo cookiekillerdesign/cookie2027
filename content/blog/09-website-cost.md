@@ -8,6 +8,7 @@ seo_t: How much does a website cost and what moves the price
 seo_tr: Сколько стоит сайт: что поднимает и снижает цену
 cover_alt: Price in angle brackets like a code tag
 cover_alt_r: Цена в угловых скобках, как тег в коде
+at: 2026-12-30T08:00:00Z
 === EN
 # How much does a website cost?
 > With me a landing page starts from {{price:landing}} and a multi-page website from {{price:site}}, design and build included. The number of pages moves the price less than you think. What moves it most is unfinished content, integrations and how many people approve.
@@ -102,9 +103,9 @@ If you are testing an idea and nobody has paid you yet, take a site builder and 
 Если проверяешь идею и тебе ещё никто не заплатил, возьми конструктор и один вечер. Возвращайся, когда узнаешь, какой вопрос клиенты задают чаще всего. Потратишь меньше, получишь больше.
 === FAQ
 Q: How long does a website take?
-A: A landing page usually takes two to four weeks, a multi-page site five to eight. The clock mostly depends on how quickly texts and photos are ready.
+A: It depends on the number of page types and on how quickly texts and photos are ready. Tell me the date you need it for: the delivery date is agreed before you pay anything.
 QR: Сколько времени делается сайт?
-AR: Лендинг обычно две-четыре недели, многостраничный сайт пять-восемь. Больше всего срок зависит от того, как быстро готовы тексты и фото.
+AR: Зависит от числа разных страниц и от того, как быстро готовы тексты и фото. Напиши, к какой дате он нужен: срок сдачи согласуем до оплаты.
 Q: Can I edit the site myself?
 A: Yes. A multi-page website comes with a simple admin where you change texts, pictures and prices without a developer.
 QR: Смогу ли я сам менять сайт?

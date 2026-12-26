@@ -36,7 +36,7 @@
   posts = data; picked = new Set([...picked].filter(id => posts.some(p => p.id === id))); shell(); draw();
  };
  const shell = () => { if ($('#pb-list')) return;
-  root.innerHTML = `<div class="head"><div><h1 class="ant">Блог <em>и рецепты</em></h1><p id="pb-sub"></p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="pb-seed">Загрузить стартовые статьи</button><button class="btn go" data-post-new><svg><use href="#i-plus"/></svg>Новая статья</button></div></div>
+  root.innerHTML = `<div class="head"><div><h1 class="ant">Блог <em>и рецепты</em></h1><p id="pb-sub"></p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="pb-seed">Загрузить статьи с сайта</button><button class="btn go" data-post-new><svg><use href="#i-plus"/></svg>Новая статья</button></div></div>
   <div class="tools"><label class="search"><svg><use href="#i-search"/></svg><input id="pb-q" type="search" placeholder="Заголовок или запрос…" autocomplete="off"><kbd>/</kbd></label><div class="seg" id="pb-st"></div><div class="seg" id="pb-ct"></div></div>
   <div class="pl" id="pb-list"></div><div class="pbulk hide" id="pb-bulk"></div>`; };
  const visible = () => { const s = q.toLowerCase(), O = {published: 0, scheduled: 1, draft: 2, idea: 3, archived: 4};
@@ -54,7 +54,7 @@
     <button class="pt" data-edit><b>${esc(t)}</b><small>${CATS[p.cat]}${(p.seo || {}).qr || (p.seo || {}).q ? ' · ' + esc((p.seo.qr || p.seo.q).split(',')[0]) : ''}${p.published_at && p.status === 'published' ? ' · ' + day(p.published_at) : ''}</small></button>
     <span class="pi">${s === 'idea' ? '' : `<span class="rd" title="Готовность к поиску" style="--v:${v}%;--c:${v > 79 ? '#80F566' : v > 49 ? '#F58634' : '#F65B43'}"><i></i>${v}%</span><span class="pill">${['EN', 'RU'].filter((x, i) => lang(p, i ? '_r' : '')).join(' + ') || 'пусто'}</span>`}<span class="ps ${s}">${ST[s]}</span></span>
     <span class="pa">${s === 'published' ? `<a class="btn sm" href="${lang(p, '_r') ? '/ru/blog/' + p.slug_r : '/blog/' + p.slug}" target="_blank" rel="noopener">Открыть ↗︎</a>` : ''}<button class="btn sm" data-edit>${s === 'idea' ? 'Написать' : 'Править'}</button></span></article>`; }).join('')
-   : `<div class="empty"><b>${posts.length ? 'Ничего не нашлось' : 'Блог пока пустой'}</b>${posts.length ? 'Сбрось поиск или фильтры.' : 'Загрузи стартовые статьи: они попадут в черновики, и ты решишь, что публиковать.'}</div>`;
+   : `<div class="empty"><b>${posts.length ? 'Ничего не нашлось' : 'Блог пока пустой'}</b>${posts.length ? 'Сбрось поиск или фильтры.' : 'На сайте сейчас статьи из файла проекта. Загрузи их сюда, чтобы править: даты и адреса останутся те же.'}</div>`;
   bulk(); };
  const bulk = () => { const b = $('#pb-bulk'), n = picked.size; b.classList.toggle('hide', !n); if (!n) return;
   b.innerHTML = `<span>Выбрано: ${n}</span><button class="btn go" data-b="pub">Опубликовать сейчас</button><select id="pb-step" aria-label="Интервал"><option value="2">каждые 2 дня</option><option value="3" selected>каждые 3 дня</option><option value="7">раз в неделю</option></select><button class="btn go" data-b="plan">По расписанию</button><button class="btn" data-b="draft">В черновики</button><button class="btn" data-b="arch">В архив</button><button class="btn sm ghost ic" data-b="none" aria-label="Снять выбор" style="color:inherit">✕</button>`; };
@@ -90,10 +90,11 @@
   let bad = 0; for (const [i, p] of list.entries()) { const {error} = await sb.from('posts').update(row(p, i)).eq('id', p.id); if (error) { bad++; toast(error.message, true); } }
   picked.clear(); await load(); if (!bad) toast('Готово: ' + list.length);
  };
+ /* same columns in every row; articles keep their status and dates, so nothing disappears from the site */
  const seed = async b => { b.disabled = true;
   try { const rows = await (await fetch('/supabase/blog.seed.json?v=' + Date.now())).json(), have = new Set(posts.flatMap(p => [p.slug, p.slug_r].concat(p.old_slugs || []))), add = rows.filter(r => !have.has(r.slug) && !have.has(r.slug_r));
-   if (!add.length) return toast('Все стартовые статьи уже здесь');
-   const {error} = await sb.from('posts').insert(add); if (error) throw error; await load(); toast(`Добавлено: ${add.filter(r => r.status === 'draft').length} статей и ${add.filter(r => r.status === 'idea').length} идей`);
+   if (!add.length) return toast('Все статьи с сайта уже здесь');
+   const K = [...new Set(add.flatMap(Object.keys))], {error} = await sb.from('posts').insert(add.map(r => Object.fromEntries(K.map(k => [k, r[k] ?? null])))); if (error) throw error; await load(); toast(`Добавлено: ${add.filter(r => r.status !== 'idea').length} статей и ${add.filter(r => r.status === 'idea').length} идей`);
   } catch (x) { toast(x.message || 'Не получилось загрузить', true); } finally { b.disabled = false; } };
 
  /* ---------- editor ---------- */

@@ -8,6 +8,7 @@ seo_t: Who owns album artwork and a band logo?
 seo_tr: Кому принадлежат обложка и логотип группы?
 cover_alt: Copyright sign with a red tag that says yours
 cover_alt_r: Знак авторского права с красной биркой «твоё»
+at: 2026-12-26T09:53:00Z
 === EN
 # Who owns the album artwork and the band logo?
 > Usually the designer, until a signed text says otherwise. Paying the invoice buys you the picture and some permission to use it, not automatically the copyright. Fix it with four lines in writing: what is transferred, when, for which uses, and what the designer may still do with it.

@@ -8,6 +8,7 @@ seo_t: Design subscription or a project: which one costs you less
 seo_tr: Дизайн по подписке или проект: что выйдет дешевле
 cover_alt: Three design tasks in a queue, one in the oven
 cover_alt_r: Очередь из трёх задач, одна в печи
+at: 2026-12-26T09:45:00Z
 === EN
 # Design subscription or a single project: which costs less?
 > A subscription makes sense when something ships every week: about eight small tasks a month cost the same as ordering them one by one. If you need one logo or one website, order a project. Below eight you pay for calm, not for savings.
@@ -48,7 +49,7 @@ That is the honest part of the deal: you always know what is being made right no
 - [ ] Split large things: first the idea, then the pages
 - [ ] Quiet month ahead? Pause it
 
-For labels the queue is easiest to build from the calendar: take the [release checklist](/blog/release-artwork-checklist) and place it on the dates of every artist.
+For labels the queue is easiest to build from the calendar: take the [release checklist](/blog/release-artwork-checklist) and place it on the dates of every artist. Staff, freelancers and a monthly fee are compared in [record label design](/blog/record-label-design-in-house-freelance-or-monthly).
 === RU
 # Дизайн по подписке или отдельный проект: что выгоднее?
 > Подписка имеет смысл, когда что-то выходит каждую неделю: около восьми небольших задач в месяц стоят столько же, сколько по отдельности. Нужен один логотип или один сайт - бери проект. Если задач меньше восьми, ты платишь за спокойствие, а не за экономию.
@@ -69,7 +70,7 @@ For labels the queue is easiest to build from the calendar: take the [release ch
 - **Пять-семь:** посчитай цены своих задач, логотипы склоняют к подписке быстрее, чем афиши
 - **Восемь и больше:** подписка, и одна очередь вместо восьми расчётов
 
-Пример лейбла с двумя релизами в месяц: две обложки, два лупа для Canvas, два набора сторис, афиша и принт на футболку. Это восемь расчётов, восемь согласований и восемь счетов. Или одна строка в бюджете.
+Пример лейбла с двумя релизами в месяц: две обложки, две петли для Canvas, два набора сторис, афиша и принт на футболку. Это восемь расчётов, восемь согласований и восемь счетов. Или одна строка в бюджете.
 
 ## У слова «безлимит» есть мелкий шрифт
 Безлимит задач не значит, что все сразу. У меня задачи стоят в очереди, в работе одна, поэтому в месяц помещается семь-десять. Утвердили её, начинается следующая. Правки к сданной задаче идут в ту же очередь.
@@ -89,7 +90,7 @@ For labels the queue is easiest to build from the calendar: take the [release ch
 - [ ] Дели крупное: сначала идея, потом страницы
 - [ ] Впереди тихий месяц? Поставь на паузу
 
-Лейблу проще всего собрать очередь по календарю: возьми [чек-лист релиза](/ru/blog/oformlenie-reliza-chek-list) и разложи его по датам каждого артиста.
+Лейблу проще всего собрать очередь по календарю: возьми [чек-лист релиза](/ru/blog/oformlenie-reliza-chek-list) и разложи его по датам каждого артиста. Штат, фрилансеров и подписку я сравнил в статье [дизайн для лейбла](/ru/blog/dizayn-dlya-leybla-shtat-frilans-ili-podpiska).
 === FAQ
 Q: What counts as one task in a design subscription?
 A: A piece of work that can be delivered in one turnaround: one screen, one banner, one design concept or one website section. Larger things are split into several tasks.

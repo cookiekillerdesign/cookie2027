@@ -18,4 +18,4 @@ const CASES = {
 };
 const silent = w => !w.d && !w.dr && !Object.values(w.story || {}).some(Boolean);
 const fillIn = w => { const c = CASES[w.id]; return c && silent(w) ? {...w, d: c.d, dr: c.dr, story: c.story, link: w.link || c.link, year: w.year || c.year} : w; };
-module.exports = {CASES, fillIn};
+module.exports = {CASES, fillIn, ids: Object.keys(CASES)};

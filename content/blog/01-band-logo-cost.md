@@ -10,6 +10,7 @@ seo_t: How much does a band logo cost? Real price and what is in it
 seo_tr: Сколько стоит логотип группы: цена и что в неё входит
 cover_alt: Euro sign and a question mark on a torn price tag
 cover_alt_r: Знак евро и вопрос на оторванном ценнике
+at: 2026-12-26T09:59:00Z
 === EN
 # How much does a band logo cost?
 > A hand-drawn band logo costs from {{price:band-logo}} with me. The price depends on three things: how much of it is drawn by hand, how many versions you need, and whether a sigil comes with the wordmark. Cheaper usually means a font with effects, and that fails on a patch or an avatar.
@@ -51,7 +52,7 @@ If you have one demo and no gigs booked, set the name in a good typeface and mov
 - [ ] Can I register it as a trademark?
 - [ ] What happens if we change a member and the name changes with them?
 
-The last one sounds like a joke until it happens.
+The last one sounds like a joke until it happens. Seven more questions are in [how to choose a designer for your band](/blog/how-to-choose-a-designer-for-your-band).
 === RU
 # Сколько стоит логотип группы?
 > Рисованный логотип группы у меня стоит от {{price:band-logo}}. Цена зависит от трёх вещей: сколько в нём ручной работы, сколько нужно версий и идёт ли к надписи отдельный знак. Дешевле обычно значит «шрифт с эффектами», а он разваливается на нашивке и в аватарке.
@@ -93,12 +94,12 @@ The last one sounds like a joke until it happens.
 - [ ] Можно ли зарегистрировать знак?
 - [ ] Что будет, если сменится участник, а с ним и название?
 
-Последний пункт кажется шуткой, пока не случится.
+Последний пункт кажется шуткой, пока не случится. Ещё семь вопросов есть в статье [как выбрать дизайнера для группы](/ru/blog/kak-vybrat-dizaynera-dlya-gruppy).
 === FAQ
 Q: How long does a band logo take?
-A: Plan for two to four weeks from the brief to the files. The first directions are ready in about a week, then comes drawing and two rounds of changes.
+A: It depends on how much is drawn by hand, so I do not promise one number for everybody. Put the date you need it for in the brief, and we agree on the delivery date before you pay. Do not leave it for the week of the show: drawing and two rounds of changes need room.
 QR: Сколько времени делается логотип группы?
-AR: Закладывай от двух до четырёх недель от брифа до файлов. Первые направления готовы примерно через неделю, дальше отрисовка и два круга правок.
+AR: Зависит от того, сколько в нём ручной работы, поэтому одну цифру на всех не обещаю. Напиши в брифе, к какой дате он нужен, и срок согласуем до оплаты. Не оставляй на неделю концерта: отрисовке и двум кругам правок нужен запас.
 Q: Can I use an AI-generated logo?
 A: As a reference, yes. As the final mark it is risky: you get a picture instead of a vector, letters tend to break at small sizes, and in many countries it is unclear whether you can protect it.
 QR: Можно взять логотип из нейросети?

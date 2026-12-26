@@ -8,6 +8,7 @@ seo_t: Album cover size in pixels for streaming, print, socials
 seo_tr: Размер обложки альбома в пикселях: стриминг, печать, соцсети
 cover_alt: Nested square crop frames marked 3000
 cover_alt_r: Вложенные квадратные рамки кадра с отметкой 3000
+at: 2026-12-26T09:51:00Z
 === EN
 # Album cover size: the right file for streaming, print and socials
 > Make the cover square, 3000 × 3000 pixels or larger, in sRGB, saved as JPG or PNG. Spotify accepts squares from 640 to 10000 pixels, and most distributors ask for about 3000. Draw it larger if you also plan vinyl.
@@ -50,7 +51,7 @@ A 12-inch sleeve at 300 dpi needs roughly 3800 pixels on each side with bleed. I
 - [ ] 16:9 and 9:16 crops made by hand
 - [ ] CMYK print file with bleed, if you print
 
-The order in which to prepare them is in the [release checklist](/blog/release-artwork-checklist).
+The order in which to prepare them is in the [release checklist](/blog/release-artwork-checklist), and the money side is in [what an album cover costs](/blog/album-cover-price).
 === RU
 # Размер обложки альбома: файл для стриминга, печати и соцсетей
 > Делай обложку квадратной, от 3000 × 3000 пикселей, в sRGB, в JPG или PNG. Spotify принимает квадрат от 640 до 10000 пикселей, большинство дистрибьюторов просят около 3000. Если планируешь винил, рисуй крупнее.
@@ -93,7 +94,7 @@ The order in which to prepare them is in the [release checklist](/blog/release-a
 - [ ] Кадры 16:9 и 9:16, собранные руками
 - [ ] Файл для печати в CMYK с вылетами, если печатаешь
 
-В каком порядке это готовить, смотри в [чек-листе релиза](/ru/blog/oformlenie-reliza-chek-list).
+В каком порядке это готовить, смотри в [чек-листе релиза](/ru/blog/oformlenie-reliza-chek-list), а о деньгах читай в статье [сколько стоит обложка альбома](/ru/blog/skolko-stoit-oblozhka-alboma).
 === FAQ
 Q: Is 1400 × 1400 enough for a cover?
 A: Spotify would accept it, but many distributors will not, and it is too small for print. Make 3000 × 3000 the minimum.

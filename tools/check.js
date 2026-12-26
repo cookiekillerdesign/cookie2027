@@ -27,6 +27,7 @@ const inspect = (name, h, lang) => {
  for (const [q, l] of [['', 'en'], ['/ru', 'ru']]) for (const p of ['prices', 'band-logos', 'case']) { const id = p === 'case' ? 'darkstructure' : '', url = q + (id ? '/work/' + id : '/' + p), r = await call(pages, {p, id, lang: l}); ok(r.code === 200, `${url}: ${r.code}`); inspect(url, r.html, l); }
  for (const p of require('../supabase/blog.seed.json').filter(x => x.status !== 'idea')) for (const [l, s, b] of [['en', p.slug, '/blog/'], ['ru', p.slug_r, '/ru/blog/']]) { const r = await call(blog, {lang: l, slug: s}); ok(r.code === 200, `${b + s}: ${r.code}`); inspect(b + s, r.html, l); }
  const map = (await call(sitemap, {})).html, known = new Set([...map.matchAll(/<loc>([^<]*)/g)].map(m => m[1].replace(SITE, '') || '/'));
+ require('../api/_cases.js').ids.forEach(id => ['/work/', '/ru/work/'].forEach(x => known.add(x + id)));   // cases published in the admin with the author's text from the project
  [...links].filter(x => !/\.(svg|webp|jpg|xml|css|js|woff2)$/.test(x)).forEach(x => ok(known.has(x), 'link to a page that is not in the sitemap: ' + x));
  console.log(bad.length ? bad.join('\n') : 'All good', `\n${seen.size} pages, ${known.size} addresses in the sitemap, ${links.size} internal links, ${Object.keys(SERVICES).length} prices`); process.exit(bad.length ? 1 : 0);
 })();

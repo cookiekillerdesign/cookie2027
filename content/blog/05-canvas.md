@@ -8,6 +8,7 @@ seo_t: Spotify Canvas: size, length and ideas that loop well
 seo_tr: Spotify Canvas: размер, длина и идеи для петли
 cover_alt: Endless loop drawn inside a phone screen
 cover_alt_r: Бесконечная петля внутри экрана телефона
+at: 2026-12-26T09:50:00Z
 === EN
 # Spotify Canvas guide: size, length and what to put in it
 > A Canvas is a vertical 9:16 loop of 3 to 8 seconds, 720 to 1080 pixels, uploaded as an MP4 or a JPG through Spotify for Artists. The best ones move a single thing and hide the seam. Skip lyrics, fast cuts and the song title.

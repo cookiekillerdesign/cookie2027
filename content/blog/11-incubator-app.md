@@ -9,12 +9,13 @@ seo_t: Monitoring app design: lessons from a smart incubator
 seo_tr: Дизайн приложения мониторинга на примере умного инкубатора
 cover_alt: Temperature 37.5 degrees on a round gauge
 cover_alt_r: Температура 37,5 градуса на круглой шкале
+at: 2026-12-26T09:46:00Z
 === EN
 # Monitoring app design: what a smart incubator teaches about UX
-> A monitoring app has one job: tell a person in two seconds whether they need to do something. In the Des Champs incubator app that means the current value next to the target, the day of the cycle, and alerts that say what is wrong. Graphs come later.
+> A monitoring app has one job: tell a person in two seconds whether they need to do something. In the Des champs incubator app that means the current value next to the target, the day of the cycle, and alerts that say what is wrong. Graphs come later.
 
 ## Two seconds at arm's length
-Eggs do not wait for you to find your glasses. A person opens an incubator app in a barn, with one hand, often in poor light. They are not there to explore. They have one question: is everything fine?
+Eggs do not wait for you to find your glasses. A person opens an incubator app in a barn, with one hand, often in poor light. They are not there to explore. They have one question: is everything fine? That was the starting point for [Des champs](/work/des-champs), an app I designed for a smart incubator.
 
 So the first screen answers it in this order:
 
@@ -62,10 +63,10 @@ A wrong target value can ruin three weeks. Buttons for reading are large and eas
 The same list fits a heating system, a greenhouse, a server room and a delivery fleet. If you are planning such a product, [start with a brief](/blog/how-to-write-a-design-brief): who opens the app, where they stand and what they are afraid of.
 === RU
 # Дизайн приложения мониторинга: чему учит умный инкубатор
-> У приложения мониторинга одна задача: за две секунды сказать, нужно ли что-то делать. В приложении инкубатора Des Champs это текущее значение рядом с заданным, день цикла и уведомления, которые объясняют, что не так. Графики потом.
+> У приложения мониторинга одна задача: за две секунды сказать, нужно ли что-то делать. В приложении инкубатора Des champs это текущее значение рядом с заданным, день цикла и уведомления, которые объясняют, что не так. Графики потом.
 
 ## Две секунды на вытянутой руке
-Яйца не ждут, пока ты найдёшь очки. Приложение инкубатора открывают в сарае, одной рукой, часто при плохом свете. Человек пришёл не изучать. У него один вопрос: всё ли в порядке?
+Яйца не ждут, пока ты найдёшь очки. Приложение инкубатора открывают в сарае, одной рукой, часто при плохом свете. Человек пришёл не изучать. У него один вопрос: всё ли в порядке? С него и начался [Des champs](/ru/work/des-champs), приложение умного инкубатора, которое я спроектировал.
 
 Поэтому первый экран отвечает в таком порядке:
 

@@ -9,6 +9,7 @@ seo_t: Landing page or multi-page website: how to choose
 seo_tr: Лендинг или многостраничный сайт: как выбрать за пять вопросов
 cover_alt: One page against a stack of pages
 cover_alt_r: Одна страница против стопки страниц
+at: 2027-01-07T08:00:00Z
 === EN
 # Landing page or multi-page website: which one do you need?
 > Take a landing page if you sell one thing to one audience and bring people from ads or social media. Take a multi-page website if you have several services, want traffic from search, or different people come to you with different questions.

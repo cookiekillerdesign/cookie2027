@@ -8,6 +8,7 @@ seo_t: Logo or brand identity: what to order first
 seo_tr: Логотип или айдентика: в чём разница и что заказать первым
 cover_alt: Registered mark is not equal to identity
 cover_alt_r: Знак регистрации не равен айдентике
+at: 2027-01-03T08:00:00Z
 === EN
 # Logo or brand identity: what do you need first?
 > A logo is a signature. An identity is the handwriting: colours, type, grid, photos and rules that make everything recognisable even when the logo is covered. Order a logo if you appear in two or three places. Order an identity when more than one person makes things in your name.

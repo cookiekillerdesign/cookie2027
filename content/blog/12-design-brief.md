@@ -9,6 +9,7 @@ seo_t: How to write a design brief: a template you can copy
 seo_tr: Как написать бриф дизайнеру: шаблон, который можно скопировать
 cover_alt: Brief form with five short lines
 cover_alt_r: Бланк брифа из пяти коротких строк
+at: 2026-12-26T09:43:00Z
 === EN
 # How to write a design brief that saves you a round of changes
 > A good brief fits on one page and answers five questions: what you need, for whom, where it will be used, by when, and how you will know it worked. Taste comes last. "Make it modern" is not a brief, "it goes on a van and a phone" is.
@@ -32,7 +33,7 @@ Copy this and fill it in. Short answers are fine.
 | For young people | For people who come to small gigs and buy tapes |
 | Something like Apple | Like Apple in one way: nothing extra on the box |
 | ASAP | By Friday, because the printer closes the order |
-| We have no budget | We have 500 and would like to understand what fits |
+| We have no budget | We have €500 and would like to understand what fits |
 
 ## References without copying
 A link alone says little. The same picture can be there for its colour, its silence or its typeface. Write one phrase under each one: "I like how much empty space there is". The anti-reference often helps more than all three: it shows the border.
@@ -73,7 +74,7 @@ If four out of five are there, send it. The rest is a five-minute conversation.
 | Для молодёжи | Для тех, кто ходит на маленькие концерты и покупает кассеты |
 | Что-то как у Apple | Как у Apple в одном: на коробке ничего лишнего |
 | Срочно | К пятнице, потому что типография закрывает заказ |
-| Бюджета нет | Есть 500, хочу понять, что в них помещается |
+| Бюджета нет | Есть 500 €, хочу понять, что в них помещается |
 
 ## Референсы без копирования
 Одна ссылка говорит мало. Картинка может быть там из-за цвета, тишины или шрифта. Подпиши каждую одной фразой: «нравится, сколько тут воздуха». Антиреференс часто полезнее всех трёх: он показывает границу.

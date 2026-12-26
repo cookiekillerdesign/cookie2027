@@ -8,6 +8,7 @@ seo_t: Release artwork checklist: every file and its deadline
 seo_tr: Оформление релиза: чек-лист файлов и сроков
 cover_alt: Countdown T minus 21 days before a release
 cover_alt_r: Обратный отсчёт: 21 день до релиза
+at: 2026-12-26T09:52:00Z
 === EN
 # Release artwork checklist: what to prepare and when
 > For one single you need a square cover, a vertical teaser, a Spotify Canvas, three story frames, a header and an avatar. Start three weeks before release day: the cover has to reach your distributor first, everything else is built from it.
@@ -35,7 +36,7 @@ cover_alt_r: Обратный отсчёт: 21 день до релиза
 | Day 0 | "Out now" story, post, header changed on every profile |
 | T+7 | Merch and tour posters in the same style |
 
-Distributors set their own deadlines, and some ask for more time than this. Check yours before you announce a date.
+Distributors set their own deadlines, and some ask for more time than this. Check yours before you announce a date. There is one more date to respect: Spotify asks to send a song at least seven days before release if you want [its playlist editors](https://support.spotify.com/us/artists/article/pitching-music-and-videos-to-playlist-editors/) to hear it.
 
 ## The mistake that costs a week
 Most campaigns fall apart for one reason: the cover is designed first and alone. Then it turns out that the title sits where the vertical crop cuts it, the texture dies in a story, and the Canvas needs a moving element that does not exist.
@@ -51,7 +52,7 @@ Design the **system** first: one image, one colour pair, one typeface, one movin
 4. Three references and one thing you never want to see
 5. Every place it will be published
 
-With those five points, work can start straight away. Without them the first week goes on questions. More on that in [how to write a design brief](/blog/how-to-write-a-design-brief).
+With those five points, work can start straight away. Without them the first week goes on questions. More on that in [how to write a design brief](/blog/how-to-write-a-design-brief). Labels can copy a [ready brief for every release](/blog/what-a-designer-needs-from-a-label).
 === RU
 # Оформление релиза: что подготовить и когда
 > Для сингла нужны квадратная обложка, вертикальный тизер, Spotify Canvas, три кадра для сторис, шапка и аватарка. Начинай за три недели до релиза: обложка первой уходит дистрибьютору, всё остальное строится из неё.
@@ -79,7 +80,7 @@ With those five points, work can start straight away. Without them the first wee
 | День 0 | Сторис «уже вышло», пост, новая шапка во всех профилях |
 | T+7 | Мерч и афиши тура в том же стиле |
 
-У дистрибьюторов свои сроки, иногда длиннее этих. Проверь у своего, прежде чем объявлять дату.
+У дистрибьюторов свои сроки, иногда длиннее этих. Проверь у своего, прежде чем объявлять дату. И ещё одна дата: Spotify просит прислать песню минимум за семь дней до релиза, если хочешь, чтобы её послушали [редакторы плейлистов](https://support.spotify.com/us/artists/article/pitching-music-and-videos-to-playlist-editors/).
 
 ## Ошибка, которая стоит недели
 Чаще всего кампания разваливается по одной причине: обложку делают первой и отдельно от всего. Потом выясняется, что название попадает под вертикальную обрезку, фактура умирает в сторис, а для Canvas нужна движущаяся деталь, которой нет.
@@ -95,7 +96,7 @@ With those five points, work can start straight away. Without them the first wee
 4. Три референса и одну вещь, которую не хочешь видеть никогда
 5. Список всех мест, где это выйдет
 
-С этими пятью пунктами можно начинать сразу. Без них первая неделя уйдёт на вопросы. Подробнее: [как написать бриф](/ru/blog/kak-napisat-brif-dizayneru).
+С этими пятью пунктами можно начинать сразу. Без них первая неделя уйдёт на вопросы. Подробнее: [как написать бриф](/ru/blog/kak-napisat-brif-dizayneru). Лейблам пригодится [готовый бриф на каждый релиз](/ru/blog/chto-dizayneru-nuzhno-ot-leybla).
 === FAQ
 Q: How early should I start on release artwork?
 A: Three weeks before release day for a single, five to six for an album with merch.

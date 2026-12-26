@@ -2,20 +2,21 @@
  {
   "slug": "how-much-does-a-band-logo-cost",
   "slug_r": "skolko-stoit-logotip-gruppy",
-  "status": "draft",
+  "status": "published",
+  "published_at": "2026-12-26T09:59:00.000Z",
   "cat": "artists",
   "title": "How much does a band logo cost?",
   "title_r": "Сколько стоит логотип группы?",
   "lead": "A hand-drawn band logo costs from {{price:band-logo}} with me. The price depends on three things: how much of it is drawn by hand, how many versions you need, and whether a sigil comes with the wordmark. Cheaper usually means a font with effects, and that fails on a patch or an avatar.",
   "lead_r": "Рисованный логотип группы у меня стоит от {{price:band-logo}}. Цена зависит от трёх вещей: сколько в нём ручной работы, сколько нужно версий и идёт ли к надписи отдельный знак. Дешевле обычно значит «шрифт с эффектами», а он разваливается на нашивке и в аватарке.",
-  "body": "## What you actually pay for\nA logo looks like one picture. The work behind it is a set of decisions: what the genre expects, where you break that expectation, how the letters lock together, and what survives when the thing is 40 pixels wide.\n\n| Part of the work | What it gives you |\n| --- | --- |\n| Research | A mark that does not look like three other bands on the same bill |\n| Sketches | A choice between directions before anyone polishes anything |\n| Drawing | Letters that belong to you, not to a font everybody can buy |\n| Small version | An avatar and a favicon that still read |\n| Files | Vector for print, PNG for screens, one-colour for patches |\n\nWhat I draw, what you get and the full price list are on the [band logos page](/band-logos).\n\n## What makes it more expensive\n- **Long names.** Fourteen letters take longer to balance than five.\n- **Symmetry.** Black and death metal logos often mirror left and right. The two halves are never the same letters, so each side is redrawn until they pretend to be.\n- **A sigil.** A separate symbol for the drum skin, the avatar and the back of the shirt is a second logo, not a crop of the first.\n- **A deadline this week.** Rush work pushes other bands back.\n\n## What makes it cheaper without making it worse\n1. Come with references. Five logos you like and two you hate save a whole round.\n2. Decide who approves. One person with a yes beats a chat of five.\n3. Name the first use. \"We need it on a poster on the 14th\" is a better brief than \"something brutal\".\n4. Plan the release around it. When the logo is ready together with the cover, the socials and the merch, nothing is redrawn twice. See the [release checklist](/blog/release-artwork-checklist).\n\n## When a cheap logo is fine\nIf you have one demo and no gigs booked, set the name in a good typeface and move on. Spend the money when people start asking for a shirt. That is the moment a logo begins to earn.\n\n!> **Check before you pay anyone:** ask for a vector file, a one-colour version and written permission to print it on merch. If one of the three is missing, the price is not the real price.\n\n## Questions to ask a designer\n- [ ] Do you draw the letters or modify a font? Which one?\n- [ ] How many directions do I see, and how many rounds of changes are included?\n- [ ] Do I get the source file?\n- [ ] Can I register it as a trademark?\n- [ ] What happens if we change a member and the name changes with them?\n\nThe last one sounds like a joke until it happens.",
-  "body_r": "## За что ты платишь на самом деле\nЛоготип выглядит как одна картинка. За ней стоит набор решений: чего ждут от жанра, где это ожидание сломать, как буквы держатся друг за друга и что останется от знака шириной 40 пикселей.\n\n| Часть работы | Что она даёт |\n| --- | --- |\n| Разбор жанра | Знак, который не путают с тремя другими группами на той же афише |\n| Эскизы | Выбор направления до того, как кто-то начнёт полировать |\n| Отрисовка | Буквы, которые принадлежат тебе, а не шрифту из магазина |\n| Малая версия | Аватарка и иконка, которые читаются |\n| Файлы | Вектор для печати, PNG для экрана, один цвет для нашивок |\n\nЧто я рисую, что ты получаешь и все условия - на странице [логотипы групп](/ru/band-logos).\n\n## Что делает логотип дороже\n- **Длинное название.** Четырнадцать букв уравновесить дольше, чем пять.\n- **Симметрия.** В блэке и дэте логотип часто зеркальный. Но буквы слева и справа разные, и каждую сторону перерисовывают, пока они не притворятся одинаковыми.\n- **Отдельный знак.** Символ для бочки, аватарки и спины футболки - это второй логотип, а не вырезанный кусок первого.\n- **Срок «на этой неделе».** Срочная работа двигает чужие заказы.\n\n## Как сэкономить и не испортить\n1. Приходи с референсами. Пять логотипов, которые нравятся, и два, которые бесят, экономят целый круг правок.\n2. Реши, кто утверждает. Один человек с правом сказать «да» лучше чата из пяти.\n3. Назови первое применение. «Нужно на афишу к 14-му» - бриф лучше, чем «что-нибудь брутальное».\n4. Планируй вокруг него релиз. Если логотип готов вместе с обложкой, соцсетями и мерчем, ничего не перерисовывают дважды. Смотри [чек-лист релиза](/ru/blog/oformlenie-reliza-chek-list).\n\n## Когда хватит дешёвого\nЕсли у вас одно демо и ни одного концерта, набери название хорошим шрифтом и играй дальше. Трать деньги, когда люди начнут спрашивать футболку. С этого момента логотип начинает зарабатывать.\n\n!> **Проверь до оплаты у любого дизайнера:** векторный файл, версия в один цвет и письменное разрешение печатать на мерче. Если чего-то из трёх нет, цена ненастоящая.\n\n## Что спросить у дизайнера\n- [ ] Буквы рисуются или переделывается шрифт? Какой?\n- [ ] Сколько направлений я увижу и сколько кругов правок входит?\n- [ ] Получу ли я исходник?\n- [ ] Можно ли зарегистрировать знак?\n- [ ] Что будет, если сменится участник, а с ним и название?\n\nПоследний пункт кажется шуткой, пока не случится.",
+  "body": "## What you actually pay for\nA logo looks like one picture. The work behind it is a set of decisions: what the genre expects, where you break that expectation, how the letters lock together, and what survives when the thing is 40 pixels wide.\n\n| Part of the work | What it gives you |\n| --- | --- |\n| Research | A mark that does not look like three other bands on the same bill |\n| Sketches | A choice between directions before anyone polishes anything |\n| Drawing | Letters that belong to you, not to a font everybody can buy |\n| Small version | An avatar and a favicon that still read |\n| Files | Vector for print, PNG for screens, one-colour for patches |\n\nWhat I draw, what you get and the full price list are on the [band logos page](/band-logos).\n\n## What makes it more expensive\n- **Long names.** Fourteen letters take longer to balance than five.\n- **Symmetry.** Black and death metal logos often mirror left and right. The two halves are never the same letters, so each side is redrawn until they pretend to be.\n- **A sigil.** A separate symbol for the drum skin, the avatar and the back of the shirt is a second logo, not a crop of the first.\n- **A deadline this week.** Rush work pushes other bands back.\n\n## What makes it cheaper without making it worse\n1. Come with references. Five logos you like and two you hate save a whole round.\n2. Decide who approves. One person with a yes beats a chat of five.\n3. Name the first use. \"We need it on a poster on the 14th\" is a better brief than \"something brutal\".\n4. Plan the release around it. When the logo is ready together with the cover, the socials and the merch, nothing is redrawn twice. See the [release checklist](/blog/release-artwork-checklist).\n\n## When a cheap logo is fine\nIf you have one demo and no gigs booked, set the name in a good typeface and move on. Spend the money when people start asking for a shirt. That is the moment a logo begins to earn.\n\n!> **Check before you pay anyone:** ask for a vector file, a one-colour version and written permission to print it on merch. If one of the three is missing, the price is not the real price.\n\n## Questions to ask a designer\n- [ ] Do you draw the letters or modify a font? Which one?\n- [ ] How many directions do I see, and how many rounds of changes are included?\n- [ ] Do I get the source file?\n- [ ] Can I register it as a trademark?\n- [ ] What happens if we change a member and the name changes with them?\n\nThe last one sounds like a joke until it happens. Seven more questions are in [how to choose a designer for your band](/blog/how-to-choose-a-designer-for-your-band).",
+  "body_r": "## За что ты платишь на самом деле\nЛоготип выглядит как одна картинка. За ней стоит набор решений: чего ждут от жанра, где это ожидание сломать, как буквы держатся друг за друга и что останется от знака шириной 40 пикселей.\n\n| Часть работы | Что она даёт |\n| --- | --- |\n| Разбор жанра | Знак, который не путают с тремя другими группами на той же афише |\n| Эскизы | Выбор направления до того, как кто-то начнёт полировать |\n| Отрисовка | Буквы, которые принадлежат тебе, а не шрифту из магазина |\n| Малая версия | Аватарка и иконка, которые читаются |\n| Файлы | Вектор для печати, PNG для экрана, один цвет для нашивок |\n\nЧто я рисую, что ты получаешь и все условия - на странице [логотипы групп](/ru/band-logos).\n\n## Что делает логотип дороже\n- **Длинное название.** Четырнадцать букв уравновесить дольше, чем пять.\n- **Симметрия.** В блэке и дэте логотип часто зеркальный. Но буквы слева и справа разные, и каждую сторону перерисовывают, пока они не притворятся одинаковыми.\n- **Отдельный знак.** Символ для бочки, аватарки и спины футболки - это второй логотип, а не вырезанный кусок первого.\n- **Срок «на этой неделе».** Срочная работа двигает чужие заказы.\n\n## Как сэкономить и не испортить\n1. Приходи с референсами. Пять логотипов, которые нравятся, и два, которые бесят, экономят целый круг правок.\n2. Реши, кто утверждает. Один человек с правом сказать «да» лучше чата из пяти.\n3. Назови первое применение. «Нужно на афишу к 14-му» - бриф лучше, чем «что-нибудь брутальное».\n4. Планируй вокруг него релиз. Если логотип готов вместе с обложкой, соцсетями и мерчем, ничего не перерисовывают дважды. Смотри [чек-лист релиза](/ru/blog/oformlenie-reliza-chek-list).\n\n## Когда хватит дешёвого\nЕсли у вас одно демо и ни одного концерта, набери название хорошим шрифтом и играй дальше. Трать деньги, когда люди начнут спрашивать футболку. С этого момента логотип начинает зарабатывать.\n\n!> **Проверь до оплаты у любого дизайнера:** векторный файл, версия в один цвет и письменное разрешение печатать на мерче. Если чего-то из трёх нет, цена ненастоящая.\n\n## Что спросить у дизайнера\n- [ ] Буквы рисуются или переделывается шрифт? Какой?\n- [ ] Сколько направлений я увижу и сколько кругов правок входит?\n- [ ] Получу ли я исходник?\n- [ ] Можно ли зарегистрировать знак?\n- [ ] Что будет, если сменится участник, а с ним и название?\n\nПоследний пункт кажется шуткой, пока не случится. Ещё семь вопросов есть в статье [как выбрать дизайнера для группы](/ru/blog/kak-vybrat-dizaynera-dlya-gruppy).",
   "faq": [
    {
     "q": "How long does a band logo take?",
-    "a": "Plan for two to four weeks from the brief to the files. The first directions are ready in about a week, then comes drawing and two rounds of changes.",
+    "a": "It depends on how much is drawn by hand, so I do not promise one number for everybody. Put the date you need it for in the brief, and we agree on the delivery date before you pay. Do not leave it for the week of the show: drawing and two rounds of changes need room.",
     "qr": "Сколько времени делается логотип группы?",
-    "ar": "Закладывай от двух до четырёх недель от брифа до файлов. Первые направления готовы примерно через неделю, дальше отрисовка и два круга правок."
+    "ar": "Зависит от того, сколько в нём ручной работы, поэтому одну цифру на всех не обещаю. Напиши в брифе, к какой дате он нужен, и срок согласуем до оплаты. Не оставляй на неделю концерта: отрисовке и двум кругам правок нужен запас."
    },
    {
     "q": "Can I use an AI-generated logo?",
@@ -52,7 +53,8 @@
  {
   "slug": "unreadable-metal-logo",
   "slug_r": "nechitaemyi-metal-logotip",
-  "status": "draft",
+  "status": "published",
+  "published_at": "2026-12-26T09:49:00.000Z",
   "cat": "artists",
   "title": "Unreadable metal logo: when it works",
   "title_r": "Нечитаемый метал-логотип: когда это работает",
@@ -96,14 +98,15 @@
  {
   "slug": "release-artwork-checklist",
   "slug_r": "oformlenie-reliza-chek-list",
-  "status": "draft",
+  "status": "published",
+  "published_at": "2026-12-26T09:52:00.000Z",
   "cat": "artists",
   "title": "Release artwork checklist: what to prepare and when",
   "title_r": "Оформление релиза: что подготовить и когда",
   "lead": "For one single you need a square cover, a vertical teaser, a Spotify Canvas, three story frames, a header and an avatar. Start three weeks before release day: the cover has to reach your distributor first, everything else is built from it.",
   "lead_r": "Для сингла нужны квадратная обложка, вертикальный тизер, Spotify Canvas, три кадра для сторис, шапка и аватарка. Начинай за три недели до релиза: обложка первой уходит дистрибьютору, всё остальное строится из неё.",
-  "body": "## The full list\n- [ ] **Cover**, square, the largest size you have. See [cover sizes and formats](/blog/album-cover-size-and-formats).\n- [ ] **Canvas**, a vertical loop of 3 to 8 seconds. See [the Canvas guide](/blog/spotify-canvas-guide).\n- [ ] **Teaser**, vertical video, 10 to 20 seconds with the strongest part of the song\n- [ ] **Stories**: announce, countdown, out now\n- [ ] **Post** in the feed with the date in large type\n- [ ] **Header** for YouTube, Bandcamp and other profiles\n- [ ] **Avatar**, only if the release has its own look\n- [ ] **Pre-save image** with one button-sized message\n- [ ] **Press photo** in one horizontal and one vertical crop\n- [ ] **Merch preview**, if a shirt comes out with the release\n\n## The timeline\n| Days | What should be ready |\n| --- | --- |\n| T-21 | Idea, colours and type for the whole campaign. Logo and avatars checked |\n| T-14 | Cover approved. Teaser and announce story go out |\n| T-10 | Cover uploaded to the distributor with the audio |\n| T-7 | Pre-save link and its image everywhere |\n| T-3 | Canvas uploaded, countdown stories running |\n| Day 0 | \"Out now\" story, post, header changed on every profile |\n| T+7 | Merch and tour posters in the same style |\n\nDistributors set their own deadlines, and some ask for more time than this. Check yours before you announce a date.\n\n## The mistake that costs a week\nMost campaigns fall apart for one reason: the cover is designed first and alone. Then it turns out that the title sits where the vertical crop cuts it, the texture dies in a story, and the Canvas needs a moving element that does not exist.\n\nDesign the **system** first: one image, one colour pair, one typeface, one moving detail. Then the square, the vertical and the wide version are three views of the same thing.\n\n!> Before approving a cover, put a 9:16 and a 16:9 frame over it. If the main thing leaves the frame, fix it now.\n\n## What to send your designer\n1. The track, even as a rough mix\n2. The lyrics, or two lines that matter most\n3. Release date and who the distributor is\n4. Three references and one thing you never want to see\n5. Every place it will be published\n\nWith those five points, work can start straight away. Without them the first week goes on questions. More on that in [how to write a design brief](/blog/how-to-write-a-design-brief).",
-  "body_r": "## Полный список\n- [ ] **Обложка**, квадрат, самый большой размер из возможных. Подробно: [размеры и форматы обложки](/ru/blog/razmer-oblozhki-alboma).\n- [ ] **Canvas**, вертикальная петля от 3 до 8 секунд. Подробно: [гид по Canvas](/ru/blog/spotify-canvas-gid).\n- [ ] **Тизер**, вертикальное видео на 10-20 секунд с самым сильным местом песни\n- [ ] **Сторис**: анонс, отсчёт, «уже вышло»\n- [ ] **Пост** в ленту с датой крупно\n- [ ] **Шапка** для YouTube, Bandcamp и других профилей\n- [ ] **Аватарка**, только если у релиза свой образ\n- [ ] **Картинка для пресейва** с одной короткой фразой\n- [ ] **Пресс-фото** в горизонтальном и вертикальном кадре\n- [ ] **Превью мерча**, если футболка выходит вместе с релизом\n\n## Сроки\n| Дни | Что должно быть готово |\n| --- | --- |\n| T-21 | Идея, цвета и шрифт для всей кампании. Проверены логотип и аватарки |\n| T-14 | Обложка утверждена. Выходят тизер и анонс |\n| T-10 | Обложка вместе со звуком загружена дистрибьютору |\n| T-7 | Ссылка на пресейв и картинка везде |\n| T-3 | Загружен Canvas, идут сторис с отсчётом |\n| День 0 | Сторис «уже вышло», пост, новая шапка во всех профилях |\n| T+7 | Мерч и афиши тура в том же стиле |\n\nУ дистрибьюторов свои сроки, иногда длиннее этих. Проверь у своего, прежде чем объявлять дату.\n\n## Ошибка, которая стоит недели\nЧаще всего кампания разваливается по одной причине: обложку делают первой и отдельно от всего. Потом выясняется, что название попадает под вертикальную обрезку, фактура умирает в сторис, а для Canvas нужна движущаяся деталь, которой нет.\n\nСначала придумывается **система**: один образ, пара цветов, один шрифт, одна движущаяся деталь. Тогда квадрат, вертикаль и широкая версия - три взгляда на одно и то же.\n\n!> Перед утверждением наложи на обложку рамки 9:16 и 16:9. Если главное вылетает из кадра, исправь сейчас.\n\n## Что прислать дизайнеру\n1. Трек, хотя бы черновой микс\n2. Текст песни или две самые важные строчки\n3. Дату релиза и название дистрибьютора\n4. Три референса и одну вещь, которую не хочешь видеть никогда\n5. Список всех мест, где это выйдет\n\nС этими пятью пунктами можно начинать сразу. Без них первая неделя уйдёт на вопросы. Подробнее: [как написать бриф](/ru/blog/kak-napisat-brif-dizayneru).",
+  "body": "## The full list\n- [ ] **Cover**, square, the largest size you have. See [cover sizes and formats](/blog/album-cover-size-and-formats).\n- [ ] **Canvas**, a vertical loop of 3 to 8 seconds. See [the Canvas guide](/blog/spotify-canvas-guide).\n- [ ] **Teaser**, vertical video, 10 to 20 seconds with the strongest part of the song\n- [ ] **Stories**: announce, countdown, out now\n- [ ] **Post** in the feed with the date in large type\n- [ ] **Header** for YouTube, Bandcamp and other profiles\n- [ ] **Avatar**, only if the release has its own look\n- [ ] **Pre-save image** with one button-sized message\n- [ ] **Press photo** in one horizontal and one vertical crop\n- [ ] **Merch preview**, if a shirt comes out with the release\n\n## The timeline\n| Days | What should be ready |\n| --- | --- |\n| T-21 | Idea, colours and type for the whole campaign. Logo and avatars checked |\n| T-14 | Cover approved. Teaser and announce story go out |\n| T-10 | Cover uploaded to the distributor with the audio |\n| T-7 | Pre-save link and its image everywhere |\n| T-3 | Canvas uploaded, countdown stories running |\n| Day 0 | \"Out now\" story, post, header changed on every profile |\n| T+7 | Merch and tour posters in the same style |\n\nDistributors set their own deadlines, and some ask for more time than this. Check yours before you announce a date. There is one more date to respect: Spotify asks to send a song at least seven days before release if you want [its playlist editors](https://support.spotify.com/us/artists/article/pitching-music-and-videos-to-playlist-editors/) to hear it.\n\n## The mistake that costs a week\nMost campaigns fall apart for one reason: the cover is designed first and alone. Then it turns out that the title sits where the vertical crop cuts it, the texture dies in a story, and the Canvas needs a moving element that does not exist.\n\nDesign the **system** first: one image, one colour pair, one typeface, one moving detail. Then the square, the vertical and the wide version are three views of the same thing.\n\n!> Before approving a cover, put a 9:16 and a 16:9 frame over it. If the main thing leaves the frame, fix it now.\n\n## What to send your designer\n1. The track, even as a rough mix\n2. The lyrics, or two lines that matter most\n3. Release date and who the distributor is\n4. Three references and one thing you never want to see\n5. Every place it will be published\n\nWith those five points, work can start straight away. Without them the first week goes on questions. More on that in [how to write a design brief](/blog/how-to-write-a-design-brief). Labels can copy a [ready brief for every release](/blog/what-a-designer-needs-from-a-label).",
+  "body_r": "## Полный список\n- [ ] **Обложка**, квадрат, самый большой размер из возможных. Подробно: [размеры и форматы обложки](/ru/blog/razmer-oblozhki-alboma).\n- [ ] **Canvas**, вертикальная петля от 3 до 8 секунд. Подробно: [гид по Canvas](/ru/blog/spotify-canvas-gid).\n- [ ] **Тизер**, вертикальное видео на 10-20 секунд с самым сильным местом песни\n- [ ] **Сторис**: анонс, отсчёт, «уже вышло»\n- [ ] **Пост** в ленту с датой крупно\n- [ ] **Шапка** для YouTube, Bandcamp и других профилей\n- [ ] **Аватарка**, только если у релиза свой образ\n- [ ] **Картинка для пресейва** с одной короткой фразой\n- [ ] **Пресс-фото** в горизонтальном и вертикальном кадре\n- [ ] **Превью мерча**, если футболка выходит вместе с релизом\n\n## Сроки\n| Дни | Что должно быть готово |\n| --- | --- |\n| T-21 | Идея, цвета и шрифт для всей кампании. Проверены логотип и аватарки |\n| T-14 | Обложка утверждена. Выходят тизер и анонс |\n| T-10 | Обложка вместе со звуком загружена дистрибьютору |\n| T-7 | Ссылка на пресейв и картинка везде |\n| T-3 | Загружен Canvas, идут сторис с отсчётом |\n| День 0 | Сторис «уже вышло», пост, новая шапка во всех профилях |\n| T+7 | Мерч и афиши тура в том же стиле |\n\nУ дистрибьюторов свои сроки, иногда длиннее этих. Проверь у своего, прежде чем объявлять дату. И ещё одна дата: Spotify просит прислать песню минимум за семь дней до релиза, если хочешь, чтобы её послушали [редакторы плейлистов](https://support.spotify.com/us/artists/article/pitching-music-and-videos-to-playlist-editors/).\n\n## Ошибка, которая стоит недели\nЧаще всего кампания разваливается по одной причине: обложку делают первой и отдельно от всего. Потом выясняется, что название попадает под вертикальную обрезку, фактура умирает в сторис, а для Canvas нужна движущаяся деталь, которой нет.\n\nСначала придумывается **система**: один образ, пара цветов, один шрифт, одна движущаяся деталь. Тогда квадрат, вертикаль и широкая версия - три взгляда на одно и то же.\n\n!> Перед утверждением наложи на обложку рамки 9:16 и 16:9. Если главное вылетает из кадра, исправь сейчас.\n\n## Что прислать дизайнеру\n1. Трек, хотя бы черновой микс\n2. Текст песни или две самые важные строчки\n3. Дату релиза и название дистрибьютора\n4. Три референса и одну вещь, которую не хочешь видеть никогда\n5. Список всех мест, где это выйдет\n\nС этими пятью пунктами можно начинать сразу. Без них первая неделя уйдёт на вопросы. Подробнее: [как написать бриф](/ru/blog/kak-napisat-brif-dizayneru). Лейблам пригодится [готовый бриф на каждый релиз](/ru/blog/chto-dizayneru-nuzhno-ot-leybla).",
   "faq": [
    {
     "q": "How early should I start on release artwork?",
@@ -138,14 +141,15 @@
  {
   "slug": "album-cover-size-and-formats",
   "slug_r": "razmer-oblozhki-alboma",
-  "status": "draft",
+  "status": "published",
+  "published_at": "2026-12-26T09:51:00.000Z",
   "cat": "artists",
   "title": "Album cover size: the right file for streaming, print and socials",
   "title_r": "Размер обложки альбома: файл для стриминга, печати и соцсетей",
   "lead": "Make the cover square, 3000 × 3000 pixels or larger, in sRGB, saved as JPG or PNG. Spotify accepts squares from 640 to 10000 pixels, and most distributors ask for about 3000. Draw it larger if you also plan vinyl.",
   "lead_r": "Делай обложку квадратной, от 3000 × 3000 пикселей, в sRGB, в JPG или PNG. Spotify принимает квадрат от 640 до 10000 пикселей, большинство дистрибьюторов просят около 3000. Если планируешь винил, рисуй крупнее.",
-  "body": "## Sizes by place\n| Place | Shape | What to prepare |\n| --- | --- | --- |\n| Streaming | 1:1 | 3000 × 3000 px or larger, sRGB, JPG or PNG |\n| YouTube | 16:9 | A separate horizontal version, not the square with bars |\n| Stories and Reels | 9:16 | A vertical version with the title away from top and bottom |\n| CD booklet | 1:1, about 120 mm | 300 dpi, CMYK, 3 mm bleed on every side |\n| Vinyl 12\" | 1:1, about 315 mm | 300 dpi, CMYK, use the plant's template |\n\n[Spotify's requirements](https://support.spotify.com/artists/article/cover-art-requirements/) are public: a 1:1 ratio, TIFF, PNG or JPG, sRGB, and no upscaling. Your distributor may be stricter, so theirs is the page to check last.\n\n## Three things that get a cover rejected\n1. **Text that does not belong.** Web addresses, prices, \"out now\", logos of shops and streaming services.\n2. **A blurry file.** An enlarged 1000 px image is still a 1000 px image.\n3. **Someone else's picture.** A photo from the internet is not yours because it was easy to save.\n\n## Make it work at 60 pixels\nMost people will see your cover as a thumbnail in a list. Shrink it to 60 pixels on your own phone and look at it from arm's length.\n\n- One subject, not five\n- Strong difference between light and dark\n- A title that is either large or absent. The app writes it next to the picture anyway\n- A shape you can recognise with your eyes half closed\n\n> If it only works at full size, it is a poster, not a cover.\n\n## Vinyl changes the plan\nA 12-inch sleeve at 300 dpi needs roughly 3800 pixels on each side with bleed. If there is any chance of a vinyl edition, draw at 4500 pixels from day one. Redrawing textures later costs more than the whole difference.\n\n!> Keep the text in separate layers. Someone will ask for a version without the title, and it will be the evening before release.\n\n## Files to keep\n- [ ] Layered source file\n- [ ] 3000 px JPG for the distributor\n- [ ] Version without text\n- [ ] 16:9 and 9:16 crops made by hand\n- [ ] CMYK print file with bleed, if you print\n\nThe order in which to prepare them is in the [release checklist](/blog/release-artwork-checklist).",
-  "body_r": "## Размеры по местам\n| Место | Форма | Что готовить |\n| --- | --- | --- |\n| Стриминг | 1:1 | От 3000 × 3000 px, sRGB, JPG или PNG |\n| YouTube | 16:9 | Отдельная горизонтальная версия, а не квадрат с полями |\n| Сторис и Reels | 9:16 | Вертикальная версия, название дальше от краёв |\n| Буклет CD | 1:1, около 120 мм | 300 dpi, CMYK, вылеты по 3 мм |\n| Винил 12\" | 1:1, около 315 мм | 300 dpi, CMYK, по шаблону завода |\n\n[Требования Spotify](https://support.spotify.com/artists/article/cover-art-requirements/) открыты: пропорция 1:1, TIFF, PNG или JPG, sRGB, без увеличения мелкой картинки. Дистрибьютор может быть строже, поэтому последней проверяй его страницу.\n\n## За что обложку заворачивают\n1. **Лишний текст.** Адреса сайтов, цены, «уже вышло», логотипы магазинов и стримингов.\n2. **Мутный файл.** Растянутая картинка в 1000 px остаётся картинкой в 1000 px.\n3. **Чужое изображение.** Фото из интернета не стало твоим от того, что его легко сохранить.\n\n## Проверь на 60 пикселях\nБольшинство увидит обложку маленьким квадратом в списке. Уменьши её до 60 пикселей на своём телефоне и посмотри с вытянутой руки.\n\n- Один герой, а не пять\n- Сильная разница светлого и тёмного\n- Название либо крупное, либо его нет. Приложение и так пишет его рядом\n- Силуэт, который узнаётся с прищуром\n\n> Если работает только в полный размер, это плакат, а не обложка.\n\n## Винил меняет план\nКонверту 12 дюймов при 300 dpi нужно примерно 3800 пикселей по стороне с вылетами. Если есть шанс, что будет винил, рисуй с первого дня в 4500. Перерисовывать фактуры потом дороже, чем вся эта разница.\n\n!> Держи текст в отдельных слоях. Кто-нибудь обязательно попросит версию без названия, и случится это вечером перед релизом.\n\n## Какие файлы сохранить\n- [ ] Исходник со слоями\n- [ ] JPG 3000 px для дистрибьютора\n- [ ] Версия без текста\n- [ ] Кадры 16:9 и 9:16, собранные руками\n- [ ] Файл для печати в CMYK с вылетами, если печатаешь\n\nВ каком порядке это готовить, смотри в [чек-листе релиза](/ru/blog/oformlenie-reliza-chek-list).",
+  "body": "## Sizes by place\n| Place | Shape | What to prepare |\n| --- | --- | --- |\n| Streaming | 1:1 | 3000 × 3000 px or larger, sRGB, JPG or PNG |\n| YouTube | 16:9 | A separate horizontal version, not the square with bars |\n| Stories and Reels | 9:16 | A vertical version with the title away from top and bottom |\n| CD booklet | 1:1, about 120 mm | 300 dpi, CMYK, 3 mm bleed on every side |\n| Vinyl 12\" | 1:1, about 315 mm | 300 dpi, CMYK, use the plant's template |\n\n[Spotify's requirements](https://support.spotify.com/artists/article/cover-art-requirements/) are public: a 1:1 ratio, TIFF, PNG or JPG, sRGB, and no upscaling. Your distributor may be stricter, so theirs is the page to check last.\n\n## Three things that get a cover rejected\n1. **Text that does not belong.** Web addresses, prices, \"out now\", logos of shops and streaming services.\n2. **A blurry file.** An enlarged 1000 px image is still a 1000 px image.\n3. **Someone else's picture.** A photo from the internet is not yours because it was easy to save.\n\n## Make it work at 60 pixels\nMost people will see your cover as a thumbnail in a list. Shrink it to 60 pixels on your own phone and look at it from arm's length.\n\n- One subject, not five\n- Strong difference between light and dark\n- A title that is either large or absent. The app writes it next to the picture anyway\n- A shape you can recognise with your eyes half closed\n\n> If it only works at full size, it is a poster, not a cover.\n\n## Vinyl changes the plan\nA 12-inch sleeve at 300 dpi needs roughly 3800 pixels on each side with bleed. If there is any chance of a vinyl edition, draw at 4500 pixels from day one. Redrawing textures later costs more than the whole difference.\n\n!> Keep the text in separate layers. Someone will ask for a version without the title, and it will be the evening before release.\n\n## Files to keep\n- [ ] Layered source file\n- [ ] 3000 px JPG for the distributor\n- [ ] Version without text\n- [ ] 16:9 and 9:16 crops made by hand\n- [ ] CMYK print file with bleed, if you print\n\nThe order in which to prepare them is in the [release checklist](/blog/release-artwork-checklist), and the money side is in [what an album cover costs](/blog/album-cover-price).",
+  "body_r": "## Размеры по местам\n| Место | Форма | Что готовить |\n| --- | --- | --- |\n| Стриминг | 1:1 | От 3000 × 3000 px, sRGB, JPG или PNG |\n| YouTube | 16:9 | Отдельная горизонтальная версия, а не квадрат с полями |\n| Сторис и Reels | 9:16 | Вертикальная версия, название дальше от краёв |\n| Буклет CD | 1:1, около 120 мм | 300 dpi, CMYK, вылеты по 3 мм |\n| Винил 12\" | 1:1, около 315 мм | 300 dpi, CMYK, по шаблону завода |\n\n[Требования Spotify](https://support.spotify.com/artists/article/cover-art-requirements/) открыты: пропорция 1:1, TIFF, PNG или JPG, sRGB, без увеличения мелкой картинки. Дистрибьютор может быть строже, поэтому последней проверяй его страницу.\n\n## За что обложку заворачивают\n1. **Лишний текст.** Адреса сайтов, цены, «уже вышло», логотипы магазинов и стримингов.\n2. **Мутный файл.** Растянутая картинка в 1000 px остаётся картинкой в 1000 px.\n3. **Чужое изображение.** Фото из интернета не стало твоим от того, что его легко сохранить.\n\n## Проверь на 60 пикселях\nБольшинство увидит обложку маленьким квадратом в списке. Уменьши её до 60 пикселей на своём телефоне и посмотри с вытянутой руки.\n\n- Один герой, а не пять\n- Сильная разница светлого и тёмного\n- Название либо крупное, либо его нет. Приложение и так пишет его рядом\n- Силуэт, который узнаётся с прищуром\n\n> Если работает только в полный размер, это плакат, а не обложка.\n\n## Винил меняет план\nКонверту 12 дюймов при 300 dpi нужно примерно 3800 пикселей по стороне с вылетами. Если есть шанс, что будет винил, рисуй с первого дня в 4500. Перерисовывать фактуры потом дороже, чем вся эта разница.\n\n!> Держи текст в отдельных слоях. Кто-нибудь обязательно попросит версию без названия, и случится это вечером перед релизом.\n\n## Какие файлы сохранить\n- [ ] Исходник со слоями\n- [ ] JPG 3000 px для дистрибьютора\n- [ ] Версия без текста\n- [ ] Кадры 16:9 и 9:16, собранные руками\n- [ ] Файл для печати в CMYK с вылетами, если печатаешь\n\nВ каком порядке это готовить, смотри в [чек-листе релиза](/ru/blog/oformlenie-reliza-chek-list), а о деньгах читай в статье [сколько стоит обложка альбома](/ru/blog/skolko-stoit-oblozhka-alboma).",
   "faq": [
    {
     "q": "Is 1400 × 1400 enough for a cover?",
@@ -180,7 +184,8 @@
  {
   "slug": "spotify-canvas-guide",
   "slug_r": "spotify-canvas-gid",
-  "status": "draft",
+  "status": "published",
+  "published_at": "2026-12-26T09:50:00.000Z",
   "cat": "artists",
   "title": "Spotify Canvas guide: size, length and what to put in it",
   "title_r": "Spotify Canvas: размер, длина и что туда поставить",
@@ -222,7 +227,8 @@
  {
   "slug": "band-merch-design-print-ready",
   "slug_r": "dizayn-mercha-dlya-pechati",
-  "status": "draft",
+  "status": "published",
+  "published_at": "2026-12-26T09:47:00.000Z",
   "cat": "artists",
   "title": "Band merch design: a shirt people buy and a file that prints",
   "title_r": "Дизайн мерча: футболка, которую покупают, и файл, который печатается",
@@ -264,14 +270,15 @@
  {
   "slug": "artist-website-vs-instagram",
   "slug_r": "sait-artista-ili-instagram",
-  "status": "draft",
+  "status": "published",
+  "published_at": "2026-12-26T09:48:00.000Z",
   "cat": "artists",
   "title": "Does an artist need a website if there is Instagram?",
   "title_r": "Нужен ли артисту сайт, если есть Instagram?",
   "lead": "Yes, once you sell something: tickets, merch, a tour, a sync licence. Instagram is where people meet you. A website is where they find dates, buy without a detour and leave an email that no algorithm can take away. Before the first tour, one good page is enough.",
   "lead_r": "Да, как только ты что-то продаёшь: билеты, мерч, тур, музыку в кино. В Instagram с тобой знакомятся. На сайте находят даты, покупают без лишних шагов и оставляют почту, которую не отнимет алгоритм. До первого тура хватит одной хорошей страницы.",
-  "body": "## What each one is for\n| | Instagram | Your website |\n| --- | --- | --- |\n| Meeting new people | Strong | Weak |\n| Tour dates | Lost in the feed within a day | Always in one place |\n| Merch | Extra taps and platform rules | Straight to the cart |\n| Press and promoters | They write a message and wait | They download the kit |\n| Search: \"band name tickets\" | Rarely helps | This is its job |\n| Who owns the audience | The platform | You |\n\n## Who opens an artist's website\n1. **A promoter** at eleven at night. Needs photos, a technical rider, a contact.\n2. **A journalist.** Needs a biography in two lengths and a photo with a credit.\n3. **A fan** who heard one song. Needs to know if you play nearby.\n4. **A search engine or an AI assistant.** Needs text it can read, not a picture with dates.\n\nIf your site answers these four within ten seconds, it works. Everything else is atmosphere, and atmosphere matters too, but second.\n\n## The minimum that is enough\n- [ ] The latest release with links to every service\n- [ ] Tour dates as text, with ticket links\n- [ ] A merch link that works\n- [ ] A press kit in one click\n- [ ] A contact for concerts\n- [ ] A form for the mailing list\n\nOne page. No news section, because in three months the last news will be old and the site will look abandoned.\n\n## When it is worth going further\nA larger site makes sense when the project has a **world**: eras, characters, visual chapters. Then the site stops being a business card and becomes a place where fans spend an evening. Closed tracks, hidden pages, a release that opens at midnight in each time zone. Instagram cannot do that at all.\n\n> A link in bio is a list. A website is a venue.\n\n## What kills artist websites\n- Dates that only the developer can change. Ask for a simple admin\n- An intro video that takes ten seconds on mobile data\n- Tour posters instead of text: nobody can search or copy them\n- A domain registered to a former manager\n\n!> Register the domain in your own name today, even if the site comes in a year. It is the cheapest item on this list.\n\nNot sure about the size? Read [landing page or multi-page site](/blog/landing-page-or-multi-page-website).",
-  "body_r": "## Что для чего\n| | Instagram | Свой сайт |\n| --- | --- | --- |\n| Знакомство с новыми людьми | Сильно | Слабо |\n| Даты тура | Через день тонут в ленте | Всегда в одном месте |\n| Мерч | Лишние шаги и правила площадки | Сразу в корзину |\n| Пресса и промоутеры | Пишут в личку и ждут | Скачивают пресс-кит |\n| Поиск «группа билеты» | Почти не помогает | Это его работа |\n| Кому принадлежит аудитория | Площадке | Тебе |\n\n## Кто открывает сайт артиста\n1. **Промоутер** в одиннадцать вечера. Нужны фото, райдер, контакт.\n2. **Журналист.** Нужна биография в двух размерах и фото с подписью автора.\n3. **Фанат**, который услышал одну песню. Хочет знать, играешь ли ты рядом.\n4. **Поисковик или ИИ-ассистент.** Нужен текст, который можно прочесть, а не картинка с датами.\n\nЕсли сайт отвечает этим четверым за десять секунд, он работает. Всё остальное - атмосфера. Она тоже важна, но на втором месте.\n\n## Минимум, которого хватит\n- [ ] Последний релиз со ссылками на все сервисы\n- [ ] Даты тура текстом, со ссылками на билеты\n- [ ] Рабочая ссылка на мерч\n- [ ] Пресс-кит в один клик\n- [ ] Контакт по концертам\n- [ ] Форма для рассылки\n\nОдна страница. Без раздела новостей: через три месяца последняя новость устареет, и сайт будет выглядеть брошенным.\n\n## Когда стоит идти дальше\nБольшой сайт нужен, когда у проекта есть **мир**: эры, персонажи, визуальные главы. Тогда сайт перестаёт быть визиткой и становится местом, где фанат проводит вечер. Закрытые треки, спрятанные страницы, релиз, который открывается в полночь по каждому часовому поясу. Instagram так не умеет совсем.\n\n> Ссылка в профиле - это список. Сайт - это площадка.\n\n## Что убивает сайты артистов\n- Даты, которые может поменять только разработчик. Проси простую админку\n- Вступительное видео на десять секунд через мобильный интернет\n- Афиши вместо текста: их нельзя найти и скопировать\n- Домен, записанный на бывшего менеджера\n\n!> Зарегистрируй домен на себя сегодня, даже если сайт будет через год. Это самый дешёвый пункт в списке.\n\nНе уверен с объёмом? Смотри [лендинг или многостраничный сайт](/ru/blog/lending-ili-mnogostranichnyi-sait).",
+  "body": "## What each one is for\n| | Instagram | Your website |\n| --- | --- | --- |\n| Meeting new people | Strong | Weak |\n| Tour dates | Lost in the feed within a day | Always in one place |\n| Merch | Extra taps and platform rules | Straight to the cart |\n| Press and promoters | They write a message and wait | They download the kit |\n| Search: \"band name tickets\" | Rarely helps | This is its job |\n| Who owns the audience | The platform | You |\n\n## Who opens an artist's website\n1. **A promoter** at eleven at night. Needs photos, a technical rider, a contact.\n2. **A journalist.** Needs a biography in two lengths and a photo with a credit.\n3. **A fan** who heard one song. Needs to know if you play nearby.\n4. **A search engine or an AI assistant.** Needs text it can read, not a picture with dates.\n\nIf your site answers these four within ten seconds, it works. Everything else is atmosphere, and atmosphere matters too, but second.\n\n## The minimum that is enough\n- [ ] The latest release with links to every service\n- [ ] Tour dates as text, with ticket links\n- [ ] A merch link that works\n- [ ] A press kit in one click\n- [ ] A contact for concerts\n- [ ] A form for the mailing list\n\nOne page. No news section, because in three months the last news will be old and the site will look abandoned.\n\n## When it is worth going further\nA larger site makes sense when the project has a **world**: eras, characters, visual chapters. Then the site stops being a business card and becomes a place where fans spend an evening. Closed tracks, hidden pages, a release that opens at midnight in each time zone. Instagram cannot do that at all.\n\n> A link in bio is a list. A website is a venue.\n\n## What kills artist websites\n- Dates that only the developer can change. Ask for a simple admin\n- An intro video that takes ten seconds on mobile data\n- Tour posters instead of text: nobody can search or copy them\n- A domain registered to a former manager\n\n!> Register the domain in your own name today, even if the site comes in a year. It is the cheapest item on this list.\n\nReady to count? See [what an artist website costs](/blog/how-much-does-an-artist-website-cost).",
+  "body_r": "## Что для чего\n| | Instagram | Свой сайт |\n| --- | --- | --- |\n| Знакомство с новыми людьми | Сильно | Слабо |\n| Даты тура | Через день тонут в ленте | Всегда в одном месте |\n| Мерч | Лишние шаги и правила площадки | Сразу в корзину |\n| Пресса и промоутеры | Пишут в личку и ждут | Скачивают пресс-кит |\n| Поиск «группа билеты» | Почти не помогает | Это его работа |\n| Кому принадлежит аудитория | Площадке | Тебе |\n\n## Кто открывает сайт артиста\n1. **Промоутер** в одиннадцать вечера. Нужны фото, райдер, контакт.\n2. **Журналист.** Нужна биография в двух размерах и фото с подписью автора.\n3. **Фанат**, который услышал одну песню. Хочет знать, играешь ли ты рядом.\n4. **Поисковик или ИИ-ассистент.** Нужен текст, который можно прочесть, а не картинка с датами.\n\nЕсли сайт отвечает этим четверым за десять секунд, он работает. Всё остальное - атмосфера. Она тоже важна, но на втором месте.\n\n## Минимум, которого хватит\n- [ ] Последний релиз со ссылками на все сервисы\n- [ ] Даты тура текстом, со ссылками на билеты\n- [ ] Рабочая ссылка на мерч\n- [ ] Пресс-кит в один клик\n- [ ] Контакт по концертам\n- [ ] Форма для рассылки\n\nОдна страница. Без раздела новостей: через три месяца последняя новость устареет, и сайт будет выглядеть брошенным.\n\n## Когда стоит идти дальше\nБольшой сайт нужен, когда у проекта есть **мир**: эры, персонажи, визуальные главы. Тогда сайт перестаёт быть визиткой и становится местом, где фанат проводит вечер. Закрытые треки, спрятанные страницы, релиз, который открывается в полночь по каждому часовому поясу. Instagram так не умеет совсем.\n\n> Ссылка в профиле - это список. Сайт - это площадка.\n\n## Что убивает сайты артистов\n- Даты, которые может поменять только разработчик. Проси простую админку\n- Вступительное видео на десять секунд через мобильный интернет\n- Афиши вместо текста: их нельзя найти и скопировать\n- Домен, записанный на бывшего менеджера\n\n!> Зарегистрируй домен на себя сегодня, даже если сайт будет через год. Это самый дешёвый пункт в списке.\n\nГотов считать? Смотри, [сколько стоит сайт артиста](/ru/blog/skolko-stoit-sait-artista).",
   "faq": [
    {
     "q": "How much does an artist website cost?",
@@ -306,7 +313,8 @@
  {
   "slug": "landing-page-or-multi-page-website",
   "slug_r": "lending-ili-mnogostranichnyi-sait",
-  "status": "draft",
+  "status": "published",
+  "published_at": "2027-01-07T08:00:00.000Z",
   "cat": "brands",
   "title": "Landing page or multi-page website: which one do you need?",
   "title_r": "Лендинг или многостраничный сайт: что выбрать?",
@@ -348,7 +356,8 @@
  {
   "slug": "how-much-does-a-website-cost",
   "slug_r": "skolko-stoit-sait",
-  "status": "draft",
+  "status": "published",
+  "published_at": "2026-12-30T08:00:00.000Z",
   "cat": "brands",
   "title": "How much does a website cost?",
   "title_r": "Сколько стоит сайт?",
@@ -359,9 +368,9 @@
   "faq": [
    {
     "q": "How long does a website take?",
-    "a": "A landing page usually takes two to four weeks, a multi-page site five to eight. The clock mostly depends on how quickly texts and photos are ready.",
+    "a": "It depends on the number of page types and on how quickly texts and photos are ready. Tell me the date you need it for: the delivery date is agreed before you pay anything.",
     "qr": "Сколько времени делается сайт?",
-    "ar": "Лендинг обычно две-четыре недели, многостраничный сайт пять-восемь. Больше всего срок зависит от того, как быстро готовы тексты и фото."
+    "ar": "Зависит от числа разных страниц и от того, как быстро готовы тексты и фото. Напиши, к какой дате он нужен: срок сдачи согласуем до оплаты."
    },
    {
     "q": "Can I edit the site myself?",
@@ -390,7 +399,8 @@
  {
   "slug": "logo-vs-brand-identity",
   "slug_r": "logotip-ili-aidentika",
-  "status": "draft",
+  "status": "published",
+  "published_at": "2027-01-03T08:00:00.000Z",
   "cat": "brands",
   "title": "Logo or brand identity: what do you need first?",
   "title_r": "Логотип или айдентика: что нужно первым?",
@@ -432,14 +442,15 @@
  {
   "slug": "monitoring-app-design-incubator",
   "slug_r": "dizayn-prilozheniya-monitoringa-inkubator",
-  "status": "draft",
+  "status": "published",
+  "published_at": "2026-12-26T09:46:00.000Z",
   "cat": "brands",
   "title": "Monitoring app design: what a smart incubator teaches about UX",
   "title_r": "Дизайн приложения мониторинга: чему учит умный инкубатор",
-  "lead": "A monitoring app has one job: tell a person in two seconds whether they need to do something. In the Des Champs incubator app that means the current value next to the target, the day of the cycle, and alerts that say what is wrong. Graphs come later.",
-  "lead_r": "У приложения мониторинга одна задача: за две секунды сказать, нужно ли что-то делать. В приложении инкубатора Des Champs это текущее значение рядом с заданным, день цикла и уведомления, которые объясняют, что не так. Графики потом.",
-  "body": "## Two seconds at arm's length\nEggs do not wait for you to find your glasses. A person opens an incubator app in a barn, with one hand, often in poor light. They are not there to explore. They have one question: is everything fine?\n\nSo the first screen answers it in this order:\n\n1. **Which incubator.** People have more than one\n2. **Is it connected**, and how fresh the data is\n3. **Temperature and humidity**, large\n4. **Which day of the cycle** it is and how much is left\n\nEverything else is below or one tap away.\n\n## A number means nothing alone\n\"37.5 °C\" is good or bad only next to a target. That is why the current value and the set value always stand together: 37.5, set to 38. The person compares without remembering.\n\n| Shown | What people really ask |\n| --- | --- |\n| 37.5 °C | Is it enough? |\n| 37.5 °C, set to 38 | Slightly low, is it rising? |\n| 37.5 °C, set to 38, synced 12 seconds ago | Slightly low, and I can trust it |\n\nThe last line matters most. A calm green screen with data from three hours ago is the most dangerous state in the product.\n\n!> Design the \"no connection\" screen before the beautiful one. In a monitoring app it is not an edge case, it is the reason the app exists.\n\n## Alerts that people do not switch off\nIf everything is urgent, notifications are turned off on day two. Three levels are enough:\n\n- **Act now.** High temperature. Sound, red, stays until opened\n- **Look today.** Low humidity. Notification without panic\n- **Good to know.** A reminder about the next step of the cycle\n\nEach alert names the device, says what happened and what to do. \"Error 14\" is not an alert, it is a riddle.\n\n## Changing a setting must be slightly hard\nA wrong target value can ruin three weeks. Buttons for reading are large and easy. Buttons for changing ask for one extra step and show the old value next to the new one. This is the rare case where a little friction is care.\n\n## Checklist for any device app\n- [ ] The answer to \"is everything fine?\" is visible without scrolling\n- [ ] Every value has a target or a normal range next to it\n- [ ] The time of the last update is on the first screen\n- [ ] Colour is never the only signal: there is also a word or an icon\n- [ ] States exist for offline, first launch, no devices, sensor failure\n- [ ] Units can be switched: Celsius or Fahrenheit\n- [ ] It works with one hand\n\nThe same list fits a heating system, a greenhouse, a server room and a delivery fleet. If you are planning such a product, [start with a brief](/blog/how-to-write-a-design-brief): who opens the app, where they stand and what they are afraid of.",
-  "body_r": "## Две секунды на вытянутой руке\nЯйца не ждут, пока ты найдёшь очки. Приложение инкубатора открывают в сарае, одной рукой, часто при плохом свете. Человек пришёл не изучать. У него один вопрос: всё ли в порядке?\n\nПоэтому первый экран отвечает в таком порядке:\n\n1. **Какой инкубатор.** Их бывает несколько\n2. **Есть ли связь** и насколько свежие данные\n3. **Температура и влажность**, крупно\n4. **Какой день цикла** и сколько осталось\n\nВсё остальное ниже или в одном касании.\n\n## Число само по себе ничего не значит\n«37,5 °C» - хорошо или плохо только рядом с целью. Поэтому текущее и заданное значения всегда стоят вместе: 37,5, задано 38. Человек сравнивает, ничего не вспоминая.\n\n| Что показано | О чём человек спрашивает |\n| --- | --- |\n| 37,5 °C | Этого хватает? |\n| 37,5 °C, задано 38 | Чуть мало, растёт ли? |\n| 37,5 °C, задано 38, обновлено 12 секунд назад | Чуть мало, и этому можно верить |\n\nПоследняя строка важнее всех. Спокойный зелёный экран с данными трёхчасовой давности - самое опасное состояние продукта.\n\n!> Рисуй экран «нет связи» раньше красивого. В приложении мониторинга это не крайний случай, а причина, по которой оно существует.\n\n## Уведомления, которые не отключают\nЕсли срочно всё, уведомления выключат на второй день. Хватает трёх уровней:\n\n- **Действуй сейчас.** Высокая температура. Звук, красный, висит, пока не откроют\n- **Посмотри сегодня.** Низкая влажность. Уведомление без паники\n- **Полезно знать.** Напоминание о следующем шаге цикла\n\nКаждое называет устройство, говорит, что случилось и что делать. «Ошибка 14» - не уведомление, а загадка.\n\n## Менять настройку должно быть чуть труднее\nНеверная температура может испортить три недели. Всё, что нужно читать, крупное и доступное. Всё, что меняет режим, просит один лишний шаг и показывает старое значение рядом с новым. Тот редкий случай, когда небольшое трение - это забота.\n\n## Чек-лист для приложения любого устройства\n- [ ] Ответ на вопрос «всё ли в порядке» виден без прокрутки\n- [ ] Рядом с каждым значением есть цель или норма\n- [ ] Время последнего обновления на первом экране\n- [ ] Цвет не единственный сигнал: есть слово или значок\n- [ ] Есть состояния: нет связи, первый запуск, нет устройств, сломан датчик\n- [ ] Можно переключить единицы: Цельсий или Фаренгейт\n- [ ] Всё работает одной рукой\n\nЭтот же список подходит отоплению, теплице, серверной и службе доставки. Если планируешь такой продукт, [начни с брифа](/ru/blog/kak-napisat-brif-dizayneru): кто открывает приложение, где он стоит и чего боится.",
+  "lead": "A monitoring app has one job: tell a person in two seconds whether they need to do something. In the Des champs incubator app that means the current value next to the target, the day of the cycle, and alerts that say what is wrong. Graphs come later.",
+  "lead_r": "У приложения мониторинга одна задача: за две секунды сказать, нужно ли что-то делать. В приложении инкубатора Des champs это текущее значение рядом с заданным, день цикла и уведомления, которые объясняют, что не так. Графики потом.",
+  "body": "## Two seconds at arm's length\nEggs do not wait for you to find your glasses. A person opens an incubator app in a barn, with one hand, often in poor light. They are not there to explore. They have one question: is everything fine? That was the starting point for [Des champs](/work/des-champs), an app I designed for a smart incubator.\n\nSo the first screen answers it in this order:\n\n1. **Which incubator.** People have more than one\n2. **Is it connected**, and how fresh the data is\n3. **Temperature and humidity**, large\n4. **Which day of the cycle** it is and how much is left\n\nEverything else is below or one tap away.\n\n## A number means nothing alone\n\"37.5 °C\" is good or bad only next to a target. That is why the current value and the set value always stand together: 37.5, set to 38. The person compares without remembering.\n\n| Shown | What people really ask |\n| --- | --- |\n| 37.5 °C | Is it enough? |\n| 37.5 °C, set to 38 | Slightly low, is it rising? |\n| 37.5 °C, set to 38, synced 12 seconds ago | Slightly low, and I can trust it |\n\nThe last line matters most. A calm green screen with data from three hours ago is the most dangerous state in the product.\n\n!> Design the \"no connection\" screen before the beautiful one. In a monitoring app it is not an edge case, it is the reason the app exists.\n\n## Alerts that people do not switch off\nIf everything is urgent, notifications are turned off on day two. Three levels are enough:\n\n- **Act now.** High temperature. Sound, red, stays until opened\n- **Look today.** Low humidity. Notification without panic\n- **Good to know.** A reminder about the next step of the cycle\n\nEach alert names the device, says what happened and what to do. \"Error 14\" is not an alert, it is a riddle.\n\n## Changing a setting must be slightly hard\nA wrong target value can ruin three weeks. Buttons for reading are large and easy. Buttons for changing ask for one extra step and show the old value next to the new one. This is the rare case where a little friction is care.\n\n## Checklist for any device app\n- [ ] The answer to \"is everything fine?\" is visible without scrolling\n- [ ] Every value has a target or a normal range next to it\n- [ ] The time of the last update is on the first screen\n- [ ] Colour is never the only signal: there is also a word or an icon\n- [ ] States exist for offline, first launch, no devices, sensor failure\n- [ ] Units can be switched: Celsius or Fahrenheit\n- [ ] It works with one hand\n\nThe same list fits a heating system, a greenhouse, a server room and a delivery fleet. If you are planning such a product, [start with a brief](/blog/how-to-write-a-design-brief): who opens the app, where they stand and what they are afraid of.",
+  "body_r": "## Две секунды на вытянутой руке\nЯйца не ждут, пока ты найдёшь очки. Приложение инкубатора открывают в сарае, одной рукой, часто при плохом свете. Человек пришёл не изучать. У него один вопрос: всё ли в порядке? С него и начался [Des champs](/ru/work/des-champs), приложение умного инкубатора, которое я спроектировал.\n\nПоэтому первый экран отвечает в таком порядке:\n\n1. **Какой инкубатор.** Их бывает несколько\n2. **Есть ли связь** и насколько свежие данные\n3. **Температура и влажность**, крупно\n4. **Какой день цикла** и сколько осталось\n\nВсё остальное ниже или в одном касании.\n\n## Число само по себе ничего не значит\n«37,5 °C» - хорошо или плохо только рядом с целью. Поэтому текущее и заданное значения всегда стоят вместе: 37,5, задано 38. Человек сравнивает, ничего не вспоминая.\n\n| Что показано | О чём человек спрашивает |\n| --- | --- |\n| 37,5 °C | Этого хватает? |\n| 37,5 °C, задано 38 | Чуть мало, растёт ли? |\n| 37,5 °C, задано 38, обновлено 12 секунд назад | Чуть мало, и этому можно верить |\n\nПоследняя строка важнее всех. Спокойный зелёный экран с данными трёхчасовой давности - самое опасное состояние продукта.\n\n!> Рисуй экран «нет связи» раньше красивого. В приложении мониторинга это не крайний случай, а причина, по которой оно существует.\n\n## Уведомления, которые не отключают\nЕсли срочно всё, уведомления выключат на второй день. Хватает трёх уровней:\n\n- **Действуй сейчас.** Высокая температура. Звук, красный, висит, пока не откроют\n- **Посмотри сегодня.** Низкая влажность. Уведомление без паники\n- **Полезно знать.** Напоминание о следующем шаге цикла\n\nКаждое называет устройство, говорит, что случилось и что делать. «Ошибка 14» - не уведомление, а загадка.\n\n## Менять настройку должно быть чуть труднее\nНеверная температура может испортить три недели. Всё, что нужно читать, крупное и доступное. Всё, что меняет режим, просит один лишний шаг и показывает старое значение рядом с новым. Тот редкий случай, когда небольшое трение - это забота.\n\n## Чек-лист для приложения любого устройства\n- [ ] Ответ на вопрос «всё ли в порядке» виден без прокрутки\n- [ ] Рядом с каждым значением есть цель или норма\n- [ ] Время последнего обновления на первом экране\n- [ ] Цвет не единственный сигнал: есть слово или значок\n- [ ] Есть состояния: нет связи, первый запуск, нет устройств, сломан датчик\n- [ ] Можно переключить единицы: Цельсий или Фаренгейт\n- [ ] Всё работает одной рукой\n\nЭтот же список подходит отоплению, теплице, серверной и службе доставки. Если планируешь такой продукт, [начни с брифа](/ru/blog/kak-napisat-brif-dizayneru): кто открывает приложение, где он стоит и чего боится.",
   "faq": [
    {
     "q": "How much does product design for an app cost?",
@@ -476,14 +487,15 @@
  {
   "slug": "how-to-write-a-design-brief",
   "slug_r": "kak-napisat-brif-dizayneru",
-  "status": "draft",
+  "status": "published",
+  "published_at": "2026-12-26T09:43:00.000Z",
   "cat": "process",
   "title": "How to write a design brief that saves you a round of changes",
   "title_r": "Как написать бриф, который сэкономит круг правок",
   "lead": "A good brief fits on one page and answers five questions: what you need, for whom, where it will be used, by when, and how you will know it worked. Taste comes last. \"Make it modern\" is not a brief, \"it goes on a van and a phone\" is.",
   "lead_r": "Хороший бриф помещается на страницу и отвечает на пять вопросов: что нужно, для кого, где это будет жить, к какому сроку и как ты поймёшь, что получилось. Вкус в конце. «Сделайте современно» - не бриф. «Это будет на фургоне и в телефоне» - бриф.",
-  "body": "## The template\nCopy this and fill it in. Short answers are fine.\n\n1. **What are we making?** A logo, a cover, a website. One line\n2. **Who is it for?** One real person, not \"everyone aged 18 to 60\"\n3. **What should that person do or feel?** Buy a ticket, trust you, stop scrolling\n4. **Where will it live?** List every place: poster, avatar, box, van, app\n5. **What is the deadline, and why that day?** A concert and \"as soon as possible\" are planned differently\n6. **What budget are you comfortable with?** A range is enough\n7. **Who says the final yes?** One name\n8. **Three references and one anti-reference.** With a word about why\n\n## Before and after\n| Weak | Strong |\n| --- | --- |\n| We need a cool logo | We need a logo for a shirt and a festival poster on 14 June |\n| For young people | For people who come to small gigs and buy tapes |\n| Something like Apple | Like Apple in one way: nothing extra on the box |\n| ASAP | By Friday, because the printer closes the order |\n| We have no budget | We have 500 and would like to understand what fits |\n\n## References without copying\nA link alone says little. The same picture can be there for its colour, its silence or its typeface. Write one phrase under each one: \"I like how much empty space there is\". The anti-reference often helps more than all three: it shows the border.\n\n!> If you are afraid that naming a budget raises the price, name it anyway. Without it you get an offer for a different project.\n\n## What you do not have to know\nYou do not need to choose fonts, pick colours by code or sketch the layout. If you have a solution in your head, describe the problem it solves. \"Make the button bigger\" may mean \"nobody clicks it\", and that has five answers.\n\n## Check yourself in a minute\n- [ ] A stranger would understand what to make\n- [ ] There is a date and a reason for it\n- [ ] All places of use are listed\n- [ ] One person approves\n- [ ] There is one sentence about what success looks like\n\nIf four out of five are there, send it. The rest is a five-minute conversation.",
-  "body_r": "## Шаблон\nСкопируй и заполни. Коротких ответов достаточно.\n\n1. **Что делаем?** Логотип, обложка, сайт. Одна строка\n2. **Для кого?** Один живой человек, а не «все от 18 до 60»\n3. **Что он должен сделать или почувствовать?** Купить билет, поверить, перестать листать\n4. **Где это будет жить?** Перечисли всё: афиша, аватарка, коробка, фургон, приложение\n5. **Какой срок и почему именно этот день?** Концерт и «чем быстрее, тем лучше» планируются по-разному\n6. **Какой бюджет комфортен?** Хватит диапазона\n7. **Кто говорит последнее «да»?** Одно имя\n8. **Три референса и один антиреференс.** Со словом о том, почему\n\n## Было и стало\n| Слабо | Сильно |\n| --- | --- |\n| Нужен крутой логотип | Нужен логотип на футболку и афишу фестиваля 14 июня |\n| Для молодёжи | Для тех, кто ходит на маленькие концерты и покупает кассеты |\n| Что-то как у Apple | Как у Apple в одном: на коробке ничего лишнего |\n| Срочно | К пятнице, потому что типография закрывает заказ |\n| Бюджета нет | Есть 500, хочу понять, что в них помещается |\n\n## Референсы без копирования\nОдна ссылка говорит мало. Картинка может быть там из-за цвета, тишины или шрифта. Подпиши каждую одной фразой: «нравится, сколько тут воздуха». Антиреференс часто полезнее всех трёх: он показывает границу.\n\n!> Если боишься, что названный бюджет поднимет цену, назови всё равно. Без него тебе посчитают другой проект.\n\n## Чего знать не нужно\nНе надо выбирать шрифты, подбирать коды цветов и рисовать макет. Если в голове уже есть решение, опиши задачу, которую оно решает. «Сделайте кнопку больше» может значить «на неё никто не нажимает», а на это есть пять ответов.\n\n## Проверь себя за минуту\n- [ ] Посторонний поймёт, что нужно сделать\n- [ ] Есть дата и её причина\n- [ ] Перечислены все места, где это появится\n- [ ] Утверждает один человек\n- [ ] Есть фраза о том, как выглядит успех\n\nЕсли есть четыре из пяти, отправляй. Остальное решается пятиминутным разговором.",
+  "body": "## The template\nCopy this and fill it in. Short answers are fine.\n\n1. **What are we making?** A logo, a cover, a website. One line\n2. **Who is it for?** One real person, not \"everyone aged 18 to 60\"\n3. **What should that person do or feel?** Buy a ticket, trust you, stop scrolling\n4. **Where will it live?** List every place: poster, avatar, box, van, app\n5. **What is the deadline, and why that day?** A concert and \"as soon as possible\" are planned differently\n6. **What budget are you comfortable with?** A range is enough\n7. **Who says the final yes?** One name\n8. **Three references and one anti-reference.** With a word about why\n\n## Before and after\n| Weak | Strong |\n| --- | --- |\n| We need a cool logo | We need a logo for a shirt and a festival poster on 14 June |\n| For young people | For people who come to small gigs and buy tapes |\n| Something like Apple | Like Apple in one way: nothing extra on the box |\n| ASAP | By Friday, because the printer closes the order |\n| We have no budget | We have €500 and would like to understand what fits |\n\n## References without copying\nA link alone says little. The same picture can be there for its colour, its silence or its typeface. Write one phrase under each one: \"I like how much empty space there is\". The anti-reference often helps more than all three: it shows the border.\n\n!> If you are afraid that naming a budget raises the price, name it anyway. Without it you get an offer for a different project.\n\n## What you do not have to know\nYou do not need to choose fonts, pick colours by code or sketch the layout. If you have a solution in your head, describe the problem it solves. \"Make the button bigger\" may mean \"nobody clicks it\", and that has five answers.\n\n## Check yourself in a minute\n- [ ] A stranger would understand what to make\n- [ ] There is a date and a reason for it\n- [ ] All places of use are listed\n- [ ] One person approves\n- [ ] There is one sentence about what success looks like\n\nIf four out of five are there, send it. The rest is a five-minute conversation.",
+  "body_r": "## Шаблон\nСкопируй и заполни. Коротких ответов достаточно.\n\n1. **Что делаем?** Логотип, обложка, сайт. Одна строка\n2. **Для кого?** Один живой человек, а не «все от 18 до 60»\n3. **Что он должен сделать или почувствовать?** Купить билет, поверить, перестать листать\n4. **Где это будет жить?** Перечисли всё: афиша, аватарка, коробка, фургон, приложение\n5. **Какой срок и почему именно этот день?** Концерт и «чем быстрее, тем лучше» планируются по-разному\n6. **Какой бюджет комфортен?** Хватит диапазона\n7. **Кто говорит последнее «да»?** Одно имя\n8. **Три референса и один антиреференс.** Со словом о том, почему\n\n## Было и стало\n| Слабо | Сильно |\n| --- | --- |\n| Нужен крутой логотип | Нужен логотип на футболку и афишу фестиваля 14 июня |\n| Для молодёжи | Для тех, кто ходит на маленькие концерты и покупает кассеты |\n| Что-то как у Apple | Как у Apple в одном: на коробке ничего лишнего |\n| Срочно | К пятнице, потому что типография закрывает заказ |\n| Бюджета нет | Есть 500 €, хочу понять, что в них помещается |\n\n## Референсы без копирования\nОдна ссылка говорит мало. Картинка может быть там из-за цвета, тишины или шрифта. Подпиши каждую одной фразой: «нравится, сколько тут воздуха». Антиреференс часто полезнее всех трёх: он показывает границу.\n\n!> Если боишься, что названный бюджет поднимет цену, назови всё равно. Без него тебе посчитают другой проект.\n\n## Чего знать не нужно\nНе надо выбирать шрифты, подбирать коды цветов и рисовать макет. Если в голове уже есть решение, опиши задачу, которую оно решает. «Сделайте кнопку больше» может значить «на неё никто не нажимает», а на это есть пять ответов.\n\n## Проверь себя за минуту\n- [ ] Посторонний поймёт, что нужно сделать\n- [ ] Есть дата и её причина\n- [ ] Перечислены все места, где это появится\n- [ ] Утверждает один человек\n- [ ] Есть фраза о том, как выглядит успех\n\nЕсли есть четыре из пяти, отправляй. Остальное решается пятиминутным разговором.",
   "faq": [
    {
     "q": "How long should a design brief be?",
@@ -518,14 +530,15 @@
  {
   "slug": "design-subscription-vs-project",
   "slug_r": "dizayn-po-podpiske-ili-proekt",
-  "status": "draft",
+  "status": "published",
+  "published_at": "2026-12-26T09:45:00.000Z",
   "cat": "process",
   "title": "Design subscription or a single project: which costs less?",
   "title_r": "Дизайн по подписке или отдельный проект: что выгоднее?",
   "lead": "A subscription makes sense when something ships every week: about eight small tasks a month cost the same as ordering them one by one. If you need one logo or one website, order a project. Below eight you pay for calm, not for savings.",
   "lead_r": "Подписка имеет смысл, когда что-то выходит каждую неделю: около восьми небольших задач в месяц стоят столько же, сколько по отдельности. Нужен один логотип или один сайт - бери проект. Если задач меньше восьми, ты платишь за спокойствие, а не за экономию.",
-  "body": "## How each one works\n| | Project | Subscription |\n| --- | --- | --- |\n| Price | Fixed for one result | The same every month, from {{price:subscription}} |\n| Best for | One large thing with an end | A steady stream of small and medium tasks |\n| Changes | Two rounds are included | Not limited within one brief |\n| Speed | A plan by weeks | 2-3 business days for a task |\n| Stop | When the work is delivered | Pause or cancel any time |\n\n## Do the maths before you subscribe\nWrite down the design you needed in the last two months. Real things, not wishes.\n\n- **One to four tasks a month:** projects are cheaper\n- **Five to seven:** count the prices of your exact tasks, logos tip it towards a month faster than posters\n- **Eight or more:** a subscription, and one queue instead of eight quotes\n\nExample for a label with two releases a month: two covers, two Canvas loops, two packs of stories, a gig poster and a shirt design. That is eight quotes, eight approvals and eight invoices, or one line in the budget.\n\n## The word \"unlimited\" needs small print\nUnlimited tasks does not mean all of them at once. With me tasks stand in a queue and one is in work, so a month has room for seven to ten of them. When it is approved, the next one starts. Changes to a delivered task go into the same queue.\n\nThat is the honest part of the deal: you always know what is being made right now, and nobody promises ten things by tomorrow.\n\n!> Ask any subscription service three questions: how many tasks run at the same time, what counts as one task, and who exactly will draw. The answers explain the price.\n\n## When a subscription is a bad idea\n1. You need a large website and nothing after it\n2. Nobody on your side can give answers during the week. The queue will stand and the month will pass\n3. You have not decided what you are doing yet. Start with a [brief](/blog/how-to-write-a-design-brief)\n\n## How to get the most out of a month\n- [ ] Put tasks in the queue in advance, not on the evening they are needed\n- [ ] One task, one brief, one person who approves\n- [ ] Split large things: first the idea, then the pages\n- [ ] Quiet month ahead? Pause it\n\nFor labels the queue is easiest to build from the calendar: take the [release checklist](/blog/release-artwork-checklist) and place it on the dates of every artist.",
-  "body_r": "## Как это работает\n| | Проект | Подписка |\n| --- | --- | --- |\n| Цена | Фиксированная за один результат | Одинаковая каждый месяц, от {{price:subscription}} |\n| Для чего | Одна большая вещь с концом | Ровный поток мелких и средних задач |\n| Правки | Входят два круга | Без лимита в рамках одного брифа |\n| Скорость | План по неделям | 2-3 рабочих дня на задачу |\n| Остановка | Когда работа сдана | Пауза или отмена в любой момент |\n\n## Посчитай до подписки\nВыпиши дизайн, который понадобился за последние два месяца. Настоящие задачи, а не мечты.\n\n- **От одной до четырёх задач в месяц:** дешевле проекты\n- **Пять-семь:** посчитай цены своих задач, логотипы склоняют к подписке быстрее, чем афиши\n- **Восемь и больше:** подписка, и одна очередь вместо восьми расчётов\n\nПример лейбла с двумя релизами в месяц: две обложки, два лупа для Canvas, два набора сторис, афиша и принт на футболку. Это восемь расчётов, восемь согласований и восемь счетов. Или одна строка в бюджете.\n\n## У слова «безлимит» есть мелкий шрифт\nБезлимит задач не значит, что все сразу. У меня задачи стоят в очереди, в работе одна, поэтому в месяц помещается семь-десять. Утвердили её, начинается следующая. Правки к сданной задаче идут в ту же очередь.\n\nЭто честная часть сделки: всегда понятно, что делается прямо сейчас, и никто не обещает десять вещей к завтрашнему дню.\n\n!> Задай любому сервису по подписке три вопроса: сколько задач идёт одновременно, что считается одной задачей и кто именно рисует. Ответы объяснят цену.\n\n## Когда подписка - плохая идея\n1. Нужен большой сайт и ничего после него\n2. С твоей стороны некому отвечать в течение недели. Очередь встанет, а месяц пройдёт\n3. Ещё не решено, что вообще делать. Начни с [брифа](/ru/blog/kak-napisat-brif-dizayneru)\n\n## Как выжать из месяца максимум\n- [ ] Ставь задачи в очередь заранее, а не вечером, когда они нужны\n- [ ] Одна задача, один бриф, один согласующий\n- [ ] Дели крупное: сначала идея, потом страницы\n- [ ] Впереди тихий месяц? Поставь на паузу\n\nЛейблу проще всего собрать очередь по календарю: возьми [чек-лист релиза](/ru/blog/oformlenie-reliza-chek-list) и разложи его по датам каждого артиста.",
+  "body": "## How each one works\n| | Project | Subscription |\n| --- | --- | --- |\n| Price | Fixed for one result | The same every month, from {{price:subscription}} |\n| Best for | One large thing with an end | A steady stream of small and medium tasks |\n| Changes | Two rounds are included | Not limited within one brief |\n| Speed | A plan by weeks | 2-3 business days for a task |\n| Stop | When the work is delivered | Pause or cancel any time |\n\n## Do the maths before you subscribe\nWrite down the design you needed in the last two months. Real things, not wishes.\n\n- **One to four tasks a month:** projects are cheaper\n- **Five to seven:** count the prices of your exact tasks, logos tip it towards a month faster than posters\n- **Eight or more:** a subscription, and one queue instead of eight quotes\n\nExample for a label with two releases a month: two covers, two Canvas loops, two packs of stories, a gig poster and a shirt design. That is eight quotes, eight approvals and eight invoices, or one line in the budget.\n\n## The word \"unlimited\" needs small print\nUnlimited tasks does not mean all of them at once. With me tasks stand in a queue and one is in work, so a month has room for seven to ten of them. When it is approved, the next one starts. Changes to a delivered task go into the same queue.\n\nThat is the honest part of the deal: you always know what is being made right now, and nobody promises ten things by tomorrow.\n\n!> Ask any subscription service three questions: how many tasks run at the same time, what counts as one task, and who exactly will draw. The answers explain the price.\n\n## When a subscription is a bad idea\n1. You need a large website and nothing after it\n2. Nobody on your side can give answers during the week. The queue will stand and the month will pass\n3. You have not decided what you are doing yet. Start with a [brief](/blog/how-to-write-a-design-brief)\n\n## How to get the most out of a month\n- [ ] Put tasks in the queue in advance, not on the evening they are needed\n- [ ] One task, one brief, one person who approves\n- [ ] Split large things: first the idea, then the pages\n- [ ] Quiet month ahead? Pause it\n\nFor labels the queue is easiest to build from the calendar: take the [release checklist](/blog/release-artwork-checklist) and place it on the dates of every artist. Staff, freelancers and a monthly fee are compared in [record label design](/blog/record-label-design-in-house-freelance-or-monthly).",
+  "body_r": "## Как это работает\n| | Проект | Подписка |\n| --- | --- | --- |\n| Цена | Фиксированная за один результат | Одинаковая каждый месяц, от {{price:subscription}} |\n| Для чего | Одна большая вещь с концом | Ровный поток мелких и средних задач |\n| Правки | Входят два круга | Без лимита в рамках одного брифа |\n| Скорость | План по неделям | 2-3 рабочих дня на задачу |\n| Остановка | Когда работа сдана | Пауза или отмена в любой момент |\n\n## Посчитай до подписки\nВыпиши дизайн, который понадобился за последние два месяца. Настоящие задачи, а не мечты.\n\n- **От одной до четырёх задач в месяц:** дешевле проекты\n- **Пять-семь:** посчитай цены своих задач, логотипы склоняют к подписке быстрее, чем афиши\n- **Восемь и больше:** подписка, и одна очередь вместо восьми расчётов\n\nПример лейбла с двумя релизами в месяц: две обложки, две петли для Canvas, два набора сторис, афиша и принт на футболку. Это восемь расчётов, восемь согласований и восемь счетов. Или одна строка в бюджете.\n\n## У слова «безлимит» есть мелкий шрифт\nБезлимит задач не значит, что все сразу. У меня задачи стоят в очереди, в работе одна, поэтому в месяц помещается семь-десять. Утвердили её, начинается следующая. Правки к сданной задаче идут в ту же очередь.\n\nЭто честная часть сделки: всегда понятно, что делается прямо сейчас, и никто не обещает десять вещей к завтрашнему дню.\n\n!> Задай любому сервису по подписке три вопроса: сколько задач идёт одновременно, что считается одной задачей и кто именно рисует. Ответы объяснят цену.\n\n## Когда подписка - плохая идея\n1. Нужен большой сайт и ничего после него\n2. С твоей стороны некому отвечать в течение недели. Очередь встанет, а месяц пройдёт\n3. Ещё не решено, что вообще делать. Начни с [брифа](/ru/blog/kak-napisat-brif-dizayneru)\n\n## Как выжать из месяца максимум\n- [ ] Ставь задачи в очередь заранее, а не вечером, когда они нужны\n- [ ] Одна задача, один бриф, один согласующий\n- [ ] Дели крупное: сначала идея, потом страницы\n- [ ] Впереди тихий месяц? Поставь на паузу\n\nЛейблу проще всего собрать очередь по календарю: возьми [чек-лист релиза](/ru/blog/oformlenie-reliza-chek-list) и разложи его по датам каждого артиста. Штат, фрилансеров и подписку я сравнил в статье [дизайн для лейбла](/ru/blog/dizayn-dlya-leybla-shtat-frilans-ili-podpiska).",
   "faq": [
    {
     "q": "What counts as one task in a design subscription?",
@@ -560,7 +573,8 @@
  {
   "slug": "what-files-should-a-designer-give-you",
   "slug_r": "kakie-faily-dolzhen-otdat-dizayner",
-  "status": "draft",
+  "status": "published",
+  "published_at": "2026-12-26T09:44:00.000Z",
   "cat": "process",
   "title": "What files should a designer give you?",
   "title_r": "Какие файлы должен отдать дизайнер?",
@@ -602,7 +616,8 @@
  {
   "slug": "who-owns-album-artwork-and-band-logo",
   "slug_r": "komu-prinadlezhit-oblozhka-i-logotip-gruppy",
-  "status": "draft",
+  "status": "published",
+  "published_at": "2026-12-26T09:53:00.000Z",
   "cat": "artists",
   "title": "Who owns the album artwork and the band logo?",
   "title_r": "Кому принадлежит обложка альбома и логотип группы?",
@@ -643,6 +658,245 @@
   "cover_alt": "Copyright sign with a red tag that says yours",
   "cover_alt_r": "Знак авторского права с красной биркой «твоё»",
   "service": "cover",
+  "works": [],
+  "pinned": false,
+  "old_slugs": []
+ },
+ {
+  "slug": "album-cover-price",
+  "slug_r": "skolko-stoit-oblozhka-alboma",
+  "status": "published",
+  "published_at": "2026-12-26T09:58:00.000Z",
+  "cat": "artists",
+  "title": "How much does an album cover cost?",
+  "title_r": "Сколько стоит обложка альбома или трека?",
+  "lead": "A cover for a single or an EP starts from {{price:cover}} with me, with every crop for stores and socials. Elsewhere, in December 2026, offers started from $75 to $500. The gap comes from three things: whether the picture is drawn for you, how many versions you get, and who owns it afterwards.",
+  "lead_r": "Обложка для сингла или EP у меня стоит от {{price:cover}}, вместе со всеми кадрами для площадок и соцсетей. На других площадках в декабре 2026 года предложения начинались от 75 до 500 долларов. Разницу дают три вещи: рисуют ли картинку для тебя, сколько версий ты получишь и чьей она станет потом.",
+  "body": "## What the market asks\nHere are three public offers from December 2026. These are single examples, not an average, but they show the spread.\n\n| Where | Starting price | What it says |\n| --- | --- | --- |\n| Fiverr, one seller | $75 | One week of work, back cover and spine cost extra |\n| Behance, one designer | $150 | A concept for a musician or an indie label |\n| Dribbble, one illustrator | $500 | Front cover, 2 to 5 weeks, print-ready files |\n\nSo “a cover” can mean very different things. Before you compare prices, compare the lists.\n\n## Four kinds of cover, from cheap to expensive\n1. **Template.** Your name on a ready picture. Fast, and somebody else already has the same one.\n2. **Your photo, well set.** Colour, crop and type do the work. Often the best value for a single.\n3. **Collage or 3D.** A picture built from many parts. More hours, more freedom.\n4. **Illustration from zero.** Every detail is drawn for this record. The most expensive one, and the one that also carries vinyl and a shirt.\n\nYou do not always need the fourth. A debut single with a strong photo can live happily in the second row.\n\n## What changes the price\n- **A drawn picture instead of a photo.** Hours of drawing are the main cost\n- **Your own lettering.** A title drawn by hand is a small logo of its own\n- **Print.** A CD booklet, a sleeve or a gatefold is several layouts, not one\n- **Movement.** A [Spotify Canvas](/blog/spotify-canvas-guide) made from the cover starts from {{price:canvas}}\n- **A date very close.** Less time means fewer directions to choose from\n\n## One cover or the whole release\nIf you know you will need more than a square, count the set. It is cheaper to plan one picture for everything than to stretch a finished square later.\n\n| You need | With me from |\n| --- | --- |\n| Only the cover with all crops | {{price:cover}} |\n| Single: cover, Canvas, three stories | {{price:single}} |\n| Release kit: cover, promo, social pack, one merch design | {{price:release-kit}} |\n\nWhat goes into each set is on the [price list](/prices).\n\n!> Ask one question before you pay: “Can I print this on a shirt?” If the answer is “that costs extra”, you are buying a licence, not the cover. More in [who owns the artwork](/blog/who-owns-album-artwork-and-band-logo).\n\n## How to spend less and not regret it\n- [ ] Send the track and two lines of lyrics, not “something dark”\n- [ ] Give three references and say what you like in each\n- [ ] List every place it will be published, print included\n- [ ] Let one person collect all comments into one message\n- [ ] Order before you announce the date\n\nThe exact pixels are in [album cover size and formats](/blog/album-cover-size-and-formats).",
+  "body_r": "## Сколько просят на рынке\nВот три открытых предложения за декабрь 2026 года. Это отдельные примеры, а не среднее, но разброс виден.\n\n| Где | Цена от | Что обещают |\n| --- | --- | --- |\n| Fiverr, один продавец | 75 $ | Неделя работы, задник и корешок за доплату |\n| Behance, один дизайнер | 150 $ | Концепт для музыканта или инди-лейбла |\n| Dribbble, один иллюстратор | 500 $ | Лицевая сторона, 2-5 недель, файлы для печати |\n\nСловом «обложка» называют очень разные вещи. Поэтому сравнивай не цены, а списки того, что входит.\n\n## Четыре вида обложек, от дешёвых к дорогим\n1. **Шаблон.** Твоё имя на готовой картинке. Быстро, но такая же уже есть у кого-то ещё.\n2. **Твоё фото с хорошей подачей.** Всё делают цвет, кадр и шрифт. Для сингла часто лучший вариант за свои деньги.\n3. **Коллаж или 3D.** Картинка из множества частей. Больше часов, больше свободы.\n4. **Иллюстрация с нуля.** Каждая деталь нарисована под эту запись. Дороже всего, зато она вытянет и винил, и футболку.\n\nЧетвёртый вид нужен не всегда. Дебютный сингл с сильным фото прекрасно живёт во второй строке.\n\n## От чего меняется цена\n- **Рисунок вместо фото.** Часы рисования и есть главная часть цены\n- **Своя надпись.** Нарисованное название - это маленький отдельный логотип\n- **Печать.** Буклет CD, конверт или разворот - это несколько макетов, а не один\n- **Движение.** [Canvas для Spotify](/ru/blog/spotify-canvas-gid) из обложки стоит от {{price:canvas}}\n- **Близкая дата.** Чем меньше времени, тем меньше вариантов на выбор\n\n## Одна обложка или весь релиз\nЕсли понятно, что квадратом дело не кончится, считай набор. Придумать один образ сразу для всего дешевле, чем потом растягивать готовый квадрат.\n\n| Что нужно | У меня от |\n| --- | --- |\n| Только обложка со всеми кадрами | {{price:cover}} |\n| Сингл: обложка, Canvas, три сторис | {{price:single}} |\n| Комплект к релизу: обложка, промо, соцсети, один принт | {{price:release-kit}} |\n\nЧто входит в каждый набор, написано в [ценах](/ru/prices).\n\n!> Перед оплатой задай один вопрос: «Можно напечатать это на футболке?» Если в ответ слышишь «за доплату», ты покупаешь лицензию, а не обложку. Подробнее: [кому принадлежит обложка](/ru/blog/komu-prinadlezhit-oblozhka-i-logotip-gruppy).\n\n## Как потратить меньше и не пожалеть\n- [ ] Пришли трек и две строчки текста, а не «что-нибудь мрачное»\n- [ ] Дай три референса и напиши, что нравится в каждом\n- [ ] Перечисли все места, где выйдет обложка, включая печать\n- [ ] Пусть один человек собирает все правки в одно сообщение\n- [ ] Заказывай до того, как объявишь дату\n\nТочные пиксели ищи в статье [размер обложки альбома](/ru/blog/razmer-oblozhki-alboma).",
+  "faq": [
+   {
+    "q": "Is a cover for a single cheaper than for an album?",
+    "a": "The front picture takes the same work. An album costs more when it needs a booklet, a back cover or a vinyl sleeve on top.",
+    "qr": "Обложка сингла дешевле, чем обложка альбома?",
+    "ar": "Сама картинка требует той же работы. Альбом выходит дороже, когда к ней нужны буклет, задник или конверт для винила."
+   },
+   {
+    "q": "Can I use an AI picture as a cover?",
+    "a": "Check two things first: the rules of your distributor and the terms of the service that made the picture. As a sketch that shows a mood to a designer it works well.",
+    "qr": "Можно поставить на обложку картинку из нейросети?",
+    "ar": "Сначала проверь две вещи: правила своего дистрибьютора и условия сервиса, который сделал картинку. Как эскиз, который показывает дизайнеру настроение, она подходит отлично."
+   },
+   {
+    "q": "How many changes are included?",
+    "a": "Two rounds. A round is one message with everything you want to change, from one person who decides.",
+    "qr": "Сколько правок входит?",
+    "ar": "Два круга. Круг - это одно сообщение со всеми правками от одного человека, который принимает решение."
+   }
+  ],
+  "seo": {
+   "t": "How much does an album cover cost? Prices and what is in them",
+   "tr": "Сколько стоит обложка альбома или трека: цены и что в них входит",
+   "d": "",
+   "dr": "",
+   "q": "album cover design cost, how much does album cover art cost, album cover designer price",
+   "qr": "сколько стоит обложка альбома, обложка для трека цена, заказать обложку альбома"
+  },
+  "cover_url": "/work/blog/16-cover-price.webp",
+  "og_url": "/work/blog/16-cover-price-og.jpg",
+  "cover_alt": "Square cover with a price sticker",
+  "cover_alt_r": "Квадратная обложка с наклейкой цены",
+  "service": "cover",
+  "works": [],
+  "pinned": false,
+  "old_slugs": []
+ },
+ {
+  "slug": "how-much-does-an-artist-website-cost",
+  "slug_r": "skolko-stoit-sait-artista",
+  "status": "published",
+  "published_at": "2026-12-26T09:57:00.000Z",
+  "cat": "artists",
+  "title": "How much does an artist website cost?",
+  "title_r": "Сколько стоит сайт артиста или группы?",
+  "lead": "A site builder for musicians costs about 10 to 25 dollars a month and one weekend of yours. A custom artist website starts from {{price:artist-site}} with me: design, build and launch. Choose the builder until people ask for tickets and merch. Choose custom when the site has to feel like your music.",
+  "lead_r": "Конструктор для музыкантов стоит примерно 10-25 долларов в месяц и одни твои выходные. Сайт на заказ у меня стоит от {{price:artist-site}}: дизайн, сборка и запуск. Бери конструктор, пока у тебя не начали спрашивать билеты и мерч. Заказывай сайт, когда он должен ощущаться как твоя музыка.",
+  "body": "## Two honest options\n| | Site builder | Custom website |\n| --- | --- | --- |\n| Price | A monthly fee, for as long as the site lives | One project, from {{price:artist-site}} |\n| Who does the work | You | A designer |\n| Look | A template you share with other bands | Drawn for your project only |\n| Hidden pages, drops, eras | Only what the service allows | Whatever you can think of |\n| If you stop paying | The site goes away | The code and files stay yours |\n\nAn example of the first column: in December 2026 [Bandzoogle](https://bandzoogle.com/pricing), a builder made for musicians, asks 11, 17 or 22 dollars a month for its website plans, a little less if you pay for a year.\n\nDo the sum for three years, not for one month. Then add your own evenings, because in a builder you are the designer.\n\n## What the price of a custom site is made of\n1. **Idea.** What a fan feels in the first five seconds, and what they do next\n2. **Design.** Phone first: that is where people open a link from a story\n3. **Build.** Fast pages, releases, tour dates, merch, a form for the mailing list\n4. **Admin.** So you add a concert yourself, on the train, in a minute\n5. **Launch.** Domain, search settings, a check on real phones\n\n## What makes it more expensive\n- A shop with its own cart instead of a link to the store you already use\n- Closed content for fans with accounts\n- 3D, games and other things that move\n- A second language with its own texts\n- No photos, no texts and no logo on the first day\n\n## What you can leave for later\n- [ ] A news section. Nobody updates it after the second month\n- [ ] A photo gallery with forty pictures. Six good ones are enough\n- [ ] Your own player. Links to streaming services do the job\n- [ ] A shop, until the first shirt exists\n\n!> Buy the domain yourself and keep it in your own account. Designers, managers and labels change. The address on your posters should not.\n\n## Which one is for you\n**Take a builder** if you have a first EP, a couple of local shows and no visual style yet. Spend the money on the [logo](/blog/how-much-does-a-band-logo-cost) and the cover, they will be seen more often.\n\n**Order a site** if you are going on tour, sell merch, or build a world around the project and a template would kill it.\n\n**Order everything at once** if you are starting from zero or changing your image: a logo, a style and a website drawn together start from {{price:turnkey}}. The full list is in [prices](/prices).\n\nStill not sure you need one at all? Start with [website or Instagram](/blog/artist-website-vs-instagram).",
+  "body_r": "## Два честных варианта\n| | Конструктор | Сайт на заказ |\n| --- | --- | --- |\n| Цена | Платишь каждый месяц, пока сайт живёт | Один проект, от {{price:artist-site}} |\n| Кто делает | Ты | Дизайнер |\n| Вид | Шаблон, такой же, как у других групп | Нарисован только под твой проект |\n| Скрытые страницы, дропы, эры | Только то, что разрешает сервис | Всё, что придумаешь |\n| Перестал платить | Сайт исчезает | Код и файлы остаются у тебя |\n\nПример для первой колонки: в декабре 2026 года [Bandzoogle](https://bandzoogle.com/pricing), конструктор специально для музыкантов, просит за сайт 11, 17 или 22 доллара в месяц. При оплате за год чуть меньше.\n\nСчитай сразу за три года, а не за месяц. И прибавь свои вечера: в конструкторе дизайнер - это ты.\n\n## Из чего складывается цена сайта на заказ\n1. **Идея.** Что фанат чувствует в первые пять секунд и что делает дальше\n2. **Дизайн.** Сначала телефон: именно с него открывают ссылку из сторис\n3. **Сборка.** Быстрые страницы, релизы, даты тура, мерч, форма для рассылки\n4. **Админка.** Чтобы добавить концерт самому, в поезде и за минуту\n5. **Запуск.** Домен, настройки для поиска, проверка на живых телефонах\n\n## Что поднимает цену\n- Магазин со своей корзиной вместо ссылки на тот, где ты уже продаёшь\n- Закрытые материалы для фанатов и личные кабинеты\n- 3D, игры и всё, что двигается\n- Второй язык со своими текстами\n- Ни фото, ни текстов, ни логотипа в первый день\n\n## Что можно отложить\n- [ ] Раздел новостей. После второго месяца его никто не обновляет\n- [ ] Галерею на сорок фото. Хватит шести хороших\n- [ ] Собственный плеер. Со своей задачей справятся ссылки на стриминги\n- [ ] Магазин, пока нет первой футболки\n\n!> Купи домен сам и держи его в своём аккаунте. Дизайнеры, менеджеры и лейблы меняются. Адрес на афишах меняться не должен.\n\n## Что подойдёт тебе\n**Бери конструктор**, если у тебя первый EP, пара концертов в своём городе и ещё нет стиля. Деньги лучше вложить в [логотип](/ru/blog/skolko-stoit-logotip-gruppy) и обложку: их увидят чаще.\n\n**Заказывай сайт**, если едешь в тур, продаёшь мерч или строишь вокруг проекта свой мир, который шаблон убьёт.\n\n**Заказывай всё сразу**, если начинаешь с нуля или меняешь образ: логотип, стиль и сайт, нарисованные вместе, стоят от {{price:turnkey}}. Полный список в [ценах](/ru/prices).\n\nНе уверен, что сайт вообще нужен? Начни со статьи [сайт или Instagram](/ru/blog/sait-artista-ili-instagram).",
+  "faq": [
+   {
+    "q": "Do I pay for hosting every month?",
+    "a": "It depends on the site and its traffic. Before the start you get a list of all paid services: what they cost and who pays for them.",
+    "qr": "Нужно ли каждый месяц платить за хостинг?",
+    "ar": "Зависит от сайта и трафика. До старта ты получаешь список всех платных сервисов: сколько стоят и кто за них платит."
+   },
+   {
+    "q": "Can I add concerts and releases myself?",
+    "a": "Yes. Tour dates, releases and merch change in a simple admin, without a developer.",
+    "qr": "Смогу ли я сам добавлять концерты и релизы?",
+    "ar": "Да. Даты тура, релизы и мерч меняются в простой админке, без разработчика."
+   },
+   {
+    "q": "Do I get the code?",
+    "a": "Yes. After the final payment the code, the design files and all copyright in the finished work are yours.",
+    "qr": "Код останется у меня?",
+    "ar": "Да. После полной оплаты код, файлы дизайна и все авторские права на готовую работу твои."
+   }
+  ],
+  "seo": {
+   "t": "How much does an artist or band website cost?",
+   "tr": "Сколько стоит сайт артиста или группы: конструктор и заказ",
+   "d": "",
+   "dr": "",
+   "q": "band website cost, artist website price, musician website designer, custom band website",
+   "qr": "сколько стоит сайт артиста, сайт для группы цена, заказать сайт музыканту"
+  },
+  "cover_url": "/work/blog/17-artist-site-cost.webp",
+  "og_url": "/work/blog/17-artist-site-cost-og.jpg",
+  "cover_alt": "Browser window with a tour ticket and a price",
+  "cover_alt_r": "Окно браузера с билетом тура и ценой",
+  "service": "artist-site",
+  "works": [],
+  "pinned": false,
+  "old_slugs": []
+ },
+ {
+  "slug": "record-label-design-in-house-freelance-or-monthly",
+  "slug_r": "dizayn-dlya-leybla-shtat-frilans-ili-podpiska",
+  "status": "published",
+  "published_at": "2026-12-26T09:56:00.000Z",
+  "cat": "artists",
+  "title": "Record label design: in-house, freelancers or monthly?",
+  "title_r": "Дизайн для лейбла: штат, фрилансеры или подписка?",
+  "lead": "Count your releases. Up to one a month: order by project. Two or three a month: one designer on a flat fee, from {{price:subscription}} a month with me. Daily work for a big roster: hire a person. The most expensive option is five freelancers at once, because somebody at the label becomes their manager.",
+  "lead_r": "Посчитай релизы. До одного в месяц: заказывай проектами. Два-три в месяц: один дизайнер за фиксированную сумму, у меня от {{price:subscription}} в месяц. Ежедневная работа на большой ростер: бери человека в штат. Дороже всего выходят пять фрилансеров сразу, потому что кто-то на лейбле становится их менеджером.",
+  "body": "## The three ways side by side\n| | In-house | Freelancers | Monthly retainer |\n| --- | --- | --- | --- |\n| You pay for | A working month | Each task | A queue of tasks |\n| Quiet month | You still pay | You pay nothing | You pause |\n| One look across the roster | Yes | Only with a strict guide | Yes |\n| Who manages | You | You, five times over | One chat, one queue |\n| Weak point | Holidays and one taste | Every one starts from zero | One task at a time |\n\n## What an in-house designer really costs\nA salary is only part of it. Eurostat puts the average hour of work in the EU at €34.9 for the employer in 2025, from €12.0 in Bulgaria to €56.8 in Luxembourg. That covers all professions, not designers in particular. [Source](https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260331-2)\n\nWith 160 hours a month that makes about €5,600. Half a position is about €2,800. Put your own country into the same sum before you write the vacancy.\n\nIt is worth it when there is work every single day: a store, daily posts, videos, events.\n\n## Do the maths for two releases a month\nBy my starting prices:\n\n| Item | From |\n| --- | --- |\n| Release kit for the first artist | {{price:release-kit}} |\n| Release kit for the second artist | {{price:release-kit}} |\n| Gig poster | {{price:poster}} |\n| The same month on a retainer | {{price:subscription}} |\n\nTwo kits and a poster are about nine tasks: two covers, two sets of promo visuals, two social packs, two merch designs, one poster. A month has room for seven to ten. So near two releases a month the prices meet, and after that the flat fee wins.\n\n## Where freelancers quietly cost more\n- **Search.** Every new person means a portfolio check, a test and a conversation about rights\n- **Memory.** Nobody remembers why the last cover was green\n- **Files.** Sources stay on five laptops\n- **Style.** Five hands, five labels\n\nOne good freelancer who knows the roster has none of these problems. Then it is no longer “freelancers”, it is a retainer without a name.\n\n!> Whatever you choose, write down who owns the files and when the rights pass to the label. Do it before the first cover, not before the reissue.\n\n## When a retainer is not for you\n1. Fewer than two releases a month and no merch. Take a [release kit](/prices)\n2. Ten things have to be ready on the same day. With me one task is in work at a time\n3. Nobody at the label can answer within a day. The queue stands still and the month goes by\n\n## What to check in your roster first\nDo not start with the choice of a designer. Start with what is broken: logos at avatar size, missing Canvas loops, covers cut by platforms. On the [page for labels](/labels) there are ten questions, two minutes, and a free written audit after them.\n\nIf the monthly option looks right, read [how a subscription works](/blog/design-subscription-vs-project) and [what a designer needs from you for each release](/blog/what-a-designer-needs-from-a-label).",
+  "body_r": "## Три варианта рядом\n| | Штат | Фрилансеры | Подписка |\n| --- | --- | --- | --- |\n| За что платишь | За рабочий месяц | За каждую задачу | За очередь задач |\n| Тихий месяц | Всё равно платишь | Не платишь | Ставишь на паузу |\n| Единый вид ростера | Да | Только со строгим гайдом | Да |\n| Кто управляет | Ты | Ты, пять раз подряд | Один чат, одна очередь |\n| Слабое место | Отпуск и один вкус на всех | Каждый начинает с нуля | Одна задача за раз |\n\n## Сколько на самом деле стоит дизайнер в штате\nЗарплата - только часть. По данным Eurostat, час работы в ЕС в 2025 году обходился работодателю в среднем в 34,9 €: от 12,0 € в Болгарии до 56,8 € в Люксембурге. Это по всем профессиям, а не именно по дизайнерам. [Источник](https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260331-2)\n\nПри 160 часах в месяц выходит около 5 600 €. Полставки - около 2 800 €. Подставь цифры своей страны, прежде чем открывать вакансию.\n\nШтат оправдан, когда работа есть каждый день: магазин, ежедневные посты, видео, концерты.\n\n## Посчитаем месяц с двумя релизами\nПо моим ценам «от»:\n\n| Что | От |\n| --- | --- |\n| Комплект к релизу первого артиста | {{price:release-kit}} |\n| Комплект к релизу второго артиста | {{price:release-kit}} |\n| Афиша | {{price:poster}} |\n| Тот же месяц по подписке | {{price:subscription}} |\n\nДва комплекта и афиша - это около девяти задач: две обложки, два набора промо, два пакета для соцсетей, два принта и афиша. В месяц помещается семь-десять. Значит, на двух релизах цены сходятся, а дальше выгоднее подписка.\n\n## Где фрилансеры незаметно дорожают\n- **Поиск.** Каждый новый человек - это просмотр портфолио, проба и разговор о правах\n- **Память.** Никто не помнит, почему прошлая обложка была зелёной\n- **Файлы.** Исходники лежат на пяти ноутбуках\n- **Стиль.** Пять рук, пять разных лейблов\n\nС одним хорошим фрилансером, который знает ростер, этих проблем нет. Только это уже не «фрилансеры», а подписка без названия.\n\n!> Что бы ты ни выбрал, запиши, чьи файлы и когда права переходят к лейблу. До первой обложки, а не перед переизданием.\n\n## Когда подписка не нужна\n1. Меньше двух релизов в месяц и нет мерча. Возьми [комплект к релизу](/ru/prices)\n2. Десять вещей нужны в один день. У меня в работе одна задача за раз\n3. На лейбле некому ответить в течение дня. Очередь стоит, а месяц идёт\n\n## Что сначала проверить в ростере\nНачинай не с выбора дизайнера, а с того, что сломано: логотипы в размере аватарки, треки без Canvas, обложки, которые режут площадки. На [странице для лейблов](/ru/labels) есть десять вопросов на две минуты, а после них бесплатный письменный разбор.\n\nЕсли подходит подписка, прочти, [как она устроена](/ru/blog/dizayn-po-podpiske-ili-proekt) и [что дизайнеру нужно от лейбла на каждый релиз](/ru/blog/chto-dizayneru-nuzhno-ot-leybla).",
+  "faq": [
+   {
+    "q": "Will every artist look the same with one designer?",
+    "a": "No. The label shares rules: grid, place for the logo, print style. Each artist keeps their own type, colour and mood.",
+    "qr": "Не станут ли все артисты одинаковыми с одним дизайнером?",
+    "ar": "Нет. Общими у лейбла остаются правила: сетка, место логотипа, стиль печати. Шрифт, цвет и настроение у каждого свои."
+   },
+   {
+    "q": "Can we start with one release and decide later?",
+    "a": "Yes. One release kit shows how we work together. If more releases follow, you can move to a monthly fee.",
+    "qr": "Можно начать с одного релиза, а потом решить?",
+    "ar": "Да. На одном комплекте видно, как нам работается вместе. Если релизов станет больше, можно перейти на подписку."
+   },
+   {
+    "q": "Who owns the files if we stop?",
+    "a": "The label. All paid work comes with source files and full copyright, sorted by artist and release.",
+    "qr": "Чьи файлы, если мы остановимся?",
+    "ar": "Лейбла. Вся оплаченная работа приходит с исходниками и полными правами, разложенная по артистам и релизам."
+   }
+  ],
+  "seo": {
+   "t": "Record label design: in-house, freelance or monthly?",
+   "tr": "Дизайн для лейбла: штат, фрилансеры или подписка",
+   "d": "",
+   "dr": "",
+   "q": "record label designer, design for record labels, outsource label design, label graphic design cost",
+   "qr": "дизайнер для лейбла, дизайн для музыкального лейбла, сколько стоит дизайнер для лейбла"
+  },
+  "cover_url": "/work/blog/18-label-design-cost.webp",
+  "og_url": "/work/blog/18-label-design-cost-og.jpg",
+  "cover_alt": "Three price tags on one record",
+  "cover_alt_r": "Три ценника на одной пластинке",
+  "service": "subscription",
+  "works": [],
+  "pinned": false,
+  "old_slugs": []
+ },
+ {
+  "slug": "what-a-designer-needs-from-a-label",
+  "slug_r": "chto-dizayneru-nuzhno-ot-leybla",
+  "status": "published",
+  "published_at": "2026-12-26T09:54:00.000Z",
+  "cat": "artists",
+  "title": "What a designer needs from a label for every release",
+  "title_r": "Что дизайнеру нужно от лейбла на каждый релиз",
+  "lead": "One message: artist, exact title, type of release, date, distributor, the track, two lines of lyrics, list of formats, logos and photos, one person who approves, and what must never appear. With it the design can start straight away. Without it the first days go on questions, while the release date stays where it is.",
+  "lead_r": "Одно сообщение: артист, точное название, тип релиза, дата, дистрибьютор, трек, две строчки текста, список форматов, логотипы и фото, один согласующий и то, чего быть не должно. С ним к дизайну можно приступать сразу. Без него первые дни уйдут на вопросы, а дата релиза не сдвинется.",
+  "body": "## The brief you can copy\n```\nArtist:\nTitle, exactly as it is written:\nSingle / EP / album, number of tracks:\nRelease date and time zone:\nDistributor and its deadline for the cover:\nLink to the track, a rough mix is fine:\nTwo lines of lyrics that matter:\nFormats: cover, Canvas, stories, banner, poster, merch:\nLinks to logos and photos, who took the photos:\nWho approves, one name:\nWhat must never appear:\n```\n\nEleven lines. The last one saves more nerves than all the others.\n\n## What gets lost most often\n| Missing | What it leads to |\n| --- | --- |\n| Exact spelling of the title | A finished cover goes back because of one letter or a “feat.” |\n| Name of the photographer | The photo cannot be used on merch |\n| Deadline of the distributor | The cover is ready on time, but not for them |\n| One person who approves | Three opinions that cancel each other out |\n| Parental advisory yes or no | A mark is glued on top of finished art |\n\n## The dates that cannot move\nWork back from release day. Spotify asks labels to deliver music at least seven days before release if you want the song to be [considered by playlist editors](https://support.spotify.com/us/artists/article/pitching-music-and-videos-to-playlist-editors/). That is the last date, not the goal. The cover goes to the distributor together with the audio, so it has to be ready before that.\n\nMy usual plan is three weeks:\n\n1. **T-21:** brief, idea, colours, check of logo and avatars\n2. **T-14:** cover approved, first teaser\n3. **T-10:** cover and audio are with the distributor\n4. **T-3:** Canvas uploaded, countdown running\n5. **Day 0:** posts, banners, stories\n\nThe full list with every file is in the [release checklist](/blog/release-artwork-checklist).\n\n## How to give feedback that works\n- One message with everything, from one person\n- Say what is wrong, not how to draw it: “the name gets lost on dark” is better than “make it red”\n- Sort it: must change, would be nice, just thinking out loud\n- If the artist and the label disagree, agree between yourselves first\n\n!> Send the brief for the next release while the current one is still in progress. The best thing a label can give a designer is a calendar, not a deadline.\n\n## Set it up once for the whole roster\n- [ ] A folder for each artist: logos, photos, fonts, previous covers\n- [ ] One document with spelling: names, features, legal lines\n- [ ] A calendar with all dates for the next three months\n- [ ] A list of formats that every release gets by default\n- [ ] One chat for design, with nothing else in it\n\nIt takes an evening and saves one every release. If it is easier to hand the whole thing over, see [design for labels](/labels) or compare [staff, freelancers and a monthly fee](/blog/record-label-design-in-house-freelance-or-monthly).",
+  "body_r": "## Бриф, который можно скопировать\n```\nАртист:\nНазвание, ровно как пишется:\nСингл / EP / альбом, сколько треков:\nДата релиза и часовой пояс:\nДистрибьютор и его срок для обложки:\nСсылка на трек, можно черновой микс:\nДве важные строчки из текста:\nФорматы: обложка, Canvas, сторис, шапка, афиша, мерч:\nСсылки на логотипы и фото, кто снимал:\nКто утверждает, одно имя:\nЧего быть не должно:\n```\n\nОдиннадцать строк. Последняя бережёт нервы лучше всех остальных.\n\n## Что теряется чаще всего\n| Чего нет | К чему приводит |\n| --- | --- |\n| Точного написания | Готовую обложку возвращают из-за одной буквы или «feat.» |\n| Имени фотографа | Фото нельзя ставить на мерч |\n| Срока дистрибьютора | Обложка готова вовремя, но не для него |\n| Одного согласующего | Три мнения, которые отменяют друг друга |\n| Ответа про Parental Advisory | Значок клеят поверх готовой работы |\n\n## Даты, которые не двигаются\nСчитай назад от дня релиза. Spotify просит присылать музыку минимум за семь дней, если хочешь, чтобы песню [послушали редакторы плейлистов](https://support.spotify.com/us/artists/article/pitching-music-and-videos-to-playlist-editors/). Это крайний срок, а не цель. Обложка уходит дистрибьютору вместе со звуком, значит, готова она должна быть ещё раньше.\n\nМой обычный план - три недели:\n\n1. **T-21:** бриф, идея, цвета, проверка логотипа и аватарок\n2. **T-14:** обложка утверждена, первый тизер\n3. **T-10:** обложка и звук у дистрибьютора\n4. **T-3:** Canvas загружен, идёт отсчёт\n5. **День 0:** посты, шапки, сторис\n\nПолный список файлов есть в [чек-листе релиза](/ru/blog/oformlenie-reliza-chek-list).\n\n## Как давать правки, которые работают\n- Одно сообщение со всем сразу, от одного человека\n- Пиши, что не так, а не как рисовать: «имя теряется на тёмном» лучше, чем «сделай красным»\n- Раздели: обязательно, было бы неплохо, просто мысли вслух\n- Если артист и лейбл не согласны, сначала договоритесь между собой\n\n!> Присылай бриф на следующий релиз, пока текущий ещё в работе. Лучшее, что лейбл может дать дизайнеру, - это календарь, а не дедлайн.\n\n## Настрой один раз на весь ростер\n- [ ] Папка на каждого артиста: логотипы, фото, шрифты, прошлые обложки\n- [ ] Один документ с написанием: имена, фиты, юридические строки\n- [ ] Календарь со всеми датами на три месяца вперёд\n- [ ] Список форматов, которые каждый релиз получает всегда\n- [ ] Отдельный чат для дизайна, где больше ничего нет\n\nУйдёт один вечер, а экономить будешь по вечеру на каждом релизе. Если проще отдать всё целиком, посмотри [дизайн для лейблов](/ru/labels) или сравни [штат, фрилансеров и подписку](/ru/blog/dizayn-dlya-leybla-shtat-frilans-ili-podpiska).",
+  "faq": [
+   {
+    "q": "Can work start before the track is finished?",
+    "a": "Yes. A rough mix and two lines of lyrics are enough for the idea. What cannot wait is the exact title and the date.",
+    "qr": "Можно ли начать, пока трек не готов?",
+    "ar": "Да. Для идеи хватит чернового микса и двух строчек текста. А вот точное название и дата нужны сразу."
+   },
+   {
+    "q": "How many formats does one release need?",
+    "a": "At least a cover, a vertical teaser, a Canvas, three story frames and a banner. Posters and merch are added when there is a tour.",
+    "qr": "Сколько форматов нужно одному релизу?",
+    "ar": "Минимум: обложка, вертикальный тизер, Canvas, три кадра для сторис и шапка. Афиши и мерч добавляются, когда есть тур."
+   }
+  ],
+  "seo": {
+   "t": "Release brief for labels: what a designer needs each time",
+   "tr": "Бриф на релиз: что лейблу прислать дизайнеру",
+   "d": "",
+   "dr": "",
+   "q": "label release brief, release brief template, music release design brief, record label release plan",
+   "qr": "бриф на релиз, шаблон брифа для релиза, что нужно дизайнеру от лейбла"
+  },
+  "cover_url": "/work/blog/19-label-release-brief.webp",
+  "og_url": "/work/blog/19-label-release-brief-og.jpg",
+  "cover_alt": "Parcel label addressed to a designer",
+  "cover_alt_r": "Бирка посылки, адресованной дизайнеру",
+  "service": "release-kit",
+  "works": [],
+  "pinned": false,
+  "old_slugs": []
+ },
+ {
+  "slug": "how-to-choose-a-designer-for-your-band",
+  "slug_r": "kak-vybrat-dizaynera-dlya-gruppy",
+  "status": "published",
+  "published_at": "2026-12-26T09:55:00.000Z",
+  "cat": "artists",
+  "title": "How to choose a designer for your band",
+  "title_r": "Как выбрать дизайнера для группы",
+  "lead": "Look for three things: real work in a mood close to yours, a clear answer about rights and files, and a price with a list of what is inside. Then ask seven questions before you pay. Good designers answer them in one message, and that message tells you more than the portfolio.",
+  "lead_r": "Смотри на три вещи: живые работы с близким тебе настроением, ясный ответ про права и файлы и цену со списком того, что в неё входит. Потом задай семь вопросов до оплаты. Хороший дизайнер ответит одним сообщением, и оно скажет больше, чем портфолио.",
+  "body": "## Where to look\n| Place | Good for | Be careful with |\n| --- | --- | --- |\n| Records and shirts you already love | The designer has proved the taste | They may be booked for months |\n| Instagram, by genre | Seeing dozens of styles in an evening | A nice feed is not a finished project |\n| Behance and Dribbble | Whole projects with a story | Concepts that nobody ordered |\n| Fiverr | A small budget and a simple task | Templates and copies |\n| Bands you play with | An honest story about dates and money | Their style is not yours |\n\nLook into the credits first. A person whose cover you already bought is a better start than any search.\n\n## Seven red flags\n1. **Every logo has the same trick.** You will get it too\n2. **Only mockups, no plain files.** A logo on a smoky wall hides a lot. Ask for black on white\n3. **No small sizes.** Nobody showed how it looks as an avatar\n4. **“Unlimited changes, 24 hours.”** Somewhere in this sentence there is a template\n5. **Silence about rights.** Or a price for them that shows up after the work is done\n6. **Full payment before anything is shown.** Half is normal, everything is a risk\n7. **No questions to you.** Who does not ask about the music will draw their own\n\n> A designer who asks why is cheaper than one who asks nothing.\n\n## Seven questions before you pay\n- [ ] Which of these works is closest to what I need, and why?\n- [ ] Who exactly will draw: you or a team?\n- [ ] How many directions will I see, and how many rounds of changes are included?\n- [ ] When do the rights pass to me, and can I print merch?\n- [ ] Which files do I get, and is the source among them?\n- [ ] What happens to the money if one of us stops?\n- [ ] What do you need from me, and by which day?\n\nCompare the answers, not the prices. The [list of files](/blog/what-files-should-a-designer-give-you) helps to check the fifth one.\n\n## My own answers, so it is fair\n1. I draw, alone, from the first sketch to the final files\n2. Two rounds of changes are included\n3. Half up front, half when you approve the work\n4. If you cancel before the first directions, all the money comes back\n5. After the final payment all rights and source files are yours\n6. The delivery date is agreed before you pay\n\nWhat I do not take: free work “for exposure”, budgets under €50 and anything illegal. All terms are on the [price list](/prices), and what a logo includes is on the [band logos](/band-logos) page.\n\n!> Test with something small. A poster or a sticker shows how a person listens, answers and keeps dates. Then give them the logo.\n\n## A quick way to decide\nTake two designers you like. Send both the same [brief](/blog/how-to-write-a-design-brief). Do not ask for free sketches, ask for questions. Choose the one whose questions made you think.",
+  "body_r": "## Где искать\n| Место | Чем хорошо | О чём помнить |\n| --- | --- | --- |\n| Пластинки и футболки, которые ты уже любишь | Вкус доказан делом | Очередь может быть на месяцы вперёд |\n| Instagram по жанру | За вечер видно десятки стилей | Красивая лента - ещё не законченный проект |\n| Behance и Dribbble | Проекты целиком, с историей | Концепты, которые никто не заказывал |\n| Fiverr | Маленький бюджет и простая задача | Шаблоны и копии |\n| Группы, с которыми ты играешь | Честный рассказ о сроках и деньгах | Их стиль - не твой |\n\nНачни с выходных данных на пластинках. Человек, чью обложку ты уже купил, лучше любого поиска.\n\n## Семь тревожных знаков\n1. **Во всех логотипах один приём.** Тебе достанется он же\n2. **Только мокапы, чистых файлов нет.** Логотип на дымной стене многое прячет. Попроси чёрный на белом\n3. **Нет мелких размеров.** Никто не показал, как знак выглядит в аватарке\n4. **«Безлимит правок за 24 часа».** Где-то в этой фразе прячется шаблон\n5. **Молчание о правах.** Или цена за них, которая всплывает после работы\n6. **Вся оплата до первого показа.** Половина - нормально, вся сумма - риск\n7. **Тебе не задают вопросов.** Кто не спросил о музыке, нарисует свою\n\n> Дизайнер, который спрашивает «зачем», обходится дешевле того, кто не спрашивает ничего.\n\n## Семь вопросов до оплаты\n- [ ] Какая из твоих работ ближе всего к моей задаче и почему?\n- [ ] Кто именно рисует: ты или команда?\n- [ ] Сколько направлений я увижу и сколько кругов правок входит?\n- [ ] Когда права переходят ко мне и можно ли печатать мерч?\n- [ ] Какие файлы я получу и есть ли среди них исходник?\n- [ ] Что будет с деньгами, если кто-то из нас остановится?\n- [ ] Что нужно от меня и к какому дню?\n\nСравнивай ответы, а не цены. Пятый поможет проверить [список файлов](/ru/blog/kakie-faily-dolzhen-otdat-dizayner).\n\n## Мои ответы, чтобы было честно\n1. Рисую я сам, от первого эскиза до финальных файлов\n2. Входят два круга правок\n3. Половина вперёд, половина, когда ты подтвердил работу\n4. Если отменяешь до первых направлений, возвращаю всё\n5. После полной оплаты все права и исходники твои\n6. Срок сдачи согласуем до оплаты\n\nЗа что не берусь: бесплатно «за рекламу», бюджеты до 50 € и всё нелегальное. Все условия в [ценах](/ru/prices), а что входит в логотип, написано на странице [логотипы групп](/ru/band-logos).\n\n!> Проверь на маленьком. По афише или стикеру видно, как человек слушает, отвечает и держит сроки. А потом доверяй логотип.\n\n## Быстрый способ решить\nВозьми двух дизайнеров, которые нравятся. Отправь обоим один и тот же [бриф](/ru/blog/kak-napisat-brif-dizayneru). Проси не бесплатные эскизы, а вопросы. Выбери того, чьи вопросы заставили тебя задуматься.",
+  "faq": [
+   {
+    "q": "Should I ask for a free test sketch?",
+    "a": "Better not. You will see the least careful work of that person. Ask for a small paid task or for questions about your brief.",
+    "qr": "Стоит ли просить бесплатный пробный эскиз?",
+    "ar": "Лучше нет. Ты увидишь самую небрежную работу этого человека. Попроси маленькую платную задачу или вопросы к твоему брифу."
+   },
+   {
+    "q": "Does the designer have to work in my genre?",
+    "a": "It helps, but it is not required. More important is that they ask about the genre and show they can work in more than one mood.",
+    "qr": "Обязательно ли дизайнеру работать в моём жанре?",
+    "ar": "Помогает, но не обязательно. Важнее, что он расспрашивает о жанре и умеет работать не в одном настроении."
+   },
+   {
+    "q": "One designer for everything or different ones?",
+    "a": "One for the logo and the style. Later others can make posters and merch, if there is a guide and source files.",
+    "qr": "Один дизайнер на всё или разные?",
+    "ar": "Логотип и стиль лучше отдать одному. Потом афиши и мерч могут делать и другие, если есть гайд и исходники."
+   }
+  ],
+  "seo": {
+   "t": "How to choose a designer for your band: 7 red flags",
+   "tr": "Как выбрать дизайнера для группы: 7 тревожных знаков",
+   "d": "",
+   "dr": "",
+   "q": "band logo designer, hire a band logo designer, album cover designer for hire, where to find a designer for a band",
+   "qr": "где найти дизайнера для группы, дизайнер логотипов для групп, как выбрать дизайнера"
+  },
+  "cover_url": "/work/blog/20-choose-designer.webp",
+  "og_url": "/work/blog/20-choose-designer-og.jpg",
+  "cover_alt": "Red flag stuck into a portfolio",
+  "cover_alt_r": "Красный флаг, воткнутый в портфолио",
+  "service": "band-logo",
   "works": [],
   "pinned": false,
   "old_slugs": []
@@ -1112,35 +1366,6 @@
   "old_slugs": []
  },
  {
-  "slug": "how-to-choose-a-designer-red-flags-in-a-portfolio",
-  "slug_r": "kak-vybrat-dizaynera-trevozhnye-znaki-v-portfolio",
-  "status": "idea",
-  "cat": "process",
-  "title": "How to choose a designer: red flags in a portfolio",
-  "title_r": "Как выбрать дизайнера: тревожные знаки в портфолио",
-  "lead": "",
-  "lead_r": "",
-  "body": "",
-  "body_r": "",
-  "faq": [],
-  "seo": {
-   "t": "",
-   "tr": "",
-   "d": "",
-   "dr": "",
-   "q": "how to choose a designer",
-   "qr": "как выбрать дизайнера"
-  },
-  "cover_url": "",
-  "og_url": "",
-  "cover_alt": "",
-  "cover_alt_r": "",
-  "service": "",
-  "works": [],
-  "pinned": false,
-  "old_slugs": []
- },
- {
   "slug": "how-i-use-ai-in-design-and-where-i-do-not",
   "slug_r": "gde-ya-ispolzuyu-ii-v-dizayne-a-gde-net",
   "status": "idea",
@@ -1281,122 +1506,6 @@
   "cover_alt": "",
   "cover_alt_r": "",
   "service": "",
-  "works": [],
-  "pinned": false,
-  "old_slugs": []
- },
- {
-  "slug": "album-cover-price-from-a-25-gig-to-a-750-illustration",
-  "slug_r": "skolko-stoit-oblozhka-alboma-ot-25-do-750",
-  "status": "idea",
-  "cat": "artists",
-  "title": "Album cover price: from a €25 gig to a €750 illustration",
-  "title_r": "Сколько стоит обложка альбома: от 25 € до 750 €",
-  "lead": "",
-  "lead_r": "",
-  "body": "",
-  "body_r": "",
-  "faq": [],
-  "seo": {
-   "t": "",
-   "tr": "",
-   "d": "",
-   "dr": "",
-   "q": "album cover design cost",
-   "qr": "сколько стоит обложка альбома"
-  },
-  "cover_url": "",
-  "og_url": "",
-  "cover_alt": "",
-  "cover_alt_r": "",
-  "service": "cover",
-  "works": [],
-  "pinned": false,
-  "old_slugs": []
- },
- {
-  "slug": "label-design-in-house-freelance-or-monthly-what-costs-less",
-  "slug_r": "dizayn-leybla-shtat-frilansery-ili-podpiska",
-  "status": "idea",
-  "cat": "artists",
-  "title": "Label design in-house, freelance or monthly: what costs less",
-  "title_r": "Дизайн лейбла: штат, фрилансеры или подписка",
-  "lead": "",
-  "lead_r": "",
-  "body": "",
-  "body_r": "",
-  "faq": [],
-  "seo": {
-   "t": "",
-   "tr": "",
-   "d": "",
-   "dr": "",
-   "q": "record label designer",
-   "qr": "дизайнер для лейбла"
-  },
-  "cover_url": "",
-  "og_url": "",
-  "cover_alt": "",
-  "cover_alt_r": "",
-  "service": "subscription",
-  "works": [],
-  "pinned": false,
-  "old_slugs": []
- },
- {
-  "slug": "how-much-does-an-artist-website-cost",
-  "slug_r": "skolko-stoit-sayt-artista",
-  "status": "idea",
-  "cat": "artists",
-  "title": "How much does an artist website cost",
-  "title_r": "Сколько стоит сайт артиста",
-  "lead": "",
-  "lead_r": "",
-  "body": "",
-  "body_r": "",
-  "faq": [],
-  "seo": {
-   "t": "",
-   "tr": "",
-   "d": "",
-   "dr": "",
-   "q": "band website cost",
-   "qr": "сколько стоит сайт для группы"
-  },
-  "cover_url": "",
-  "og_url": "",
-  "cover_alt": "",
-  "cover_alt_r": "",
-  "service": "artist-site",
-  "works": [],
-  "pinned": false,
-  "old_slugs": []
- },
- {
-  "slug": "what-a-designer-needs-from-a-label-for-every-release",
-  "slug_r": "chto-dizayneru-nuzhno-ot-leybla-na-kazhdyy-reliz",
-  "status": "idea",
-  "cat": "artists",
-  "title": "What a designer needs from a label for every release",
-  "title_r": "Что дизайнеру нужно от лейбла на каждый релиз",
-  "lead": "",
-  "lead_r": "",
-  "body": "",
-  "body_r": "",
-  "faq": [],
-  "seo": {
-   "t": "",
-   "tr": "",
-   "d": "",
-   "dr": "",
-   "q": "label release brief",
-   "qr": "бриф для дизайнера от лейбла"
-  },
-  "cover_url": "",
-  "og_url": "",
-  "cover_alt": "",
-  "cover_alt_r": "",
-  "service": "subscription",
   "works": [],
   "pinned": false,
   "old_slugs": []

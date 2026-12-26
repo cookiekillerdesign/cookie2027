@@ -8,6 +8,7 @@ seo_t: Does an artist need a website if there is Instagram?
 seo_tr: Нужен ли артисту сайт, если есть Instagram
 cover_alt: At sign with an arrow pointing to a dot com address
 cover_alt_r: Знак собаки и стрелка к адресу сайта
+at: 2026-12-26T09:48:00Z
 === EN
 # Does an artist need a website if there is Instagram?
 > Yes, once you sell something: tickets, merch, a tour, a sync licence. Instagram is where people meet you. A website is where they find dates, buy without a detour and leave an email that no algorithm can take away. Before the first tour, one good page is enough.
@@ -53,7 +54,7 @@ A larger site makes sense when the project has a **world**: eras, characters, vi
 
 !> Register the domain in your own name today, even if the site comes in a year. It is the cheapest item on this list.
 
-Not sure about the size? Read [landing page or multi-page site](/blog/landing-page-or-multi-page-website).
+Ready to count? See [what an artist website costs](/blog/how-much-does-an-artist-website-cost).
 === RU
 # Нужен ли артисту сайт, если есть Instagram?
 > Да, как только ты что-то продаёшь: билеты, мерч, тур, музыку в кино. В Instagram с тобой знакомятся. На сайте находят даты, покупают без лишних шагов и оставляют почту, которую не отнимет алгоритм. До первого тура хватит одной хорошей страницы.
@@ -99,7 +100,7 @@ Not sure about the size? Read [landing page or multi-page site](/blog/landing-pa
 
 !> Зарегистрируй домен на себя сегодня, даже если сайт будет через год. Это самый дешёвый пункт в списке.
 
-Не уверен с объёмом? Смотри [лендинг или многостраничный сайт](/ru/blog/lending-ili-mnogostranichnyi-sait).
+Готов считать? Смотри, [сколько стоит сайт артиста](/ru/blog/skolko-stoit-sait-artista).
 === FAQ
 Q: How much does an artist website cost?
 A: From {{price:artist-site}} for releases, tours, merch and closed drops in one place, designed, built and launched.

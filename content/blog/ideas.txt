@@ -14,13 +14,8 @@ brands | product | MVP design: what to draw first and what to skip | Дизай�
 brands | branding | Packaging and labels: how to stand out on a shelf | Упаковка и этикетка: как не потеряться на полке | packaging design | дизайн упаковки
 brands | product | UX audit: how to find why users leave | UX-аудит: как найти, почему уходят пользователи | ux audit | ux аудит
 process | | How to give feedback to a designer | Как давать правки дизайнеру | design feedback | как давать правки дизайнеру
-process | | How to choose a designer: red flags in a portfolio | Как выбрать дизайнера: тревожные знаки в портфолио | how to choose a designer | как выбрать дизайнера
 process | | How I use AI in design and where I do not | Где я использую ИИ в дизайне, а где нет | ai in graphic design | ии в дизайне
 process | | Fonts and licences: what you can use for free | Шрифты и лицензии: что можно брать бесплатно | font licence | лицензия на шрифт
 life | | Double life: product designer by day, metal logos by night | Двойная жизнь: днём продукты, ночью метал-логотипы | |
 life | | What teaching UX taught me about my own work | Чему преподавание UX научило меня самого | |
 life | | Playlist I draw logos to | Плейлист, под который я рисую логотипы | |
-artists | cover | Album cover price: from a €25 gig to a €750 illustration | Сколько стоит обложка альбома: от 25 € до 750 € | album cover design cost | сколько стоит обложка альбома
-artists | subscription | Label design in-house, freelance or monthly: what costs less | Дизайн лейбла: штат, фрилансеры или подписка | record label designer | дизайнер для лейбла
-artists | artist-site | How much does an artist website cost | Сколько стоит сайт артиста | band website cost | сколько стоит сайт для группы
-artists | subscription | What a designer needs from a label for every release | Что дизайнеру нужно от лейбла на каждый релиз | label release brief | бриф для дизайнера от лейбла

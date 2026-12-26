@@ -8,6 +8,7 @@ seo_t: What files should a designer give you? A checklist by project
 seo_tr: Какие файлы должен отдать дизайнер: чек-лист по проектам
 cover_alt: Folder with SVG, PDF and PNG files
 cover_alt_r: Папка с файлами SVG, PDF и PNG
+at: 2026-12-26T09:44:00Z
 === EN
 # What files should a designer give you?
 > For a logo ask for vector files (SVG and PDF), PNG with a transparent background, a one-colour version and the source file. For anything printed, a PDF with bleed. For a website, access to the code, domain and hosting in your name. If you only have a JPG, you do not have the logo yet.
