@@ -203,7 +203,10 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
  (document.querySelector('.nav .nav-r') || document.querySelector('.nav') || document.body).append(mHead);
  const menu = document.createElement('div');
  menu.className = 'ckm'; menu.id = 'ckm'; menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-modal', 'true'); menu.setAttribute('aria-label', T('menu'));
- const item = (href, k, i, n) => `<a href="${href}" data-k="${k}" style="--i:${i}"${here === n ? ' aria-current="page"' : ''}><span>${T(k)}</span></a>`;
+ /* every link is a gig ticket: the name on the body, a useful word on the tear-off stub; the stub of the page you are on is already torn */
+ const STUB = {work: [['admit', 'one'], ['admit', 'one']], prices: [['from', '€90'], ['от', '90 €']], labels: [['free', 'audit'], ['аудит', '0 €']]}, HERE = [['you’re', 'here'], ['ты', 'тут']];
+ const stub = (k, on) => { const w = (on ? HERE : STUB[k])[+ru()]; return `<small>${w[0]}</small>${w[1]}`; };
+ const item = (href, k, i, n) => { const on = here === n; return `<a href="${href}" data-k="${k}" style="--i:${i}"${on ? ' aria-current="page"' : ''}><span class="t"><b>${T(k)}</b></span>${STUB[k] ? `<span class="st">${stub(k, on)}</span>` : ''}</a>`; };
  const rows = list => list.map(([h, k, n, i]) => item(at(h), k, i, n)).join('');
  // the logo is the way home; what sells goes large, the rest sits in one smaller row
  menu.innerHTML = `<a class="ckm-l" href="${at('/')}" aria-label="cookiekiller® - ${T('home')}"${here === 'index' ? ' aria-current="page"' : ''}><img src="/img/logo.svg" alt="" width="177" height="52"></a>
@@ -231,7 +234,9 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
   if (on) setTimeout(() => { if (matchMedia('(hover:hover) and (pointer:fine)').matches) menu.querySelector('a').focus({preventScroll:true}); else { menu.tabIndex = -1; menu.focus({preventScroll:true, focusVisible:false}); } }, 300);
  };
  mBtn.addEventListener('click', () => setMenu(!menuOn));
- menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+ menu.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return;
+  if (!a.querySelector('.st') || a.hasAttribute('aria-current') || RM) return setMenu(false);
+  a.classList.add('torn'); setTimeout(() => { setMenu(false); setTimeout(() => a.classList.remove('torn'), 800); }, 320); });
  addEventListener('keydown', e => { if (e.key === 'Escape' && menuOn) { setMenu(false); mBtn.focus(); } });
  // same-page hashes (e.g. #oven on About) scroll smoothly instead of reloading
  menu.addEventListener('click', e => { const a = e.target.closest('a[href*="#"]'); if (!a) return; const u = new URL(a.href, location.href);
@@ -256,7 +261,7 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
  // labels follow the language switch
  new MutationObserver(() => {
   mBtn.setAttribute('aria-label', T('menu')); gBtn.textContent = T('go') + ' '; if (rBtn) rBtn.querySelector('span').textContent = T('radio');
-  menu.querySelectorAll('nav a').forEach(a => { a.firstElementChild.textContent = T(a.dataset.k); });
+  menu.querySelectorAll('nav a').forEach(a => { a.querySelector('b').textContent = T(a.dataset.k); const st = a.querySelector('.st'); if (st) st.innerHTML = stub(a.dataset.k, a.hasAttribute('aria-current')); });
  }).observe(doc, {attributes:true, attributeFilter:['lang']});
  // tap feedback: a quick squish and a tick of haptics where the phone supports it
  if (!RM) {
