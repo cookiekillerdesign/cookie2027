@@ -186,6 +186,11 @@
       "statusCode": 301
     },
     {
+      "source": "/terms",
+      "destination": "/#terms",
+      "statusCode": 301
+    },
+    {
       "source": "/portfolio",
       "destination": "/work",
       "statusCode": 301
