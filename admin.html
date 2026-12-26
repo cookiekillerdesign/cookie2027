@@ -375,6 +375,36 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
 /* login card on the red wall */
 .card{background:#110B09;border:0;border-radius:32px}
 @media(max-width:900px){.app{grid-template-columns:1fr}.mtop{background:rgba(17,11,9,.9)!important}.tabbar{background:rgba(17,11,9,.94)!important;border-radius:99px!important}.tabbar button{border-radius:99px!important}}
+/* works: the row of controls always fits; what a case still lacks */
+.wgrid{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.it .row .btn{flex:none;padding:0 14px;background:var(--ink4)}
+.it .lack{display:flex;flex-wrap:wrap;gap:4px 10px;min-height:18px;font-size:12px;font-weight:700;color:var(--orange)}
+/* briefs: an audit request and a close date stand out */
+.pill.aud{background:rgba(128,245,102,.16);color:var(--green)}.pill.soon{background:var(--red2);color:var(--cream)}
+.bd .meta dd small{display:block;margin-top:2px;font-weight:600;font-size:12px;color:var(--mute)}.bd .meta dd small.soon{color:#ff8d78}
+/* the current section keeps its label under the cursor */
+.nav button[aria-current=page],.nav button[aria-current=page]:hover{background:var(--cream);color:var(--ink)}
+.bd{scroll-margin-top:calc(76px + env(safe-area-inset-top))}
+/* overview: where visitors turn into leads */
+.fun{margin-top:14px}
+.fun h3{flex-wrap:wrap;gap:10px}
+.fun .seg{background:var(--ink3)}
+.fun-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:14px 34px}
+.fun ol,.fun ul{display:grid;gap:9px;margin:0;padding:0;list-style:none;align-content:start}
+.fun h4{margin:0 0 12px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.fun ol li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;font-weight:700;font-size:14px}
+.fun ol li b{font:400 24px/1 Anton,Impact,sans-serif;transform:skewX(-12deg)}
+.fun ol li small{font-weight:600;color:var(--mute)}
+.fun ol li i{grid-column:1/-1;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--c,#F58634) var(--v),var(--ink4) 0)}
+.fun ul li{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute)}
+.fun ul li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fun ul li b{color:var(--cream)}
+.fun .none{margin:0;color:var(--mute);font-size:14px;max-width:62ch}
+.fun .hint{margin-top:16px}
+.ptab .pg em{font-style:normal;letter-spacing:0;text-transform:none;font-weight:600}
+.pw{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}.pw .btn{background:var(--ink4)}
+@media(max-width:1100px){.fun-g{grid-template-columns:1fr 1fr}.fun-g>:first-child{grid-column:1/-1}}
+@media(max-width:900px){.wgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}.pw{grid-template-columns:1fr}}
+@media(max-width:520px){.fun-g{grid-template-columns:1fr}.fun-g>:first-child{grid-column:auto}}
 </style>
 <link rel="stylesheet" href="css/admin-blog.css?v=20261224b">
 </head>
@@ -457,13 +487,14 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
      <button class="stat ok" data-go="works"><small>На сайте</small><b id="st-pub">0</b><span id="st-pub-s">работ опубликовано</span></button>
      <button class="stat" data-go="works"><small>За 30 дней</small><b id="st-30">0</b><span>брифов пришло</span></button>
     </div>
+    <div class="box fun" id="fun"><h3><span>Путь к заявке</span><span class="seg" id="fun-p"><button data-d="7" aria-pressed="false">7 дней</button><button data-d="30" aria-pressed="true">30 дней</button><button data-d="90" aria-pressed="false">90 дней</button></span></h3><div id="fun-b"><p class="none">Считаю…</p></div></div>
     <div class="ov">
      <div class="box"><h3>Последние брифы <button class="btn sm ghost" data-go="briefs">Все →</button></h3><div class="feed" id="feed"></div></div>
      <div class="box"><h3>Быстро</h3><div class="quick">
       <button data-new><svg><use href="#i-plus"/></svg><span>Добавить работу<small>Обложка, тексты, галерея</small></span><kbd>N</kbd></button>
       <button data-go="blog" data-post-new><svg><use href="#i-pen"/></svg><span>Новая статья<small id="st-blog">Блог на сайте</small></span></button>
       <button data-go="site"><svg><use href="#i-music"/></svg><span>Сменить плейлист радио<small>Cursed Radio на всех страницах</small></span></button>
-      <button data-go="site" data-price><svg><use href="#i-doc"/></svg><span>Цены<small>About и For labels</small></span></button>
+      <button data-go="site" data-price><svg><use href="#i-doc"/></svg><span>Цены<small>Прайс, лейблы и статьи сразу</small></span></button>
       <button data-go="site" data-legal><svg><use href="#i-doc"/></svg><span>Юридические тексты<small>Privacy, Cookies, Terms</small></span></button>
       <a href="/" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg><span>Открыть сайт<small>в новой вкладке</small></span></a>
      </div></div>
@@ -473,7 +504,7 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
    <!-- WORKS -->
    <section id="p-works" class="panel hide">
     <div class="head"><div><h1 class="ant">Меню <em>работ</em></h1><p>Перетаскивай карточки, чтобы поменять порядок на сайте.</p></div>
-     <div style="display:flex;gap:8px"><button class="btn" id="w-seed">Импорт встроенных</button><button class="btn go" data-new><svg><use href="#i-plus"/></svg>Новая работа</button></div></div>
+     <div style="display:flex;gap:8px"><button class="btn hide" id="w-seed">Импорт встроенных</button><button class="btn go" data-new><svg><use href="#i-plus"/></svg>Новая работа</button></div></div>
     <div class="tools">
      <label class="search"><svg><use href="#i-search"/></svg><input id="w-q" type="search" placeholder="Найти работу…" autocomplete="off"><kbd>/</kbd></label>
      <div class="seg" id="w-flt"></div>
@@ -507,13 +538,19 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
       <div class="s-prev" id="s-pl-prev"></div>
      </div>
      <div class="scard" id="s-price-card">
-      <header><h3>Цены<small>Меняется только сумма - «from / от» и оформление остаются. Пустое поле - встроенная цена.</small></h3></header>
+      <header><h3>Цены<small>Меняешь здесь один раз - обновляются страница цен, страница для лейблов и статьи в блоге. Впиши сумму в одном языке, второй подставится сам.</small></h3></header>
       <div class="ptab" id="s-prices"><p class="hint">Загружаю цены со страниц…</p></div>
+      <p class="hint">Не меняются отсюда две фразы: «от 990 €» в заголовке страницы для лейблов в Google и «от 90 €» на главной.</p>
      </div>
      <div class="scard" id="s-proof-card">
-      <header><h3>Отзывы и цифры<small>Блок над футером на About и For labels. Пусто - блок не показывается. Только настоящие отзывы.</small></h3></header>
+      <header><h3>Отзывы и цифры<small>Блок над футером на странице «Обо мне». Пусто - блок не показывается. Только настоящие отзывы.</small></h3></header>
       <label class="fld"><span>Цифры <em>по строке: число | подпись EN | подпись RU</em></span><textarea id="s-stats" rows="4" spellcheck="false" placeholder="40+ | releases designed | релизов оформлено&#10;12 | bands on the roster | групп в работе"></textarea></label>
       <label class="fld"><span>Отзывы <em>по строке: отзыв EN | отзыв RU | имя | роль</em></span><textarea id="s-quotes" rows="5" placeholder="Best sigil we ever had. | Лучший сигил в нашей истории. | Dark Structure | band, Chișinău"></textarea></label>
+     </div>
+     <div class="scard">
+      <header><h3>Новый пароль<small>Меняется сразу. Письмо для сброса не нужно, пока ты внутри.</small></h3></header>
+      <form class="pw" id="f-pw"><input type="email" name="email" autocomplete="username" hidden><label class="fld"><span>Пароль <em>от 10 символов</em></span><input type="password" name="p1" minlength="10" autocomplete="new-password" required></label><label class="fld"><span>Ещё раз</span><input type="password" name="p2" minlength="10" autocomplete="new-password" required></label><button class="btn" type="submit">Сменить пароль</button></form>
+      <div class="msg" id="pw-msg" role="alert"></div>
      </div>
      <div class="scard" id="s-legal-card">
       <header><h3>Юридические тексты<small>Пустой RU - на русской версии показывается EN</small></h3><span class="sp"></span>
@@ -561,13 +598,14 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
   </div>
   <div class="sec"><h4><i>3</i>Тексты <span class="lt" id="w-lt"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ru" aria-pressed="false">RU</button></span></h4>
    <div data-lang="en"><label class="fld"><span>Тип работы <em>бейдж на карточке</em></span><input name="k" maxlength="80" placeholder="Band logo"></label>
-    <textarea name="d" hidden></textarea><p class="fmt-hint">Форматирование: пустая строка - новый абзац · «1. Заголовок» + текст ниже - подпункт · строки с «- » - список · **жирный**</p><label class="fld"><span>Задача <em>кейс: с чем пришёл клиент</em></span><textarea name="s_task" maxlength="5000" rows="6" placeholder="New label, needed a sigil that works at 16px"></textarea></label><label class="fld"><span>Решение <em>кейс: что и почему сделали</em></span><textarea name="s_sol" maxlength="5000" rows="6" placeholder="Hand-drawn wordmark + a sigil for small sizes"></textarea></label><label class="fld"><span>Результат <em>кейс: что изменилось, цифры</em></span><textarea name="s_res" maxlength="5000" rows="6" placeholder="Used on 3 releases, merch sold out in a week"></textarea></label></div>
+    <label class="fld"><span>Коротко <em>зелёная плашка вверху кейса и описание в Google</em></span><textarea name="d" maxlength="1000" rows="3" placeholder="One or two sentences: what it is and for whom"></textarea></label><p class="fmt-hint">Форматирование: пустая строка - новый абзац · «1. Заголовок» + текст ниже - подпункт · строки с «- » - список · **жирный**</p><label class="fld"><span>Задача <em>кейс: с чем пришёл клиент</em></span><textarea name="s_task" maxlength="5000" rows="6" placeholder="New label, needed a sigil that works at 16px"></textarea></label><label class="fld"><span>Решение <em>кейс: что и почему сделали</em></span><textarea name="s_sol" maxlength="5000" rows="6" placeholder="Hand-drawn wordmark + a sigil for small sizes"></textarea></label><label class="fld"><span>Результат <em>кейс: что изменилось, цифры</em></span><textarea name="s_res" maxlength="5000" rows="6" placeholder="Used on 3 releases, merch sold out in a week"></textarea></label></div>
    <div data-lang="ru" class="hide"><label class="fld"><span>Тип работы <em>бейдж на карточке</em></span><input name="kr" maxlength="80" placeholder="Логотип группы"></label>
-    <textarea name="dr" hidden></textarea><p class="fmt-hint">Форматирование: пустая строка - новый абзац · «1. Заголовок» + текст ниже - подпункт · строки с «- » - список · **жирный**</p><label class="fld"><span>Задача <em>кейс: с чем пришёл клиент</em></span><textarea name="s_task_r" maxlength="5000" rows="6"></textarea></label><label class="fld"><span>Решение <em>кейс: что и почему сделали</em></span><textarea name="s_sol_r" maxlength="5000" rows="6"></textarea></label><label class="fld"><span>Результат <em>кейс: что изменилось, цифры</em></span><textarea name="s_res_r" maxlength="5000" rows="6"></textarea></label></div>
+    <label class="fld"><span>Коротко <em>зелёная плашка вверху кейса и описание в Google</em></span><textarea name="dr" maxlength="1000" rows="3" placeholder="Одно-два предложения: что это и для кого"></textarea></label><p class="fmt-hint">Форматирование: пустая строка - новый абзац · «1. Заголовок» + текст ниже - подпункт · строки с «- » - список · **жирный**</p><label class="fld"><span>Задача <em>кейс: с чем пришёл клиент</em></span><textarea name="s_task_r" maxlength="5000" rows="6"></textarea></label><label class="fld"><span>Решение <em>кейс: что и почему сделали</em></span><textarea name="s_sol_r" maxlength="5000" rows="6"></textarea></label><label class="fld"><span>Результат <em>кейс: что изменилось, цифры</em></span><textarea name="s_res_r" maxlength="5000" rows="6"></textarea></label></div>
   </div>
   <div class="sec"><h4><i>4</i>Галерея кейса <em style="margin-left:auto;font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;color:var(--faint)">перетаскивай, чтобы менять порядок</em></h4><div class="gal" id="gal"></div></div>
   <div class="sec"><h4><i>5</i>Ссылка</h4><label class="fld"><span>Сайт, Behance… <em>необязательно</em></span><input name="link" type="url" placeholder="https://"></label></div>
   <div class="prog hide" id="w-prog"><i></i></div>
+  <p class="hint hide" id="w-case">Этот текст уже стоит на сайте. Нажми «Сохранить», и дальше правь его здесь.</p>
   <div class="msg" id="w-msg" role="alert"></div>
  </form>
  <footer><button class="btn danger ghost" id="w-del">Удалить</button><span class="sp"></span><label><button type="button" class="tg" id="w-pub" aria-pressed="false" aria-label="Опубликовано"></button>На сайте</label><button class="btn go" id="w-save">Сохранить</button></footer>
@@ -608,10 +646,10 @@ const boot = async () => {
  if (!session) { show('v-login'); return; }
  const { data: isAdmin } = await sb.rpc('is_admin');
  if (!isAdmin) { $('#noadmin-sql').textContent = `insert into public.admins (user_id)\nvalues ('${session.user.id}');`; show('v-noadmin'); return; }
- const email = session.user.email || ''; $('#who-e').textContent = email; $('#me-av').textContent = ini(email);
+ const email = session.user.email || ''; $('#f-pw').elements.email.value = email; $('#who-e').textContent = email; $('#me-av').textContent = ini(email);
  const h = new Date().getHours(); $('#hello').innerHTML = `${h < 6 ? 'Ночь' : h < 12 ? 'Утро' : h < 18 ? 'День' : 'Вечер'}, <em>повар</em>`;
  show('v-app'); setTab(location.hash.slice(1) || 'home', true);
- await Promise.all([loadWorks(), loadBriefs(), loadSite(), window.CK_BLOG && CK_BLOG.load()]); drawHome();
+ await Promise.all([loadWorks(), loadBriefs(), loadSite(), window.CK_BLOG && CK_BLOG.load(), drawFun()]); drawHome();
 };
 $('#f-login').addEventListener('submit', async e => {
  e.preventDefault(); const f = new FormData(e.target), m = $('#login-msg'), b = $('button[type=submit]', e.target); m.textContent = ''; b.disabled = true; b.textContent = 'Захожу…';
@@ -655,10 +693,37 @@ const drawHome = () => {
  $('#st-open').textContent = open; $('#st-pub').textContent = pub; $('#st-pub-s').textContent = `из ${works.length} в меню`; $('#st-30').textContent = d30;
  $('#hello-p').textContent = nNew ? `${nNew} ${nNew === 1 ? 'новый бриф ждёт' : 'новых брифа ждут'} ответа.` : 'Новых брифов нет - можно печь.';
  const last = briefs.slice(0, 6);
- $('#feed').innerHTML = last.length ? last.map(b => `<button class="${b.status === 'new' ? 'new' : ''}" data-open-brief="${b.id}"><span class="av">${esc(ini(b.name))}</span><span style="min-width:0"><b>${esc(b.name)}</b><small>${esc((b.what || []).join(', ') || b.about || '-')}</small></span><time>${ago(b.created_at)}</time></button>`).join('')
+ $('#feed').innerHTML = last.length ? last.map(b => `<button class="${b.status === 'new' ? 'new' : ''}" data-open-brief="${b.id}"><span class="av">${esc(ini(b.name))}</span><span style="min-width:0"><b>${esc(b.name)}</b><small>${esc(needs(b) || b.about || '-')}</small></span><time>${ago(b.created_at)}</time></button>`).join('')
   : `<p style="color:var(--mute);margin:0">Брифов пока нет. Они появятся здесь, как только кто-то заполнит форму на сайте.</p>`;
 };
 $('#feed').addEventListener('click', e => { const b = e.target.closest('[data-open-brief]'); if (!b) return; setTab('briefs'); openBrief(b.dataset.openBrief); });
+
+/* ---------- the way to a lead: anonymous counters from supabase/events.sql ---------- */
+let funDays = 30, funRun = 0;
+const drawFun = async () => { const box = $('#fun-b'), run = ++funRun, from = new Date(Date.now() - funDays * 864e5).toISOString();
+ const count = (name, visit) => { let q = sb.from('events').select('id', { count: 'exact', head: true }).eq('name', name).gte('created_at', from); if (visit) q = q.neq('source', ''); return q; };
+ const R = await Promise.all([count('view', true), count('case_open'), count('brief_open'), count('lead'), count('telegram'), count('instagram'), count('view'), sb.from('events').select('page,source').eq('name', 'view').gte('created_at', from).order('created_at', { ascending: false }).limit(1000)]);
+ if (run !== funRun) return;   // another period was chosen while this one was loading
+ if (R.some(x => x.error) || R.slice(0, 7).some(x => x.count == null)) { box.innerHTML = '<p class="none">Таблицы статистики в базе ещё нет, поэтому визиты не считаются. Скопируй SQL, вставь его в Supabase → SQL Editor и нажми Run. После этого счёт пойдёт сам.</p><p style="display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0"><button class="btn go" data-fun-sql>Скопировать SQL</button><button class="btn" data-fun-again style="background:var(--ink4)">Проверить</button></p>'; return; }
+ const [visits, opened, brief, lead, tg, ig, views] = R.map(x => x.count), rows = R[7].data || [];
+ if (!views) { box.innerHTML = '<p class="none">За этот срок визитов ещё нет. Счётчик работает, цифры появятся с первыми гостями.</p>'; return; }
+ const top = (list, n) => Object.entries(list.reduce((o, k) => (k && (o[k] = (o[k] || 0) + 1), o), {})).sort((a, b) => b[1] - a[1]).slice(0, n), PG = {'/': 'Главная EN', '/ru': 'Главная RU', direct: 'напрямую'}, list = L => L.length ? `<ul>${L.map(([k, v]) => `<li><span title="${esc(k)}">${esc(PG[k] || k)}</span><b>${v}</b></li>`).join('')}</ul>` : '<p class="none">Пока пусто.</p>';
+ const steps = [['Визиты', visits, '#FFF4E5'], ['Открыли кейс', opened, '#F58634'], ['Открыли бриф', brief, '#F65B43'], ['Отправили заявку', lead, '#80F566']], max = Math.max(1, ...steps.map(x => x[1])), pc = v => visits ? ' · ' + (v / visits * 100).toLocaleString('ru-RU', { maximumFractionDigits: 1 }) + '%' : '';
+ box.innerHTML = `<div class="fun-g"><div><h4>Шаги</h4><ol>${steps.map(([t, v, c], i) => `<li><span>${t}<small>${i ? pc(v) : ''}</small></span><b>${v}</b><i style="--v:${Math.max(v ? 1.5 : 0, v / max * 100)}%;--c:${c}"></i></li>`).join('')}</ol></div>
+  <div><h4>Откуда пришли</h4>${list(top(rows.map(x => x.source), 6))}</div><div><h4>Что смотрят</h4>${list(top(rows.map(x => x.page), 6))}</div></div>
+  <p class="hint">Ещё нажали Telegram: ${tg}, Instagram: ${ig}. Проценты считаются от визитов. Один человек может зайти несколько раз.${views > 1000 ? ' Источники и страницы - по последней тысяче просмотров.' : ''}</p>`; };
+$('#fun').addEventListener('click', async e => { const b = e.target.closest('[data-d]');
+ if (b) { funDays = +b.dataset.d; $$('#fun-p button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawFun(); }
+ if (e.target.closest('[data-fun-again]')) drawFun();
+ if (e.target.closest('[data-fun-sql]')) { try { await navigator.clipboard.writeText(await (await fetch('/supabase/events.sql')).text()); toast('SQL скопирован'); } catch (x) { window.open('/supabase/events.sql', '_blank'); } } });
+
+/* ---------- a new password while signed in ---------- */
+$('#f-pw').addEventListener('submit', async e => { e.preventDefault(); const f = e.target, m = $('#pw-msg'), b = $('button', f), a = f.elements.p1.value; m.className = 'msg'; m.textContent = '';
+ if (a.length < 10) { m.textContent = 'Нужно от 10 символов.'; return; }
+ if (a !== f.elements.p2.value) { m.textContent = 'Пароли не совпали.'; return; }
+ b.disabled = true; const { error } = await sb.auth.updateUser({ password: a }); b.disabled = false;
+ if (error) { m.textContent = /different from the old/i.test(error.message) ? 'Это твой текущий пароль. Придумай другой.' : /reauth/i.test(error.message) ? 'Supabase просит войти заново: выйди, войди и повтори.' : error.message; return; }
+ f.reset(); m.className = 'msg ok'; m.textContent = 'Пароль изменён. Сохрани его в менеджере паролей.'; });
 
 /* ---------- site settings: radio playlist + legal texts ---------- */
 let site = {radio: {}, legal: {}}, doc = 'privacy', lng = 'en', builtIn = null, siteDirty = false;
@@ -699,7 +764,12 @@ $('#s-date').addEventListener('click', () => { const d = new Date(), M = ['Janua
 const AMT = /€\s?[\d][\d\s.,  ]*\+?|[\d][\d\s.,  ]*\s?€\+?/;
 const PAGES = [['/prices?base=1', 'Цены · пакеты, прайс и подписки'], ['/labels', 'For labels · цены']];   // base=1: the built-in amounts, so an edited price is always compared with the original
 let priceRows = [];
-const PNAME = { 'p1p': 'Пакет «Сингл»', 'a5p': 'Релизный кит', 'p3p': 'Пакет «Артист под ключ»', 'pl1-cost': 'Подписка The Batch · в месяц', 'pl2-cost': 'Подписка The Full Oven · в месяц', 'r4n': 'Label retainer · в месяц', 'p1b': 'Retainer · строка в «How it works»' };
+const PNAME = { 'p1p': 'Сингл', 'a5p': 'Комплект к релизу', 'p3p': 'Артист под ключ', 'a1p': 'Логотип группы', 'a2p': 'Обложка', 'a8p': 'Spotify Canvas', 'a3p': 'Афиша', 'a4p': 'Дизайн мерча', 'a6p': 'Айдентика артиста', 'a7p': 'Сайт артиста',
+ 'b1p': 'Логотип', 'b2p': 'Пакет для соцсетей', 'b3p': 'Упаковка / этикетка', 'b4p': 'Лендинг', 'b5p': 'Брендинг', 'b6p': 'Многостраничный сайт', 'b7p': 'Цифровой продукт', 'pl1-cost': 'The Batch', 'pl2-cost': 'The Full Oven' };
+const PGROUP = k => /^p[13]p$|^a5p$/.test(k) ? 'Пакеты' : k[0] === 'a' ? 'На сцене · по отдельности' : k[0] === 'b' ? 'В бизнесе · по отдельности' : /^pl/.test(k) ? 'Каждый месяц' : 'Остальное';
+/* the page for labels repeats four of these prices under its own keys: they follow the main list and are not shown twice */
+const SAME = { r1n: 'a5p', r2n: 'a6p', r3n: 'a7p', r4n: 'pl1-cost', p1b: 'pl1-cost' };
+const money = (v, l) => { const n = +String(v).replace(/[^\d]/g, ''); return !n ? '' : l === 'en' ? '€' + n.toLocaleString('en-US') : n.toLocaleString('ru-RU').replace(/\s/g, ' ') + ' €'; };
 const loadPrices = async () => {
  const box = $('#s-prices'); priceRows = [];
  for (const [url, title] of PAGES) {
@@ -710,22 +780,25 @@ const loadPrices = async () => {
   doc.querySelectorAll('[data-i]').forEach(el => {
    const k = el.dataset.i, en = el.innerHTML.trim(); if (seen.has(k) || !AMT.test(el.textContent) || el.textContent.length > 40) return; seen.add(k);
    const box2 = el.closest('a,article,.plan,li,div'), nm = box2 && [...box2.querySelectorAll('[data-i]')].find(x => x !== el && !AMT.test(x.textContent) && x.textContent.trim().length < 60);
-   priceRows.push({ page: title, k, en, ru: ru(k), name: PNAME[k] || (nm ? nm.textContent.trim() : k) });
+   priceRows.push({ page: PGROUP(k), k, en, ru: ru(k), name: PNAME[k] || (nm ? nm.textContent.trim() : k) });
   });
  }
  const cur = site.pricing || {}, amt = v => ((v || '').replace(/<[^>]+>/g, '').match(AMT) || [''])[0].trim();
- let last = '';
- box.innerHTML = priceRows.length ? priceRows.map((r, i) => (r.page !== last ? `<div class="pg">${esc(last = r.page)}</div>` : '') + `<div class="pr" data-i="${i}"><b>${esc(r.name)}<small>${esc(r.en.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())}</small></b>
+ let last = ''; const order = ['Пакеты', 'На сцене · по отдельности', 'В бизнесе · по отдельности', 'Каждый месяц', 'Остальное'], at = r => order.indexOf(r.page); priceRows = priceRows.map((r, i) => [r, i]).sort((a, b) => at(a[0]) - at(b[0]) || a[1] - b[1]).map(x => x[0]);
+ box.innerHTML = priceRows.length ? priceRows.map((r, i) => [r, i]).filter(x => !SAME[x[0].k]).map(([r, i]) => (r.page !== last ? `<div class="pg">${esc(last = r.page)}</div>` : '') + `<div class="pr" data-i="${i}"><b>${esc(r.name)}<small>${Object.values(SAME).includes(r.k) ? 'прайс, страница лейблов, блог' : 'прайс и блог'}</small></b>
   <label><span>EN</span><input data-l="en" value="${esc(amt((cur[r.k] || {}).en || r.en))}" placeholder="${esc(amt(r.en))}"></label>
   <label><span>RU</span><input data-l="ru" value="${esc(amt((cur[r.k] || {}).ru || r.ru))}" placeholder="${esc(amt(r.ru))}"></label></div>`).join('')
   : '<p class="hint bad">Не нашёл цен на страницах.</p>';
 };
-$('#s-prices').addEventListener('input', e => { if (e.target.matches('input')) { e.target.classList.add('ch'); markSite(true); } });
+$('#s-prices').addEventListener('input', e => { if (!e.target.matches('input')) return; e.target.classList.add('ch'); markSite(true);
+ const l = e.target.dataset.l === 'en' ? 'ru' : 'en', t = $(`input[data-l="${l}"]`, e.target.closest('.pr')), v = money(e.target.value, l); if (v) { t.value = v; t.classList.add('ch'); } });
+$('#s-prices').addEventListener('change', e => { if (e.target.matches('input')) e.target.value = money(e.target.value, e.target.dataset.l); });
 const collectPrices = () => { const out = {};
  $$('#s-prices .pr').forEach(row => { const r = priceRows[+row.dataset.i], o = {};
   ['en', 'ru'].forEach(l => { const v = $(`input[data-l="${l}"]`, row).value.trim(), base = l === 'en' ? r.en : r.ru;
    if (v && base && v !== ((base.replace(/<[^>]+>/g, '').match(AMT) || [''])[0].trim())) o[l] = base.replace(AMT, v); });
   if (o.en || o.ru) out[r.k] = o; });
+ priceRows.filter(r => SAME[r.k]).forEach(r => { delete out[r.k]; const m = out[SAME[r.k]], o = {}; if (!m) return; ['en', 'ru'].forEach(l => { const a = (String(m[l] || '').replace(/<[^>]+>/g, '').match(AMT) || [''])[0].trim(); if (a && r[l]) o[l] = r[l].replace(AMT, l === 'en' && /^From/.test(r[l]) ? a + ' ' : a).replace(/  +/g, ' '); }); if (o.en || o.ru) out[r.k] = o; });
  return out; };
 const saveSite = async () => {
  const id = plId($('#s-pl').value); if ($('#s-pl').value.trim() && !id) { toast('Проверь ссылку на плейлист', true); return; }
@@ -741,10 +814,15 @@ addEventListener('beforeunload', e => { if (siteDirty || dirty) { e.preventDefau
 /* ---------- works ---------- */
 let works = [], wf = 'all', wv = 'all', wq = '';
 const loadWorks = async () => {
- const { data, error } = await sb.from('works').select('*').order('sort');
+ const [{ data, error }, file] = await Promise.all([sb.from('works').select('*').order('sort'), fetch('/supabase/cases.json?v=' + Date.now()).then(r => r.json()).catch(() => ({}))]); cases = file;
  if (error) { toast(error.message, true); $('#w-list').innerHTML = ''; return; }
  works = data; drawWorks();
 };
+/* texts the site shows while a case is empty in the database: supabase/cases.json, the same file api/_cases.js reads */
+let cases = {};
+const silent = w => !w.d && !w.dr && !Object.values(w.story || {}).some(Boolean), ready = w => silent(w) && cases[w.id] ? {...w, ...cases[w.id]} : w;
+const lack = x => { const w = ready(x), st = w.story || {}, en = !!w.d || ['task', 'sol', 'res'].some(k => st[k]), ru = !!w.dr || ['task', 'sol', 'res'].some(k => st[k + '_r']);
+ return [!en && !ru ? 'нет текста: Google кейс не покажет' : !ru ? 'нет русского текста' : !en ? 'нет английского текста' : '', !(w.gallery || []).length && 'нет галереи'].filter(Boolean); };
 const canSort = () => wf === 'all' && wv === 'all' && !wq;
 const drawWorks = () => {
  const n = k => k === 'all' ? works.length : works.filter(w => w.a === k).length;
@@ -752,10 +830,11 @@ const drawWorks = () => {
  const nv = k => works.filter(w => k === 'all' || (k === 'on') === !!w.published).length;
  $('#w-vis').innerHTML = [['all', 'Любые'], ['on', 'На сайте'], ['off', 'Скрытые']].map(([k, t]) => `<button data-v="${k}" aria-pressed="${k === wv}">${t}<i>${nv(k)}</i></button>`).join('');
  const q = wq.toLowerCase(), list = works.filter(w => (wf === 'all' || w.a === wf) && (wv === 'all' || (wv === 'on') === !!w.published) && (!q || [w.t, w.k, w.kr, w.id].join(' ').toLowerCase().includes(q)));
+ $('#w-seed').classList.toggle('hide', !!works.length);   // the demo set is only for an empty menu
  const sort = canSort(); $('#w-note').classList.toggle('hide', sort || !works.length);
  $('#w-list').innerHTML = (list.length ? list.map(w => `<article class="it${w.published ? '' : ' off'}" draggable="${sort}" data-id="${esc(w.id)}">
   <div class="media" data-edit title="Открыть редактор"><img class="th" src="${esc(w.thumb_url || w.img_url) || 'favicon.svg'}" alt="" loading="lazy" draggable="false"><span class="num">#${works.indexOf(w) + 1}</span>${sort ? '<span class="grip" title="Перетащи, чтобы поменять порядок"><svg width="16" height="16"><use href="#i-grip"/></svg></span>' : ''}${w.published ? '' : '<span class="hid">Скрыта</span>'}</div>
-  <div class="bd2"><div class="tt"><b>${esc(w.t)}</b><small>${esc(w.kr || w.k || TYPE[w.f])}${w.year ? ' · ' + w.year : ''}</small></div>
+  <div class="bd2"><div class="tt"><b>${esc(w.t)}</b><small>${esc(w.kr || w.k || TYPE[w.f])}${w.year ? ' · ' + w.year : ''}</small></div><div class="lack">${lack(w).map(x => `<span>${x}</span>`).join('')}</div>
   <div class="row"><span class="pill a-${w.a}">${w.a === 'brands' ? 'Бренды' : 'Артисты'}</span><span class="sp"></span><label><button class="tg" data-pub aria-pressed="${!!w.published}" aria-label="Показывать на сайте"></button></label><button class="del" type="button" data-delw aria-label="Удалить «${esc(w.t)}»" title="Удалить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn sm" data-edit>Изменить</button></div></div></article>`).join('') + (sort ? `<button class="add" data-new><svg><use href="#i-plus"/></svg>Новая работа</button>` : '')
   : works.length ? `<div class="empty"><b>Ничего не нашлось</b>Попробуй другой запрос или сбрось фильтры.<br><button class="btn" id="w-reset">Сбросить</button></div>`
   : `<div class="empty"><b>Меню пустое</b>Перенеси 12 встроенных работ в базу или добавь первую.<br><button class="btn" onclick="document.getElementById('w-seed').click()">Импорт встроенных</button> <button class="btn go" data-new>+ Новая работа</button></div>`);
@@ -810,7 +889,8 @@ $('#w-lt').addEventListener('click', e => { const b = e.target.closest('[data-l]
 const openWork = w => {
  isNew = !w; cur = w || { id: '', a: wf === 'brands' ? 'brands' : 'artists', f: 'logo', t: '', k: '', kr: '', d: '', dr: '', link: '', year: new Date().getFullYear(), img_url: '', thumb_url: '', gallery: [], published: false };
  ['id', 'a', 'f', 't', 'k', 'kr', 'd', 'dr', 'link', 'year'].forEach(k => fw.elements[k].value = cur[k] ?? '');
- const st = cur.story || {}; ['task', 'sol', 'res'].forEach(k => { fw.elements['s_' + k].value = st[k] || ''; fw.elements['s_' + k + '_r'].value = st[k + '_r'] || ''; });
+ const full = ready(cur), st = full.story || {}; if (full !== cur) ['d', 'dr', 'link', 'year'].forEach(k => fw.elements[k].value = cur[k] || full[k] || ''); $('#w-case').classList.toggle('hide', full === cur);
+ ['task', 'sol', 'res'].forEach(k => { fw.elements['s_' + k].value = st[k] || ''; fw.elements['s_' + k + '_r'].value = st[k + '_r'] || ''; });
  fw.elements.id.readOnly = !isNew; img = null; gal = [...(cur.gallery || [])];
  setDrop(cur.img_url); drawGal(); $('#w-pub').setAttribute('aria-pressed', !!cur.published); setLang('en'); counters();
  $('#dw-h').textContent = isNew ? 'Новая работа' : cur.t; $('#w-del').classList.toggle('hide', isNew); $('#w-msg').textContent = '';
@@ -882,14 +962,21 @@ $('#w-del').addEventListener('click', async () => {
 
 /* ---------- briefs ---------- */
 let briefs = [], bf = 'open', bq = '', sel = null;
-const LBL = { who: {artists: 'Артист / группа', labels: 'Лейбл / менеджер', brands: 'Бренд / продукт', other: 'Другое'} };
-const GROUPS = [['open', 'Активные', b => !['done', 'spam'].includes(b.status)], ['new', 'Новые', b => b.status === 'new'], ['done', 'Готово', b => b.status === 'done'], ['spam', 'Спам', b => b.status === 'spam'], ['all', 'Все', () => true]];
+const LBL = { who: {artists: 'Артист / группа', labels: 'Лейбл / менеджер', brands: 'Бренд / продукт', other: 'Другое'},
+ what: {logo: 'Логотип', cover: 'Обложка', canvas: 'Spotify Canvas', release: 'Релиз целиком', merch: 'Мерч', poster: 'Афиша', identity: 'Айдентика', site: 'Сайт', product: 'Приложение / продукт', unsure: 'Пока не знает', audit: 'Бесплатный аудит'},
+ when: {'2 weeks': 'В течение 2 недель', '1 month': 'В течение месяца', '2-3 months': 'Через 2-3 месяца', 'no date': 'Даты пока нет'},
+ budget: {'90-200': '90-200 €', '200-500': '200-500 €', '500-1500': '500-1 500 €', '1500-4000': '1 500-4 000 €', '4000+': 'от 4 000 €', 'not sure': 'Просит помочь решить'} };
+const word = (k, v) => LBL[k][v] || v || '', needs = b => (b.what || []).map(v => word('what', v)).join(', '), isAudit = b => (b.what || []).includes('audit');
+/* an exact date turns into days left; only for briefs that are still open */
+const due = b => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(b.when || ''); if (!m) return null; const d = new Date(+m[1], m[2] - 1, +m[3]), n = Math.round((d - new Date().setHours(0, 0, 0, 0)) / 864e5), w = Math.abs(n), f = w % 10 === 1 && w % 100 !== 11 ? 'день' : [2, 3, 4].includes(w % 10) && ![12, 13, 14].includes(w % 100) ? 'дня' : 'дней';
+ return {n, date: d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }), left: n < 0 ? 'дата прошла' : n === 0 ? 'сегодня' : `${n} ${f}`, soon: n >= 0 && n <= 14 && !['done', 'spam'].includes(b.status)}; };
+const GROUPS = [['open', 'Активные', b => !['done', 'spam'].includes(b.status)], ['new', 'Новые', b => b.status === 'new'], ['audit', 'Аудиты', isAudit], ['done', 'Готово', b => b.status === 'done'], ['spam', 'Спам', b => b.status === 'spam'], ['all', 'Все', () => true]];
 const loadBriefs = async () => {
  const { data, error } = await sb.from('briefs').select('*').order('created_at', { ascending: false }).limit(500);
  if (error) { toast(error.message, true); return; }
  briefs = data; drawBriefs();
 };
-const visibleBriefs = () => { const q = bq.toLowerCase(); return briefs.filter(GROUPS.find(g => g[0] === bf)[2]).filter(b => !q || [b.name, b.contact, b.about, b.note, (b.what || []).join(' '), b.budget].join(' ').toLowerCase().includes(q)); };
+const visibleBriefs = () => { const q = bq.toLowerCase(); return briefs.filter(GROUPS.find(g => g[0] === bf)[2]).filter(b => !q || [b.name, b.contact, b.about, b.note, (b.what || []).join(' '), needs(b), b.budget].join(' ').toLowerCase().includes(q)); };
 const drawBriefs = () => {
  const nNew = briefs.filter(b => b.status === 'new').length; $$('[data-cnt]').forEach(c => { c.textContent = nNew; c.classList.toggle('hide', !nNew); });
  document.title = (nNew ? `(${nNew}) ` : '') + 'Kitchen · cookiekiller®';
@@ -897,8 +984,8 @@ const drawBriefs = () => {
  const list = visibleBriefs();
  $('#b-list').innerHTML = list.length ? list.map(b => `<button class="b ${b.status === 'new' ? 'new' : ''}" data-id="${b.id}" aria-current="${b.id === sel}">
   <span class="av">${esc(ini(b.name))}</span><span style="min-width:0"><span class="r1"><b>${esc(b.name)}</b><time title="${fmt(b.created_at)}">${ago(b.created_at)}</time></span>
-  <span class="r2" style="display:block">${esc((b.what || []).join(', ') || '-')}${b.budget ? ' · ' + esc(b.budget) : ''}</span>
-  <span class="r3"><span class="st st-${b.status}">${STATUS[b.status]}</span>${b.who ? `<span class="pill">${esc(LBL.who[b.who] || b.who)}</span>` : ''}</span></span></button>`).join('')
+  <span class="r2" style="display:block">${esc(needs(b) || '-')}${b.budget ? ' · ' + esc(word('budget', b.budget)) : ''}</span>
+  <span class="r3"><span class="st st-${b.status}">${STATUS[b.status]}</span>${isAudit(b) ? '<span class="pill aud">Аудит</span>' : ''}${(d => d && d.soon ? `<span class="pill soon">Осталось: ${d.left}</span>` : '')(due(b))}${b.who ? `<span class="pill">${esc(word('who', b.who))}</span>` : ''}</span></span></button>`).join('')
   : `<div class="empty"><b>${bq ? 'Ничего не нашлось' : 'Здесь пусто'}</b>${bq ? 'Попробуй другой запрос.' : 'Брифы из формы на сайте появятся здесь.'}</div>`;
  if (tab !== 'home') drawHome();
 };
@@ -918,8 +1005,8 @@ const drawDetail = b => {
  const isMail = /@/.test(b.contact) && !/^@/.test(b.contact);
  $('#b-det').innerHTML = `<div class="top2"><h3 class="ant">${esc(b.name)}</h3><span class="st st-${b.status}">${STATUS[b.status]}</span></div>
   <div class="cta"><a class="btn go" href="${esc(contactLink(b.contact))}" target="_blank" rel="noopener"><svg><use href="#i-reply"/></svg>${isMail ? 'Написать на почту' : 'Написать в Telegram'}</a><button class="btn" data-copy><svg><use href="#i-copy"/></svg>${esc(b.contact)}</button></div>
-  <dl class="meta"><div><dt>Для кого</dt><dd>${esc(LBL.who[b.who] || b.who || '-')}</dd></div><div><dt>Бюджет</dt><dd>${esc(b.budget || '-')}</dd></div><div><dt>Срок</dt><dd>${esc(b.when || '-')}</dd></div>
-  <div style="grid-column:span 2"><dt>Что нужно</dt><dd>${esc((b.what || []).join(', ') || '-')}</dd></div><div><dt>Пришёл</dt><dd>${fmt(b.created_at)} · ${String(b.lang || '').toUpperCase()}</dd></div></dl>
+  <dl class="meta"><div><dt>Для кого</dt><dd>${esc(LBL.who[b.who] || b.who || '-')}</dd></div><div><dt>Бюджет</dt><dd>${esc(word('budget', b.budget) || '-')}</dd></div><div><dt>Срок</dt><dd>${(d => d ? `${d.date}<small${d.soon ? ' class="soon"' : ''}>${d.n > 0 ? 'осталось ' : ''}${d.left}</small>` : esc(word('when', b.when) || '-'))(due(b))}</dd></div>
+  <div style="grid-column:span 2"><dt>Что нужно</dt><dd>${esc(needs(b) || '-')}</dd></div><div><dt>Пришёл</dt><dd>${fmt(b.created_at)} · ${String(b.lang || '').toUpperCase()}</dd></div></dl>
   <div class="about">${esc(b.about || 'Без описания.')}</div>
   <label class="fld"><span>Заметка <em>видишь только ты · сохраняется сама</em></span><textarea id="b-note" maxlength="2000" placeholder="Договорились о…">${esc(b.note)}</textarea></label>
   <div class="bar">${['seen', 'replied', 'done', 'spam'].map(s => `<button class="btn sm${b.status === s ? ' lt' : ''}" data-st="${s}">${STATUS[s]}</button>`).join('')}<span class="sp"></span><button class="btn sm danger ghost" data-delb>Удалить</button></div>`;
@@ -936,11 +1023,11 @@ $('#b-det').addEventListener('focusout', async e => {
  const { error } = await sb.from('briefs').update({ note: e.target.value }).eq('id', b.id); if (error) return toast(error.message, true); b.note = e.target.value; toast('Заметка сохранена');
 });
 /* live: new briefs pop in while the admin is open */
-sb.channel('briefs').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'briefs' }, p => { briefs.unshift(p.new); drawBriefs(); drawHome(); toast('Новый бриф: ' + p.new.name); }).subscribe();
+sb.channel('briefs').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'briefs' }, p => { briefs.unshift(p.new); drawBriefs(); drawHome(); toast((isAudit(p.new) ? 'Новый запрос аудита: ' : 'Новый бриф: ') + p.new.name); }).subscribe();
 
 /* what js/admin-blog.js needs from this file */
 window.CK_ADMIN = { sb, toast, ask, toWebp, put, setTab, works: () => works };
-await new Promise(res => { const sc = document.createElement('script'); sc.src = 'js/admin-blog.js?v=20261226b'; sc.onload = sc.onerror = res; document.head.append(sc); });
+await new Promise(res => { const sc = document.createElement('script'); sc.src = 'js/admin-blog.js?v=20261226c'; sc.onload = sc.onerror = res; document.head.append(sc); });
 
 sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') boot(); });
 boot();
