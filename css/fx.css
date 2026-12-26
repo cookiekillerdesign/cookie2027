@@ -345,33 +345,39 @@ html body :is(.oven .foot p,.oven .foot>span,.oven .foot nav a,.oven .foot nav i
 html body .sh-q legend>*{font-style:normal!important}
 .ckm .foot{font-family:Onest,"Onest Fallback",system-ui,sans-serif}   /* the phone menu is set in Onest on every page */
 
-/* phone menu. One idea only: three gig tickets for the pages that sell. Everything else stays quiet: plain words, outlined buttons, no pictures.
-   Colour means one thing here: orange is where you are. */
+/* phone menu. One idea only: three gig tickets for the pages that sell. Everything else stays quiet: plain words, outlined buttons.
+   Orange, a torn stub and the cookie stamp all say the same thing: this is where you are. */
 @media(max-width:999px){
  .ckm::before{content:none}
  .ckm-l{position:absolute;left:max(22px,env(safe-area-inset-left));top:calc(20px + env(safe-area-inset-top));display:flex;align-items:center;height:48px;opacity:0;transition:opacity .4s .25s}
  .ckm.open .ckm-l{opacity:1}
  .ckm-l img{width:auto;height:44px}
  .ckm nav{--h:clamp(72px,12.4vh,128px);--h:clamp(72px,12.4dvh,128px);gap:clamp(18px,3.4vh,34px);margin-top:10px}
- .ckm nav .big{display:grid;gap:10px}
+ .ckm nav .big{display:grid;gap:12px}
  .ckm nav a{width:auto;padding:0;overflow:visible;text-transform:uppercase;white-space:nowrap;transform:none;transform-origin:50% 50%;opacity:0;transition:opacity .15s}
  .ckm.open nav a{opacity:1;transition:opacity .3s calc(.22s + var(--i) * 60ms)}
  .ckm nav a>span{display:flex;align-items:center;transform:none;transition:none}
  .ckm nav b{display:block;font-weight:400;line-height:1;transform:skewX(-12deg)}
 
- .ckm nav .big a{--c:#FFF4E5;--n:9px;align-items:stretch;gap:0;height:var(--h);font-size:min(14.6vw,calc(var(--h) * .62),80px);color:#110B09;transform:translate3d(-12%,0,0) rotate(-5deg);transition:opacity .15s,transform .3s}
- .ckm.open nav .big a{transform:none;transition:opacity .12s calc(.2s + var(--i) * 80ms),transform .5s cubic-bezier(.3,1.35,.5,1) calc(.2s + var(--i) * 80ms)}
- .ckm nav .big a>span{background:var(--c)}
+ .ckm nav .big a{--c:#FFF4E5;--n:9px;align-items:stretch;gap:0;height:var(--h);font-size:min(13.8vw,calc(var(--h) * .62),80px);color:#110B09;transform:translate3d(-12%,0,0) rotate(-5deg);transition:opacity .15s,transform .3s}
+ .ckm.open nav .big a{transform:rotate(var(--r));transition:opacity .12s calc(.2s + var(--i) * 80ms),transform .5s cubic-bezier(.3,1.35,.5,1) calc(.2s + var(--i) * 80ms)}
+ .ckm nav .big a:nth-child(1){--r:-1.1deg}
+ .ckm nav .big a:nth-child(2){--r:.9deg}
+ .ckm nav .big a:nth-child(3){--r:-.7deg}
+ .ckm nav .big a>span{position:relative;background:var(--c)}
+ /* the notches are whole circles in the menu colour laid over the edge, not a mask: a masked box gets jagged edges when it is tilted */
+ .ckm nav .big a>span::after{content:"";position:absolute;top:calc(var(--n) * -1);bottom:calc(var(--n) * -1);width:calc(var(--n) * 2);pointer-events:none;
+  background:radial-gradient(closest-side,#110B09 calc(100% - .6px),#0000) 0 0/100% calc(var(--n) * 2) no-repeat,radial-gradient(closest-side,#110B09 calc(100% - .6px),#0000) 0 100%/100% calc(var(--n) * 2) no-repeat}
+ .ckm nav .big .t::after{right:calc(var(--n) * -1)}
+ .ckm nav .st::after{left:calc(var(--n) * -1)}
  .ckm nav .t{flex:1;min-width:0}
- .ckm nav .big .t{padding:0 8px 0 22px;border-radius:16px 0 0 16px;
-  -webkit-mask:radial-gradient(circle var(--n) at 100% 0,#0000 96%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle var(--n) at 100% 100%,#0000 96%,#000) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle var(--n) at 100% 0,#0000 96%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle var(--n) at 100% 100%,#0000 96%,#000) 0 100%/100% 51% no-repeat}
- .ckm nav .st{position:relative;flex:0 0 72px;justify-content:center;border-radius:0 16px 16px 0;transform-origin:0 100%;
-  -webkit-mask:radial-gradient(circle var(--n) at 0 0,#0000 96%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle var(--n) at 0 100%,#0000 96%,#000) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle var(--n) at 0 0,#0000 96%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle var(--n) at 0 100%,#0000 96%,#000) 0 100%/100% 51% no-repeat}
- .ckm nav .st::before{content:"";position:absolute;left:-1px;top:16px;bottom:16px;border-left:2px dashed rgba(17,11,9,.35)}
- .ckm nav .st svg{width:24px;height:24px}
+ .ckm nav .big .t{padding:0 8px 0 22px;border-radius:16px 0 0 16px}
+ .ckm nav .st{position:relative;flex:0 0 73px;margin-left:-1px;justify-content:center;border-radius:0 16px 16px 0;transform-origin:0 100%}
+ .ckm nav .st::before{content:"";position:absolute;left:0;top:16px;bottom:16px;border-left:2px dashed rgba(17,11,9,.35)}
+ .ckm nav .st svg{width:26px;height:26px}
+ .ckm nav .st .ck{width:42px;height:42px;transform:rotate(-14deg)}
  .ckm nav .big a[aria-current=page]{--c:#F58634;color:#110B09}
- .ckm nav .big a[aria-current=page] .st{transform:translate3d(5px,0,0) rotate(7deg)}
- .ckm nav .big a[aria-current=page] svg{display:none}
+ .ckm.open nav .big a[aria-current=page] .st{transform:translate3d(6px,0,0) rotate(8deg);transition:transform .55s cubic-bezier(.3,2.1,.5,1) calc(.62s + var(--i) * 80ms)}   /* it tears off a moment after the ticket lands */
  .ckm nav .big a:active{--c:#F58634}
  .ckm nav a.torn .st{transform:translate3d(30px,130px,0) rotate(64deg);opacity:0;transition:transform .36s cubic-bezier(.4,0,.8,.6),opacity .12s .24s}
 
@@ -383,6 +389,7 @@ html body .sh-q legend>*{font-style:normal!important}
  .ckm .soc a,.ckm .soc a+a{height:46px;padding:0 20px;background:none;box-shadow:inset 0 0 0 1.5px rgba(255,244,229,.28);font:600 16px/1 Onest,"Onest Fallback",sans-serif}
 }
 @media(max-width:999px) and (max-height:620px){.ckm nav{--h:68px;gap:12px}.ckm nav .big{gap:8px}.ckm nav .sml a{font-size:min(26px,7.2vw)}}
-@media(max-width:340px){.ckm nav .st{flex-basis:58px}.ckm nav .big .t{padding-left:16px}.ckm nav .sml{gap:0 18px}.ckm .lg{font-size:11px;gap:4px 10px;letter-spacing:0}}
-@media(max-width:999px) and (orientation:landscape) and (max-height:500px){.ckm nav{--h:56px;grid-template-columns:3fr 2fr;gap:0 34px;margin-top:0}.ckm nav .big{gap:6px}.ckm nav .big a{font-size:34px}.ckm nav .sml{flex-direction:column;justify-content:space-between}.ckm nav .sml a{font-size:30px}}
-@media(max-width:999px) and (prefers-reduced-motion:reduce){.ckm nav .big a,.ckm.open nav .big a{transform:none;transition:opacity .2s}}
+@media(min-width:600px) and (max-width:999px){.ckm nav .big a:nth-child(1){--r:-.6deg}.ckm nav .big a:nth-child(2){--r:.45deg}.ckm nav .big a:nth-child(3){--r:-.4deg}}
+@media(max-width:340px){.ckm nav .st{flex-basis:59px}.ckm nav .big .t{padding-left:16px}.ckm nav .sml{gap:0 18px}.ckm .lg{font-size:11px;gap:4px 10px;letter-spacing:0}}
+@media(max-width:999px) and (orientation:landscape) and (max-height:500px){.ckm nav{--h:56px;grid-template-columns:3fr 2fr;gap:0 34px;margin-top:0}.ckm nav .big{gap:6px}.ckm nav .big a{font-size:34px;--r:0deg!important}.ckm nav .sml{flex-direction:column;justify-content:space-between}.ckm nav .sml a{font-size:30px}.ckm .foot,.ckm.open .foot{transform:none;margin-top:96px}.ckm .soc{position:absolute;top:calc(17px + env(safe-area-inset-top));right:calc(92px + env(safe-area-inset-right))}}
+@media(max-width:999px) and (prefers-reduced-motion:reduce){.ckm nav .big a,.ckm.open nav .big a{transform:rotate(var(--r));transition:opacity .2s}.ckm.open nav .big a[aria-current=page] .st{transition:none}}

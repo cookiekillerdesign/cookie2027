@@ -204,7 +204,10 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
  const menu = document.createElement('div');
  menu.className = 'ckm'; menu.id = 'ckm'; menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-modal', 'true'); menu.setAttribute('aria-label', T('menu'));
  /* phone menu: the three pages that sell are gig tickets with a tear-off stub, the rest are plain words; the ticket of the page you are on is already torn */
- const item = (href, k, i, n, ticket) => `<a href="${href}" data-k="${k}" style="--i:${i}"${here === n ? ' aria-current="page"' : ''}><span class="t"><b>${T(k)}</b></span>${ticket ? '<span class="st" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' : ''}</a>`;
+ const ARROW = '<svg viewBox="0 0 24 24"><path d="M3.5 12H19M12.5 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ // a used ticket is stamped with the dead cookie from the logo
+ const COOKIE = '<svg class="ck" viewBox="0 0 48 48"><path fill="currentColor" d="M27.5 2.3a6.2 6.2 0 0 0 8 6.9 6.3 6.3 0 0 0 7.3 6.3 5 5 0 0 0 3 4.3A22 22 0 1 1 27.5 2.3z"/><path d="M12.5 21.5l7 7m0-7l-7 7M27 21.5l7 7m0-7l-7 7" fill="none" stroke="var(--c)" stroke-width="4" stroke-linecap="round"/></svg>';
+ const item = (href, k, i, n, ticket) => `<a href="${href}" data-k="${k}" style="--i:${i}"${here === n ? ' aria-current="page"' : ''}><span class="t"><b>${T(k)}</b></span>${ticket ? `<span class="st" aria-hidden="true">${here === n ? COOKIE : ARROW}</span>` : ''}</a>`;
  const rows = list => list.map(([h, k, n, i, ticket]) => item(at(h), k, i, n, ticket)).join('');
  // the logo is the way home; what sells goes large, the rest sits in one smaller row
  menu.innerHTML = `<a class="ckm-l" href="${at('/')}" aria-label="cookiekiller® - ${T('home')}"${here === 'index' ? ' aria-current="page"' : ''}><img src="/img/logo.svg" alt="" width="177" height="52"></a>
