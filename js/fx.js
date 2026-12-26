@@ -205,8 +205,8 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
  menu.className = 'ckm'; menu.id = 'ckm'; menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-modal', 'true'); menu.setAttribute('aria-label', T('menu'));
  /* every link is a gig ticket: the name on the body, a useful word on the tear-off stub; the stub of the page you are on is already torn */
  const STUB = {work: [['admit', 'one'], ['admit', 'one']], prices: [['from', '€90'], ['от', '90 €']], labels: [['free', 'audit'], ['аудит', '0 €']]}, HERE = [['you’re', 'here'], ['ты', 'тут']];
- const stub = (k, on) => { const w = (on ? HERE : STUB[k])[+ru()]; return `<small>${w[0]}</small>${w[1]}`; };
- const item = (href, k, i, n) => { const on = here === n; return `<a href="${href}" data-k="${k}" style="--i:${i}"${on ? ' aria-current="page"' : ''}><span class="t"><b>${T(k)}</b></span>${STUB[k] ? `<span class="st">${stub(k, on)}</span>` : ''}</a>`; };
+ const stub = (k, on) => { const w = (on ? HERE : STUB[k])[+ru()]; return `<small>${w[0]}</small> ${w[1]}`; };
+ const item = (href, k, i, n) => { const on = here === n; return `<a href="${href}" data-k="${k}" style="--i:${i}"${on ? ' aria-current="page"' : ''}><span class="t"><b>${T(k)}</b></span>${STUB[k] ? ` <span class="st">${stub(k, on)}</span>` : ''}</a>`; };
  const rows = list => list.map(([h, k, n, i]) => item(at(h), k, i, n)).join('');
  // the logo is the way home; what sells goes large, the rest sits in one smaller row
  menu.innerHTML = `<a class="ckm-l" href="${at('/')}" aria-label="cookiekiller® - ${T('home')}"${here === 'index' ? ' aria-current="page"' : ''}><img src="/img/logo.svg" alt="" width="177" height="52"></a>
