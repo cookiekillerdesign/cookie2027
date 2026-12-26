@@ -2,7 +2,7 @@
    Used by api/blog.js and api/pages.js. */
 const {SITE} = require('./_site');
 const md = require('../js/md.js'), {esc, lean} = md;
-const V = '20261225d';
+const V = '20261226b';
 
 const W = {
  en: {skip: 'Skip to content', nav: ['Work', 'About', 'Prices', 'For labels', 'Blog', 'Contacts'], go: 'Let’s Work', lang: 'Переключить на русский', home: 'Home', blog: 'Blog',
@@ -56,7 +56,7 @@ ${o.article ? `<meta property="article:published_time" content="${esc(o.article.
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/site.webmanifest">
-${o.preload ? `<link rel="preload" as="image" ${o.preload} fetchpriority="high">\n` : ''}<link rel="preload" href="type/antonck.woff2" as="font" type="font/woff2" crossorigin>
+${o.preload ? `<link rel="preload" as="image" ${o.preload} fetchpriority="high">\n` : ''}<link rel="preload" href="type/antonck-lat.woff2" as="font" type="font/woff2" crossorigin>${ru ? '\n<link rel="preload" href="type/antonck-cyr.woff2" as="font" type="font/woff2" crossorigin>' : ''}
 <link rel="preload" href="type/onest-var${ru ? '-cyr' : ''}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/blog.css?v=${V}">${o.css ? `\n<link rel="stylesheet" href="css/${o.css}?v=${V}">` : ''}
 <link rel="stylesheet" href="css/fx.css?v=${V}">

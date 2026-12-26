@@ -4,6 +4,7 @@ const {SITE, list, has, pathOf, SERVICES, pricer, pricing, works} = require('./_
 const md = require('../js/md.js'), {esc, lean} = md;
 const {W, loc, both, abs, cut, page, author, org, crumbs, send, CACHE} = require('./_layout');
 const {META, MONEY, PRICES, LOGOS, CASE} = require('./_copy');
+const {srcset, probe} = require('./_img');
 
 const AR = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const TG = 'https://t.me/cookiekiller_design';
@@ -88,10 +89,13 @@ const prose = raw => String(raw).replace(/\r\n?/g, '\n').trim().split(/\n\s*\n/)
 /* the admin stores every cover twice: full (up to 2400 px) and a 960 px thumbnail */
 const COV = '(max-width:768px) 320px, 1060px';
 const KIND = w => w.a === 'brands' ? ({logo: 'logo', web: 'product'}[w.f] || 'branding') : ({logo: 'band-logo', art: 'cover', web: 'artist-site'}[w.f] || 'band-logo');
-const caseOf = (w, W_, ru, price, posts) => { const l = +ru, C = CASE, p = '/work/' + w.id, path = loc(p, ru), st = w.story || {}, key = KIND(w), k = kindName(w, ru);
+const SHOT = '(max-width:768px) 92vw, 1240px', BACK = ` onerror="this.onerror=null;this.removeAttribute('srcset')"`;   // the resizer is down or out of quota: the original file
+const caseOf = async (w, W_, ru, price, posts) => { const l = +ru, C = CASE, p = '/work/' + w.id, path = loc(p, ru), st = w.story || {}, key = KIND(w), k = kindName(w, ru);
  const parts = C.story.map(([f, h]) => [h[l], String((ru ? st[f + '_r'] || st[f] : st[f] || st[f + '_r']) || '').trim()]).filter(x => x[1]), d = String((ru ? w.dr || w.d : w.d || w.dr) || '').trim();
- const lead = d || (parts[0] ? cut(parts[0][1], 260) : ''), gal = (w.gallery || []).filter(u => u !== w.img_url), more = W_.filter(x => x.id !== w.id).sort((a, b) => (b.f === w.f) - (a.f === w.f)).slice(0, 3);
- const cov = w.thumb_url && w.thumb_url !== w.img_url ? `${esc(w.thumb_url)} 960w, ${esc(w.img_url)} 2000w` : '';
+ const lead = d || (parts[0] ? cut(parts[0][1], 260) : ''), all = (w.gallery || []).filter(u => u !== w.img_url), more = W_.filter(x => x.id !== w.id).sort((a, b) => (b.f === w.f) - (a.f === w.f)).slice(0, 3);
+ const [c0, ...sz] = await Promise.all([w.img_url, ...all].map(probe));
+ const gal = all.map((u, i) => ({u, s: sz[i]})).filter(x => !(c0 && x.s && x.s.id === c0.id));   // the cover uploaded once more as the first slide is not shown twice
+ const cov = esc(srcset(w.img_url)) || (w.thumb_url && w.thumb_url !== w.img_url ? `${esc(w.thumb_url)} 960w, ${esc(w.img_url)} 2000w` : '');
  const s = SERVICES[key], title = `${w.t}: ${k.charAt(0).toLowerCase() + k.slice(1)}`;
  return page({cls: 'b-post pg-case', cur: '/work', css: 'pages.css', path, other: loc(p, !ru), alt: both(p), title: title.length > 45 ? title : title + ' · cookiekiller®', og: title, desc: cut(lead || `${title}. ${ru ? 'Дизайн' : 'Design by'} cookiekiller®.`, 160), img: w.img_url, preload: `href="${esc(w.img_url)}"${cov ? ` imagesrcset="${cov}" imagesizes="${COV}"` : ''}`, noindex: !lead,   // a case without a word of text is not worth a search result yet
   who: s.who, what: s.what,
@@ -99,10 +103,10 @@ const caseOf = (w, W_, ru, price, posts) => { const l = +ru, C = CASE, p = '/wor
   main: `<article class="post"><header class="p-head">
   <nav class="p-cr" aria-label="Breadcrumbs"><a href="${loc('/', ru)}">${W[ru ? 'ru' : 'en'].home}</a><i aria-hidden="true">/</i><a href="${loc('/work', ru)}">${C.work[l]}</a></nav>
   <h1>${lean(esc(w.t))}</h1><p class="p-meta"><span>${esc(k)}</span>${w.year ? `<span>${esc(w.year)}</span>` : ''}</p></header>
- <div class="sheet"><div class="p-cov"><img src="${esc(w.img_url)}"${cov ? ` srcset="${cov}" sizes="${COV}"` : ''} alt="${esc(w.t + ' - ' + k)}" width="1600" height="900" fetchpriority="high"></div>
+ <div class="sheet"><div class="p-cov"><img src="${esc(w.img_url)}"${cov ? ` srcset="${cov}" sizes="${COV}"${BACK}` : ''} alt="${esc(w.t + ' - ' + k)}" width="1600" height="900" fetchpriority="high"></div>
   ${lead ? `<div class="p-short"><b>${C.short[l]}</b><p>${inl(lead)}</p></div>` : ''}
   ${parts.length ? `<div class="p-body no-toc"><div class="txt">${parts.map(([h, v]) => `<h2>${lean(h)}</h2>${prose(v)}`).join('')}</div></div>` : ''}
-  ${gal.length ? `<div class="shots">${gal.map((u, i) => `<img src="${esc(u)}" alt="${esc(w.t)} - ${i + 2}" loading="lazy" decoding="async">`).join('')}</div>` : ''}
+  ${gal.length ? `<div class="shots">${gal.map(({u, s: z}, i) => { const set = esc(srcset(u, z && z.w)); return `<img src="${esc(u)}"${set ? ` srcset="${set}" sizes="${SHOT}"${BACK}` : ''} alt="${esc(w.t)} - ${i + 2}" width="${z ? z.w : 1600}" height="${z ? z.h : 900}" loading="lazy" decoding="async">`; }).join('')}</div>` : ''}
   ${/^https:\/\//.test(w.link || '') ? `<p class="p-share"><a href="${esc(w.link)}" target="_blank" rel="noopener">${C.link[l]} ↗</a></p>` : ''}
  </div>
  ${offer(ru, key, price, posts, C.want[l])}</article>
@@ -121,6 +125,6 @@ module.exports = async (req, res) => {
   const all = await works();
   if (q.p === 'band-logos') return out(200, logos(ru, price, all, await posts));
   const w = /^[a-z0-9-]{2,60}$/.test(id) && all.find(x => x.id === id);
-  return w ? out(200, caseOf(w, all, ru, price, await posts)) : out(404, gone(ru), 'public, s-maxage=30');
+  return w ? out(200, await caseOf(w, all, ru, price, await posts)) : out(404, gone(ru), 'public, s-maxage=30');
  } catch (e) { console.error('pages', e && e.message); res.setHeader('Retry-After', '60'); return out(503, gone(ru), 'no-store'); }
 };

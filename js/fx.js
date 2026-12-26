@@ -85,6 +85,16 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
    heatP.setAttribute('d', leaving(100 - 100 * th, Math.sin(Math.PI * th) * 20));
   }).then(() => { ov.className = 'ckt'; doc.classList.remove('ck-rise'); });
  };
+ // phones: no black door over the finished counter - the red counter screen itself goes up with the same hot edge, so the hero is there sooner
+ const lift = el => {
+  label(''); word(0, 0, 0); shut(''); ov.className = 'ckt on';
+  doc.classList.add('ck-rise');
+  return run(760, t => {
+   const k = ease(t), y = 100 - 100 * k;
+   el.style.transform = `translate3d(0,${(-100 * k).toFixed(2)}%,0)`;
+   heatP.setAttribute('d', `M0 ${(y - .4).toFixed(2)}H100V${y.toFixed(2)}Q50 ${(y + Math.sin(Math.PI * k) * 26).toFixed(2)} 0 ${y.toFixed(2)}Z`);
+  }).then(() => { ov.className = 'ckt'; doc.classList.remove('ck-rise'); });
+ };
  const arrived = doc.classList.contains('ck-in');
  if (arrived) {
   try { tagB.textContent = sessionStorage.getItem('ck-t') || ''; sessionStorage.removeItem('ck-t'); } catch (e) {}
@@ -253,7 +263,7 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
   addEventListener('pointerup', up, {passive:true}); addEventListener('pointercancel', up, {passive:true});
  }
 
- window.CK = {lenis, cover, close, slam, reveal, lang, arrived};
+ window.CK = {lenis, cover, close, slam, reveal, lift, lang, arrived};
  // pages without their own loader lift the curtain straight away
  if (arrived && !document.getElementById('ld')) reveal();
 })();

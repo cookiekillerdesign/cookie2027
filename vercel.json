@@ -56,6 +56,31 @@
       ]
     }
   ],
+  "images": {
+    "sizes": [
+      480,
+      640,
+      828,
+      1200,
+      1920
+    ],
+    "qualities": [
+      75
+    ],
+    "formats": [
+      "image/webp"
+    ],
+    "minimumCacheTTL": 2678400,
+    "remotePatterns": [
+      {
+        "protocol": "https",
+        "hostname": "ivvxdftcemutnjlcznnz.supabase.co",
+        "port": "",
+        "pathname": "^/storage/v1/object/public/.*$",
+        "search": ""
+      }
+    ]
+  },
   "rewrites": [
     {
       "source": "/sitemap.xml",

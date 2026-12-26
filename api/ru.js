@@ -33,7 +33,7 @@ const render = (name, prices) => {
   .replace(/<title>[^<]*/, '<title>' + esc(title)).replace(/(<link rel="canonical" href=")[^"]*/, '$1' + SITE + url);
  for (const a of ['name="description"', 'property="og:description"', 'name="twitter:description"']) head = attr(head, a, desc);
  for (const a of ['property="og:title"', 'name="twitter:title"', 'property="og:image:alt"']) head = attr(head, a, title);
- head = attr(head, 'property="og:url"', SITE + url).replace('<meta property="og:site_name"', '<meta property="og:locale" content="ru_RU">\n<meta property="og:site_name"').replace('type/onest-var.woff2" as="font"', 'type/onest-var-cyr.woff2" as="font"');
+ head = attr(head, 'property="og:url"', SITE + url).replace('<meta property="og:site_name"', '<meta property="og:locale" content="ru_RU">\n<meta property="og:site_name"').replace('type/onest-var.woff2" as="font"', 'type/onest-var-cyr.woff2" as="font"').replace('<link rel="preload" href="type/antonck-lat.woff2" as="font" type="font/woff2" crossorigin>', '<link rel="preload" href="type/antonck-lat.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="type/antonck-cyr.woff2" as="font" type="font/woff2" crossorigin>');
  let main = fillIn(html.slice(body, end), words, name === 'work');
  if (name === 'work') main = main.replace('<span id="h1t">THE MENU</span>', '<span id="h1t">МЕНЮ</span>');
  main = main.replace(LINK, (m, x) => 'href="/ru' + (x ? '/' + x : '')).replace(/href="#/g, `href="${url}#`)

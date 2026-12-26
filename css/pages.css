@@ -118,5 +118,5 @@
 /* ---------- a case ---------- */
 .pg-case .p-cov{aspect-ratio:16/9}
 .shots{display:grid;gap:clamp(12px,1.4vw,24px);width:min(100%,1240px);margin:var(--s-6) auto 0}
-.shots img{width:100%;border-radius:clamp(12px,1.2vw,22px)}
+.shots img{width:100%;height:auto;border-radius:clamp(12px,1.2vw,22px)}
 .pg-case .p-next{padding-top:var(--s-7)}

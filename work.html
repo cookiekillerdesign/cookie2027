@@ -28,7 +28,7 @@
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="type/antonck.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="type/antonck-lat.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 /* the menu and its first pictures start loading before anything else; js/sb.js picks the same answer up */
 window.ckWorks = fetch('/api/works').then(r => r.ok ? r.json() : null).then(w => { (w || []).slice(0, innerWidth > 700 ? 2 : 1).forEach(x => { const i = new Image(); i.fetchPriority = 'high'; i.src = x.thumb_url || x.img_url; }); return w; }).catch(() => null);
@@ -45,11 +45,13 @@ window.ckWorks = fetch('/api/works').then(r => r.ok ? r.json() : null).then(w =>
 @font-face{font-family:Onest;src:url(type/onest-var.woff2) format("woff2-variations");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Onest;src:url(type/onest-var-ext.woff2) format("woff2-variations");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+A720-A7FF}
 @font-face{font-family:Onest;src:url(type/onest-var-cyr.woff2) format("woff2-variations");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:Anton;src:url(type/antonck.woff2) format("woff2");font-display:block}
+@font-face{font-family:Anton;src:url(type/antonck-lat.woff2) format("woff2");font-display:block;unicode-range:U+0000-00FF,U+0102-0103,U+0131,U+0152-0153,U+0218-021B,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+221E,U+2264-2265,U+FEFF,U+FFFD}
+@font-face{font-family:Anton;src:url(type/antonck-cyr.woff2) format("woff2");font-display:block;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Anton;src:url(type/antonck-ext.woff2) format("woff2");font-display:block;unicode-range:U+0100-0101,U+0104-0130,U+0132-0151,U+0154-0217,U+021E-02BA,U+02BE-02C0,U+02C7-02D9,U+02DB,U+02DD-0300,U+0302-03C3,U+0492-04AF,U+04B2-051D,U+1D7D-1EF9,U+2070-20AB,U+20AD-2113,U+2126-215E,U+2202-2211,U+2219-221A,U+222B-2260,U+25A0-25CA,U+27E8-27E9,U+2C60-2C73,U+A726-A7B9,U+AB53,U+FB01-FB02}
 /* stand-ins with the same widths and heights as our fonts: when the real ones arrive, nothing on the page moves */
 @font-face{font-family:"Anton Fallback";src:local("Arial"),local("Roboto"),local("Helvetica"),local("Liberation Sans");size-adjust:70%;ascent-override:168%;descent-override:47%;line-gap-override:0%;unicode-range:U+0020-007E,U+00A0-024F,U+0400-04FF,U+2010-2026,U+20AC}
 @font-face{font-family:"Onest Fallback";src:local("Arial"),local("Roboto"),local("Helvetica"),local("Liberation Sans");font-weight:100 900;size-adjust:107%;ascent-override:90.7%;descent-override:28.5%;line-gap-override:0%;unicode-range:U+0020-007E,U+00A0-024F,U+0400-04FF,U+2010-2026,U+20AC}
-:root{--bg:#F42D16;--bg2:#F65B43;--white:#FFF4E5;--black:#110B09;--green:#80F566;--orange:#F58634;--tg:#279FDB;
+:root{--bg:#F42D16;--bg2:#F65B43;--white:#FFF4E5;--black:#110B09;--green:#80F566;--orange:#F58634;--tg:#2396D0;
  --pad:clamp(18px,6.25vw,120px);--e-out:cubic-bezier(.16,1,.3,1);--e-io:cubic-bezier(.76,0,.24,1);--e-pop:cubic-bezier(.34,1.56,.64,1)}
 *,*::before,*::after{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%;overflow-x:clip}
@@ -237,8 +239,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  .pv-c .pv-m{box-shadow:0 14px 30px -18px rgba(17,11,9,.6)!important}
 }
 </style>
-<link rel="stylesheet" href="css/fx.css?v=20261225d">
-<link rel="stylesheet" href="css/shell.css?v=20261225d">
+<link rel="stylesheet" href="css/fx.css?v=20261226b">
+<link rel="stylesheet" href="css/shell.css?v=20261226b">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('ck-t'))document.documentElement.classList.add('ck-in')}catch(e){}</script>
 <style>
 /* Case sheet, old layout: slides scroll down on the left, facts stay pinned on the right */
@@ -359,7 +361,7 @@ main .top,#grid,.show,.all-h,.sw-hud{display:none!important}
 .oven .btn{height:auto!important;padding:8px 24px!important;gap:4px!important;font:400 36px/1.15 Anton,"Anton Fallback",Impact,sans-serif!important}
 .oven .btn span{display:inline-block;transform:skewX(-12deg) scaleY(.98)}
 .oven .btn img{width:36px;height:36px}
-.oven .btn.tg{background:#279FDB}
+.oven .btn.tg{background:#2396D0}
 .oven .btn.ig{background:linear-gradient(90deg,#FF00FB,#FF5666 52.6%,#FF9000);color:#FFF4E5}
 .oven .foot{display:flex!important;justify-content:space-between;align-items:flex-start;gap:50px;margin-top:50px!important;padding:0!important;border:0!important;text-align:left;font:400 24px/1.15 Anton,"Anton Fallback",Impact,sans-serif!important;color:#FFF4E5;opacity:1!important}
 .oven .foot span,.oven .foot a{font:inherit!important;letter-spacing:0!important;color:inherit;opacity:1!important}
@@ -421,8 +423,8 @@ addEventListener('DOMContentLoaded',()=>{
 .pv-c:hover .pv-cap span{gap:.25em;color:#FFF4E5!important}
 .pv-c:hover .pv-cap span::before{width:.9em}
 </style>
-<link rel="stylesheet" href="css/mobile.css?v=20261225d">
-<link rel="stylesheet" href="css/a11y.css?v=20261225d">
+<link rel="stylesheet" href="css/mobile.css?v=20261226b">
+<link rel="stylesheet" href="css/a11y.css?v=20261226b">
 <style>
 /* case gallery: uploaded slides keep their own proportions - nothing cropped, nothing overlapping */
 .cs-g>figure.gal{aspect-ratio:auto!important;height:auto!important}
@@ -750,9 +752,9 @@ addEventListener('DOMContentLoaded',()=>{
 <div class="peek" id="peek" aria-hidden="true"><span data-i="peek">OPEN →</span></div>
 
 <script src="js/lenis.min.js?v=20261207a"></script>
-<script src="js/fx.js?v=20261225d"></script>
-<script src="js/sb.js?v=20261225d"></script>
-<script src="js/shell.js?v=20261225d"></script>
+<script src="js/fx.js?v=20261226b"></script>
+<script src="js/sb.js?v=20261226b"></script>
+<script src="js/shell.js?v=20261226b"></script>
 <script src="js/mobile.js?v=20261207b" defer></script>
 <script>
 'use strict';
@@ -776,6 +778,8 @@ const kindOf = (w, ru) => (ru ? w.kr || {logo: 'Логотип', art: 'Арт', 
 const EN = {}; $$('[data-i]').forEach(el => { EN[el.dataset.i] = el.innerHTML; });
 const t = k => (LANG === 'ru' && RU[k]) || EN[k] || k;
 let filter = 'all';
+// uploaded slides are up to 2400 px: phones and laptops get a copy of the right size (Vercel's resizer, widths from vercel.json); if it fails, the original
+const light = u => /\.supabase\.co\/storage\//.test(u) ? ` srcset="${[480, 640, 828, 1200, 1920].map(n => `/_vercel/image?url=${encodeURIComponent(u)}&amp;w=${n}&amp;q=75 ${n}w`).join(', ')}" sizes="(max-width:999px) 94vw, 62vw" onerror="this.onerror=null;this.removeAttribute('srcset')"` : '';
 const thumb = w => w.srcS || `work/${w.img}s.webp`, full = w => w.src || `work/${w.img}.webp`;
 const title = () => {
  const h = $('#h1t'); h.innerHTML = [...TITLE[LANG]].map((c, i) => c === ' ' ? '<span class="lt">&nbsp;</span>' : `<span class="lt"><span style="--i:${i}">${esc(c)}</span></span>`).join('');
@@ -877,7 +881,7 @@ const fillCase = (i, swap) => {
   </button></div>
   <div class="cs-g" data-lenis-prevent>${(w.gallery && w.gallery.length) ? '' : `<figure class="full"><img id="cs-img" src="${full(w)}" alt="${esc(w.t)}" width="1600" height="900"></figure>`}
    ${(w.gallery && w.gallery.length)
-     ? w.gallery.map((u, k) => `<figure class="gal"><img src="${esc(u)}" alt="${esc(w.t)} - ${k + 2}" loading="lazy" decoding="async"></figure>`).join('')   /* every uploaded slide, uncropped */
+     ? w.gallery.map((u, k) => `<figure class="gal"><img src="${esc(u)}"${light(u)} alt="${esc(w.t)} - ${k + 2}" loading="lazy" decoding="async"></figure>`).join('')   /* every uploaded slide, uncropped */
      : c.map(o => `<figure class="zoom"><img src="${full(w)}" alt="" style="--o:${o}" loading="lazy" decoding="async"></figure>`).join('')}</div>`;
  if (swap) { csIn.classList.remove('swap'); void csIn.offsetWidth; csIn.classList.add('swap'); }
  cs.scrollTop = 0; const i0 = $(".cs-info", cs); if (i0) i0.scrollTop = 0; const g0 = $(".cs-g", cs); if (g0) { g0.scrollTop = 0; g0.addEventListener('scroll', drift, {passive:true}); }
@@ -1152,6 +1156,6 @@ const deep = location.hash.slice(1); if (WORKS.some(w => w.id === deep)) setTime
  st.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50 && !lb.classList.contains('zoom')) dx < 0 ? show(i + 1, 1) : show(i - 1, -1); });
 })();
 </script>
-<script src="js/track.js?v=20261225d" defer></script>
+<script src="js/track.js?v=20261226b" defer></script>
 </body>
 </html>

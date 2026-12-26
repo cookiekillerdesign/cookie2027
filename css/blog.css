@@ -2,14 +2,16 @@
    cookiekiller® - blog. The red wall and cards speak the language of Work and For labels;
    long text sits on an ink sheet, because cream on brushed red is hard to read for more than two lines.
    ===================================================================== */
-@font-face{font-family:Anton;src:url(../type/antonck.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Anton;src:url(../type/antonck-lat.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0102-0103,U+0131,U+0152-0153,U+0218-021B,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+221E,U+2264-2265,U+FEFF,U+FFFD}
+@font-face{font-family:Anton;src:url(../type/antonck-cyr.woff2) format("woff2");font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Anton;src:url(../type/antonck-ext.woff2) format("woff2");font-display:swap;unicode-range:U+0100-0101,U+0104-0130,U+0132-0151,U+0154-0217,U+021E-02BA,U+02BE-02C0,U+02C7-02D9,U+02DB,U+02DD-0300,U+0302-03C3,U+0492-04AF,U+04B2-051D,U+1D7D-1EF9,U+2070-20AB,U+20AD-2113,U+2126-215E,U+2202-2211,U+2219-221A,U+222B-2260,U+25A0-25CA,U+27E8-27E9,U+2C60-2C73,U+A726-A7B9,U+AB53,U+FB01-FB02}
 @font-face{font-family:Onest;src:url(../type/onest-var.woff2) format("woff2-variations");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Onest;src:url(../type/onest-var-ext.woff2) format("woff2-variations");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+A720-A7FF}
 @font-face{font-family:Onest;src:url(../type/onest-var-cyr.woff2) format("woff2-variations");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 /* stand-ins with the same widths and heights as our fonts: when the real ones arrive, nothing on the page moves */
 @font-face{font-family:"Anton Fallback";src:local("Arial"),local("Roboto"),local("Helvetica"),local("Liberation Sans");size-adjust:70%;ascent-override:168%;descent-override:47%;line-gap-override:0%;unicode-range:U+0020-007E,U+00A0-024F,U+0400-04FF,U+2010-2026,U+20AC}
 @font-face{font-family:"Onest Fallback";src:local("Arial"),local("Roboto"),local("Helvetica"),local("Liberation Sans");font-weight:100 900;size-adjust:107%;ascent-override:90.7%;descent-override:28.5%;line-gap-override:0%;unicode-range:U+0020-007E,U+00A0-024F,U+0400-04FF,U+2010-2026,U+20AC}
-:root{--bg:#F42D16;--bg2:#F65B43;--white:#FFF4E5;--black:#110B09;--green:#80F566;--orange:#F58634;--tg:#279FDB;--pad:clamp(18px,6.25vw,120px);--display:Anton,"Anton Fallback","Onest",Impact,sans-serif;--e-out:cubic-bezier(.16,1,.3,1);--e-pop:cubic-bezier(.34,1.56,.64,1)}
+:root{--bg:#F42D16;--bg2:#F65B43;--white:#FFF4E5;--black:#110B09;--green:#80F566;--orange:#F58634;--tg:#2396D0;--pad:clamp(18px,6.25vw,120px);--display:Anton,"Anton Fallback","Onest",Impact,sans-serif;--e-out:cubic-bezier(.16,1,.3,1);--e-pop:cubic-bezier(.34,1.56,.64,1)}
 *,*::before,*::after{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%;overflow-x:clip}
 body{background:var(--bg);color:var(--white);font:600 16px/1.15 Onest,"Onest Fallback",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}

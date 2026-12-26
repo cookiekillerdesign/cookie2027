@@ -3,7 +3,7 @@
    Shared by every page (paired with js/shell.js). Poster language:
    ink panels, Anton headlines, cream type, orange heat, green neon.
    ===================================================================== */
-:root{--sh-ink:#110B09;--sh-cream:#FFF4E5;--sh-red:#F42D16;--sh-red2:#F65B43;--sh-orange:#F58634;--sh-green:#80F566;--sh-tg:#279FDB;
+:root{--sh-ink:#110B09;--sh-cream:#FFF4E5;--sh-red:#F42D16;--sh-red2:#F65B43;--sh-orange:#F58634;--sh-green:#80F566;--sh-tg:#2396D0;
  --sh-out:cubic-bezier(.16,1,.3,1);--sh-io:cubic-bezier(.76,0,.24,1);--sh-pop:cubic-bezier(.34,1.56,.64,1)}
 
 /* ---------- scrim ---------- */
@@ -253,7 +253,7 @@
 @media(max-width:900px){
  .sh-form .sh-send{flex-direction:column!important;gap:10px!important}
  .sh-form .sh-send .sh-btn{flex:none!important;width:100%!important;height:58px!important;min-height:0!important;padding:0 20px!important;justify-content:center;gap:10px;border-radius:99px!important;font-size:28px!important}
- .sh-form .sh-btn.tg{background:#279FDB!important}
+ .sh-form .sh-btn.tg{background:#2396D0!important}
  .sh-form .sh-btn.tg .s{text-transform:lowercase}
  .sh-form .sh-btn.tg svg{display:none}
  .sh-form .sh-btn.tg::after{content:"";width:28px;height:28px;flex:none;background:#FFF4E5;-webkit-mask:url(../img/ab/telegram-logo-fill.svg) center/contain no-repeat;mask:url(../img/ab/telegram-logo-fill.svg) center/contain no-repeat}
@@ -295,7 +295,7 @@
 .sh-done p{max-width:36ch!important;font-size:16px!important;transition-delay:2.3s!important}
 .sh-done .sh-send{position:static!important;background:none!important;padding:0!important;flex-direction:row!important;flex-wrap:wrap;gap:10px!important;width:100%;transition-delay:2.5s!important}
 .sh-done .sh-send .sh-btn{flex:1 1 190px;height:58px;justify-content:center;color:#FFF4E5!important}
-.sh-done .sh-btn.tg{background:#279FDB!important}
+.sh-done .sh-btn.tg{background:#2396D0!important}
 .sh-done .sh-btn.tg svg{fill:currentColor}
 .sh-done .sh-btn.ghost{background:transparent!important;box-shadow:inset 0 0 0 2px rgba(255,244,229,.3);font:600 16px/1 Onest,"Onest Fallback",system-ui,sans-serif!important}
 .sh-done .sh-btn.ghost:hover{box-shadow:inset 0 0 0 2px #FFF4E5}
@@ -309,7 +309,7 @@
 .sh-err b{display:block;margin-bottom:4px}
 .sh-alt{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .sh-alt>*{flex:1 1 200px;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:99px;font:700 15px/1 Onest,"Onest Fallback",system-ui,sans-serif;text-decoration:none!important;cursor:pointer}
-.sh-alt-tg{border:0;background:#279FDB;color:#FFF4E5}
+.sh-alt-tg{border:0;background:#2396D0;color:#FFF4E5}
 .sh-alt a{color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 .sh-btn.go[aria-busy=true]{opacity:.6;cursor:progress}
 .sh-err{scroll-margin:120px 0 160px}
@@ -397,7 +397,7 @@ html.ck-radio-blind .sh-radio .sh-eq i{animation:shEq .9s ease-in-out infinite a
 .sh-done.on .sh-send .sh-btn{flex:1 1 200px!important;height:60px!important;padding:0 26px!important;gap:12px;font:400 26px/1 Anton,"Anton Fallback",Impact,sans-serif!important;text-transform:uppercase;isolation:isolate;overflow:hidden;box-shadow:none!important;transition:transform .2s,box-shadow .3s}
 .sh-done.on .sh-send .sh-btn>span{transform:skewX(-12deg)}
 .sh-done.on .sh-send .sh-btn svg{width:22px;height:22px;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
-.sh-done.on .sh-send .sh-btn.tg{background:#279FDB!important}
+.sh-done.on .sh-send .sh-btn.tg{background:#2396D0!important}
 .sh-done.on .sh-send .sh-btn.ghost{background:transparent!important;box-shadow:inset 0 0 0 2px rgba(255,244,229,.35)!important}
 .sh-done.on .sh-send .sh-btn::before{background:#FFF4E5}
 @media(hover:hover) and (pointer:fine){
@@ -414,5 +414,5 @@ html.ck-radio-blind .sh-radio .sh-eq i{animation:shEq .9s ease-in-out infinite a
 /* brief: date field under the "when" chips, and a trap field people never see */
 .sh-date{max-width:320px;margin-top:14px!important}
 .sh-date input{color-scheme:dark}
-.sh-date>span{transform:translateY(-20px) scale(.78);opacity:.9}
+.sh-date>span{transform:translateY(-11px) scale(.74);opacity:.75}   /* a date input is never empty for the eye: the label always sits on top, like in a filled field */
 .sh-hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}

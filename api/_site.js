@@ -3,6 +3,7 @@
 const URL_ = 'https://ivvxdftcemutnjlcznnz.supabase.co';
 const KEY = 'sb_publishable_VB4r5poYUbmdUVyTigRYFg_mVdjt7sD';   // publishable key, same as js/sb.js: RLS guards the data
 const SITE = (process.env.SITE_URL || 'https://cookiekiller.online').replace(/\/+$/, '');
+const {fillIn} = require('./_cases');
 const PROD = process.env.VERCEL_ENV === 'production';
 
 const rest = async (q, o = {}) => {
@@ -66,6 +67,6 @@ const pricing = async () => { try { const r = await rest('settings?select=value&
 /* portfolio: what is published in the admin, in its order. Previews without a database fall back to the starter list. */
 const WORK = 'id,a,f,t,k,kr,d,dr,img_url,thumb_url,gallery,link,year,story,updated_at';
 const seedWorks = () => require('../supabase/works.seed.json').map(w => ({...w, img_url: `/work/${w.img}.webp`, thumb_url: `/work/${w.img}s.webp`, gallery: [], link: '', year: null, story: {}}));
-const works = async () => { try { return await rest(`works?select=${WORK}&published=eq.true&order=sort`); } catch (e) { if (PROD) throw e; return seedWorks(); } };
+const works = async () => { try { return (await rest(`works?select=${WORK}&published=eq.true&order=sort`)).map(fillIn); } catch (e) { if (PROD) throw e; return seedWorks(); } };
 
 module.exports = {SITE, PROD, rest, list, full, has, pathOf, SERVICES, pricer, pricing, works};
