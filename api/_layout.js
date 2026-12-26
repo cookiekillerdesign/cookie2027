@@ -52,7 +52,10 @@ ${(o.alt || []).map(([l, h]) => `<link rel="alternate" hreflang="${l}" href="${e
 <meta property="og:image:height" content="630">
 ${o.article ? `<meta property="article:published_time" content="${esc(o.article.at)}">\n${o.article.mod ? `<meta property="article:modified_time" content="${esc(o.article.mod)}">\n` : ''}` : ''}<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F42D16">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
 ${o.preload ? `<link rel="preload" as="image" ${o.preload} fetchpriority="high">\n` : ''}<link rel="preload" href="type/antonck.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="type/onest-var${ru ? '-cyr' : ''}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/blog.css?v=${V}">${o.css ? `\n<link rel="stylesheet" href="css/${o.css}?v=${V}">` : ''}

@@ -15,7 +15,7 @@ const inspect = (name, h, lang) => {
  ok((h.match(/hreflang="/g) || []).length === 3, `${name}: hreflang`);
  [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].forEach(m => { try { JSON.parse(m[1]); } catch (e) { bad.push(`${name}: broken structured data`); } });
  const text = h.replace(/<(script|style)[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g, ''); ok(!/—/.test(text), `${name}: long dash`); ok(!/\{\{|undefined|\[object/.test(text), `${name}: unfilled value`);
- [...text.matchAll(/href="(\/[^"#?]*)/g)].forEach(m => links.add(m[1]));
+ [...text.matchAll(/href="(\/[^"#?]*)/g)].forEach(m => { if (!/\.(ico|svg|png|webmanifest)$/.test(m[1])) links.add(m[1]); else ok(require('fs').existsSync(require('path').join(__dirname, '..', m[1])), `${name}: no file ${m[1]}`); });
 };
 (async () => {
  const price = pricer({}, false), fill = s => s.replace(/\{\{price:([a-z-]+)\}\}/g, (m, k) => price(k)), html = {};
