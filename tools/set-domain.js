@@ -1,6 +1,6 @@
 /* Moves every address on the static pages (canonical, hreflang, Open Graph, structured data) to another domain.
-   Run once when cookiekiller.online is connected:  node tools/set-domain.js https://cookiekiller.online
-   and set SITE_URL to the same value in Vercel → Settings → Environment Variables: that moves the blog, the new pages, the sitemap and robots.txt. */
+   Run once for a new domain:  node tools/set-domain.js https://cookiekiller.online
+   and change SITE in api/_site.js: that moves the blog, the generated pages, the sitemap and robots.txt. */
 const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..');
 const to = (process.argv[2] || '').replace(/\/+$/, '');
 if (!/^https:\/\/[a-z0-9.-]+$/.test(to)) { console.error('Usage: node tools/set-domain.js https://cookiekiller.online'); process.exit(1); }

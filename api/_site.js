@@ -1,8 +1,8 @@
-/* Shared by the blog and the sitemap. When cookiekiller.online is connected, set SITE_URL in Vercel → Settings →
-   Environment Variables and every blog address, the sitemap and robots.txt follow. */
+/* Shared by the blog, the generated pages and the sitemap. SITE is the public address; to move to another domain run
+   tools/set-domain.js and change it here (or set SITE_URL in Vercel → Settings → Environment Variables). */
 const URL_ = 'https://ivvxdftcemutnjlcznnz.supabase.co';
 const KEY = 'sb_publishable_VB4r5poYUbmdUVyTigRYFg_mVdjt7sD';   // publishable key, same as js/sb.js: RLS guards the data
-const SITE = (process.env.SITE_URL || 'https://cookie2027-ehqw.vercel.app').replace(/\/+$/, '');
+const SITE = (process.env.SITE_URL || 'https://cookiekiller.online').replace(/\/+$/, '');
 const PROD = process.env.VERCEL_ENV === 'production';
 
 const rest = async (q, o = {}) => {

@@ -129,6 +129,63 @@
   },
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "cookie2027-ehqw.vercel.app"
+        }
+      ],
+      "destination": "https://cookiekiller.online/:path*",
+      "statusCode": 308
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.cookiekiller.online"
+        }
+      ],
+      "destination": "https://cookiekiller.online/:path*",
+      "statusCode": 308
+    },
+    {
+      "source": "/project/des-champs",
+      "destination": "/work/des-champs",
+      "statusCode": 301
+    },
+    {
+      "source": "/project/des-champs-incubator-app",
+      "destination": "/work/des-champs",
+      "statusCode": 301
+    },
+    {
+      "source": "/project/rock-and-metal-logofolio",
+      "destination": "/band-logos",
+      "statusCode": 301
+    },
+    {
+      "source": "/project/rock-metal-stage-md",
+      "destination": "/band-logos",
+      "statusCode": 301
+    },
+    {
+      "source": "/project/:path*",
+      "destination": "/work",
+      "statusCode": 301
+    },
+    {
+      "source": "/cookie-policy",
+      "destination": "/#cookies",
+      "statusCode": 301
+    },
+    {
+      "source": "/gdpr",
+      "destination": "/#privacy",
+      "statusCode": 301
+    },
+    {
       "source": "/portfolio",
       "destination": "/work",
       "statusCode": 301
