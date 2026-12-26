@@ -203,9 +203,12 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
  (document.querySelector('.nav .nav-r') || document.querySelector('.nav') || document.body).append(mHead);
  const menu = document.createElement('div');
  menu.className = 'ckm'; menu.id = 'ckm'; menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-modal', 'true'); menu.setAttribute('aria-label', T('menu'));
- const item = (href, k, i, n) => `<a href="${href}" style="--i:${i}"${here === n ? ' aria-current="page"' : ''}><span>${T(k)}</span><small>0${i + 1}</small></a>`;
- menu.innerHTML = `<nav>${[['/', 'home', 'index'], ['/work', 'work', 'work'], ['/about', 'about', 'about'], ['/prices', 'prices', 'prices'], ['/labels', 'labels', 'labels'], ['/blog', 'blog', 'blog'], ['/contact', 'contacts', 'contact']].map(([h, k, n], i) => item(at(h), k, i, n)).join('')}</nav>
-  <div class="foot"><div class="soc"><a href="https://t.me/cookiekiller_design" target="_blank" rel="noopener">Telegram</a><a href="https://instagram.com/cookiekiller.design" target="_blank" rel="noopener">Instagram</a></div>
+ const item = (href, k, i, n) => `<a href="${href}" data-k="${k}" style="--i:${i}"${here === n ? ' aria-current="page"' : ''}><span>${T(k)}</span></a>`;
+ const rows = list => list.map(([h, k, n, i]) => item(at(h), k, i, n)).join('');
+ // the logo is the way home; what sells goes large, the rest sits in one smaller row
+ menu.innerHTML = `<a class="ckm-l" href="${at('/')}" aria-label="cookiekiller® - ${T('home')}"${here === 'index' ? ' aria-current="page"' : ''}><img src="/img/logo.svg" alt="" width="177" height="52"></a>
+  <nav><div class="big">${rows([['/work', 'work', 'work', 0], ['/prices', 'prices', 'prices', 1], ['/labels', 'labels', 'labels', 2]])}</div><div class="sml">${rows([['/about', 'about', 'about', 3], ['/blog', 'blog', 'blog', 4], ['/contact', 'contacts', 'contact', 5]])}</div></nav>
+  <div class="foot"><div class="soc"><a href="https://t.me/cookiekiller_design" target="_blank" rel="noopener"><span>telegram</span></a><a href="https://instagram.com/cookiekiller.design" target="_blank" rel="noopener"><span>instagram</span></a></div>
   <div class="lg"><a href="${at('/')}#privacy">${ru() ? 'Приватность' : 'Privacy'}</a><a href="${at('/')}#cookies">Cookies</a><a href="${at('/')}#terms">${ru() ? 'Условия' : 'Terms'}</a></div></div>`;
  document.body.append(menu, dock);
  doc.classList.add('ck-dock');
@@ -253,7 +256,7 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
  // labels follow the language switch
  new MutationObserver(() => {
   mBtn.setAttribute('aria-label', T('menu')); gBtn.textContent = T('go') + ' '; if (rBtn) rBtn.querySelector('span').textContent = T('radio');
-  menu.querySelectorAll('nav a').forEach((a, i) => { a.querySelector('span').textContent = T(['home', 'work', 'about', 'prices', 'labels', 'blog', 'contacts'][i]); });
+  menu.querySelectorAll('nav a').forEach(a => { a.firstElementChild.textContent = T(a.dataset.k); });
  }).observe(doc, {attributes:true, attributeFilter:['lang']});
  // tap feedback: a quick squish and a tick of haptics where the phone supports it
  if (!RM) {

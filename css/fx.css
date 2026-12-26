@@ -344,3 +344,25 @@ html body :is(.oven .foot p,.oven .foot>span,.oven .foot nav a,.oven .foot nav i
  .sh-vh,.sh-q legend,.sh-tk-h span,.rc-h>b,.rc-no>b){font-style:italic!important}
 html body .sh-q legend>*{font-style:normal!important}
 .ckm .foot{font-family:Onest,"Onest Fallback",system-ui,sans-serif}   /* the phone menu is set in Onest on every page */
+
+/* phone menu: logo = home, three large money pages, one smaller row, footer buttons in the site style */
+@media(max-width:999px){
+ .ckm{isolation:isolate}
+ .ckm::before{z-index:-1}   /* the drawing stays behind the buttons */
+ .ckm nav a{overflow:hidden;padding:.06em .1em .2em 0;margin-bottom:-.2em}   /* room for g, y, p, Ц, Щ: Safari ignores overflow-clip-margin and cut them */
+ .ckm-l{position:absolute;left:max(22px,env(safe-area-inset-left));top:calc(20px + env(safe-area-inset-top));display:flex;align-items:center;height:48px;opacity:0;transition:opacity .4s .25s}
+ .ckm.open .ckm-l{opacity:1}
+ .ckm-l img{width:auto;height:44px}
+ .ckm nav{gap:26px}
+ .ckm nav .big{display:grid;gap:6px;justify-items:start}
+ .ckm nav .big a{font-size:clamp(56px,21vw,120px)}
+ .ckm nav .sml{display:flex;flex-wrap:wrap;gap:6px 22px}
+ .ckm nav .sml a{font-size:clamp(28px,8.4vw,48px);min-height:44px;align-items:center;color:rgba(255,244,229,.78)}
+ .ckm nav .sml a[aria-current=page]{color:#F65B43}
+ .ckm .soc{display:grid;grid-template-columns:1fr 1fr}
+ .ckm .soc a{justify-content:center;height:58px;padding:0 10px;font:400 26px/1 Anton,"Anton Fallback",Impact,sans-serif}
+ .ckm .soc span{transform:skewX(-12deg)}
+}
+@media(max-width:999px) and (max-height:700px){.ckm nav{gap:16px}.ckm nav .big a{font-size:clamp(48px,17vw,84px)}.ckm nav .sml a{font-size:28px}}
+@media(max-width:999px) and (orientation:landscape) and (max-height:500px){.ckm nav{gap:4px 30px}.ckm nav .big a{font-size:clamp(34px,13vh,54px)}.ckm nav .sml{align-content:start}.ckm nav .sml a{font-size:26px}}
+@media(max-width:340px){.ckm nav .sml{gap:6px 16px}.ckm nav .sml a{font-size:24px}}
