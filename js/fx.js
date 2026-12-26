@@ -204,22 +204,28 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
  const menu = document.createElement('div');
  menu.className = 'ckm'; menu.id = 'ckm'; menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-modal', 'true'); menu.setAttribute('aria-label', T('menu'));
  /* every link is a gig ticket: the name on the body, a useful word on the tear-off stub; the stub of the page you are on is already torn */
- const STUB = {work: [['admit', 'one'], ['admit', 'one']], prices: [['from', '€90'], ['от', '90 €']], labels: [['free', 'audit'], ['аудит', '0 €']]}, HERE = [['you’re', 'here'], ['ты', 'тут']];
- const stub = (k, on) => { const w = (on ? HERE : STUB[k])[+ru()]; return `<small>${w[0]}</small> ${w[1]}`; };
- const item = (href, k, i, n) => { const on = here === n; return `<a href="${href}" data-k="${k}" style="--i:${i}"${on ? ' aria-current="page"' : ''}><span class="t"><b>${T(k)}</b></span>${STUB[k] ? ` <span class="st">${stub(k, on)}</span>` : ''}</a>`; };
+ const STUB = {   // [stub, line under the name] in English and Russian: written for each language, not translated word for word
+  work: [['admit', 'one', 'Fresh from the oven'], ['вход', 'свободный', 'Свежее из печи']],
+  prices: [['from', '€90', 'Exact price before you pay'], ['от', '90 €', 'Точная цена до оплаты']],
+  labels: [['free', 'audit', 'One designer for the whole roster'], ['аудит', 'бесплатно', 'Один дизайнер на весь ростер']]}, HERE = [['you are', 'here'], ['ты', 'здесь']];
+ const stub = (k, on) => { const w = (on ? HERE : STUB[k])[+ru()]; return `<small>${w[0]}</small> <small>${w[1]}</small>`; };
+ const item = (href, k, i, n) => { const on = here === n; return `<a href="${href}" data-k="${k}" style="--i:${i}"${on ? ' aria-current="page"' : ''}><span class="t"><b>${T(k)}</b>${STUB[k] ? ` <em>${STUB[k][+ru()][2]}</em>` : ''}</span>${STUB[k] ? ` <span class="st">${stub(k, on)}</span>` : ''}</a>`; };
+ /* both words of a stub are set to the same width, like letterpress: the short one grows, the long one shrinks */
+ const fitStubs = () => menu.querySelectorAll('.st').forEach(st => { const cs = getComputedStyle(st), W = st.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), H = st.clientHeight - (ru() ? 25 : 20); if (W < 10) return;
+  const w = [...st.children]; w.forEach(x => x.style.fontSize = '20px'); const z = w.map(x => Math.min(H * .56, Math.max(12, 20 * W / x.offsetWidth))), k = Math.min(1, H / ((z[0] + z[1]) * .98)); w.forEach((x, n) => x.style.fontSize = (z[n] * k).toFixed(1) + 'px'); });
  const rows = list => list.map(([h, k, n, i]) => item(at(h), k, i, n)).join('');
  // the logo is the way home; what sells goes large, the rest sits in one smaller row
  menu.innerHTML = `<a class="ckm-l" href="${at('/')}" aria-label="cookiekiller® - ${T('home')}"${here === 'index' ? ' aria-current="page"' : ''}><img src="/img/logo.svg" alt="" width="177" height="52"></a>
   <nav><div class="big">${rows([['/work', 'work', 'work', 0], ['/prices', 'prices', 'prices', 1], ['/labels', 'labels', 'labels', 2]])}</div><div class="sml">${rows([['/about', 'about', 'about', 3], ['/blog', 'blog', 'blog', 4], ['/contact', 'contacts', 'contact', 5]])}</div></nav>
   <div class="foot"><div class="soc"><a href="https://t.me/cookiekiller_design" target="_blank" rel="noopener"><span>telegram</span></a><a href="https://instagram.com/cookiekiller.design" target="_blank" rel="noopener"><span>instagram</span></a></div>
-  <div class="lg"><a href="${at('/')}#privacy">${ru() ? 'Приватность' : 'Privacy'}</a><a href="${at('/')}#cookies">Cookies</a><a href="${at('/')}#terms">${ru() ? 'Условия' : 'Terms'}</a></div></div>`;
+  <div class="lg"><a href="${at('/')}#privacy">${ru() ? 'Конфиденциальность' : 'Privacy'}</a><a href="${at('/')}#cookies">Cookies</a><a href="${at('/')}#terms">${ru() ? 'Условия' : 'Terms'}</a></div></div>`;
  document.body.append(menu, dock);
  doc.classList.add('ck-dock');
  const mBtn = mHead, rBtn = dock.querySelector('.r'), gBtn = dock.querySelector('.g'), lBtn = dock.querySelector('.l');
  if (lBtn) { const sync = () => lBtn.dataset.on = ru() ? 'ru' : 'en'; sync(); lBtn.addEventListener('click', () => pageLang.click()); new MutationObserver(sync).observe(doc, {attributes: true, attributeFilter: ['lang']}); }
  let menuOn = false;
  const setMenu = on => {
-  menuOn = on; const r = mBtn.getBoundingClientRect();
+  menuOn = on; const r = mBtn.getBoundingClientRect(); if (on) fitStubs();
   // the circle starts at the button: move the closed circle there first, without animating the move
   if (on) menu.style.transition = 'none';
   menu.style.setProperty('--ox', `${r.left + r.width / 2}px`); menu.style.setProperty('--oy', `${r.top + r.height / 2}px`);
@@ -227,7 +233,7 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
   menu.classList.toggle('open', on); mBtn.setAttribute('aria-expanded', on);
   /* the header can sit in another stacking context, so the menu carries its own close icon right over the header one */
   let mx = menu.querySelector('.ckm-x');
-  if (!mx) { mx = document.createElement('button'); mx.type = 'button'; mx.className = 'ckm-x'; mx.setAttribute('aria-label', 'Close menu'); mx.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'; mx.addEventListener('click', () => { setMenu(false); mBtn.focus(); }); menu.append(mx); }
+  if (!mx) { mx = document.createElement('button'); mx.type = 'button'; mx.className = 'ckm-x'; mx.setAttribute('aria-label', ru() ? 'Закрыть меню' : 'Close menu'); mx.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'; mx.addEventListener('click', () => { setMenu(false); mBtn.focus(); }); menu.append(mx); }
   Object.assign(mx.style, {left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px'});
   document.body.classList.toggle('lock', on || !!document.querySelector('.sheet.open,.drawer.open'));
   // keyboard users land on the first link; on touch the panel itself takes focus, so no focus ring paints over "Home"
@@ -261,7 +267,7 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
  // labels follow the language switch
  new MutationObserver(() => {
   mBtn.setAttribute('aria-label', T('menu')); gBtn.textContent = T('go') + ' '; if (rBtn) rBtn.querySelector('span').textContent = T('radio');
-  menu.querySelectorAll('nav a').forEach(a => { a.querySelector('b').textContent = T(a.dataset.k); const st = a.querySelector('.st'); if (st) st.innerHTML = stub(a.dataset.k, a.hasAttribute('aria-current')); });
+  menu.querySelectorAll('nav a').forEach(a => { a.querySelector('b').textContent = T(a.dataset.k); const st = a.querySelector('.st'); if (st) { st.innerHTML = stub(a.dataset.k, a.hasAttribute('aria-current')); a.querySelector('em').textContent = STUB[a.dataset.k][+ru()][2]; } }); fitStubs();
  }).observe(doc, {attributes:true, attributeFilter:['lang']});
  // tap feedback: a quick squish and a tick of haptics where the phone supports it
  if (!RM) {
