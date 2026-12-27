@@ -117,8 +117,8 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
  /* ---------- Lenis ---------- */
  let lenis = null;
  if (!RM && window.Lenis) {
-  lenis = new window.Lenis({lerp:.085, wheelMultiplier:.95, smoothWheel:true, anchors:{offset:-90}});
-  $$('.drawer,.sheet,.menu,.radio-card,[role=dialog]').forEach(el => el.setAttribute('data-lenis-prevent', ''));
+  lenis = new window.Lenis({lerp:.085, wheelMultiplier:.95, smoothWheel:true, anchors:true});
+  $$('.drawer,.menu,.radio-card,[role=dialog]').forEach(el => el.setAttribute('data-lenis-prevent', ''));   // only windows that scroll by themselves; .sheet is the ink page under an article
   const sync = () => { (document.body.classList.contains('lock') || leavingNow) ? lenis.stop() : lenis.start(); };
   new MutationObserver(sync).observe(document.body, {attributes:true, attributeFilter:['class']}); sync();
  }

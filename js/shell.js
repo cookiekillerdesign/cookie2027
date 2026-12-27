@@ -18,12 +18,12 @@
  /* ---------- words ---------- */
  const W = {
   en:{h:'Start a <em>project</em>', lead:'Five minutes. I answer with scope, date and price, usually within a day, 48 hours at most. 50% up front, 50% when you approve. All files and rights are yours.', who:'Who is it for?', what:'What do you need?', whatS:'pick any', when:'When is the release or show?', date:'Exact date, if there is one', bud:'Budget', music:'Link to the music, Instagram or website', src:'Where did you find me?', opt:'optional',
-   about:'Band name, genre, references you like and hate', name:'Your name', contact:'Email or Telegram', send:'Send the brief', tg:'Telegram', copy:'Copy for Telegram',
-   needWhat:'Pick at least one thing you need.', needName:'How should I call you?', needContact:'I need an email or a Telegram handle to answer.', baked:'BAKED.', done:'Your mail app opened with the brief. Press send there - and it’s in the oven. Rather chat?', copied:'Brief copied - paste it into the chat.', clip:'Clipboard is blocked - use “Send the brief”.',
+   about:'Band name, genre, references you like and hate', name:'Your name', contact:'Email or Telegram', send:'Send the brief', tg:'Telegram', copy:'Send in Telegram',
+   needWhat:'Pick at least one thing you need.', needName:'How should I call you?', needContact:'I need an email or a Telegram handle to answer.', baked:'BAKED.', done:'Your mail app opened with the brief. Press send there - and it’s in the oven. Rather chat?', inTg:'Telegram is open, your brief is already in the message box - press send there.', copied:'The brief is long, so it is copied too: paste it into the chat.',
    tabs:['Privacy', 'Cookies', 'Terms'], radio:'Cursed Radio', onAir:'ON AIR · SPOTIFY', close:'Close', heat:'Heat'},
   ru:{h:'Начать <em>проект</em>', lead:'Пять минут. Отвечу объёмом, сроком и ценой, обычно за сутки, максимум за 48 часов. 50% вперёд, 50% - когда работа подтверждена. Все файлы и права твои.', who:'Для кого?', what:'Что нужно?', whatS:'можно несколько', when:'Когда релиз или концерт?', date:'Точная дата, если есть', bud:'Бюджет', music:'Ссылка на музыку, Instagram или сайт', src:'Откуда узнал обо мне?', opt:'по желанию',
-   about:'Название, жанр, референсы: что нравится и что бесит', name:'Как тебя зовут', contact:'Почта или Telegram', send:'Отправить бриф', tg:'Telegram', copy:'Скопировать для Telegram',
-   needWhat:'Выбери хотя бы одно, что нужно.', needName:'Как к тебе обращаться?', needContact:'Нужна почта или Telegram, чтобы ответить.', baked:'ИСПЕЧЕНО.', done:'Открылась почта с брифом. Нажми «отправить» - и он в печи. Удобнее в чате?', copied:'Бриф скопирован - вставь его в чат.', clip:'Буфер обмена недоступен - нажми «Отправить бриф».',
+   about:'Название, жанр, референсы: что нравится и что бесит', name:'Как тебя зовут', contact:'Почта или Telegram', send:'Отправить бриф', tg:'Telegram', copy:'Отправить в Telegram',
+   needWhat:'Выбери хотя бы одно, что нужно.', needName:'Как к тебе обращаться?', needContact:'Нужна почта или Telegram, чтобы ответить.', baked:'ИСПЕЧЕНО.', done:'Открылась почта с брифом. Нажми «отправить» - и он в печи. Удобнее в чате?', inTg:'Telegram открыт, бриф уже в поле сообщения - нажми там «отправить».', copied:'Бриф длинный, поэтому он ещё и скопирован: вставь его в чат.',
    tabs:['Конфиденциальность', 'Cookies', 'Условия'], radio:'Cursed Radio', onAir:'В ЭФИРЕ · SPOTIFY', close:'Закрыть', heat:'Жар'},
  };
  const t = k => W[ru() ? 'ru' : 'en'][k];
@@ -35,7 +35,7 @@
   budget:[['90-200', '€90-200', '90-200 €'], ['200-500', '€200-500', '200-500 €'], ['500-1500', '€500-1,500', '500-1 500 €'], ['1500-4000', '€1,500-4,000', '1 500-4 000 €'], ['4000+', '€4,000+', '4 000 €+'], ['not sure', 'Help me decide', 'Помоги решить']],
   src:[['google', 'Google', 'Google / Яндекс'], ['blog', 'Your blog', 'Блог'], ['instagram', 'Instagram', 'Instagram'], ['behance', 'Behance', 'Behance'], ['friend', 'A friend', 'Посоветовали'], ['message', 'You wrote to me', 'Ты мне написал'], ['other', 'Elsewhere', 'Другое']],
  };
- const TG_SVG = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M228.88 26.19a9 9 0 0 0-9.16-1.57L17.06 103.93a14.22 14.22 0 0 0 2.43 27.21L72 141.45V200a15.92 15.92 0 0 0 10 14.83 15.91 15.91 0 0 0 17.51-3.73l25.32-26.26L165 220a15.88 15.88 0 0 0 10.51 4 16.3 16.3 0 0 0 5-.79 15.85 15.85 0 0 0 10.67-11.63L231.77 35a9 9 0 0 0-2.89-8.81Z"/></svg>';
+ const TG_SVG = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M228.88,26.19a9,9,0,0,0-9.16-1.57L17.06,103.93a14.22,14.22,0,0,0,2.43,27.21L72,141.45V200a15.92,15.92,0,0,0,10,14.83,15.91,15.91,0,0,0,17.51-3.73l25.32-26.26L165,220a15.88,15.88,0,0,0,10.51,4,16.3,16.3,0,0,0,5-.79,15.85,15.85,0,0,0,10.67-11.63L231.77,35A9,9,0,0,0,228.88,26.19ZM175.53,208,92.85,135.5l119-85.29Z"/></svg>';
 
  /* ---------- markup ---------- */
  const scrim = document.createElement('div'); scrim.className = 'sh-scrim';
@@ -172,7 +172,7 @@
    setTimeout(() => TOUCH ? legal.focus({preventScroll:true}) : sel.focus({preventScroll:true}), 400);
   };
   if (window.CK_LEGAL) show();
-  else { const s = document.createElement('script'); s.src = 'js/legal.js?v=20261227f'; s.onload = show; s.onerror = () => { location.href = (ru() ? '/ru/' : '/') + key; }; document.head.append(s); }
+  else { const s = document.createElement('script'); s.src = 'js/legal.js?v=20261227h'; s.onload = show; s.onerror = () => { location.href = (ru() ? '/ru/' : '/') + key; }; document.head.append(s); }
  };
  const closeAll = quiet => {
   const was = current; current = null;
@@ -185,10 +185,13 @@
  };
 
  /* ---------- brief: behaviour ---------- */
- const label = (n, v) => { const o = OPTS[n].find(o => o[0] === v); return o ? o[1] : v; };
+ const label = (n, v) => { const o = OPTS[n].find(o => o[0] === v); return o ? o[ru() ? 2 : 1] : v; };
  const briefText = () => {
-  const f = new FormData($('form', brief)), what = f.getAll('what').map(v => label('what', v)).join(', ') || '-';
-  return {f, what, text:`BRIEF · cookiekiller™\n\nFor: ${f.get('who') ? label('who', f.get('who')) : '-'}\nNeeds: ${what}\nWhen: ${f.get('date') || (f.get('when') ? label('when', f.get('when')) : '-')}\nBudget: ${f.get('budget') ? label('budget', f.get('budget')) : '-'}\n\n${String(f.get('about') || '').trim() || '-'}\nMusic: ${f.get('music') || '-'}\n\nName: ${f.get('name')}\nContact: ${f.get('contact')}\n`};
+  const f = new FormData($('form', brief)), v = k => String(f.get(k) || '').trim(), what = f.getAll('what').map(v => label('what', v)).join(', ') || '-', R = ru();
+  const rows = [[R ? 'Для кого' : 'For', v('who') && label('who', v('who'))], [R ? 'Нужно' : 'Needs', what], [R ? 'Когда' : 'When', v('date') || v('when') && label('when', v('when'))], [R ? 'Бюджет' : 'Budget', v('budget') && label('budget', v('budget'))]];
+  const end = [[R ? 'Музыка' : 'Music', v('music')], [R ? 'Имя' : 'Name', v('name')], [R ? 'Контакт' : 'Contact', v('contact')]], say = L => L.filter(r => r[1]).map(r => r.join(': ')).join('\n');
+  const text = about => [R ? 'БРИФ · cookiekiller™' : 'BRIEF · cookiekiller™', say(rows), about, say(end)].filter(Boolean).join('\n\n');
+  return {f, what, text: text(v('about')), short: n => text(v('about').slice(0, n) + (v('about').length > n ? '…' : ''))};
  };
  /* what is missing, in the order of the form: one plain sentence and the cursor in the right place */
  const gaps = () => { const {f} = briefText(), v = k => String(f.get(k) || '').trim(); return [!f.getAll('what').length && 'needWhat', !v('name') && 'needName', v('contact').length < 4 && 'needContact'].filter(Boolean); };
@@ -197,7 +200,9 @@
   $('[name=name]', brief).closest('.sh-f').classList.toggle('bad', g.includes('needName')); $('[name=contact]', brief).closest('.sh-f').classList.toggle('bad', g.includes('needContact'));
   er.textContent = g.map(t).join(' ');
   $('[name=what]', brief).closest('fieldset').classList.toggle('bad', g.includes('needWhat'));
-  if (g.length) { toast(t(g[0]), true);   // on a phone the message under the form is off the screen: say it at the top too brief.classList.remove('shake'); void brief.offsetWidth; brief.classList.add('shake'); navigator.vibrate && navigator.vibrate([10, 40, 10]);
+  if (g.length) { 
+   toast(t(g[0]), true);   // on a phone the message under the form is off the screen: say it at the top too
+   brief.classList.remove('shake'); void brief.offsetWidth; brief.classList.add('shake'); navigator.vibrate && navigator.vibrate([10, 40, 10]);
    $({needWhat: '[name=what]', needName: '[name=name]', needContact: '[name=contact]'}[g[0]], brief).focus(); }
   return !g.length;
  };
@@ -226,7 +231,7 @@
   const fail = (offline, why) => {
    window.CKtrack && CKtrack('brief_fail', 'brief ' + (navigator.onLine === false ? 'offline' : why || 'error'));
    err.innerHTML = `<b>${offline ? (ru() ? 'Отправить отсюда не вышло.' : 'Can’t send from here right now.') : (ru() ? 'Бриф не дошёл.' : 'The brief didn’t go through.')}</b> ${ru() ? 'Всё, что ты ввёл, сохранено. Выбери другой путь:' : 'Everything you typed is saved. Pick another way:'}
-    <span class="sh-alt"><button type="button" class="sh-alt-tg" data-sh-copy>${ru() ? 'Скопировать и открыть Telegram' : 'Copy & open Telegram'}</button><a href="${esc(href)}">${ru() ? 'Отправить почтой' : 'Send by email'}</a></span>`;
+    <span class="sh-alt"><button type="button" class="sh-alt-tg" data-sh-copy>${ru() ? 'Отправить в Telegram' : 'Send in Telegram'}</button><a href="${esc(href)}">${ru() ? 'Отправить почтой' : 'Send by email'}</a></span>`;
    err.scrollIntoView({block: 'nearest', behavior: 'smooth'}); navigator.vibrate && navigator.vibrate([10, 40, 10]);
   };
   err.textContent = '';
@@ -243,11 +248,17 @@
     $('.sh-done p', brief).textContent = ru() ? 'Бриф у меня. Обычно отвечаю за сутки, максимум за 48 часов: объём, срок и цена. Горит? Напиши в Telegram.' : 'The brief is with me. I usually answer within a day, 48 hours at most: scope, date and price. On fire? Write in Telegram.';
     window.CKtrack && CKtrack('lead', 'brief'); baked(f); draft.clear(); e.target.reset(); heat(); filled(); });
  });
- brief.addEventListener('click', async e => {
-  if (!e.target.closest('[data-sh-copy]')) return;
-  if (!valid()) return;
-  try { await navigator.clipboard.writeText(briefText().text); toast(t('copied')); window.open(TG, '_blank', 'noopener'); }
-  catch (x) { window.open(TG, '_blank', 'noopener'); $('.sh-err', brief).textContent = ru() ? 'Буфер обмена недоступен - Telegram открыт, отправь бриф кнопкой «Отправить почтой» или опиши задачу в чате.' : 'Clipboard is blocked - Telegram is open; describe the job there or use “Send by email”.'; }
+ /* the brief goes to Telegram as a ready message: t.me/<name>?text=… puts it into the input box. The address has a length limit, so a very long brief is
+    shortened there and copied in full. Everything happens inside the click itself, otherwise Safari blocks the new tab. */
+ const copyNow = text => { const x = document.createElement('textarea'), was = document.activeElement; x.value = text; x.readOnly = true; x.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px'; brief.append(x); x.select(); x.setSelectionRange(0, text.length);
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} x.remove(); was && was.focus && was.focus({preventScroll: true}); return ok; };
+ brief.addEventListener('click', e => {
+  if (!e.target.closest('[data-sh-copy]') || !valid()) return;
+  const b = briefText(), LIMIT = 6000; let text = b.text;
+  for (let n = 2400; encodeURIComponent(text).length > LIMIT && n > 100; n -= 200) text = b.short(n);
+  copyNow(b.text);
+  window.open(`${TG}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  toast(t(text === b.text ? 'inTg' : 'copied')); window.CKtrack && CKtrack('telegram', 'brief');
  });
 
  /* ---------- legal tabs ---------- */

@@ -36,6 +36,8 @@
   const fold = $('details', toc), ht = $('.ht', toc), txt = $('.txt');
   if (matchMedia('(max-width:1099px)').matches) fold.open = false;
   const links = new Map($$('li a', toc).map(a => [decodeURIComponent(a.hash.slice(1)), a])), hs = $$('.txt h2[id]').filter(h => links.has(h.id));
+  /* the ticket stays under the header; when it is taller than the screen it slides up just enough to show its button */
+  const seat = () => { toc.style.top = Math.min(104, innerHeight - toc.offsetHeight - 16) + 'px'; }; seat(); new ResizeObserver(seat).observe(toc); addEventListener('resize', seat);
   let cur = null, q = false;
   const mark = () => { q = false; const r = txt.getBoundingClientRect(), k = Math.min(1, Math.max(0, (innerHeight * .6 - r.top) / r.height)); ht.style.setProperty('--h', k.toFixed(3)); $('b', ht).textContent = Math.round(k * 666) + '°'; let h = hs[0]; for (const x of hs) if (x.getBoundingClientRect().top < innerHeight * .35) h = x; const a = links.get(h.id); if (a !== cur) { cur && cur.removeAttribute('aria-current'); a.setAttribute('aria-current', 'true'); cur = a; } };
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(mark); } }, {passive: true}); if (hs.length) mark();

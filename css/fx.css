@@ -307,6 +307,7 @@ html:not(.ck-playing):not(.ck-radio-blind) .b-radio[aria-pressed=true] .rd-eq b{
  --s-top:calc(87px + var(--s-7))}   /* first block under the fixed header: header height + one block step */
 /* footer: same rhythm on every page */
 .oven{padding-top:var(--s-7)!important}
+:where(main [id]){scroll-margin-top:90px}   /* links inside a page stop below the header; blocks with their own margin keep it */
 .oven .foot{margin-top:var(--s-6)!important}
 @media (min-width:901px){.oven{padding-bottom:var(--s-4)!important}}
 /* one section-head pattern site-wide: heading, then one text block under it, same left edge, same type & measure */

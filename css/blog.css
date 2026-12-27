@@ -219,8 +219,8 @@ html[lang=ru] .p-cta h2{font-size:min(18cqw,196px)}
 .p-works h2,.p-next>h2{font-size:clamp(48px,6vw,112px);line-height:var(--lh)}
 .p-works>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--s-4);max-width:1100px;margin-top:var(--s-5)}
 .p-works img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;background:var(--black)}
-.p-works b{display:block;margin-top:14px;font:400 30px/1.05 var(--display);transform:skewX(-12deg);transform-origin:0 100%}
-.p-works span{display:block;margin-top:4px;color:var(--black)}
+.p-works a>b{display:block;margin-top:14px;font:400 30px/1.05 var(--display);transform:skewX(-12deg);transform-origin:0 100%}
+.p-works a>span{display:block;margin-top:4px;color:var(--black)}
 
 /* footer: same as every page */
 .oven{position:relative;overflow:hidden;isolation:isolate;background:var(--black);padding:48px var(--pad) 12px;display:flex;flex-direction:column;align-items:center}
