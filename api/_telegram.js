@@ -3,14 +3,16 @@
    and is kept by Telegram itself, inside the bot's webhook address, so alerts still arrive when Supabase is down. TELEGRAM_CHAT_ID, if set, wins. */
 const {createHmac, timingSafeEqual} = require('crypto');
 const {SITE} = require('./_site');
+require('dns').setDefaultResultOrder('ipv4first');   // the very first live request hung until the timeout; a dead IPv6 route to Telegram is the usual reason
 
 const token = () => (process.env.TELEGRAM_BOT_TOKEN || '').trim();
 const HOOK = SITE + '/api/telegram';
 const esc = s => String(s == null ? '' : s).replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
 
-const call = async (method, body = {}, ms = 4000) => {
- const r = await fetch(`https://api.telegram.org/bot${token()}/${method}`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body), signal: AbortSignal.timeout(ms)});
- const j = await r.json().catch(() => ({}));
+/* A silent connection is tried once more on a fresh socket. For a message this can mean a rare double, never a lost lead. An answer from Telegram, even a refusal, is final. */
+const post = async (method, body, tries = 2) => { for (;;) try { return await fetch(`https://api.telegram.org/bot${token()}/${method}`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body), signal: AbortSignal.timeout(2200)}); } catch (e) { if (!--tries) throw e; } };
+const call = async (method, body = {}) => {
+ const r = await post(method, body), j = await r.json().catch(() => ({}));
  if (!j.ok) { const e = new Error(`telegram ${method} ${r.status} ${j.description || ''}`.trim()); e.status = r.status; throw e; }   // never log the address: the token is in it
  return j.result;
 };
@@ -20,7 +22,7 @@ let memo = null;
 const chatId = async fresh => {
  const own = (process.env.TELEGRAM_CHAT_ID || '').trim(); if (own) return own;
  if (!fresh && memo && Date.now() - memo.at < 3e5) return memo.id;
- const {url} = await call('getWebhookInfo', {}, 2500), id = url && url.startsWith(HOOK) ? new URL(url).searchParams.get('chat') : null;
+ const {url} = await call('getWebhookInfo'), id = url && url.startsWith(HOOK) ? new URL(url).searchParams.get('chat') : null;
  if (id) memo = {id, at: Date.now()};
  return id;
 };
