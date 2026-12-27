@@ -97,9 +97,9 @@ The last one sounds like a joke until it happens. Seven more questions are in [h
 Последний пункт кажется шуткой, пока не случится. Ещё семь вопросов есть в статье [как выбрать дизайнера для группы](/ru/blog/kak-vybrat-dizaynera-dlya-gruppy).
 === FAQ
 Q: How long does a band logo take?
-A: It depends on how much is drawn by hand, so I do not promise one number for everybody. Put the date you need it for in the brief, and we agree on the delivery date before you pay. Do not leave it for the week of the show: drawing and two rounds of changes need room.
+A: Usually 2-3 weeks from the prepayment to the finished work. The exact date depends on how much is drawn by hand. Put the date you need it for in the brief, and we agree on the delivery date before you pay. Do not leave it for the week of the show: drawing and two rounds of changes need room.
 QR: Сколько времени делается логотип группы?
-AR: Зависит от того, сколько в нём ручной работы, поэтому одну цифру на всех не обещаю. Напиши в брифе, к какой дате он нужен, и срок согласуем до оплаты. Не оставляй на неделю концерта: отрисовке и двум кругам правок нужен запас.
+AR: Обычно 2-3 недели от предоплаты до готовой работы. Точная дата зависит от того, сколько в нём ручной работы. Напиши в брифе, к какой дате он нужен, и срок согласуем до оплаты. Не оставляй на неделю концерта: отрисовке и двум кругам правок нужен запас.
 Q: Can I use an AI-generated logo?
 A: As a reference, yes. As the final mark it is risky: you get a picture instead of a vector, letters tend to break at small sizes, and in many countries it is unclear whether you can protect it.
 QR: Можно взять логотип из нейросети?

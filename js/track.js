@@ -1,4 +1,4 @@
-/* cookiekiller® - what leads to a brief. Counts page views and a handful of clicks, nothing about the person:
+/* cookiekiller™ - what leads to a brief. Counts page views and a handful of clicks, nothing about the person:
    no cookies, no local storage, no IDs. Off when the browser asks not to be tracked. See api/event.js. */
 'use strict';
 (() => {

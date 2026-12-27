@@ -1,7 +1,7 @@
 /* page key from a path: /work, /ru/work, /work/<case> and legacy /work.html are all "work"; / and /ru are "index" */
 const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:\.html)?(?:\/|$)/) || [, 'index'])[1];
 /* =====================================================================
-   cookiekiller® - shared motion layer. Load after js/lenis.min.js, at the end of <body>.
+   cookiekiller™ - shared motion layer. Load after js/lenis.min.js, at the end of <body>.
    window.CK = { lenis, cover(href), close(label), slam(label), reveal(), lang(), arrived }
    - Lenis smooth scroll (off for reduced motion), paused while a dialog locks the body
    - Page transitions: four slats + a ticket naming the destination; the next page rises in under them
@@ -29,7 +29,7 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
  /* ---------- transition overlay: the oven door ---------- */
  const ov = document.createElement('div');
  ov.className = 'ckt'; ov.setAttribute('aria-hidden', 'true');
- ov.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="h" fill="#F58634" d=""/><path class="k" fill="#060404" d=""/></svg><div class="w"><b></b><small>COOKIEKILLER® · 666°</small></div>';
+ ov.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="h" fill="#F58634" d=""/><path class="k" fill="#060404" d=""/></svg><div class="w"><b></b><small>COOKIEKILLER™ · 666°</small></div>';
  document.body.append(ov);
  const tagB = ov.querySelector('b'), heatP = ov.querySelector('.h'), inkP = ov.querySelector('.k');
  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;          // in-out cubic
@@ -41,7 +41,7 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
  const run = (ms, fn) => new Promise(res => { const t0 = performance.now(); const f = now => { const t = Math.min(1, (now - t0) / ms); fn(t); t < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
  const word = (y, o, sk) => { tagB.style.setProperty('--wy', y + '%'); tagB.style.setProperty('--wo', o); tagB.style.setProperty('--ws', sk + 'deg'); };
 
- const label = v => { if (v === '@logo') tagB.innerHTML = '<img class="lg" src="img/logo.svg" alt="cookiekiller®" width="177" height="52">'; else tagB.textContent = v; };
+ const label = v => { if (v === '@logo') tagB.innerHTML = '<img class="lg" src="img/logo.svg" alt="cookiekiller™" width="177" height="52">'; else tagB.textContent = v; };
  // the home loader ends on it: the door drops from the top like a guillotine, heat first, and the logo jumps as it lands
  const slam = v => {
   label(v); word(0, 0, 0); shut(leaving(0, 0)); ov.className = 'ckt on';
@@ -210,7 +210,7 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
  const item = (href, k, i, n, ticket) => `<a href="${href}" data-k="${k}" style="--i:${i}"${here === n ? ' aria-current="page"' : ''}><span class="t"><b>${T(k)}</b></span>${ticket ? `<span class="st" aria-hidden="true">${here === n ? COOKIE : ARROW}</span>` : ''}</a>`;
  const rows = list => list.map(([h, k, n, i, ticket]) => item(at(h), k, i, n, ticket)).join('');
  // the logo is the way home; what sells goes large, the rest sits in one smaller row
- menu.innerHTML = `<a class="ckm-l" href="${at('/')}" aria-label="cookiekiller® - ${T('home')}"${here === 'index' ? ' aria-current="page"' : ''}><img src="/img/logo.svg" alt="" width="177" height="52"></a>
+ menu.innerHTML = `<a class="ckm-l" href="${at('/')}" aria-label="cookiekiller™ - ${T('home')}"${here === 'index' ? ' aria-current="page"' : ''}><img src="/img/logo.svg" alt="" width="177" height="52"></a>
   <nav><div class="big">${rows([['/work', 'work', 'work', 0, true], ['/prices', 'prices', 'prices', 1, true], ['/labels', 'labels', 'labels', 2, true]])}</div><div class="sml">${rows([['/about', 'about', 'about', 3], ['/blog', 'blog', 'blog', 4], ['/contact', 'contacts', 'contact', 5]])}</div></nav>
   <div class="foot"><div class="soc"><a href="https://t.me/cookiekiller_design" target="_blank" rel="noopener">Telegram</a><a href="https://instagram.com/cookiekiller.design" target="_blank" rel="noopener">Instagram</a></div>
   <div class="lg"><a href="${at('/')}#privacy">${ru() ? 'Конфиденциальность' : 'Privacy'}</a><a href="${at('/')}#cookies">Cookies</a><a href="${at('/')}#terms">${ru() ? 'Условия' : 'Terms'}</a></div></div>`;

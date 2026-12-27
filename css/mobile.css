@@ -1,6 +1,6 @@
 /* === RESPONSIVE === */
 /* =====================================================================
-   cookiekiller® - shared mobile layer (320–1024, touch, landscape).
+   cookiekiller™ - shared mobile layer (320–1024, touch, landscape).
    Linked after every other stylesheet. Desktop is untouched: every rule below sits inside
    a width, pointer or orientation query that a desktop mouse at >1024px never matches,
    except a few invisible ones (inert, tap highlight).

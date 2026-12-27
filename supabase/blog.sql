@@ -1,5 +1,5 @@
 -- ════════════════════════════════════════════════════════════════════
---  cookiekiller® - blog. Run once in Supabase → SQL Editor. Safe to re-run.
+--  cookiekiller™ - blog. Run once in Supabase → SQL Editor. Safe to re-run.
 --  Needs supabase/schema.sql first (public.is_admin(), touch_updated_at(), bucket "work").
 -- ════════════════════════════════════════════════════════════════════
 create table if not exists public.posts (

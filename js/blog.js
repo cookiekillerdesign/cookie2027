@@ -1,4 +1,4 @@
-/* cookiekiller® - blog behaviour: filters, reveal, contents highlight, video on click, language, footer motion. The pages work without it. */
+/* cookiekiller™ - blog behaviour: filters, reveal, contents highlight, video on click, language, footer motion. The pages work without it. */
 'use strict';
 (() => {
  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], doc = document.documentElement;

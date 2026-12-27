@@ -3,13 +3,14 @@
 const {SITE, list, has, pathOf, SERVICES, pricer, pricing, works} = require('./_site');
 const md = require('../js/md.js'), {esc, lean} = md;
 const {W, loc, both, abs, cut, page, author, org, crumbs, send, CACHE, ticket} = require('./_layout');
-const {META, MONEY, PRICES, LOGOS, CASE} = require('./_copy');
+const {META, MONEY, TIME, PRICES, LOGOS, CASE} = require('./_copy');
 const {srcset, probe} = require('./_img');
 
 const AR = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const TG = 'https://t.me/cookiekiller_design';
 const fill = (s, price) => String(s).replace(/\{\{price:([a-z-]+)\}\}/g, (m, k) => price(k));
 const num = p => +String(p).replace(/[^\d]/g, '');
+const euro = (n, ru) => { const s = String(n).replace(/\B(?=(\d{3})+$)/g, ru ? '\u00a0' : ','); return ru ? s + '\u00a0€' : '€' + s; };
 const meta = (path, l, price) => { const [title, desc] = META[path][l ? 'ru' : 'en']; return {title: fill(title, price), desc: fill(desc, price)}; };
 const service = (key, l, price, path, desc) => { const s = SERVICES[key]; return {'@context': 'https://schema.org', '@type': 'Service', name: s.n[l], serviceType: s.n[l], description: desc, url: SITE + path, provider: author, areaServed: 'Worldwide',
  offers: {'@type': 'Offer', priceCurrency: 'EUR', priceSpecification: {'@type': 'PriceSpecification', priceCurrency: 'EUR', minPrice: num(price(key))}}}; };
@@ -26,7 +27,10 @@ const card = (w, ru, i, tag = 'h3') => `<article class="rc-c"><a href="${loc('/w
 
 /* ---------- /prices ---------- */
 const prices = (ru, price, posts) => { const l = +ru, soft = checklist(posts, ru), t = W[ru ? 'ru' : 'en'], C = PRICES, path = loc('/prices', ru), m = meta('/prices', ru, price), money = MONEY.map(x => x[l]);
- const cost = k => `<span class="pr" data-i="${SERVICES[k].k}"><i>${t.from}</i>${esc(price(k))}</span>`;
+ const cost = k => `<span class="pr" data-i="${SERVICES[k].k}"><i>${t.from}</i>${esc(price(k))}<em>${TIME[k][l]}</em></span>`;
+ /* the facts under a package price. The saving is counted from the live price list and hides itself when there is none */
+ const facts = p => { const apart = (p.apart || []).reduce((n, k) => n + num(price(k)), 0), save = apart - num(price(p.key));
+  return `<dl class="facts"><div><dt>${C.ready[l]}</dt><dd>${TIME[p.key][l]}</dd></div>${save > 0 ? `<div><dt>${esc(p.sum[l])}</dt><dd>${euro(apart, ru)}</dd></div><div class="save"><dt>${C.save[l]}</dt><dd>${euro(save, ru)}</dd></div>` : ''}</dl>`; };
  const plan = (p, cls, mo, tag = mo ? 'h3' : 'h2') => `<article class="plan${p.hot ? ' hot' : ''}${cls || ''}" aria-labelledby="pl-${p.key}"${p.id ? ` id="${p.id}"` : ''}>
   <span class="tag${p.hot ? '' : ' mute'}">${esc(p.tag[l])}</span>
   <${tag} id="pl-${p.key}" data-i="n-${SERVICES[p.key].k}">${lean(typeof p.n === 'string' ? p.n : p.n[l])}</${tag}>
@@ -34,6 +38,7 @@ const prices = (ru, price, posts) => { const l = +ru, soft = checklist(posts, ru
   <ul>${p.li[l].map(x => `<li>${esc(x)}</li>`).join('')}</ul>
   ${mo ? `<a class="terms" href="${path}#rules">${C.terms[l]}</a>` : ''}
   <div class="cost">${mo ? '' : `<span>${t.from}</span>`}<b data-i="${SERVICES[p.key].k}">${esc(price(p.key))}</b>${mo ? `<span>${t.month}</span>` : ''}</div>
+  ${mo ? '' : facts(p)}
   <a class="cta" ${brief(p)}><span class="cta-l">${LOGOS.go[l]}</span><span class="cta-a" aria-hidden="true">${AR}</span></a>
  </article>`;
  return page({cls: 'b-index pg-prices', cur: '/prices', css: 'pages.css', path, other: loc('/prices', !ru), alt: both('/prices'), ...m,
@@ -95,7 +100,7 @@ const caseOf = async (w, W_, ru, price, posts) => { const l = +ru, C = CASE, p =
  const gal = all.map((u, i) => ({u, s: sz[i]})).filter(x => !(c0 && x.s && x.s.id === c0.id));   // the cover uploaded once more as the first slide is not shown twice
  const cov = esc(srcset(w.img_url)) || (w.thumb_url && w.thumb_url !== w.img_url ? `${esc(w.thumb_url)} 960w, ${esc(w.img_url)} 2000w` : '');
  const s = SERVICES[key], title = `${w.t}: ${k.charAt(0).toLowerCase() + k.slice(1)}`;
- return page({cls: 'b-post pg-case', cur: '/work', css: 'pages.css', path, other: loc(p, !ru), alt: both(p), title: title.length > 45 ? title : title + ' · cookiekiller®', og: title, desc: cut(lead || `${title}. ${ru ? 'Дизайн' : 'Design by'} cookiekiller®.`, 160), img: w.img_url, preload: `href="${esc(w.img_url)}"${cov ? ` imagesrcset="${cov}" imagesizes="${COV}"` : ''}`, noindex: !lead,   // a case without a word of text is not worth a search result yet
+ return page({cls: 'b-post pg-case', cur: '/work', css: 'pages.css', path, other: loc(p, !ru), alt: both(p), title: title.length > 45 ? title : title + ' · cookiekiller™', og: title, desc: cut(lead || `${title}. ${ru ? 'Дизайн' : 'Design by'} cookiekiller™.`, 160), img: w.img_url, preload: `href="${esc(w.img_url)}"${cov ? ` imagesrcset="${cov}" imagesizes="${COV}"` : ''}`, noindex: !lead,   // a case without a word of text is not worth a search result yet
   who: s.who, what: s.what,
   ld: [crumbs(ru, [[C.work[l], loc('/work', ru)], [w.t, path]]), {'@context': 'https://schema.org', '@type': 'CreativeWork', name: w.t, genre: k, description: lead || title, url: SITE + path, image: [abs(w.img_url)], creator: author, publisher: org, inLanguage: ru ? 'ru' : 'en', ...(w.year ? {dateCreated: String(w.year)} : {})}],
   main: `<article class="post"><header class="p-head">
@@ -110,7 +115,7 @@ const caseOf = async (w, W_, ru, price, posts) => { const l = +ru, C = CASE, p =
  ${offer(ru, key, price, posts, C.want[l])}</article>
 ${more.length ? `<section class="p-next" aria-labelledby="pn"><h2 class="ln" id="pn">${lean(C.more[l])}</h2><div class="b-grid three">${more.map(x => card(x, ru, 9)).join('')}</div></section>` : ''}`}, ru); };
 
-const gone = ru => page({cls: 'b-index', cur: '/work', path: loc('/work', ru), other: loc('/work', !ru), title: '404 · cookiekiller®', desc: '', noindex: true,
+const gone = ru => page({cls: 'b-index', cur: '/work', path: loc('/work', ru), other: loc('/work', !ru), title: '404 · cookiekiller™', desc: '', noindex: true,
  main: `<section class="b-empty"><h1 class="ln">${lean(ru ? 'ЭТОЙ РАБОТЫ НЕТ В МЕНЮ' : 'THIS ONE IS OFF THE MENU')}</h1><p>${ru ? 'Кейс переехал или снят с публикации. Остальные на месте.' : 'The case moved or is not public any more. The rest are still here.'}</p><a class="b-back" href="${loc('/work', ru)}">${CASE.all[+ru]} →</a></section>`}, ru);
 
 module.exports = async (req, res) => {

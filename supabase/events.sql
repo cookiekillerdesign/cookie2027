@@ -1,4 +1,4 @@
--- cookiekiller® - anonymous counters for the funnel: visits → brief opened → lead. Run once in Supabase → SQL Editor. Safe to re-run.
+-- cookiekiller™ - anonymous counters for the funnel: visits → brief opened → lead. Run once in Supabase → SQL Editor. Safe to re-run.
 -- No cookies, no visitor IDs, no IP addresses: a row says only what happened, on which page and which site sent the visit.
 create table if not exists public.events (
   id         bigint generated always as identity primary key,

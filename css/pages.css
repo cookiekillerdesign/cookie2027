@@ -1,5 +1,5 @@
 /* =====================================================================
-   cookiekiller® - pages that sell: /prices, /band-logos, /work/<case>.
+   cookiekiller™ - pages that sell: /prices, /band-logos, /work/<case>.
    Loaded after css/blog.css (frame, hero, cards, ink sheet, receipt). Price cards and the menu keep the look they had on About.
    ===================================================================== */
 
@@ -31,6 +31,12 @@
 .plan .cost b{font:400 clamp(64px,6.4vw,120px)/.9 var(--display);transform:skewX(-12deg);transform-origin:0 100%}
 .three-up .plan .cost b{font-size:clamp(60px,4.9vw,96px)}
 .plan .cost span{line-height:1.2;opacity:.8}
+.plan .facts{display:grid;margin:22px 0 0;font-size:15px;line-height:1.35}
+.plan .facts div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 0;border-top:1px solid rgba(127,127,127,.35)}
+.plan .facts dt{font-weight:500;opacity:.85}
+.plan .facts dd{flex:none;margin:0;font-weight:700}
+.plan .facts .save :is(dt,dd){font-weight:700;opacity:1;color:var(--green)}
+.plan.hot .facts .save :is(dt,dd){color:#B01E0C}
 .cta{display:inline-flex;align-self:flex-start;margin-top:22px;color:var(--white);--line:var(--white);--fill:transparent;--hover:var(--white);--ink:var(--black)}
 .plan.hot .cta{color:var(--black);--line:var(--bg2);--fill:var(--bg2)}
 .three-up .plan.hot .cta{color:var(--white);--line:var(--black);--fill:var(--black);--hover:var(--bg2)}
@@ -49,6 +55,7 @@
 .dish .nm{grid-column:1;font-weight:700;font-size:clamp(18px,1.35vw,22px);line-height:1.2}
 .dish .pr{grid-area:1/2/span 2;display:flex;flex-direction:column;align-items:flex-end;gap:3px;padding-right:.18em;font:400 clamp(36px,2.8vw,52px)/1 var(--display);white-space:nowrap;transform:skewX(-12deg)}
 .dish .pr i{font:600 12px/1 Onest,"Onest Fallback",sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.75;transform:skewX(12deg)}
+.dish .pr em{margin-top:3px;font:600 13px/1.2 Onest,"Onest Fallback",sans-serif;opacity:.85;transform:skewX(12deg)}
 .dish .in{grid-column:1;font-weight:500;font-size:15px;line-height:1.45;opacity:.78}
 .dish .go{position:relative;grid-area:1/3/span 2;width:0;height:48px;border-radius:50%;background:var(--white);color:var(--black);opacity:0;overflow:hidden;transition:width .35s var(--e-out),opacity .25s}
 .dish .go::before{content:"→";position:absolute;inset:0;display:grid;place-items:center;font-size:22px}
