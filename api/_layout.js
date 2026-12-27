@@ -2,7 +2,7 @@
    Used by api/blog.js and api/pages.js. */
 const {SITE} = require('./_site');
 const md = require('../js/md.js'), {esc, lean} = md;
-const V = '20261227e';
+const V = '20261227f';
 
 const W = {
  en: {skip: 'Skip to content', nav: ['Work', 'About', 'Prices', 'For labels', 'Blog', 'Contacts'], go: 'Let’s Work', lang: 'Переключить на русский', home: 'Home', blog: 'Blog',
@@ -27,7 +27,7 @@ const date = (d, ru) => new Date(d).toLocaleDateString(ru ? 'ru-RU' : 'en-GB', {
 const cut = (s, n) => { s = md.plain(s); if (s.length <= n) return s; const c = s.slice(0, n - 1); return c.slice(0, c.lastIndexOf(' ')).replace(/[,.;:-]+$/, '') + '…'; };
 
 const page = (o, ru) => { const t = W[ru ? 'ru' : 'en'], url = SITE + o.path, img = abs(o.img || '/og.jpg');
- const nav = ['/work', '/about', '/prices', '/labels', '/blog', '/contact'].map(h => loc(h, ru)), cur = o.cur || '/blog';
+ const nav = ['/work', '/about', '/prices', '/labels', '/blog', '/contact'].map(h => loc(h, ru)), cur = o.cur ?? '/blog';
  return `<!DOCTYPE html>
 <html lang="${ru ? 'ru' : 'en'}" data-path="${esc(o.path)}">
 <head>
@@ -95,7 +95,7 @@ ${o.main}
  </div>
  <div class="foot">
   <p>© ${new Date().getUTCFullYear()} cookiekiller™ · ${t.copy}</p>
-  <nav aria-label="Legal"><a href="${loc('/band-logos', ru)}">${t.more[0]}</a><i aria-hidden="true">/</i><a href="${loc('/prices', ru)}">${t.nav[2]}</a><i aria-hidden="true">/</i><a href="/#privacy" data-legal="privacy">${t.legal[0]}</a><i aria-hidden="true">/</i><a href="/#cookies" data-legal="cookies">${t.legal[1]}</a><i aria-hidden="true">/</i><a href="/#terms" data-legal="terms">${t.legal[2]}</a></nav>
+  <nav aria-label="Legal"><a href="${loc('/band-logos', ru)}">${t.more[0]}</a><i aria-hidden="true">/</i><a href="${loc('/prices', ru)}">${t.nav[2]}</a><i aria-hidden="true">/</i><a href="${loc('/privacy', ru)}" data-legal="privacy">${t.legal[0]}</a><i aria-hidden="true">/</i><a href="${loc('/cookies', ru)}" data-legal="cookies">${t.legal[1]}</a><i aria-hidden="true">/</i><a href="${loc('/terms', ru)}" data-legal="terms">${t.legal[2]}</a></nav>
  </div>
 </footer>
 <script>{const z=()=>{const w=document.documentElement.clientWidth;document.body.style.zoom=w>1920?(w/1920).toFixed(4):''};z();addEventListener('resize',z)}</script>
@@ -116,7 +116,7 @@ const crumbs = (ru, items) => ({'@context': 'https://schema.org', '@type': 'Brea
 const CACHE = 'public, max-age=0, s-maxage=60, stale-while-revalidate=600';
 const send = (res, ru, code, body, cache, type) => { res.statusCode = code; res.setHeader('Content-Type', type || 'text/html; charset=utf-8'); res.setHeader('Content-Language', ru ? 'ru' : 'en'); res.setHeader('Cache-Control', cache); res.end(body); };
 
-const local = (o, ru) => ru ? page(o, ru).replace(/href="\/#(brief|privacy|cookies|terms)"/g, 'href="/ru#$1"') : page(o, ru);   // a brief or legal link opened in a new tab stays in the page language
+const local = (o, ru) => ru ? page(o, ru).replace(/href="\/#brief"/g, 'href="/ru#brief"') : page(o, ru);   // a brief link opened in a new tab stays in the page language
 /* the offer under an article, a case and the logo page: a gig ticket. The body asks to write, the torn-off stub carries the price and leads to the price list.
    --w = width of the price in em, so any amount from €70 to 2 990 € fills the stub. */
 const wide = s => [...String(s)].reduce((n, c) => n + (/\d/.test(c) ? .47 : /€/.test(c) ? .52 : .2), 0).toFixed(2);

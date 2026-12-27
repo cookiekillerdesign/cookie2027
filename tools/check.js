@@ -24,8 +24,15 @@ const inspect = (name, h, lang) => {
   ok(get(en, /<title>([^<]*)/) === fill(META[p].en[0]) && get(en, /<meta name="description" content="([^"]*)/) === fill(META[p].en[1]), `${p}: title or description differs from api/_copy.js`);
   ok(r.code === 200, `${url}: ${r.code}`); html[p] = en; html[url] = r.html; inspect(p, en, 'en'); inspect(url, r.html, 'ru');
  }
- for (const [q, l] of [['', 'en'], ['/ru', 'ru']]) for (const p of ['prices', 'band-logos', 'case']) { const id = p === 'case' ? 'darkstructure' : '', url = q + (id ? '/work/' + id : '/' + p), r = await call(pages, {p, id, lang: l}); ok(r.code === 200, `${url}: ${r.code}`); inspect(url, r.html, l); }
+ for (const [q, l] of [['', 'en'], ['/ru', 'ru']]) for (const p of ['prices', 'band-logos', 'case', 'privacy', 'cookies', 'terms']) { const id = p === 'case' ? 'darkstructure' : '', url = q + (id ? '/work/' + id : '/' + p), r = await call(pages, {p, id, lang: l}); ok(r.code === 200, `${url}: ${r.code}`); inspect(url, r.html, l); }
  for (const p of require('../supabase/blog.seed.json').filter(x => x.status !== 'idea')) for (const [l, s, b] of [['en', p.slug, '/blog/'], ['ru', p.slug_r, '/ru/blog/']]) { const r = await call(blog, {lang: l, slug: s}); ok(r.code === 200, `${b + s}: ${r.code}`); inspect(b + s, r.html, l); }
+ /* legal texts: both languages, the same sections, no registered sign, and every storage key the visitor's pages use is in the cookie table */
+ const LG = require('../js/legal.js'), count = (h, re) => (h.match(re) || []).length, front = ['index', 'work', 'about', 'labels', 'contact'].map(f => f + '.html').concat(['shell', 'sb', 'fx', 'blog', 'track', 'mobile', 'proof', 'device'].map(f => `js/${f}.js`)).map(f => fs.readFileSync(f, 'utf8')).join('\n');
+ const keys = new Set([...front.matchAll(/(?:local|session)Storage\.\w+\('([^']+)'/g)].map(m => m[1]).concat('ck-brief-draft'));
+ for (const k of ['privacy', 'cookies', 'terms']) { ok(count(LG.en[k], /<h4>/g) === count(LG.ru[k], /<h4>/g) && count(LG.en[k], /<li>/g) === count(LG.ru[k], /<li>/g), `${k}: EN and RU have different sections`); ok(!/®|—/.test(LG.en[k] + LG.ru[k]), `${k}: ® or a long dash`); }
+ for (const l of ['en', 'ru']) keys.forEach(x => ok(LG[l].cookies.includes(`<td>${x}</td>`), `cookies ${l}: ${x} is not in the table`));
+ const sql = fs.readFileSync('supabase/events.sql', 'utf8'), names = s => [...s.matchAll(/'([a-z_]+)'/g)].map(m => m[1]).sort().join(), api = names(fs.readFileSync('api/event.js', 'utf8').match(/new Set\(\[([^\]]*)/)[1]);
+ [...sql.matchAll(/check \(name in \(([^)]*)/g)].forEach(m => ok(names(m[1]) === api, 'event names differ in api/event.js and supabase/events.sql'));
  const map = (await call(sitemap, {})).html, known = new Set([...map.matchAll(/<loc>([^<]*)/g)].map(m => m[1].replace(SITE, '') || '/'));
  require('../api/_cases.js').ids.forEach(id => ['/work/', '/ru/work/'].forEach(x => known.add(x + id)));   // cases published in the admin with the author's text from the project
  [...links].filter(x => !/\.(svg|webp|jpg|xml|css|js|woff2)$/.test(x)).forEach(x => ok(known.has(x), 'link to a page that is not in the sitemap: ' + x));
