@@ -2,7 +2,7 @@
    /blog · /blog/<slug> · /ru/blog · /ru/blog/<slug> · /blog/rss.xml · /ru/blog/rss.xml  (see vercel.json) */
 const {SITE, list, full, has, pathOf, SERVICES, pricer, pricing} = require('./_site');
 const md = require('../js/md.js'), {esc, lean} = md;
-const {W, loc, abs, date, cut, page, author, org, crumbs, send: reply, CACHE} = require('./_layout');
+const {W, loc, abs, date, cut, page, author, org, crumbs, send: reply, CACHE, ticket} = require('./_layout');
 /* the name goes last and only when the whole title still fits a search result */
 const brand = s => s.length > 45 ? s : s + ' · cookiekiller®';
 const edited = p => p.updated_at && p.published_at && new Date(p.updated_at) - new Date(p.published_at) > 864e5;
@@ -61,9 +61,7 @@ ${faq.length ? `<section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">${le
    </div>
   </div>
  </div>
- <aside class="p-cta" aria-labelledby="cta-h"><div><h2 class="ln" id="cta-h">${lean(t.cta)}</h2><p>${t.ctaP}</p></div>
-  <div class="p-cta-r">${s ? `<p class="pr"><span>${s.n[ru ? 1 : 0]}</span><b><i>${t.from}</i> ${esc(price(p.service))}${s.month ? ` <i>${t.month}</i>` : ''}</b></p>` : ''}<p class="bt"><a class="go" href="${loc('/', ru)}#brief" data-brief="${s ? s.who : ''}" data-what="${s ? s.what : ''}">${t.order} →</a><a class="tg" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener">${t.tg}</a></p><p class="mo"><a href="${loc(s && s.page || '/prices', ru)}">${s && s.page ? (ru ? 'Подробно об услуге' : 'About this service') : (ru ? 'Все цены' : 'All prices')} →</a></p></div>
-  <img src="img/s-wink.webp" alt="" width="300" height="300" loading="lazy" aria-hidden="true"></aside>
+ ${ticket(ru, {s, price: s && price(p.service)})}
  ${works.length ? `<section class="p-works" aria-labelledby="pw"><h2 class="ln" id="pw">${lean(t.works)}</h2><div>${works.map(w => `<a href="${loc('/work/' + esc(w.id), ru)}"><img src="${esc(w.thumb_url || w.img_url)}" alt="${esc(w.t)}" loading="lazy" decoding="async"><b>${esc(w.t)}</b><span>${esc(ru ? w.kr || w.k : w.k)}</span></a>`).join('')}</div></section>` : ''}
 </article>
 ${rel.length ? `<section class="p-next" aria-labelledby="pn"><h2 class="ln" id="pn">${lean(t.next)}</h2><div class="b-grid three">${rel.map(x => card(x, ru, 9, 'h3')).join('')}</div></section>` : ''}`}, ru); };

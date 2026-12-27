@@ -2,7 +2,7 @@
    Used by api/blog.js and api/pages.js. */
 const {SITE} = require('./_site');
 const md = require('../js/md.js'), {esc, lean} = md;
-const V = '20261226j';
+const V = '20261227b';
 
 const W = {
  en: {skip: 'Skip to content', nav: ['Work', 'About', 'Prices', 'For labels', 'Blog', 'Contacts'], go: 'Let’s Work', lang: 'Переключить на русский', home: 'Home', blog: 'Blog',
@@ -117,4 +117,24 @@ const CACHE = 'public, max-age=0, s-maxage=60, stale-while-revalidate=600';
 const send = (res, ru, code, body, cache, type) => { res.statusCode = code; res.setHeader('Content-Type', type || 'text/html; charset=utf-8'); res.setHeader('Content-Language', ru ? 'ru' : 'en'); res.setHeader('Cache-Control', cache); res.end(body); };
 
 const local = (o, ru) => ru ? page(o, ru).replace(/href="\/#(brief|privacy|cookies|terms)"/g, 'href="/ru#$1"') : page(o, ru);   // a brief or legal link opened in a new tab stays in the page language
-module.exports = {V, W, loc, both, abs, date, cut, page: local, author, org, crumbs, CACHE, send};
+/* the offer under an article, a case and the logo page: a gig ticket. The body asks to write, the torn-off stub carries the price and leads to the price list.
+   --w = width of the price in em, so any amount from €70 to 2 990 € fills the stub. */
+const wide = s => [...String(s)].reduce((n, c) => n + (/\d/.test(c) ? .47 : /€/.test(c) ? .52 : .2), 0).toFixed(2);
+const ticket = (ru, {head, s, price, soft}) => { const t = W[ru ? 'ru' : 'en'], l = +ru, own = s && s.page;
+ return `<aside class="p-cta" aria-labelledby="cta-h">
+ <div class="tk-a"><div>
+  <h2 class="ln" id="cta-h">${lean(head || t.cta)}</h2>
+  <p>${t.ctaP}</p>
+  <div class="btns"><a class="btn go" href="${loc('/', ru)}#brief" data-brief="${s ? s.who : ''}" data-what="${s ? s.what : ''}"><span>${t.fb}</span></a><a class="btn tg" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener"><span>telegram</span><img src="img/ab/telegram-logo-fill.svg" alt="" width="36" height="36"></a></div>
+  ${soft ? `<a class="tk-s" href="${soft[0]}">${soft[1]} →</a>` : ''}
+ </div></div>
+ <a class="tk-b" href="${loc(own || '/prices', ru)}"><div>
+  <b class="n">${lean(s ? s.n[l] : ['The brief', 'Бриф'][l])}</b>
+  <span class="f">${s ? (s.month ? ['a month, from', 'в месяц от'][l] : t.from) : ['minutes to fill in', 'минут на заполнение'][l]}</span>
+  <strong style="--w:${wide(s ? price : '5')}">${esc(s ? price : '5')}</strong>
+  <span class="m">${own ? ['What is included', 'Что входит'][l] : ['All prices', 'Все цены'][l]} →</span>
+  <img src="img/s-wink.webp" alt="" width="300" height="300" loading="lazy" aria-hidden="true">
+ </div></a>
+</aside>`; };
+
+module.exports = {V, W, loc, both, abs, date, cut, page: local, author, org, crumbs, CACHE, send, ticket};

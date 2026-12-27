@@ -104,8 +104,6 @@
 .txt .how li::before{top:18px}
 .how strong{font-size:1.1em}
 .sheet.flat .tip{margin-top:var(--s-4)}
-.p-cta .mo{margin-top:16px;font-size:17px}
-.p-cta .mo a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
 .rd{padding:var(--s-7) var(--pad) var(--s-8)}
 .rd>h2{margin:0 0 var(--s-4);font-size:clamp(42px,5vw,96px)}
 .rl{padding:0;list-style:none}

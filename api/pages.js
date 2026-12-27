@@ -2,7 +2,7 @@
    Full HTML from the server, so search engines read the prices, the answers and every case without scripts. */
 const {SITE, list, has, pathOf, SERVICES, pricer, pricing, works} = require('./_site');
 const md = require('../js/md.js'), {esc, lean} = md;
-const {W, loc, both, abs, cut, page, author, org, crumbs, send, CACHE} = require('./_layout');
+const {W, loc, both, abs, cut, page, author, org, crumbs, send, CACHE, ticket} = require('./_layout');
 const {META, MONEY, PRICES, LOGOS, CASE} = require('./_copy');
 const {srcset, probe} = require('./_img');
 
@@ -18,9 +18,7 @@ const brief = s => `href="/#brief" data-brief="${s.who || ''}" data-what="${s.wh
 const details = (rows, open) => rows.map(([q, a], i) => `<details${open && !i ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n');
 /* the soft step for people who are not ready to write: the release checklist, offered only once the article is published */
 const checklist = (posts, ru) => posts.find(p => p.slug === 'release-artwork-checklist' && has(p, ru));
-const offer = (ru, s, price, posts, head) => { const t = W[ru ? 'ru' : 'en'], l = +ru, soft = checklist(posts, ru); return `<aside class="p-cta" aria-labelledby="cta-h"><div><h2 class="ln" id="cta-h">${lean(head || t.cta)}</h2><p>${t.ctaP}</p></div>
- <div class="p-cta-r"><p class="pr"><span>${esc(SERVICES[s].n[l])}</span><b><i>${t.from}</i> ${esc(price(s))}</b></p><p class="bt"><a class="go" ${brief(SERVICES[s])}>${LOGOS.go[l]} →</a><a class="tg" href="${TG}" target="_blank" rel="noopener">${t.tg}</a></p><p class="mo"><a href="${loc('/prices', ru)}">${LOGOS.all[l]} →</a></p>${soft ? `<p class="mo"><a href="${pathOf(soft, ru)}">${LOGOS.soft[l]} →</a></p>` : ''}</div>
- <img src="img/s-wink.webp" alt="" width="300" height="300" loading="lazy" aria-hidden="true"></aside>`; };
+const offer = (ru, s, price, posts, head) => { const soft = checklist(posts, ru); return ticket(ru, {head, s: {...SERVICES[s], page: ''}, price: price(s), soft: soft && [pathOf(soft, ru), LOGOS.soft[+ru]]}); };
 /* the type of work; an empty field in the admin falls back to the service name instead of an empty badge */
 const kindName = (w, ru) => (ru ? w.kr : w.k) || SERVICES[KIND(w)].n[+ru];
 /* case card: the same card as in the blog, so the wall keeps one rhythm */
