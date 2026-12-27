@@ -1,5 +1,5 @@
 /* =====================================================================
-   cookiekiller® - shell: brief, legal sheet, Cursed Radio, toasts.
+   cookiekiller™ - shell: brief, legal sheet, Cursed Radio, toasts.
    Load on every page after js/fx.js. Builds its own markup, follows <html lang>,
    opens from [data-brief], [data-legal], [data-radio], any link to #brief/#privacy/#cookies/#terms
    (on any page of the site) and from the URL hash.  window.Shell = {openBrief, openLegal, setRadio, toast, closeAll}
@@ -67,7 +67,7 @@
   <div class="sh-side" aria-hidden="true">
    <div class="sh-big">${CKlean(t('h'))}</div>
    <p>${t('lead')}</p>
-   <div class="sh-tk"><div class="sh-tk-h"><span>cookiekiller®</span><span>${R ? 'ЗАКАЗ' : 'ORDER'} #${String(Date.now()).slice(-4)}</span></div>
+   <div class="sh-tk"><div class="sh-tk-h"><span>cookiekiller™</span><span>${R ? 'ЗАКАЗ' : 'ORDER'} #${String(Date.now()).slice(-4)}</span></div>
     <ul class="sh-tk-l"></ul>
     <div class="sh-heat"><span>${R ? 'ПЕЧЬ' : 'OVEN'}</span><i></i><b>0°</b></div></div>
    <img class="sh-stk" src="img/s-king.webp" alt="" width="360" height="336">
@@ -88,7 +88,7 @@
   </form>
   <div class="sh-done" role="status" tabindex="-1"><button class="sh-done-x" type="button" data-sh-close aria-label="${t('close')}">✕</button><div class="sh-done-in">
    <div class="rc-wrap"><div class="rc-slot" aria-hidden="true"></div><div class="rc-clip"><article class="rc">
-    <header class="rc-h"><b>cookiekiller®</b><span>${ru() ? 'пекарня дизайна · Кишинёв' : 'design bakery · Chișinău'}</span></header>
+    <header class="rc-h"><b>cookiekiller™</b><span>${ru() ? 'пекарня дизайна · Кишинёв' : 'design bakery · Chișinău'}</span></header>
     <div class="rc-no"><span>${ru() ? 'заказ' : 'order'}</span><b data-rc="no">#CK-0000</b></div>
     <dl class="rc-dl" data-rc="rows"></dl>
     <ol class="sh-next">${(ru() ? ['Читаю бриф и слушаю музыку', 'Присылаю объём, срок и цену, обычно за сутки', 'Ты говоришь «да», платишь 50%, и я начинаю'] : ['I read the brief and listen to the music', 'You get scope, date and price, usually within a day', 'You say yes, pay 50%, and I start']).map((x, i) => `<li><b>0${i + 1}</b><span>${x}</span></li>`).join('')}</ol>
@@ -180,7 +180,7 @@
  const label = (n, v) => { const o = OPTS[n].find(o => o[0] === v); return o ? o[1] : v; };
  const briefText = () => {
   const f = new FormData($('form', brief)), what = f.getAll('what').map(v => label('what', v)).join(', ') || '-';
-  return {f, what, text:`BRIEF · cookiekiller®\n\nFor: ${f.get('who') ? label('who', f.get('who')) : '-'}\nNeeds: ${what}\nWhen: ${f.get('date') || (f.get('when') ? label('when', f.get('when')) : '-')}\nBudget: ${f.get('budget') ? label('budget', f.get('budget')) : '-'}\n\n${String(f.get('about') || '').trim() || '-'}\nMusic: ${f.get('music') || '-'}\n\nName: ${f.get('name')}\nContact: ${f.get('contact')}\n`};
+  return {f, what, text:`BRIEF · cookiekiller™\n\nFor: ${f.get('who') ? label('who', f.get('who')) : '-'}\nNeeds: ${what}\nWhen: ${f.get('date') || (f.get('when') ? label('when', f.get('when')) : '-')}\nBudget: ${f.get('budget') ? label('budget', f.get('budget')) : '-'}\n\n${String(f.get('about') || '').trim() || '-'}\nMusic: ${f.get('music') || '-'}\n\nName: ${f.get('name')}\nContact: ${f.get('contact')}\n`};
  };
  /* what is missing, in the order of the form: one plain sentence and the cursor in the right place */
  const gaps = () => { const {f} = briefText(), v = k => String(f.get(k) || '').trim(); return [!f.getAll('what').length && 'needWhat', !v('name') && 'needName', v('contact').length < 4 && 'needContact'].filter(Boolean); };

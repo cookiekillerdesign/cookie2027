@@ -1,4 +1,4 @@
-/* cookiekiller® admin - blog: list, editor with live preview, search readiness, publishing on a schedule.
+/* cookiekiller™ admin - blog: list, editor with live preview, search readiness, publishing on a schedule.
    Loaded by admin.html after sign-in code; table and policies: supabase/blog.sql; markup: js/md.js. */
 'use strict';
 (() => {

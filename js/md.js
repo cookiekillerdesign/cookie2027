@@ -1,4 +1,4 @@
-/* cookiekiller® - article markup. One renderer for the server (api/blog.js) and the live preview in the admin,
+/* cookiekiller™ - article markup. One renderer for the server (api/blog.js) and the live preview in the admin,
    so what you see while writing is exactly what gets published.
    Everything is escaped first; only the markup below becomes HTML, and links are limited to safe protocols.
 
