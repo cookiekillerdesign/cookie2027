@@ -397,7 +397,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .lb h1>span,.lb h1>em{display:block;transform:skewX(-12deg) scaleY(.98);transform-origin:0 100%}
 </style>
 <link rel="stylesheet" href="css/fx.css?v=20261227d">
-<link rel="stylesheet" href="css/shell.css?v=20261227d">
+<link rel="stylesheet" href="css/shell.css?v=20261227f">
 <script>try{if(sessionStorage.getItem('ck-t'))document.documentElement.classList.add('ck-in')}catch(e){}</script>
 <style>/* Figma 48:4591: Anton is Regular only - no faux bold; buttons sit edge to edge */
 .oven .foot,.oven .foot *,.oven .btn,.oven .btn span,.oven h2{font-weight:400!important}
@@ -581,6 +581,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ck-offer{padding:var(--s-4);border-radius:26px;background:#110B09;color:#FFF4E5}
 .ck-offer h3{font:400 30px/.95 Anton,"Anton Fallback",Impact,sans-serif;text-transform:uppercase;color:#80F566}
 .ck-offer p{margin:var(--s-2) 0 var(--s-3);font:500 15px/1.45 Onest,"Onest Fallback",sans-serif;opacity:.88}
+.ck-offer .ck-pv{margin:var(--s-2) 0 0;font-size:13px;opacity:.75}
+.ck-offer .ck-pv a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .ck-offer input{width:100%;padding:16px 18px;border:1.5px solid rgba(255,244,229,.3);border-radius:16px;background:transparent;color:#FFF4E5;font:600 16px/1 Onest,"Onest Fallback",sans-serif;outline:none;transition:border-color .2s}
 .ck-offer input+label+input{margin-top:var(--s-2)}
 .ck-offer .ck-msg{min-height:1.45em;margin:var(--s-2) 0 0;opacity:1}
@@ -940,7 +942,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
    <aside class="ck-side">
     <div class="ck-score"><p class="ck-k" data-i="ck-sc">SCORE</p><div class="ck-big"><span id="ck-n">0</span><small>/10</small></div><div class="ck-bar" id="ck-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h3 id="ck-t"></h3><p id="ck-s" aria-live="polite"></p><div class="ck-fix" id="ck-fix"></div></div>
     <div class="ck-plan" id="ck-plan" hidden><div class="ck-rc"><p class="ck-rc-h">COOKIEKILLER™</p><h4 data-i="pl-h">Your fix plan</h4><ol id="ck-pl"></ol><p class="ck-tot" id="ck-tot"></p></div><div class="ck-acts"><button type="button" class="ck-send" id="ck-send"><span data-i="pl-go">Get this plan with the audit</span></button><button type="button" class="ck-share" id="ck-share"><span data-i="pl-sh">Copy link for the team</span></button></div></div>
-    <div class="ck-offer" id="audit"><h3 data-i="au-h">Free audit in 48 hours</h3><p data-i="au-p">I go through every artist on the roster and send a written list: what breaks, what it costs you, what to fix first. No call, no obligation.</p><label class="vh" for="ck-in" data-i="au-l">Label name or a link</label><input id="ck-in" data-ph="au-ph" placeholder="Label name or a Spotify / Instagram link" autocomplete="organization" maxlength="120"><label class="vh" for="ck-ct" data-i="au-c">Email or Telegram</label><input id="ck-ct" data-ph="au-cp" placeholder="Email or Telegram for the answer" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="200"><p class="ck-msg" id="ck-msg" role="status"></p><button class="ck-go" type="button" id="ck-go"><span data-i="au-go">Request the audit</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <div class="ck-offer" id="audit"><h3 data-i="au-h">Free audit in 48 hours</h3><p data-i="au-p">I go through every artist on the roster and send a written list: what breaks, what it costs you, what to fix first. No call, no obligation.</p><label class="vh" for="ck-in" data-i="au-l">Label name or a link</label><input id="ck-in" data-ph="au-ph" placeholder="Label name or a Spotify / Instagram link" autocomplete="organization" maxlength="120"><label class="vh" for="ck-ct" data-i="au-c">Email or Telegram</label><input id="ck-ct" data-ph="au-cp" placeholder="Email or Telegram for the answer" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="200"><p class="ck-msg" id="ck-msg" role="status"></p><button class="ck-go" type="button" id="ck-go"><span data-i="au-go">Request the audit</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="ck-pv" data-i="au-pv" data-html>I use your contact only to send the audit and an offer. More in the <a href="/privacy" data-legal="privacy">privacy policy</a>.</p></div>
    </aside>
   </div>
 
@@ -1009,7 +1011,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  </div>
  <div class="foot">
   <p data-i="copy">© 2026 cookiekiller™ · Baked before heaven burns</p>
-  <nav aria-label="Legal"><a href="/band-logos" data-i="f-logos">Band logos</a><i aria-hidden="true">/</i><a href="/prices" data-i="n-prices">Prices</a><i aria-hidden="true">/</i><a href="/#privacy" data-i="l1">Privacy policy</a><i aria-hidden="true">/</i><a href="/#cookies" data-i="l2">Cookies</a><i aria-hidden="true">/</i><a href="/#terms" data-i="l3">Terms of use</a></nav>
+  <nav aria-label="Legal"><a href="/band-logos" data-i="f-logos">Band logos</a><i aria-hidden="true">/</i><a href="/prices" data-i="n-prices">Prices</a><i aria-hidden="true">/</i><a href="/privacy" data-legal="privacy" data-i="l1">Privacy policy</a><i aria-hidden="true">/</i><a href="/cookies" data-legal="cookies" data-i="l2">Cookies</a><i aria-hidden="true">/</i><a href="/terms" data-legal="terms" data-i="l3">Terms of use</a></nav>
  </div>
 </footer>
 
@@ -1018,7 +1020,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <script src="js/fx.js?v=20261227d"></script>
 <script src="js/sb.js?v=20261227d"></script>
 <script src="js/proof.js?v=20261227d" defer></script>
-<script src="js/shell.js?v=20261227d"></script>
+<script src="js/shell.js?v=20261227f"></script>
 <script src="js/mobile.js?v=20261207b" defer></script>
 <script>
 'use strict';
@@ -1040,6 +1042,7 @@ const RU = {'f-logos':'Логотипы групп',
  'q8h':'Все исходники у вас','q8p':'Рабочие файлы и список шрифтов, а не только JPG.','q8f':'Нет исходников: каждая мелкая правка - просить кого-то или платить дважды.',
  'q9h':'За дизайн отвечает один человек','q9p':'У брифов, сроков и качества один ответственный.','q9f':'За дизайн не отвечает никто: менеджер лейбла бегает за пятью фрилансерами.',
  'q10h':'Сайты артистов актуальны','q10p':'Последний релиз, даты тура и мерч на странице, куда приходят фанаты.','q10f':'На сайте прошлый год: фанаты уходят на страницу-визитку из био.',
+ 'au-pv':'Контакт нужен только для аудита и предложения. Подробности - в <a href="/ru/privacy" data-legal="privacy">политике конфиденциальности</a>.',
  'au-h':'Бесплатный аудит за 48 часов','au-p':'Я пройдусь по каждому артисту ростера и пришлю письменный список: что ломается, во что это обходится и что чинить первым. Без созвонов и обязательств.','au-l':'Название лейбла или ссылка','au-ph':'Название лейбла или ссылка на Spotify / Instagram','au-c':'Почта или Telegram','au-cp':'Почта или Telegram для ответа','au-need':'Впиши название лейбла и контакт, куда прислать аудит.','au-wait':'Отправляю…','au-sent':'Заявка у меня. Аудит пришлю в течение 48 часов.','au-fail':'Не отправилось. Текст заявки скопирован, вставь его в Telegram.','au-go':'Запросить аудит',
  'g-h':'ЧТО ВЫ ПОЛУЧАЕТЕ','g-p':'На каждое «нет» выше есть файл, который это чинит. Настоящие форматы под каждую площадку.',
  'fx-k1':'чинит 01','fx-k2':'чинит 03','fx-k3':'чинит 02','fx-k4':'чинит 04','fx-k5':'чинит 05','fx-k6':'чинит 08',
@@ -1136,8 +1139,11 @@ const ck = () => {
  }
 };
 const setRow = (row, v) => { const i = +row.dataset.q; ans[i] = v; row.querySelectorAll('.ckyn button').forEach(x => x.setAttribute('aria-pressed', !!v && x.classList.contains(v))); row.classList.toggle('yes', v === 'y'); row.classList.toggle('part', v === 'p'); row.classList.toggle('no', v === 'n'); };
+/* the checklist finished by hand is counted once per visit, with the score only */
+let quizSent = false;
+const quizDone = () => { if (quizSent || ans.some(a => !a)) return; quizSent = true; window.CKtrack && CKtrack('quiz_done', String(ans.reduce((t, a) => t + VAL[a], 0))); };
 $$('.ckq').forEach(row => {
- row.querySelectorAll('.ckyn button').forEach(b => b.addEventListener('click', () => { const v = b.classList.contains('y') ? 'y' : b.classList.contains('p') ? 'p' : 'n'; setRow(row, ans[+row.dataset.q] === v ? null : v); ck(); }));
+ row.querySelectorAll('.ckyn button').forEach(b => b.addEventListener('click', () => { const v = b.classList.contains('y') ? 'y' : b.classList.contains('p') ? 'p' : 'n'; setRow(row, ans[+row.dataset.q] === v ? null : v); ck(); quizDone(); }));
  const xb = row.querySelector('.ckx-b'), xp = row.querySelector('.ckx');
  xb.addEventListener('click', () => { const on = xb.getAttribute('aria-expanded') !== 'true'; xb.setAttribute('aria-expanded', on); xp.hidden = !on; xb.textContent = T(on ? 'ex-x' : 'ex'); });
 });
@@ -1164,6 +1170,7 @@ ${planText()}` : ''}`;
  const ok = window.CK_SB && await CK_SB.brief({who: 'labels', what: ['audit'], when: '', budget: '', about, name: l, contact: c, lang: LANG});
  b.disabled = false; msg.textContent = T(ok ? 'au-sent' : 'au-fail');
  if (ok) { window.CKtrack && CKtrack('lead', 'audit'); inp.value = ct.value = ''; return; }
+ window.CKtrack && CKtrack('brief_fail', 'audit ' + (navigator.onLine === false ? 'offline' : 'error'));
  try { await navigator.clipboard.writeText(`${about}
 Contact: ${c}`); } catch (x) {}
  window.open('https://t.me/cookiekiller_design', '_blank', 'noopener');

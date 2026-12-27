@@ -125,3 +125,16 @@
 .shots{display:grid;gap:clamp(12px,1.4vw,24px);width:min(100%,1240px);margin:var(--s-6) auto 0}
 .shots img{width:100%;height:auto;border-radius:clamp(12px,1.2vw,22px)}
 .pg-case .p-next{padding-top:var(--s-7)}
+
+/* ---------- /privacy, /cookies, /terms: long plain text, so the headings are quiet and the column is narrow ---------- */
+.pg-legal .p-head h1{max-width:none;font-size:clamp(28px,8.6vw,64px)}
+@media(min-width:769px){.pg-legal .p-head h1{font-size:clamp(56px,5.4vw,104px)}}
+.pg-legal .sheet{margin-top:clamp(32px,4vw,72px);padding-top:clamp(28px,4vw,72px)}
+.pg-legal .lg-nav,.pg-legal .txt{max-width:860px;margin-inline:auto}
+.lg-nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:clamp(28px,3vw,48px)}
+.lg-nav a{padding:13px 18px;border:1.5px solid rgba(255,244,229,.3);border-radius:99px;color:var(--white);font:600 15px/1.2 Onest,"Onest Fallback",sans-serif;text-decoration:none;transition:border-color .2s}
+.lg-nav a:hover{border-color:var(--white)}
+.lg-nav a[aria-current]{border-color:var(--white);background:var(--white);color:var(--black)}
+.pg-legal .txt h2{max-width:none;margin-top:1.7em;font:700 clamp(23px,1.7vw,30px)/1.25 Onest,"Onest Fallback",system-ui,sans-serif;text-transform:none;letter-spacing:0}
+.pg-legal .tbl td:first-child{width:24%;font:600 1em/1.45 Onest,"Onest Fallback",sans-serif;overflow-wrap:anywhere}
+.pg-legal .tbl td:last-child{width:32%}

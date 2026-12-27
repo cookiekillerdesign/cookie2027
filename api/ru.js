@@ -7,7 +7,7 @@ const {META} = require('./_copy');
 const {esc} = require('../js/md.js');
 
 const PAGES = {index: '/', work: '/work', about: '/about', labels: '/labels', contact: '/contact'};
-const LINK = /href="\/(work|about|labels|contact|prices|band-logos|blog)?(?=["?#])/g;
+const LINK = /href="\/(work|about|labels|contact|prices|band-logos|blog|privacy|cookies|terms)?(?=["?#])/g;
 
 /* replace what is inside every [data-i] element; the closing tag is found by counting tags of the same name */
 const fillIn = (html, words, raw) => {
