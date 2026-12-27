@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <script src="js/device.js?v=20261207b"></script>
 <link rel="preload" href="type/antonck-lat.woff2" as="font" type="font/woff2" crossorigin>
-<title>404 - Burnt · cookiekiller®</title>
+<title>404 - Burnt · cookiekiller™</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#110B09">
 <link rel="icon" href="/favicon.ico?v=3" sizes="32x32">
@@ -15,7 +15,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <style>
 /* =====================================================================
-   cookiekiller® - 404. The page burned in the oven.
+   cookiekiller™ - 404. The page burned in the oven.
    The number is a stack of three skewed Anton digits that wobble with heat, a burnt cookie
    (the wink sticker) spins on the 0, embers float up, the pointer pushes the heat around.
    ===================================================================== */
@@ -65,14 +65,14 @@ p{max-width:38ch;margin:14px auto 0;font-size:clamp(16px,1.4vw,20px);opacity:.75
 .go p,.go .btns{transform:none;transition-delay:.65s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.num span,h1,p,.btns,.logo{opacity:1}}
 </style>
-<link rel="stylesheet" href="css/mobile.css?v=20261227c">
-<link rel="stylesheet" href="css/a11y.css?v=20261227c">
+<link rel="stylesheet" href="css/mobile.css?v=20261227d">
+<link rel="stylesheet" href="css/a11y.css?v=20261227d">
 </head>
 <body>
 <div class="glow" id="glow" aria-hidden="true"></div>
 <img class="ice" src="img/tx-ice-847.webp" srcset="img/tx-ice-500.webp 500w, img/tx-ice-847.webp 847w" sizes="(max-width:600px) 260px, 62vw" alt="" aria-hidden="true">
 <main>
- <a class="logo" href="/" aria-label="cookiekiller® - home"><img src="img/logo.svg" alt="cookiekiller®" width="177" height="52"></a>
+ <a class="logo" href="/" aria-label="cookiekiller™ - home"><img src="img/logo.svg" alt="cookiekiller™" width="177" height="52"></a>
  <div class="num" aria-label="404"><span style="--i:0">4</span><span style="--i:1">0<img src="img/s-wink.webp" alt=""></span><span style="--i:2">4</span></div>
  <h1 data-i="h">THIS ONE <em>BURNED.</em></h1>
  <p data-i="p">Left it in the oven too long - the page you wanted isn’t on the menu any more. Everything else is still hot.</p>
@@ -83,7 +83,7 @@ p{max-width:38ch;margin:14px auto 0;font-size:clamp(16px,1.4vw,20px);opacity:.75
 {
  const RU = {h:'ЭТА <em>СГОРЕЛА.</em>', p:'Передержал в печи - этой страницы больше нет в меню. Всё остальное ещё горячее.', home:'НАЗАД К ПЕЧИ', work:'СМОТРЕТЬ МЕНЮ'};
  const ru = /^\/ru(\/|$)/.test(location.pathname);
- if (ru) { document.querySelectorAll('a[href="/"],a[href="/work"]').forEach(a => a.setAttribute('href', a.getAttribute('href') === '/' ? '/ru' : '/ru/work')); document.documentElement.lang = 'ru'; document.querySelectorAll('[data-i]').forEach(el => { el.innerHTML = RU[el.dataset.i]; }); document.title = '404 - Сгорело · cookiekiller®'; }
+ if (ru) { document.querySelectorAll('a[href="/"],a[href="/work"]').forEach(a => a.setAttribute('href', a.getAttribute('href') === '/' ? '/ru' : '/ru/work')); document.documentElement.lang = 'ru'; document.querySelectorAll('[data-i]').forEach(el => { el.innerHTML = RU[el.dataset.i]; }); document.title = '404 - Сгорело · cookiekiller™'; }
  requestAnimationFrame(() => document.body.classList.add('go'));
  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   for (let i = 0; i < 26; i++) { const e = document.createElement('i'); e.className = 'ember';

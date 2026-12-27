@@ -4,26 +4,26 @@
 /* search titles and descriptions; api/ru.js puts the Russian ones into the static pages, tools/check.js compares the English ones with the HTML */
 const META = {
  '/': {
-  en: ['Band logos, cover art & artist websites · cookiekiller®', 'Independent designer for bands and labels: logos, covers, merch and websites. Prices from €90, 50% up front, source files and full rights are yours.'],
-  ru: ['Логотипы групп, обложки, сайты артистов · cookiekiller®', 'Независимый дизайнер для групп и лейблов: логотипы, обложки, мерч и сайты. Цены от 90 €, предоплата 50%, исходники и все права остаются у тебя.']},
+  en: ['Band logos, cover art & artist websites · cookiekiller™', 'Independent designer for bands and labels: logos, covers, merch and websites. Prices from €90, 50% up front, source files and full rights are yours.'],
+  ru: ['Логотипы групп, обложки, сайты артистов · cookiekiller™', 'Независимый дизайнер для групп и лейблов: логотипы, обложки, мерч и сайты. Цены от 90 €, предоплата 50%, исходники и все права остаются у тебя.']},
  '/work': {
-  en: ['Portfolio: band logos, covers, websites · cookiekiller®', 'Band logos, cover art and websites with the story behind each one: what the client needed, what I drew and why it looks that way.'],
-  ru: ['Портфолио: логотипы групп, обложки, сайты · cookiekiller®', 'Логотипы групп, обложки и сайты с историей: что было нужно клиенту, что я нарисовал и почему именно так.']},
+  en: ['Portfolio: band logos, covers, websites · cookiekiller™', 'Band logos, cover art and websites with the story behind each one: what the client needed, what I drew and why it looks that way.'],
+  ru: ['Портфолио: логотипы групп, обложки, сайты · cookiekiller™', 'Логотипы групп, обложки и сайты с историей: что было нужно клиенту, что я нарисовал и почему именно так.']},
  '/about': {
-  en: ['Cookie, designer for bands and labels · cookiekiller®', 'I draw band logos, covers and merch, then build the website they live on. How a project goes: brief, directions, two rounds of changes, files and rights.'],
-  ru: ['Cookie, дизайнер для групп и лейблов · cookiekiller®', 'Рисую логотипы групп, обложки и мерч, а потом собираю сайт, на котором всё это живёт. Как идёт проект: бриф, направления, два круга правок, файлы и права.']},
+  en: ['Cookie, designer for bands and labels · cookiekiller™', 'I draw band logos, covers and merch, then build the website they live on. How a project goes: brief, directions, two rounds of changes, files and rights.'],
+  ru: ['Cookie, дизайнер для групп и лейблов · cookiekiller™', 'Рисую логотипы групп, обложки и мерч, а потом собираю сайт, на котором всё это живёт. Как идёт проект: бриф, направления, два круга правок, файлы и права.']},
  '/labels': {
-  en: ['Design for record labels from €990 a month · cookiekiller®', 'One designer for the whole roster: covers, logos, merch and stories ready before release day. Start with a free roster audit in 48 hours.'],
-  ru: ['Дизайн для лейблов от 990 € в месяц · cookiekiller®', 'Один дизайнер на весь ростер: обложки, логотипы, мерч и сторис готовы до дня релиза. Начни с бесплатного аудита ростера за 48 часов.']},
+  en: ['Design for record labels from €990 a month · cookiekiller™', 'One designer for the whole roster: covers, logos, merch and stories ready before release day. Start with a free roster audit in 48 hours.'],
+  ru: ['Дизайн для лейблов от 990 € в месяц · cookiekiller™', 'Один дизайнер на весь ростер: обложки, логотипы, мерч и сторис готовы до дня релиза. Начни с бесплатного аудита ростера за 48 часов.']},
  '/contact': {
-  en: ['Start a project: brief or Telegram · cookiekiller®', 'Send a five-minute brief or write in Telegram. You get scope, date and price, usually within a day and never later than 48 hours.'],
-  ru: ['Начать проект: бриф или Telegram · cookiekiller®', 'Отправь бриф за пять минут или напиши в Telegram. Объём, дату и цену пришлю обычно за сутки, максимум за 48 часов.']},
+  en: ['Start a project: brief or Telegram · cookiekiller™', 'Send a five-minute brief or write in Telegram. You get scope, date and price, usually within a day and never later than 48 hours.'],
+  ru: ['Начать проект: бриф или Telegram · cookiekiller™', 'Отправь бриф за пять минут или напиши в Telegram. Объём, дату и цену пришлю обычно за сутки, максимум за 48 часов.']},
  '/prices': {
-  en: ['Prices: band logo, cover art, artist website · cookiekiller®', 'Band logo from {{price:band-logo}}, cover from {{price:cover}}, artist website from {{price:artist-site}}. Two rounds of changes, source files and full rights included.'],
-  ru: ['Цены: логотип группы, обложка, сайт артиста · cookiekiller®', 'Логотип группы от {{price:band-logo}}, обложка от {{price:cover}}, сайт артиста от {{price:artist-site}}. Два круга правок, исходники и все права входят.']},
+  en: ['Prices: band logo, cover art, artist website · cookiekiller™', 'Band logo from {{price:band-logo}}, cover from {{price:cover}}, artist website from {{price:artist-site}}. Two rounds of changes, source files and full rights included.'],
+  ru: ['Цены: логотип группы, обложка, сайт артиста · cookiekiller™', 'Логотип группы от {{price:band-logo}}, обложка от {{price:cover}}, сайт артиста от {{price:artist-site}}. Два круга правок, исходники и все права входят.']},
  '/band-logos': {
-  en: ['Band logo design, hand-drawn · cookiekiller®', 'Hand-drawn band logos and sigils from {{price:band-logo}}. Readable on an avatar, a patch and a backdrop. Two rounds of changes, vector files, full copyright.'],
-  ru: ['Логотип для группы на заказ · cookiekiller®', 'Рисованные логотипы и сигилы для групп от {{price:band-logo}}. Читаются на аватарке, нашивке и бэкдропе. Два круга правок, вектор и все авторские права.']},
+  en: ['Band logo design, hand-drawn · cookiekiller™', 'Hand-drawn band logos and sigils from {{price:band-logo}}. Readable on an avatar, a patch and a backdrop. Two rounds of changes, vector files, full copyright.'],
+  ru: ['Логотип для группы на заказ · cookiekiller™', 'Рисованные логотипы и сигилы для групп от {{price:band-logo}}. Читаются на аватарке, нашивке и бэкдропе. Два круга правок, вектор и все авторские права.']},
 };
 
 /* money and rights: the same answers everywhere, so the pages can never disagree */

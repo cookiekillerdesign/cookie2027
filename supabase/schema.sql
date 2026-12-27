@@ -1,5 +1,5 @@
 -- ════════════════════════════════════════════════════════════════════
---  cookiekiller® — Supabase schema for the admin
+--  cookiekiller™ — Supabase schema for the admin
 --  Run once in Supabase → SQL Editor. Safe to re-run.
 -- ════════════════════════════════════════════════════════════════════
 

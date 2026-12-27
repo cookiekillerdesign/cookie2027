@@ -2,18 +2,18 @@
    Used by api/blog.js and api/pages.js. */
 const {SITE} = require('./_site');
 const md = require('../js/md.js'), {esc, lean} = md;
-const V = '20261227c';
+const V = '20261227d';
 
 const W = {
  en: {skip: 'Skip to content', nav: ['Work', 'About', 'Prices', 'For labels', 'Blog', 'Contacts'], go: 'Let’s Work', lang: 'Переключить на русский', home: 'Home', blog: 'Blog',
   h1: 'RECIPES,', h2: 'NO SECRETS.', lead: 'How logos, covers, merch, websites and products get made: prices, formats, checklists and mistakes. Written by the person who bakes them.',
-  title: 'Design blog for bands, labels and brands · cookiekiller®', desc: 'Prices, formats, checklists and honest advice on band logos, cover art, merch, websites and product design. Written by Cookie, designer at cookiekiller®.',
+  title: 'Design blog for bands, labels and brands · cookiekiller™', desc: 'Prices, formats, checklists and honest advice on band logos, cover art, merch, websites and product design. Written by Cookie, designer at cookiekiller™.',
   all: 'All', filter: 'Topics', min: 'min read', short: 'SHORT ANSWER', toc: 'In this recipe', heat: 'BAKED', faq: 'ASKED A LOT', by: 'by', upd: 'updated', from: 'from', month: '/ month',
   cta: 'HUNGRY FOR THIS?', ctaP: 'Send a five-minute brief. I reply with scope, date and price, usually within a day. 50% up front, full rights are yours.', order: 'Let’s work', tg: 'Ask in Telegram', works: 'FROM THE OVEN', next: 'NEXT ON THE MENU', emptyH: 'STILL IN THE OVEN', emptyP: 'The first recipes are baking. Come back soon, or ask me directly.',
   f1: 'HUNGRY FOR', f2: 'MORE?', fp: '50% up front, 50% when you approve the work. All files and all rights are yours.', fb: 'LET’S WORK', copy: 'Baked before heaven burns', more: ['Band logos'], legal: ['Privacy policy', 'Cookies', 'Terms of use'], copyL: 'Copy link', copied: 'Link copied', menu: 'Main'},
  ru: {skip: 'К содержанию', nav: ['Работы', 'Обо мне', 'Цены', 'Лейблам', 'Блог', 'Контакты'], go: 'Заказать', lang: 'Switch to English', home: 'Главная', blog: 'Блог',
   h1: 'РЕЦЕПТЫ', h2: 'БЕЗ СЕКРЕТОВ.', lead: 'Как делаются логотипы, обложки, мерч, сайты и продукты: цены, форматы, чек-листы и ошибки. Пишет тот, кто их печёт.',
-  title: 'Блог о дизайне для групп, лейблов и брендов · cookiekiller®', desc: 'Цены, форматы, чек-листы и честные советы о логотипах групп, обложках, мерче, сайтах и дизайне продуктов. Пишет Cookie, дизайнер cookiekiller®.',
+  title: 'Блог о дизайне для групп, лейблов и брендов · cookiekiller™', desc: 'Цены, форматы, чек-листы и честные советы о логотипах групп, обложках, мерче, сайтах и дизайне продуктов. Пишет Cookie, дизайнер cookiekiller™.',
   all: 'Все', filter: 'Темы', min: 'мин', short: 'КОРОТКИЙ ОТВЕТ', toc: 'В этом рецепте', heat: 'ИСПЕЧЕНО', faq: 'ЧАСТО СПРАШИВАЮТ', by: 'автор', upd: 'обновлено', from: 'от', month: '/ месяц',
   cta: 'ХОЧЕШЬ ТАКОЕ ЖЕ?', ctaP: 'Заполни бриф за пять минут. Отвечу объёмом, сроком и ценой, обычно за сутки. Предоплата 50%, все права твои.', order: 'Заказать', tg: 'Спросить в Telegram', works: 'ИЗ ПЕЧИ', next: 'ДАЛЬШЕ В МЕНЮ', emptyH: 'ЕЩЁ В ПЕЧИ', emptyP: 'Первые рецепты пекутся. Загляни позже или спроси меня напрямую.',
   f1: 'ГОЛОДЕН', f2: 'ЕЩЁ?', fp: '50% вперёд, 50% - когда работа подтверждена. Все файлы и все права твои.', fb: 'ЗАКАЗАТЬ', copy: 'Испечено, пока горят небеса', more: ['Логотипы групп'], legal: ['Конфиденциальность', 'Cookies', 'Условия'], copyL: 'Скопировать ссылку', copied: 'Ссылка скопирована', menu: 'Основное меню'},
@@ -40,9 +40,9 @@ const page = (o, ru) => { const t = W[ru ? 'ru' : 'en'], url = SITE + o.path, im
 ${o.noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="max-image-preview:large">'}
 <link rel="canonical" href="${esc(url)}">
 ${(o.alt || []).map(([l, h]) => `<link rel="alternate" hreflang="${l}" href="${esc(SITE + h)}">`).join('\n')}
-<link rel="alternate" type="application/rss+xml" title="cookiekiller® ${t.blog}" href="${SITE}${ru ? '/ru' : ''}/blog/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="cookiekiller™ ${t.blog}" href="${SITE}${ru ? '/ru' : ''}/blog/rss.xml">
 <meta property="og:type" content="${o.article ? 'article' : 'website'}">
-<meta property="og:site_name" content="cookiekiller®">
+<meta property="og:site_name" content="cookiekiller™">
 <meta property="og:locale" content="${ru ? 'ru_RU' : 'en_US'}">
 <meta property="og:title" content="${esc(o.og || o.title)}">
 <meta property="og:description" content="${esc(o.desc)}">
@@ -71,7 +71,7 @@ ${(o.ld || []).map(json).join('\n')}
 <a class="skip" href="${esc(o.path)}#main">${t.skip}</a>
 <div class="bgv" id="bgv" aria-hidden="true"></div>
 <header class="nav" id="nav">
- <a class="logo" href="${loc('/', ru)}" aria-label="cookiekiller® - ${t.home}"><img src="img/logo.svg" alt="cookiekiller® - Too Sweet For Salvation" width="177" height="52"></a>
+ <a class="logo" href="${loc('/', ru)}" aria-label="cookiekiller™ - ${t.home}"><img src="img/logo.svg" alt="cookiekiller™ - Too Sweet For Salvation" width="177" height="52"></a>
  <nav class="nav-l" aria-label="${t.menu}">${nav.map((h, i) => `<a href="${h}"${h === loc(cur, ru) ? ' aria-current="page"' : ''}>${t.nav[i]}</a>`).join('')}</nav>
  <div class="nav-r">
   <button class="b-lang" type="button" id="lang" data-to="${esc(o.other)}" aria-label="${t.lang}">${ru ? 'EN' : 'RU'}</button>
@@ -94,7 +94,7 @@ ${o.main}
   </div>
  </div>
  <div class="foot">
-  <p>© ${new Date().getUTCFullYear()} cookiekiller® · ${t.copy}</p>
+  <p>© ${new Date().getUTCFullYear()} cookiekiller™ · ${t.copy}</p>
   <nav aria-label="Legal"><a href="${loc('/band-logos', ru)}">${t.more[0]}</a><i aria-hidden="true">/</i><a href="${loc('/prices', ru)}">${t.nav[2]}</a><i aria-hidden="true">/</i><a href="/#privacy" data-legal="privacy">${t.legal[0]}</a><i aria-hidden="true">/</i><a href="/#cookies" data-legal="cookies">${t.legal[1]}</a><i aria-hidden="true">/</i><a href="/#terms" data-legal="terms">${t.legal[2]}</a></nav>
  </div>
 </footer>
@@ -110,7 +110,7 @@ ${o.main}
 </html>`; };
 
 const author = {'@type': 'Person', '@id': SITE + '/about#cookie', name: 'Cookie', url: SITE + '/about', jobTitle: 'Designer', sameAs: ['https://instagram.com/cookiekiller.design', 'https://t.me/cookiekiller_design']};
-const org = {'@type': 'Organization', '@id': SITE + '/#org', name: 'cookiekiller®', url: SITE + '/', logo: {'@type': 'ImageObject', url: SITE + '/og.jpg'}};
+const org = {'@type': 'Organization', '@id': SITE + '/#org', name: 'cookiekiller™', url: SITE + '/', logo: {'@type': 'ImageObject', url: SITE + '/og.jpg'}};
 const crumbs = (ru, items) => ({'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[W[ru ? 'ru' : 'en'].home, loc('/', ru)]].concat(items).map(([name, h], i) => ({'@type': 'ListItem', position: i + 1, name, item: SITE + h}))});
 
 const CACHE = 'public, max-age=0, s-maxage=60, stale-while-revalidate=600';

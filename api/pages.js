@@ -95,7 +95,7 @@ const caseOf = async (w, W_, ru, price, posts) => { const l = +ru, C = CASE, p =
  const gal = all.map((u, i) => ({u, s: sz[i]})).filter(x => !(c0 && x.s && x.s.id === c0.id));   // the cover uploaded once more as the first slide is not shown twice
  const cov = esc(srcset(w.img_url)) || (w.thumb_url && w.thumb_url !== w.img_url ? `${esc(w.thumb_url)} 960w, ${esc(w.img_url)} 2000w` : '');
  const s = SERVICES[key], title = `${w.t}: ${k.charAt(0).toLowerCase() + k.slice(1)}`;
- return page({cls: 'b-post pg-case', cur: '/work', css: 'pages.css', path, other: loc(p, !ru), alt: both(p), title: title.length > 45 ? title : title + ' · cookiekiller®', og: title, desc: cut(lead || `${title}. ${ru ? 'Дизайн' : 'Design by'} cookiekiller®.`, 160), img: w.img_url, preload: `href="${esc(w.img_url)}"${cov ? ` imagesrcset="${cov}" imagesizes="${COV}"` : ''}`, noindex: !lead,   // a case without a word of text is not worth a search result yet
+ return page({cls: 'b-post pg-case', cur: '/work', css: 'pages.css', path, other: loc(p, !ru), alt: both(p), title: title.length > 45 ? title : title + ' · cookiekiller™', og: title, desc: cut(lead || `${title}. ${ru ? 'Дизайн' : 'Design by'} cookiekiller™.`, 160), img: w.img_url, preload: `href="${esc(w.img_url)}"${cov ? ` imagesrcset="${cov}" imagesizes="${COV}"` : ''}`, noindex: !lead,   // a case without a word of text is not worth a search result yet
   who: s.who, what: s.what,
   ld: [crumbs(ru, [[C.work[l], loc('/work', ru)], [w.t, path]]), {'@context': 'https://schema.org', '@type': 'CreativeWork', name: w.t, genre: k, description: lead || title, url: SITE + path, image: [abs(w.img_url)], creator: author, publisher: org, inLanguage: ru ? 'ru' : 'en', ...(w.year ? {dateCreated: String(w.year)} : {})}],
   main: `<article class="post"><header class="p-head">
@@ -110,7 +110,7 @@ const caseOf = async (w, W_, ru, price, posts) => { const l = +ru, C = CASE, p =
  ${offer(ru, key, price, posts, C.want[l])}</article>
 ${more.length ? `<section class="p-next" aria-labelledby="pn"><h2 class="ln" id="pn">${lean(C.more[l])}</h2><div class="b-grid three">${more.map(x => card(x, ru, 9)).join('')}</div></section>` : ''}`}, ru); };
 
-const gone = ru => page({cls: 'b-index', cur: '/work', path: loc('/work', ru), other: loc('/work', !ru), title: '404 · cookiekiller®', desc: '', noindex: true,
+const gone = ru => page({cls: 'b-index', cur: '/work', path: loc('/work', ru), other: loc('/work', !ru), title: '404 · cookiekiller™', desc: '', noindex: true,
  main: `<section class="b-empty"><h1 class="ln">${lean(ru ? 'ЭТОЙ РАБОТЫ НЕТ В МЕНЮ' : 'THIS ONE IS OFF THE MENU')}</h1><p>${ru ? 'Кейс переехал или снят с публикации. Остальные на месте.' : 'The case moved or is not public any more. The rest are still here.'}</p><a class="b-back" href="${loc('/work', ru)}">${CASE.all[+ru]} →</a></section>`}, ru);
 
 module.exports = async (req, res) => {

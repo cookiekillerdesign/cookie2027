@@ -1,10 +1,10 @@
-/* cookiekiller® blog: complete HTML from the server, so search engines and AI assistants read every word without scripts.
+/* cookiekiller™ blog: complete HTML from the server, so search engines and AI assistants read every word without scripts.
    /blog · /blog/<slug> · /ru/blog · /ru/blog/<slug> · /blog/rss.xml · /ru/blog/rss.xml  (see vercel.json) */
 const {SITE, list, full, has, pathOf, SERVICES, pricer, pricing} = require('./_site');
 const md = require('../js/md.js'), {esc, lean} = md;
 const {W, loc, abs, date, cut, page, author, org, crumbs, send: reply, CACHE, ticket} = require('./_layout');
 /* the name goes last and only when the whole title still fits a search result */
-const brand = s => s.length > 45 ? s : s + ' · cookiekiller®';
+const brand = s => s.length > 45 ? s : s + ' · cookiekiller™';
 const edited = p => p.updated_at && p.published_at && new Date(p.updated_at) - new Date(p.published_at) > 864e5;
 
 const CATS = {artists: ['Artists & labels', 'Артистам и лейблам'], brands: ['Brands & products', 'Брендам и продуктам'], process: ['Process', 'Процесс'], life: ['Life', 'Жизнь']};
@@ -69,7 +69,7 @@ ${rel.length ? `<section class="p-next" aria-labelledby="pn"><h2 class="ln" id="
 const rss = (posts, ru) => { const t = W[ru ? 'ru' : 'en'], x = s => esc(s).replace(/&#39;/g, '&apos;');
  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${x(t.title)}</title><link>${SITE}${ru ? '/ru' : ''}/blog</link><description>${x(t.desc)}</description><language>${ru ? 'ru' : 'en'}</language><atom:link href="${SITE}${ru ? '/ru' : ''}/blog/rss.xml" rel="self" type="application/rss+xml"/>\n${posts.filter(p => has(p, ru)).slice().sort((a, b) => a.published_at < b.published_at ? 1 : -1).slice(0, 30).map(p => { const u = SITE + pathOf(p, ru); return `<item><title>${x(ru ? p.title_r : p.title)}</title><link>${u}</link><guid>${u}</guid><pubDate>${new Date(p.published_at).toUTCString()}</pubDate><description>${x(cut(ru ? p.lead_r : p.lead, 400))}</description></item>`; }).join('\n')}\n</channel></rss>`; };
 
-const note = (ru, code) => { const t = W[ru ? 'ru' : 'en']; return page({cls: 'b-index', path: ru ? '/ru/blog' : '/blog', other: ru ? '/blog' : '/ru/blog', title: (code === 404 ? '404' : '503') + ' · cookiekiller®', desc: t.desc, noindex: true,
+const note = (ru, code) => { const t = W[ru ? 'ru' : 'en']; return page({cls: 'b-index', path: ru ? '/ru/blog' : '/blog', other: ru ? '/blog' : '/ru/blog', title: (code === 404 ? '404' : '503') + ' · cookiekiller™', desc: t.desc, noindex: true,
  main: `<section class="b-empty"><h1 class="ln">${lean(code === 404 ? (ru ? 'ЭТОТ РЕЦЕПТ СГОРЕЛ' : 'THIS RECIPE BURNED') : (ru ? 'ПЕЧЬ ОСТЫЛА' : 'THE OVEN WENT COLD'))}</h1><p>${code === 404 ? (ru ? 'Такой статьи нет. Остальные на месте.' : 'There is no such article. The rest are still here.') : (ru ? 'Блог сейчас не загрузился. Обнови страницу через минуту.' : 'The blog did not load. Refresh in a minute.')}</p><a class="b-back" href="${ru ? '/ru/blog' : '/blog'}">${t.blog} →</a></section>`}, ru); };
 
 module.exports = async (req, res) => {
