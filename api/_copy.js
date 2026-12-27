@@ -38,11 +38,20 @@ const MONEY = [
   ['Исходники отдаёшь?', 'Да, всегда. Рабочие файлы и всё, что нужно для печати и экранов. Чтобы поменять размер, возвращаться ко мне не придётся.']],
  [['How many changes are included?', 'Two rounds in every project. A round is one message with everything you want to change, from one person who decides. In the monthly plan changes are not limited within one brief.'],
   ['Сколько правок входит?', 'Два круга в каждом проекте. Круг - это одно сообщение со всеми правками от одного человека, который принимает решение. В подписке правки в рамках одного брифа не ограничены.']],
- [['When will it be ready?', 'It depends on the job, so I do not promise one number for everybody. Tell me the release or show date in the brief: the delivery date is agreed before you pay anything. If I cannot make your date, I say so straight away. If your changes move the date, we agree on a new one before I go on.'],
-  ['Когда будет готово?', 'Зависит от задачи, поэтому одну цифру на всех не обещаю. Напиши в брифе дату релиза или концерта: срок сдачи согласуем до оплаты. Если к твоей дате не успеваю, скажу сразу. Если срок сдвигают твои правки, сначала договоримся о новой дате, потом продолжу.']],
+ [['When will it be ready?', 'The usual time stands next to every price, from the prepayment to the finished work. It is a guide: the exact date depends on the brief and my queue, and we agree on it before you pay anything. Tell me the release or show date in the brief. If I cannot make your date, I say so straight away. If your changes move the date, we agree on a new one before I go on.'],
+  ['Когда будет готово?', 'Обычный срок указан рядом с каждой ценой: от предоплаты до готовой работы. Это ориентир, а точная дата зависит от брифа и очереди, и мы согласуем её до оплаты. Напиши в брифе дату релиза или концерта. Если к твоей дате не успеваю, скажу сразу. Если срок сдвигают твои правки, сначала договоримся о новой дате, потом продолжу.']],
  [['Who is this not for?', 'Free work “for exposure”, budgets under €50 and anything illegal. For vet volunteers and shelters there are special terms, write to me.'],
   ['Кому я откажу?', 'Тем, кто ищет бесплатно «за рекламу», с бюджетом до 50 € и с чем угодно нелегальным. Для ветеринарных волонтёров и приютов есть особые условия, напиши мне.']],
 ];
+
+/* the usual time from the prepayment to the finished work, two rounds of changes included. A guide, not a promise: the exact date is agreed before payment */
+const TIME = {
+ 'single': ['2 weeks', '2 недели'], 'release-kit': ['3 weeks', '3 недели'], 'turnkey': ['6-8 weeks', '6-8 недель'],
+ 'band-logo': ['2-3 weeks', '2-3 недели'], 'cover': ['1-2 weeks', '1-2 недели'], 'canvas': ['2-3 business days', '2-3 рабочих дня'], 'poster': ['3-5 business days', '3-5 рабочих дней'],
+ 'merch': ['1 week', '1 неделя'], 'artist-identity': ['3-4 weeks', '3-4 недели'], 'artist-site': ['4-6 weeks', '4-6 недель'],
+ 'logo': ['2-3 weeks', '2-3 недели'], 'social-kit': ['1-2 weeks', '1-2 недели'], 'packaging': ['2-3 weeks', '2-3 недели'], 'landing': ['2-3 weeks', '2-3 недели'],
+ 'branding': ['3-4 weeks', '3-4 недели'], 'site': ['4-6 weeks', '4-6 недель'], 'product': ['4-8 weeks', '4-8 недель'],
+};
 
 const PRICES = {
  h: [['PRICES.', 'NO GUESSING.'], ['ЦЕНЫ.', 'БЕЗ ГАДАНИЙ.']],
@@ -53,16 +62,18 @@ const PRICES = {
    for: ['Everything a single needs to look finished on release day.', 'Всё, чтобы сингл в день релиза выглядел готовым.'],
    li: [['Cover art with every crop for stores and socials', 'Spotify Canvas loop from the cover', 'Three stories: announce, countdown, out now', 'Two rounds of changes'],
     ['Обложка и все кропы для площадок и соцсетей', 'Луп для Spotify Canvas из обложки', 'Три сторис: анонс, отсчёт, уже вышел', 'Два круга правок']]},
-  {id: 'release-kit', key: 'release-kit', hot: true, who: 'artists', what: 'release', tag: ['EP or album', 'EP или альбом'], n: ['RELEASE KIT', 'РЕЛИЗ'],
+  {id: 'release-kit', key: 'release-kit', apart: ['cover', 'social-kit', 'merch'], sum: ['Cover, social kit, merch apart', 'Обложка, соцсети и мерч отдельно'], hot: true, who: 'artists', what: 'release', tag: ['EP or album', 'EP или альбом'], n: ['RELEASE KIT', 'РЕЛИЗ'],
    for: ['One look for the record, the feed and the merch table.', 'Один образ для пластинки, ленты и стола с мерчем.'],
    li: [['Cover art with every crop', 'Promo visuals for the campaign', 'Social pack your team fills in', 'One merch design, ready for print', 'Two rounds of changes'],
     ['Обложка и все кропы', 'Промо-визуалы для кампании', 'Пакет для соцсетей, который команда заполняет сама', 'Один принт для мерча, готовый к печати', 'Два круга правок']]},
-  {id: 'turnkey', key: 'turnkey', who: 'artists', what: 'identity', tag: ['Launch or rebrand', 'Запуск или ребрендинг'], n: ['ARTIST TURNKEY', 'АРТИСТ ПОД КЛЮЧ'],
+  {id: 'turnkey', key: 'turnkey', apart: ['artist-identity', 'artist-site'], sum: ['Identity and website apart', 'Айдентика и сайт отдельно'], who: 'artists', what: 'identity', tag: ['Launch or rebrand', 'Запуск или ребрендинг'], n: ['ARTIST TURNKEY', 'АРТИСТ ПОД КЛЮЧ'],
    for: ['From the sigil to a live website, drawn and built by one person.', 'От сигила до работающего сайта. Рисует и собирает один человек.'],
    li: [['Logo and sigil', 'Type, colours and a guide', 'Website with releases, tour dates and merch', 'Launch, plus help on the first days', 'Two rounds of changes at each stage'],
     ['Логотип и сигил', 'Шрифты, цвета и гайд', 'Сайт с релизами, датами тура и мерчем', 'Запуск и помощь в первые дни', 'Два круга правок на каждом этапе']]},
  ],
- one: [['ONE BY ONE', 'Need a single thing? One project, one price, done by me from the first sketch to the final files.'], ['ПО ОТДЕЛЬНОСТИ', 'Нужна одна вещь? Один проект, одна цена, всё делаю сам: от первого эскиза до финальных файлов.']],
+ ready: ['Usually ready in', 'Обычно готово за'], save: ['You save', 'Экономишь'],
+ one: [['ONE BY ONE', 'Need a single thing? One project, one price, done by me from the first sketch to the final files. Under each price is the usual time, the exact date is agreed before you pay.'],
+  ['ПО ОТДЕЛЬНОСТИ', 'Нужна одна вещь? Один проект, одна цена, всё делаю сам: от первого эскиза до финальных файлов. Под ценой указан обычный срок, точную дату согласуем до оплаты.']],
  cols: [
   {h: ['ON STAGE', 'НА СЦЕНЕ'], who: 'artists', rows: [
    ['band-logo', ['Hand-drawn wordmark, vector files for merch and print.', 'Рисованный леттеринг, вектор под мерч и печать.']],
@@ -157,4 +168,4 @@ const LOGOS = {
 const CASE = {story: [['task', ['The task', 'Задача']], ['sol', ['The solution', 'Решение']], ['res', ['The result', 'Результат']]], want: ['WANT ONE LIKE THIS?', 'ХОЧЕШЬ ТАК ЖЕ?'], more: ['MORE FROM THE OVEN', 'ЕЩЁ ИЗ ПЕЧИ'], all: ['All work', 'Все работы'],
  short: ['IN SHORT', 'КОРОТКО'], link: ['Open the project', 'Открыть проект'], work: ['Work', 'Работы']};
 
-module.exports = {META, MONEY, PRICES, LOGOS, CASE};
+module.exports = {META, MONEY, TIME, PRICES, LOGOS, CASE};
