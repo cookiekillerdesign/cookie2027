@@ -2,7 +2,7 @@
    Two jobs: a broken or paused database is noticed the same day (Telegram message), and the project always has the daily requests that
    Supabase asks for on the Free plan: https://supabase.com/docs/guides/platform/free-project-pausing
    Optional: CRON_SECRET in Vercel → Environment Variables closes the address for everybody but Vercel. */
-const {rest, SITE} = require('./_site'), {tell} = require('./lead');
+const {rest, SITE} = require('./_site'), {tell} = require('./_telegram');
 
 module.exports = async (req, res) => {
  const out = (code, body) => { res.statusCode = code; res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify(body)); };
@@ -13,7 +13,7 @@ module.exports = async (req, res) => {
   return out(200, {ok: true, works, settings, posts});
  } catch (e) {
   console.error('health', e && e.message);
-  if (req.headers['x-vercel-cron-schedule']) try { await tell(`База сайта не отвечает.\n\nСтатьи и цены сайт показывает из запаса, а кейсы и админка не работают.\n\nОткрой supabase.com/dashboard. Если проект на паузе, нажми Resume project.\n\n${SITE}`); } catch (x) { console.error('health ping', x && x.message); }
+  if (req.headers['x-vercel-cron-schedule']) try { await tell(`<b>База сайта не отвечает</b>\n\nСтатьи и цены сайт показывает из запаса, а кейсы и админка не работают.\n\nОткрой supabase.com/dashboard. Если проект на паузе, нажми Resume project.`, [{text: 'Открыть Supabase', url: 'https://supabase.com/dashboard'}, {text: 'Открыть сайт', url: SITE}]); } catch (x) { console.error('health ping', x && x.message); }
   return out(503, {ok: false});
  }
 };

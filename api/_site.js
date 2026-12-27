@@ -12,6 +12,15 @@ const rest = async (q, o = {}) => {
  return o.method === 'POST' ? null : r.json();
 };
 
+/* is this browser session the site's admin? Supabase checks the signature, the answer comes from the same is_admin() the tables use */
+const isAdmin = async auth => {
+ if (!/^Bearer \S{20,}$/.test(auth || '')) return false;
+ const r = await fetch(`${URL_}/rest/v1/rpc/is_admin`, {method: 'POST', headers: {apikey: KEY, Authorization: auth, 'Content-Type': 'application/json'}, body: '{}', signal: AbortSignal.timeout(6000)});
+ if (r.status === 401 || r.status === 403) return false;
+ if (!r.ok) throw new Error('supabase ' + r.status);
+ return (await r.json()) === true;
+};
+
 /* Articles from content/blog (built by tools/build-blog.js). Previews also show the scheduled ones,
    so the design can be checked before their day comes. */
 const FILE = require('../supabase/blog.seed.json').filter(p => p.status === 'published');
@@ -72,4 +81,4 @@ const WORK = 'id,a,f,t,k,kr,d,dr,img_url,thumb_url,gallery,link,year,story,updat
 const seedWorks = () => require('../supabase/works.seed.json').map(w => ({...w, img_url: `/work/${w.img}.webp`, thumb_url: `/work/${w.img}s.webp`, gallery: [], link: '', year: null, story: {}}));
 const works = async () => { try { return (await rest(`works?select=${WORK}&published=eq.true&order=sort`)).map(fillIn); } catch (e) { if (PROD) throw e; return seedWorks(); } };
 
-module.exports = {SITE, PROD, rest, list, full, has, pathOf, SERVICES, pricer, pricing, works};
+module.exports = {SITE, PROD, rest, isAdmin, list, full, has, pathOf, SERVICES, pricer, pricing, works};

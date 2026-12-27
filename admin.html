@@ -401,6 +401,9 @@ body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
 .fun .none{margin:0;color:var(--mute);font-size:14px;max-width:62ch}
 .fun .hint{margin-top:16px}
 .ptab .pg em{font-style:normal;letter-spacing:0;text-transform:none;font-weight:600}
+.tgc ol{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:18px;counter-reset:s}.tgc li{counter-increment:s;position:relative;padding-left:44px;max-width:62ch;line-height:1.5}.tgc li::before{content:counter(s);position:absolute;left:0;top:-3px;width:30px;height:30px;border-radius:50%;background:#80F566;color:#110B09;font-weight:800;display:grid;place-items:center}
+.tgc p{margin:12px 0 0;max-width:62ch;line-height:1.5}.tgc .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.tgc li .row{margin-top:10px}.tgc .btn:not(.go){background:var(--ink4)}.tgc code{padding:2px 7px;border-radius:7px;background:var(--ink4);font-size:.93em;overflow-wrap:anywhere}.tgc .on{display:flex;align-items:center;gap:10px;font-weight:700}.tgc .on::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:#80F566}
+.tg-off{margin-top:8px;padding:6px 0;background:none;border:0;color:#FFF4E5;font:inherit;font-weight:700;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .pw{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}.pw .btn{background:var(--ink4)}
 @media(max-width:1100px){.fun-g{grid-template-columns:1fr 1fr}.fun-g>:first-child{grid-column:1/-1}}
 @media(max-width:900px){.wgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}.pw{grid-template-columns:1fr}}
@@ -480,7 +483,7 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
   <main class="content">
    <!-- OVERVIEW -->
    <section id="p-home" class="panel">
-    <div class="head"><div><h1 class="ant" id="hello">Привет, <em>повар</em></h1><p id="hello-p">Что в печи сегодня.</p></div><button class="btn go" data-new><svg><use href="#i-plus"/></svg>Новая работа</button></div>
+    <div class="head"><div><h1 class="ant" id="hello">Привет, <em>повар</em></h1><p id="hello-p">Что в печи сегодня.</p><button class="tg-off hide" id="tg-off" data-go="site">Заявки ещё не приходят в Telegram. Подключить →</button></div><button class="btn go" data-new><svg><use href="#i-plus"/></svg>Новая работа</button></div>
     <div class="stats">
      <button class="stat hot" data-go="briefs" data-bf="new"><small>Новые брифы</small><b id="st-new">0</b><span id="st-new-s">ждут ответа</span></button>
      <button class="stat" data-go="briefs" data-bf="open"><small>В работе</small><b id="st-open">0</b><span>активные брифы</span></button>
@@ -531,6 +534,10 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
    <section id="p-site" class="panel hide">
     <div class="head"><div><h1 class="ant">Настройки <em>сайта</em></h1><p>Изменения появятся на сайте при следующем открытии страницы.</p></div><button class="btn go" id="s-save">Сохранить <kbd style="background:none;border-color:rgba(255,244,229,.4);color:inherit">⌘S</kbd></button></div>
     <div class="sset">
+     <div class="scard" id="s-tg-card">
+      <header><h3>Telegram<small>Новые заявки приходят тебе сообщением сразу</small></h3></header>
+      <div class="tgc" id="tg-b" aria-live="polite"><p class="hint">Проверяю связь…</p></div>
+     </div>
      <div class="scard">
       <header><h3>Cursed Radio<small>Плейлист Spotify, который играет на всех страницах</small></h3></header>
       <label class="fld"><span>Ссылка или ID плейлиста</span><input id="s-pl" placeholder="https://open.spotify.com/playlist/…" autocomplete="off"></label>
@@ -649,7 +656,7 @@ const boot = async () => {
  const email = session.user.email || ''; $('#f-pw').elements.email.value = email; $('#who-e').textContent = email; $('#me-av').textContent = ini(email);
  const h = new Date().getHours(); $('#hello').innerHTML = `${h < 6 ? 'Ночь' : h < 12 ? 'Утро' : h < 18 ? 'День' : 'Вечер'}, <em>повар</em>`;
  show('v-app'); setTab(location.hash.slice(1) || 'home', true);
- await Promise.all([loadWorks(), loadBriefs(), loadSite(), window.CK_BLOG && CK_BLOG.load(), drawFun()]); drawHome();
+ await Promise.all([loadWorks(), loadBriefs(), loadSite(), window.CK_BLOG && CK_BLOG.load(), drawFun(), drawTg()]); drawHome();
 };
 $('#f-login').addEventListener('submit', async e => {
  e.preventDefault(); const f = new FormData(e.target), m = $('#login-msg'), b = $('button[type=submit]', e.target); m.textContent = ''; b.disabled = true; b.textContent = 'Захожу…';
@@ -716,6 +723,33 @@ $('#fun').addEventListener('click', async e => { const b = e.target.closest('[da
  if (b) { funDays = +b.dataset.d; $$('#fun-p button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawFun(); }
  if (e.target.closest('[data-fun-again]')) drawFun();
  if (e.target.closest('[data-fun-sql]')) { try { await navigator.clipboard.writeText(await (await fetch('/supabase/events.sql')).text()); toast('SQL скопирован'); } catch (x) { window.open('/supabase/events.sql', '_blank'); } } });
+
+/* ---------- Telegram: the server (api/telegram.js) knows which step is left, this card only shows it ---------- */
+let tgTimer = 0;
+const tgAsk = async what => { try { const { data: { session } } = await sb.auth.getSession();
+ const r = await fetch('/api/telegram', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + (session && session.access_token) }, body: JSON.stringify({ do: what }) });
+ return r.ok ? await r.json() : { step: r.status === 401 ? 'sign-in' : 'silent' }; } catch (e) { return { step: 'silent' }; } };
+const TG_AGAIN = '<button class="btn" data-tg="again">Проверить</button>';
+const TG = {
+ token: () => `<ol><li>Открой <b>@BotFather</b> и отправь <code>/newbot</code>. Назови бота как хочешь, адрес должен заканчиваться на <code>bot</code>. В ответ придёт токен.<div class="row"><a class="btn go" href="https://t.me/BotFather" target="_blank" rel="noopener">Открыть BotFather</a></div></li>
+  <li>Добавь в Vercel переменную <code>TELEGRAM_BOT_TOKEN</code> и вставь туда токен. Больше никуда его не отправляй.<div class="row"><a class="btn" href="https://vercel.com/cookie25/cookie2027/settings/environment-variables" target="_blank" rel="noopener">Открыть Vercel</a><button class="btn" data-tg="copy">Скопировать название</button></div></li>
+  <li>Vercel предложит Redeploy, согласись. Через минуту нажми «Проверить».<div class="row">${TG_AGAIN}</div></li></ol>`,
+ link: r => `<p>Бот <b>@${esc(r.bot)}</b> готов. Открой его и нажми «Старт», карточка обновится сама.</p><div class="row"><a class="btn go" href="${esc(r.url)}" target="_blank" rel="noopener" data-tg="wait">Подключить Telegram</a></div>`,
+ ready: r => `<p class="on">Подключён бот @${esc(r.bot)}</p><div class="row"><button class="btn go" data-tg="test">Прислать пробную заявку</button><button class="btn" data-tg="relink">Подключить другой Telegram</button></div>`,
+ 'bad-token': () => `<p>Telegram не принял токен. Скопируй его из @BotFather целиком, замени <code>TELEGRAM_BOT_TOKEN</code> в Vercel и сделай Redeploy.</p><div class="row"><a class="btn go" href="https://vercel.com/cookie25/cookie2027/settings/environment-variables" target="_blank" rel="noopener">Открыть Vercel</a>${TG_AGAIN}</div>`,
+ 'sign-in': () => `<p>Вход устарел. Выйди из админки и войди заново.</p>`,
+ silent: r => `<p>${r.blocked ? 'Бот заблокирован у тебя в Telegram. Открой чат с ним и нажми «Перезапустить».' : 'Связи с Telegram сейчас нет. Заявки всё равно сохраняются в админке.'}</p><div class="row">${TG_AGAIN}</div>` };
+const tgShow = r => { $('#tg-b').innerHTML = (TG[r.step] || TG.silent)(r); $('#tg-off').classList.toggle('hide', !['token', 'link', 'bad-token'].includes(r.step)); };
+const drawTg = async () => { clearTimeout(tgTimer); let r = await tgAsk('status'); if (r.step === 'link') r = await tgAsk('link'); tgShow(r); return r; };
+const tgWait = (left = 60) => { clearTimeout(tgTimer); tgTimer = setTimeout(async () => { const r = await tgAsk('status'); if (r.step === 'ready') { tgShow(r); toast('Telegram подключён'); } else if (left > 0) tgWait(left - 1); }, 3000); };
+$('#tg-b').addEventListener('click', async e => { const b = e.target.closest('[data-tg]'); if (!b) return; const k = b.dataset.tg;
+ if (k === 'wait') return tgWait();
+ if (k === 'copy') { try { await navigator.clipboard.writeText('TELEGRAM_BOT_TOKEN'); toast('Название скопировано'); } catch (x) {} return; }
+ b.disabled = true;
+ if (k === 'again') await drawTg();
+ if (k === 'relink') { const r = await tgAsk('link'); tgShow(r.url ? { ...r, step: 'link' } : r); }
+ if (k === 'test') { const r = await tgAsk('test'); if (r.sent) toast('Отправлено, посмотри в Telegram'); else tgShow(r); }
+ b.disabled = false; });
 
 /* ---------- a new password while signed in ---------- */
 $('#f-pw').addEventListener('submit', async e => { e.preventDefault(); const f = e.target, m = $('#pw-msg'), b = $('button', f), a = f.elements.p1.value; m.className = 'msg'; m.textContent = '';
