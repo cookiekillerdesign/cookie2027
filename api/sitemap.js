@@ -8,7 +8,7 @@ module.exports = async (req, res) => {
   res.setHeader('Content-Type', 'text/plain; charset=utf-8'); res.setHeader('Cache-Control', 'public, s-maxage=3600');
   return res.end(`User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: ${SITE}/sitemap.xml\n`);
  }
- let posts = [], ok = true; try { posts = await list(); } catch (e) { ok = false; }
+ let posts = [], ok = true; try { posts = await list(); ok = !posts.down; } catch (e) { ok = false; }
  const u = (loc, alt, mod) => `<url><loc>${x(SITE + loc)}</loc>${mod ? `<lastmod>${x(String(mod).slice(0, 10))}</lastmod>` : ''}${(alt || []).map(([l, h]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${x(SITE + h)}"/>`).join('')}</url>`;
  const pair = (p, mod) => [u(p, both(p), mod), u(loc(p, true), both(p), mod)];
  const rows = ['/', '/band-logos', '/prices', '/labels', '/work', '/about', '/contact'].flatMap(p => pair(p));

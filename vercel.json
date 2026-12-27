@@ -235,5 +235,19 @@
       "destination": "/prices",
       "statusCode": 301
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/health",
+      "schedule": "0 5 * * *"
+    },
+    {
+      "path": "/api/health",
+      "schedule": "0 13 * * *"
+    },
+    {
+      "path": "/api/health",
+      "schedule": "0 21 * * *"
+    }
   ]
 }
