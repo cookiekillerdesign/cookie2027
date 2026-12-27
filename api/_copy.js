@@ -24,6 +24,15 @@ const META = {
  '/band-logos': {
   en: ['Band logo design, hand-drawn · cookiekiller™', 'Hand-drawn band logos and sigils from {{price:band-logo}}. Readable on an avatar, a patch and a backdrop. Two rounds of changes, vector files, full copyright.'],
   ru: ['Логотип для группы на заказ · cookiekiller™', 'Рисованные логотипы и сигилы для групп от {{price:band-logo}}. Читаются на аватарке, нашивке и бэкдропе. Два круга правок, вектор и все авторские права.']},
+ '/privacy': {
+  en: ['Privacy policy · cookiekiller™', 'What the site and the brief form collect, why, how long it is kept, who else receives it, and how to get your data back or have it deleted.'],
+  ru: ['Политика конфиденциальности · cookiekiller™', 'Что собирают сайт и форма брифа, зачем, сколько это хранится, кто ещё получает данные и как их запросить или удалить.']},
+ '/cookies': {
+  en: ['Cookie policy · cookiekiller™', 'The site sets no cookies of its own and has no trackers. The full list of what stays in your browser, why, and how to delete it.'],
+  ru: ['Политика cookies · cookiekiller™', 'Сайт не ставит собственных cookies и ни за кем не следит. Полный список того, что остаётся в браузере, зачем это нужно и как удалить.']},
+ '/terms': {
+  en: ['Terms of use · cookiekiller™', 'How a project starts, payment, changes, cancellation and refunds, the 14 days consumers have to withdraw, and who owns the finished work.'],
+  ru: ['Условия использования · cookiekiller™', 'Как начинается проект, оплата, правки, отмена и возврат денег, 14 дней на отказ для потребителей и кому принадлежит готовая работа.']},
 };
 
 /* money and rights: the same answers everywhere, so the pages can never disagree */

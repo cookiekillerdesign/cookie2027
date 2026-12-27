@@ -1,10 +1,11 @@
 /* Server-rendered pages that sell: /prices, /band-logos and one page per case, /work/<id>. Each has a Russian twin under /ru.
    Full HTML from the server, so search engines read the prices, the answers and every case without scripts. */
-const {SITE, list, has, pathOf, SERVICES, pricer, pricing, works} = require('./_site');
+const {SITE, rest, list, has, pathOf, SERVICES, pricer, pricing, works} = require('./_site');
 const md = require('../js/md.js'), {esc, lean} = md;
 const {W, loc, both, abs, cut, page, author, org, crumbs, send, CACHE, ticket} = require('./_layout');
 const {META, MONEY, TIME, PRICES, LOGOS, CASE} = require('./_copy');
 const {srcset, probe} = require('./_img');
+const LEGAL = require('../js/legal.js');
 
 const AR = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const TG = 'https://t.me/cookiekiller_design';
@@ -115,6 +116,18 @@ const caseOf = async (w, W_, ru, price, posts) => { const l = +ru, C = CASE, p =
  ${offer(ru, key, price, posts, C.want[l])}</article>
 ${more.length ? `<section class="p-next" aria-labelledby="pn"><h2 class="ln" id="pn">${lean(C.more[l])}</h2><div class="b-grid three">${more.map(x => card(x, ru, 9)).join('')}</div></section>` : ''}`}, ru); };
 
+/* ---------- /privacy, /cookies, /terms ---------- */
+/* the same texts as in the sheet (js/legal.js, or the admin's edit of the same revision), as pages of their own: a link to send, readable without scripts */
+const DOCS = ['privacy', 'cookies', 'terms'];
+const edited = async () => { try { const r = await rest('settings?select=value&key=eq.legal'); return (r[0] && r[0].value) || {}; } catch (e) { return {}; } };
+const legal = async (k, ru) => { const own = (await edited())[k], lg = ru ? 'ru' : 'en', p = '/' + k, path = loc(p, ru), m = META[p][lg];
+ const src = (own && own.rev === LEGAL.rev && own[lg]) || LEGAL[lg][k], name = d => (LEGAL[lg][d].match(/<h3>([^<]*)/) || [])[1], h = (src.match(/<h3>([\s\S]*?)<\/h3>/) || [, name(k)])[1], upd = (src.match(/<p class="upd">([\s\S]*?)<\/p>/) || [, ''])[1];
+ const text = src.replace(/<h3>[\s\S]*?<\/h3>/, '').replace(/<p class="upd">[\s\S]*?<\/p>/, '').replace(/<(\/?)h4>/g, '<$1h2>').replace(/ data-legal="[a-z]+"/g, '');
+ return page({cls: 'b-post pg-legal', cur: '', css: 'pages.css', path, other: loc(p, !ru), alt: both(p), title: m[0], desc: m[1], ld: [crumbs(ru, [[h, path]])],
+  main: `<article class="post"><header class="p-head"><h1>${lean(h)}</h1><p class="p-meta"><span>${upd}</span></p></header>
+ <div class="sheet"><nav class="lg-nav" aria-label="${ru ? 'Документы' : 'Documents'}">${DOCS.map(d => `<a href="${loc('/' + d, ru)}"${d === k ? ' aria-current="page"' : ''}>${name(d)}</a>`).join('')}</nav>
+ <div class="txt">${text}</div></div></article>`}, ru); };
+
 const gone = ru => page({cls: 'b-index', cur: '/work', path: loc('/work', ru), other: loc('/work', !ru), title: '404 · cookiekiller™', desc: '', noindex: true,
  main: `<section class="b-empty"><h1 class="ln">${lean(ru ? 'ЭТОЙ РАБОТЫ НЕТ В МЕНЮ' : 'THIS ONE IS OFF THE MENU')}</h1><p>${ru ? 'Кейс переехал или снят с публикации. Остальные на месте.' : 'The case moved or is not public any more. The rest are still here.'}</p><a class="b-back" href="${loc('/work', ru)}">${CASE.all[+ru]} →</a></section>`}, ru);
 
@@ -122,6 +135,7 @@ module.exports = async (req, res) => {
  const q = req.query || Object.fromEntries(new URL(req.url, SITE).searchParams), ru = q.lang === 'ru', id = String(q.id || '');
  const out = (code, html, cache) => send(res, ru, code, html, cache || CACHE);
  try {
+  if (DOCS.includes(q.p)) return out(200, await legal(q.p, ru));
   const amounts = q.base === '1' ? {} : await pricing(), price = pricer(amounts, ru);   // ?base=1: built-in amounts, the admin compares its own against them
   const posts = list().catch(() => []);   // the articles are a bonus: a page never waits for them alone or fails without them
   if (q.p === 'prices') return out(200, prices(ru, price, await posts));

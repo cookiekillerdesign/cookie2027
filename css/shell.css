@@ -104,8 +104,10 @@
 .sh-legal p,.sh-legal li{opacity:.8}
 .sh-legal ul{padding-left:20px}
 .sh-legal a{color:var(--sh-orange)}
+.sh-legal .tbl{overflow-x:auto}
 .sh-legal table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0}
 .sh-legal th,.sh-legal td{border:1px solid rgba(255,244,229,.16);padding:9px;text-align:left;vertical-align:top}
+.sh-legal td:first-child{overflow-wrap:anywhere;min-width:7em}
 .sh-legal mark{background:var(--sh-orange);color:var(--sh-ink);padding:0 4px;border-radius:3px}
 .sh-legal .note{margin-top:30px;padding:14px 18px;border-radius:14px;background:rgba(245,134,52,.12);color:var(--sh-orange);font-weight:600}
 

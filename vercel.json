@@ -143,6 +143,14 @@
       "destination": "/api/pages?p=band-logos&lang=ru"
     },
     {
+      "source": "/:p(privacy|cookies|terms)",
+      "destination": "/api/pages?p=:p&lang=en"
+    },
+    {
+      "source": "/ru/:p(privacy|cookies|terms)",
+      "destination": "/api/pages?p=:p&lang=ru"
+    },
+    {
       "source": "/ru/work/:id([a-z0-9-]+)",
       "destination": "/api/pages?p=case&lang=ru&id=:id"
     }
@@ -202,17 +210,12 @@
     },
     {
       "source": "/cookie-policy",
-      "destination": "/#cookies",
+      "destination": "/cookies",
       "statusCode": 301
     },
     {
       "source": "/gdpr",
-      "destination": "/#privacy",
-      "statusCode": 301
-    },
-    {
-      "source": "/terms",
-      "destination": "/#terms",
+      "destination": "/privacy",
       "statusCode": 301
     },
     {
@@ -223,11 +226,6 @@
     {
       "source": "/portfolio/:path*",
       "destination": "/work",
-      "statusCode": 301
-    },
-    {
-      "source": "/privacy",
-      "destination": "/#privacy",
       "statusCode": 301
     },
     {

@@ -553,7 +553,7 @@ select id from auth.users where email = 'ТВОЙ@EMAIL';</pre>
       <div class="msg" id="pw-msg" role="alert"></div>
      </div>
      <div class="scard" id="s-legal-card">
-      <header><h3>Юридические тексты<small>Пустой RU - на русской версии показывается EN</small></h3><span class="sp"></span>
+      <header><h3>Юридические тексты<small>Пустое поле - на сайте стандартный текст. После обновления документов в коде старые правки отсюда не показываются</small></h3><span class="sp"></span>
        <div class="seg" id="s-doc"><button data-k="privacy" aria-pressed="true">Privacy</button><button data-k="cookies" aria-pressed="false">Cookies</button><button data-k="terms" aria-pressed="false">Terms</button></div>
        <div class="seg" id="s-lang"><button data-l="en" aria-pressed="true">EN</button><button data-l="ru" aria-pressed="false">RU</button></div></header>
       <div class="s-ed">
@@ -732,10 +732,13 @@ const markSite = v => { siteDirty = v; $('#s-bar').classList.toggle('on', v); };
 const drawPl = () => { const raw = $('#s-pl').value.trim(), id = plId(raw), h = $('#s-pl-h');
  h.textContent = raw && !id ? 'Не похоже на ссылку на плейлист Spotify.' : (id ? 'Плейлист найден - проверь в плеере ниже.' : 'Пусто - играет плейлист по умолчанию.'); h.classList.toggle('bad', !!raw && !id);
  const prev = $('#s-pl-prev'); if (prev.dataset.id !== id) { prev.dataset.id = id; prev.innerHTML = id ? `<iframe src="https://open.spotify.com/embed/playlist/${id}?theme=0" loading="lazy" allow="encrypted-media"></iframe>` : ''; } };
-const legalText = () => ((site.legal[doc] || {})[lng]) ?? (lng === 'en' && builtIn ? builtIn[doc] : '') ?? '';
-const drawLegal = () => { $('#s-legal').value = legalText() || ''; $('#s-legal-prev').innerHTML = $('#s-legal').value || '<p style="opacity:.5">Пусто - на сайте покажется английская версия.</p>';
+/* only a text that differs from js/legal.js is stored, together with its revision: an untouched document is never copied into the database */
+const stdLegal = () => ((builtIn || {})[lng] || {})[doc] || '';
+const ownLegal = () => { const o = site.legal[doc]; return o && builtIn && builtIn.rev && o.rev === builtIn.rev ? o : null; };
+const legalText = () => (ownLegal() || {})[lng] || stdLegal();
+const drawLegal = () => { $('#s-legal').value = legalText() || ''; $('#s-legal-prev').innerHTML = $('#s-legal').value || '<p style="opacity:.5">Пусто - на сайте покажется стандартный текст.</p>';
  $$('#s-doc button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === doc)); $$('#s-lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lng)); };
-const keepLegal = () => { (site.legal[doc] = site.legal[doc] || {})[lng] = $('#s-legal').value; };
+const keepLegal = () => { if (!builtIn || !builtIn.rev) return; const v = $('#s-legal').value.trim(), o = ownLegal() || (site.legal[doc] = {rev: builtIn.rev}); if (!v || v === stdLegal().trim()) delete o[lng]; else o[lng] = v; if (!o.en && !o.ru) delete site.legal[doc]; };
 const loadSite = async () => {
  if (!builtIn) builtIn = await new Promise(r => { const sc = document.createElement('script'); sc.src = 'js/legal.js?v=' + Date.now(); sc.onload = () => r(window.CK_LEGAL || {}); sc.onerror = () => r({}); document.head.append(sc); });
  const { data, error } = await sb.from('settings').select('key,value');
@@ -752,8 +755,8 @@ const rowsOf = id => $(id).value.split('\n').map(l => l.split('|').map(x => x.tr
 const collectProof = () => ({ stats: rowsOf('#s-stats').filter(p => p[0]).map(([n, l, lr]) => ({ n, l: l || '', lr: lr || '' })),
  quotes: rowsOf('#s-quotes').filter(p => p[0] || p[1]).map(([q, qr, who, role]) => ({ q: q || '', qr: qr || '', who: who || '', role: role || '' })) });
 $('#s-legal').addEventListener('input', () => { $('#s-legal-prev').innerHTML = $('#s-legal').value; keepLegal(); markSite(true); });
-$('#s-doc').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; keepLegal(); doc = b.dataset.k; drawLegal(); });
-$('#s-lang').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; keepLegal(); lng = b.dataset.l; drawLegal(); });
+$('#s-doc').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; doc = b.dataset.k; drawLegal(); });
+$('#s-lang').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; lng = b.dataset.l; drawLegal(); });
 $('#s-date').addEventListener('click', () => { const d = new Date(), M = ['January','February','March','April','May','June','July','August','September','October','November','December'];
  const today = lng === 'ru' ? d.toLocaleDateString('ru-RU', {day:'numeric', month:'long', year:'numeric'}) : `${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}`;
  const t = $('#s-legal'), before = t.value; t.value = t.value.replace(/(Last updated:|Обновлено:)\s*[^<]+/, (m, a) => `${a} ${today}`);
@@ -802,7 +805,7 @@ const collectPrices = () => { const out = {};
  return out; };
 const saveSite = async () => {
  const id = plId($('#s-pl').value); if ($('#s-pl').value.trim() && !id) { toast('Проверь ссылку на плейлист', true); return; }
- keepLegal(); site.radio = { playlist: id }; site.pricing = collectPrices(); site.proof = collectProof();
+ site.radio = { playlist: id }; site.pricing = collectPrices(); site.proof = collectProof();
  const now = new Date().toISOString(), b = $('#s-save'); b.disabled = true;
  const { error } = await sb.from('settings').upsert([{ key: 'radio', value: site.radio, updated_at: now }, { key: 'legal', value: site.legal, updated_at: now }, { key: 'pricing', value: site.pricing, updated_at: now }, { key: 'proof', value: site.proof, updated_at: now }]);
  b.disabled = false; if (error) return toast(error.message, true);

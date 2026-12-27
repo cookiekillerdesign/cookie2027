@@ -11,7 +11,7 @@ module.exports = async (req, res) => {
  let posts = [], ok = true; try { posts = await list(); ok = !posts.down; } catch (e) { ok = false; }
  const u = (loc, alt, mod) => `<url><loc>${x(SITE + loc)}</loc>${mod ? `<lastmod>${x(String(mod).slice(0, 10))}</lastmod>` : ''}${(alt || []).map(([l, h]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${x(SITE + h)}"/>`).join('')}</url>`;
  const pair = (p, mod) => [u(p, both(p), mod), u(loc(p, true), both(p), mod)];
- const rows = ['/', '/band-logos', '/prices', '/labels', '/work', '/about', '/contact'].flatMap(p => pair(p));
+ const rows = ['/', '/band-logos', '/prices', '/labels', '/work', '/about', '/contact', '/privacy', '/cookies', '/terms'].flatMap(p => pair(p));
  try { (await works()).filter(w => w.d || w.dr || Object.values(w.story || {}).some(Boolean)).forEach(w => rows.push(...pair('/work/' + w.id, w.updated_at))); } catch (e) { ok = false; }   // cases with a text, same rule as noindex in api/pages.js
  const home = [['en', '/blog'], ['ru', '/ru/blog'], ['x-default', '/blog']];
  if (posts.some(p => has(p, false))) rows.push(u('/blog', home)); if (posts.some(p => has(p, true))) rows.push(u('/ru/blog', home));

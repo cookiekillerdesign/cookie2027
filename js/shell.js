@@ -20,11 +20,11 @@
   en:{h:'Start a <em>project</em>', lead:'Five minutes. I answer with scope, date and price, usually within a day, 48 hours at most. 50% up front, 50% when you approve. All files and rights are yours.', who:'Who is it for?', what:'What do you need?', whatS:'pick any', when:'When is the release or show?', date:'Exact date, if there is one', bud:'Budget', music:'Link to the music, Instagram or website', src:'Where did you find me?', opt:'optional',
    about:'Band name, genre, references you like and hate', name:'Your name', contact:'Email or Telegram', send:'Send the brief', tg:'Telegram', copy:'Copy for Telegram',
    needWhat:'Pick at least one thing you need.', needName:'How should I call you?', needContact:'I need an email or a Telegram handle to answer.', baked:'BAKED.', done:'Your mail app opened with the brief. Press send there - and it’s in the oven. Rather chat?', copied:'Brief copied - paste it into the chat.', clip:'Clipboard is blocked - use “Send the brief”.',
-   tabs:['Privacy', 'Cookies', 'Terms'], ruNote:'', radio:'Cursed Radio', onAir:'ON AIR · SPOTIFY', close:'Close', heat:'Heat'},
+   tabs:['Privacy', 'Cookies', 'Terms'], radio:'Cursed Radio', onAir:'ON AIR · SPOTIFY', close:'Close', heat:'Heat'},
   ru:{h:'Начать <em>проект</em>', lead:'Пять минут. Отвечу объёмом, сроком и ценой, обычно за сутки, максимум за 48 часов. 50% вперёд, 50% - когда работа подтверждена. Все файлы и права твои.', who:'Для кого?', what:'Что нужно?', whatS:'можно несколько', when:'Когда релиз или концерт?', date:'Точная дата, если есть', bud:'Бюджет', music:'Ссылка на музыку, Instagram или сайт', src:'Откуда узнал обо мне?', opt:'по желанию',
    about:'Название, жанр, референсы: что нравится и что бесит', name:'Как тебя зовут', contact:'Почта или Telegram', send:'Отправить бриф', tg:'Telegram', copy:'Скопировать для Telegram',
    needWhat:'Выбери хотя бы одно, что нужно.', needName:'Как к тебе обращаться?', needContact:'Нужна почта или Telegram, чтобы ответить.', baked:'ИСПЕЧЕНО.', done:'Открылась почта с брифом. Нажми «отправить» - и он в печи. Удобнее в чате?', copied:'Бриф скопирован - вставь его в чат.', clip:'Буфер обмена недоступен - нажми «Отправить бриф».',
-   tabs:['Конфиденциальность', 'Cookies', 'Условия'], ruNote:'Русская версия готовится; действует английский текст.', radio:'Cursed Radio', onAir:'В ЭФИРЕ · SPOTIFY', close:'Закрыть', heat:'Жар'},
+   tabs:['Конфиденциальность', 'Cookies', 'Условия'], radio:'Cursed Radio', onAir:'В ЭФИРЕ · SPOTIFY', close:'Закрыть', heat:'Жар'},
  };
  const t = k => W[ru() ? 'ru' : 'en'][k];
  /* [value stored with the lead, EN, RU]; the values are plain words, so the inbox reads without a legend */
@@ -83,7 +83,7 @@
    <input class="sh-hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></fieldset>
    ${q('src', 8, t('src'), false, t('opt'))}
    <p class="sh-err" role="alert" style="--d:10"></p>
-   <p class="sh-consent" style="--d:11">${ru() ? 'Отправляя бриф, ты соглашаешься с <a href="#privacy" data-legal="privacy">политикой конфиденциальности</a>: данные нужны только чтобы ответить тебе. Черновик сохраняется в твоём браузере.' : 'By sending the brief you agree to the <a href="#privacy" data-legal="privacy">privacy policy</a>: your details are used only to reply to you. The draft is kept in your browser.'}</p>
+   <p class="sh-consent" style="--d:11">${ru() ? 'Данные нужны, чтобы ответить тебе и подготовить предложение. Подробности - в <a href="/ru/privacy" data-legal="privacy">политике конфиденциальности</a>. Черновик сохраняется в твоём браузере.' : 'I use your details to answer you and prepare an offer. More in the <a href="/privacy" data-legal="privacy">privacy policy</a>. The draft is kept in your browser.'}</p>
    <div class="sh-send" style="--d:11"><button class="sh-btn go" type="submit"><span>${t('send')} →</span></button><button class="sh-btn tg" type="button" data-sh-copy aria-label="${t('copy')}"><span class="l">${t('copy')}</span><span class="s">Telegram</span>${TG_SVG}</button></div>
   </form>
   <div class="sh-done" role="status" tabindex="-1"><button class="sh-done-x" type="button" data-sh-close aria-label="${t('close')}">✕</button><div class="sh-done-in">
@@ -126,6 +126,15 @@
 
  /* ---------- open / close ---------- */
  let lastFocus = null, current = null;
+ /* how far a brief got when it was left unsent: the number of the last answered question (0 = none), never the answers. Once per opening. */
+ let stepDue = false;
+ const step = () => {
+  if (!stepDue) return; stepDue = false; const form = $('form', brief); if (!form) return;
+  const f = new FormData(form), v = k => f.getAll(k).some(x => String(x).trim());
+  const n = [v('who'), v('what'), v('when') || v('date'), v('budget'), ['about', 'music', 'name', 'contact'].some(v)].lastIndexOf(true) + 1;
+  window.CKtrack && CKtrack('brief_step', String(n));
+ };
+ addEventListener('pagehide', step);
  const lockOn = () => body.classList.add('lock');
  const lockOff = () => { if (!$('.ckm.open,.menu.open,.cs.open')) body.classList.remove('lock'); };   // a case sheet underneath keeps the page locked
  const closeMenus = () => { const m = $('.menu.open'); if (m) $('#burger')?.click(); const k = $('.ckm.open'); if (k) $('.ckm-x', k)?.click(); };   // its button moved from the dock to the header: the old selector closed nothing and the brief opened under the menu
@@ -138,22 +147,21 @@
   if (what && !$('input[name=what]:checked', brief)) { const w = $(`input[name=what][value="${what}"]`, brief); if (w) { w.checked = true; heat(); } }   // an article can suggest the dish; a saved draft wins
   $('.sh-done', brief).classList.remove('on');
   brief.classList.add('open'); scrim.classList.add('on'); lockOn();
-  window.CKtrack && CKtrack('brief_open', who || '');
+  window.CKtrack && CKtrack('brief_open', who || ''); stepDue = true;
   setTimeout(() => { if (current === brief) brief.classList.add('ready'); }, RM ? 0 : 430);   // the questions slide in on the tail of the ink, not after it
   pour(true).then(() => { if (current !== brief) return; brief.classList.add('full'); if (!TOUCH) $('.sh-x', brief).focus({preventScroll:true}); else brief.focus({preventScroll:true}); });
  };
  const openLegal = key => {
   const show = () => {
-   /* admin-edited text wins (settings.legal[key].en/ru); js/legal.js is the built-in fallback */
-   const L = window.CK_SB && CK_SB.settings && CK_SB.settings.cached(), ed = L && L.legal && L.legal[key];
-   const html = ed && ((ru() && ed.ru) || ed.en);
-   if (html) { window.CK_LEGAL = window.CK_LEGAL || {}; window.CK_LEGAL['@' + key] = html; }
-   if (!window.CK_LEGAL || !(window.CK_LEGAL['@' + key] || window.CK_LEGAL[key])) return;
+   /* js/legal.js is the source; a text edited in the admin wins only while it belongs to the same revision (settings.legal[key] = {rev, en, ru}) */
+   const B = window.CK_LEGAL, S = window.CK_SB && CK_SB.settings && CK_SB.settings.cached(), ed = S && S.legal && S.legal[key], lg = ru() ? 'ru' : 'en';
+   const html = B && ((ed && ed.rev === B.rev && ed[lg]) || (B[lg] || {})[key]);
+   if (!html) return;
    if (current !== legal) { closeAll(true); closeMenus(); lastFocus = document.activeElement; current = legal; }
    const tabs = ['privacy', 'cookies', 'terms'];
    legal.innerHTML = `<header><div class="sh-tabs" role="tablist">${tabs.map((k, i) => `<button type="button" role="tab" aria-selected="${k === key}" data-tab="${k}">${t('tabs')[i]}</button>`).join('')}<i></i></div>
     <button class="sh-x" type="button" data-sh-close aria-label="${t('close')}">✕</button><span class="prog"></span></header>
-    <div class="body"><article class="doc">${window.CK_LEGAL['@' + key] || window.CK_LEGAL[key]}${ru() && t('ruNote') ? `<p class="note">${t('ruNote')}</p>` : ''}</article></div>`;
+    <div class="body"><article class="doc">${html}</article></div>`;
    $$('.doc>*', legal).forEach((el, i) => el.style.setProperty('--i', Math.min(i, 14)));
    const sel = $('[aria-selected=true]', legal), pill = $('.sh-tabs i', legal);
    pill.style.width = sel.offsetWidth + 'px'; pill.style.transform = `translateX(${sel.offsetLeft}px)`;
@@ -164,12 +172,12 @@
    setTimeout(() => TOUCH ? legal.focus({preventScroll:true}) : sel.focus({preventScroll:true}), 400);
   };
   if (window.CK_LEGAL) show();
-  else { const s = document.createElement('script'); s.src = 'js/legal.js'; s.onload = show; document.head.append(s); }
+  else { const s = document.createElement('script'); s.src = 'js/legal.js?v=20261227f'; s.onload = show; s.onerror = () => { location.href = (ru() ? '/ru/' : '/') + key; }; document.head.append(s); }
  };
  const closeAll = quiet => {
   const was = current; current = null;
   if (was === brief) { const d = $('.sh-done.on', brief); if (d) setTimeout(() => { d.classList.remove('on'); const f = $('form', brief); if (f) f.reset(); draft.clear(); const er = $('.sh-err', brief); if (er) er.textContent = ''; heat(); filled(); }, 700); }   // wait for the close animation
-  if (was === brief) { brief.classList.remove('ready', 'full'); scrim.classList.remove('on'); pour(false).then(() => { if (current !== brief) brief.classList.remove('open'); }); }
+  if (was === brief) { step(); brief.classList.remove('ready', 'full'); scrim.classList.remove('on'); pour(false).then(() => { if (current !== brief) brief.classList.remove('open'); }); }
   if (was === legal) legal.classList.remove('open');
   lockOff();
   if (/^#(brief|privacy|cookies|terms)(\?.*)?$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
@@ -215,21 +223,23 @@
   const href = `mailto:${MAIL}?subject=${encodeURIComponent(`Brief - ${what} - ${f.get('name')}`)}&body=${encodeURIComponent(text)}`;
   const err = $('.sh-err', brief);
   /* nothing reached me: say so plainly and hand over two routes that work on any phone - Telegram with the brief already copied, or email */
-  const fail = offline => {
+  const fail = (offline, why) => {
+   window.CKtrack && CKtrack('brief_fail', 'brief ' + (navigator.onLine === false ? 'offline' : why || 'error'));
    err.innerHTML = `<b>${offline ? (ru() ? 'Отправить отсюда не вышло.' : 'Can’t send from here right now.') : (ru() ? 'Бриф не дошёл.' : 'The brief didn’t go through.')}</b> ${ru() ? 'Всё, что ты ввёл, сохранено. Выбери другой путь:' : 'Everything you typed is saved. Pick another way:'}
     <span class="sh-alt"><button type="button" class="sh-alt-tg" data-sh-copy>${ru() ? 'Скопировать и открыть Telegram' : 'Copy & open Telegram'}</button><a href="${esc(href)}">${ru() ? 'Отправить почтой' : 'Send by email'}</a></span>`;
    err.scrollIntoView({block: 'nearest', behavior: 'smooth'}); navigator.vibrate && navigator.vibrate([10, 40, 10]);
   };
   err.textContent = '';
-  if (!(window.CK_SB && CK_SB.on)) return fail(true);
+  if (!(window.CK_SB && CK_SB.on)) return fail(true, 'off');
   const btn = $('.sh-btn.go', brief); btn.disabled = true; btn.setAttribute('aria-busy', 'true');
-  const timeout = new Promise(r => setTimeout(() => r(false), 15000));   // a hung request must not leave the button dead
+  const timeout = new Promise(r => setTimeout(() => r('timeout'), 15000));   // a hung request must not leave the button dead
   /* date, music and source travel inside the text, so the briefs table stays as it is */
   const x = k => String(f.get(k) || '').trim(), extra = [['Release / show date', x('date')], ['Music', x('music')], ['Found me', x('src')], ['Page', location.pathname], ['Campaign', new URLSearchParams(location.search).get('utm_source') || '']].filter(r => r[1]).map(r => r.join(': ')).join('\n');
   Promise.race([CK_SB.brief({ hp: x('website'), who: x('who'), what: f.getAll('what').map(String), when: x('date') || x('when'), budget: x('budget'),
    about: `${x('about').slice(0, 3300)}\n\n${extra}`.trim().slice(0, 4000), name: String(f.get('name')).trim().slice(0, 120), contact: String(f.get('contact')).trim().slice(0, 200), lang: ru() ? 'ru' : 'en' }).catch(() => false), timeout])
    .then(ok => { btn.disabled = false; btn.removeAttribute('aria-busy');
-    if (!ok) return fail(false);
+    if (ok !== true) return fail(false, ok || 'error');
+    stepDue = false;
     $('.sh-done p', brief).textContent = ru() ? 'Бриф у меня. Обычно отвечаю за сутки, максимум за 48 часов: объём, срок и цена. Горит? Напиши в Telegram.' : 'The brief is with me. I usually answer within a day, 48 hours at most: scope, date and price. On fire? Write in Telegram.';
     window.CKtrack && CKtrack('lead', 'brief'); baked(f); draft.clear(); e.target.reset(); heat(); filled(); });
  });
