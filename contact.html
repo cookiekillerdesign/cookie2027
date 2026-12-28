@@ -295,13 +295,13 @@ apply();
  /* a torn tab stays gone while the visitor is in the other window; when they are back, a new one is printed */
  const reprint = tab => { tab.classList.remove('off'); tab.classList.add('fresh'); setTimeout(() => tab.classList.remove('fresh'), 700); };
  const later = tab => setTimeout(() => { if (!document.hidden && !document.querySelector('.sh-brief.open')) reprint(tab); else later(tab); }, 1900);
- fl.addEventListener('click', e => {
-  const tab = e.target.closest('.tab[href]'); if (!tab) return;
+ addEventListener('click', e => {
+  const tab = e.target.closest && e.target.closest('#fl .tab[href]'); if (!tab) return;
   if (tab.classList.contains('ml')) { const mail = tab.href.slice(7), done = () => { note.textContent = ru ? `Адрес скопирован: ${mail}` : `Address copied: ${mail}`; };   // not everyone has a mail app behind mailto:
    navigator.clipboard && navigator.clipboard.writeText(mail).then(done, () => {}); }
   if (still || tab.classList.contains('off')) return;
   tab.classList.add('off'); later(tab);
- }, true);   // before the brief window takes the click
+ }, true);   // on the window, in the capture phase: the brief stops the click on its way down
  /* the draught stops when the flyer is off the screen */
  new IntersectionObserver(es => fl.classList.toggle('rest', !es[0].isIntersecting)).observe(fl);
 })();
