@@ -38,7 +38,7 @@ def path(mask, turd=160):
     return ''.join(out).replace('.0 ', ' ')
 
 grow = lambda m: nd.binary_dilation(cut(m), iterations=5)     # colour goes a little under the ink, no hairlines
-svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">'
+svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" preserveAspectRatio="none">'
        f'<path fill="#F58634" d="{path(grow(face))}"/><path fill="#80F566" d="{path(grow(eyes))}"/><path fill="#FFF4E5" d="{path(grow(teeth))}"/>'
        f'<path fill="#110B09" fill-rule="evenodd" d="{path(ink)}"/></svg>')
 (ROOT / 'img/ab/monster.svg').write_text(svg); print(len(svg) // 1024, 'KB')

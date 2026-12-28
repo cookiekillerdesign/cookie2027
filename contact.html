@@ -134,9 +134,9 @@ html[lang=ru] .fm{--f:calc(var(--u)*27)}html[lang=ru] .fm h1 .b{top:calc(var(--t
 .fm-s time{font-variant-numeric:tabular-nums}
 /* the bites: edge to edge like the buttons in the footer; a mask takes four round bites out of the top right corner, --bite is how greedy he is */
 .fm-c{position:relative;z-index:4;grid-row:2;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1.02fr) minmax(0,1.16fr) minmax(0,1.06fr)}
-.ca{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:calc(var(--u)*.7);min-height:calc(var(--u)*20);padding:calc(var(--u)*2.2) calc(var(--u)*2.6);border-radius:calc(var(--u)*3);background:var(--b);color:var(--w,var(--white));transition:--bite .4s steps(3),translate .5s var(--e-pop);-webkit-tap-highlight-color:transparent;
- -webkit-mask:radial-gradient(circle calc(var(--u)*4.2*var(--bite)) at calc(100% - var(--u)*1.2) calc(var(--u)*-.6),#0000 97%,#000) ,radial-gradient(circle calc(var(--u)*3*var(--bite)) at calc(100% - var(--u)*6.4*var(--bite)) calc(var(--u)*-.8),#0000 97%,#000),radial-gradient(circle calc(var(--u)*3*var(--bite)) at calc(100% + var(--u)*.6) calc(var(--u)*5*var(--bite)),#0000 97%,#000),radial-gradient(circle calc(var(--u)*2.3*var(--bite)) at calc(100% - var(--u)*4.6*var(--bite)) calc(var(--u)*3*var(--bite)),#0000 97%,#000);
- mask:radial-gradient(circle calc(var(--u)*4.2*var(--bite)) at calc(100% - var(--u)*1.2) calc(var(--u)*-.6),#0000 97%,#000) ,radial-gradient(circle calc(var(--u)*3*var(--bite)) at calc(100% - var(--u)*6.4*var(--bite)) calc(var(--u)*-.8),#0000 97%,#000),radial-gradient(circle calc(var(--u)*3*var(--bite)) at calc(100% + var(--u)*.6) calc(var(--u)*5*var(--bite)),#0000 97%,#000),radial-gradient(circle calc(var(--u)*2.3*var(--bite)) at calc(100% - var(--u)*4.6*var(--bite)) calc(var(--u)*3*var(--bite)),#0000 97%,#000);
+.ca{--e:100%;--d:-1;position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:calc(var(--u)*.7);min-height:calc(var(--u)*20);padding:calc(var(--u)*2.2) calc(var(--u)*2.6);border-radius:calc(var(--u)*3);background:var(--b);color:var(--w,var(--white));transition:--bite .4s steps(3),translate .5s var(--e-pop);-webkit-tap-highlight-color:transparent;
+ -webkit-mask:radial-gradient(circle calc(var(--u)*4.2*var(--bite)) at calc(var(--e) + var(--d)*var(--u)*1.2) calc(var(--u)*-.6),#0000 97%,#000),radial-gradient(circle calc(var(--u)*3*var(--bite)) at calc(var(--e) + var(--d)*var(--u)*6.4*var(--bite)) calc(var(--u)*-.8),#0000 97%,#000),radial-gradient(circle calc(var(--u)*3*var(--bite)) at calc(var(--e) + var(--d)*var(--u)*-.6) calc(var(--u)*5*var(--bite)),#0000 97%,#000),radial-gradient(circle calc(var(--u)*2.3*var(--bite)) at calc(var(--e) + var(--d)*var(--u)*4.6*var(--bite)) calc(var(--u)*3*var(--bite)),#0000 97%,#000);
+ mask:radial-gradient(circle calc(var(--u)*4.2*var(--bite)) at calc(var(--e) + var(--d)*var(--u)*1.2) calc(var(--u)*-.6),#0000 97%,#000),radial-gradient(circle calc(var(--u)*3*var(--bite)) at calc(var(--e) + var(--d)*var(--u)*6.4*var(--bite)) calc(var(--u)*-.8),#0000 97%,#000),radial-gradient(circle calc(var(--u)*3*var(--bite)) at calc(var(--e) + var(--d)*var(--u)*-.6) calc(var(--u)*5*var(--bite)),#0000 97%,#000),radial-gradient(circle calc(var(--u)*2.3*var(--bite)) at calc(var(--e) + var(--d)*var(--u)*4.6*var(--bite)) calc(var(--u)*3*var(--bite)),#0000 97%,#000);
  -webkit-mask-composite:source-in;mask-composite:intersect}
 .ca b{font:400 min(calc(var(--u)*7.6),4.7vw)/.95 var(--display);text-transform:uppercase;transform:skewX(-12deg);transform-origin:0 80%}
 .ca span{color:var(--s,var(--black));font-size:clamp(15px,calc(var(--u)*1.95),22px);line-height:1.2;text-wrap:balance}
@@ -148,20 +148,32 @@ html[lang=ru] .fm{--f:calc(var(--u)*27)}html[lang=ru] .fm h1 .b{top:calc(var(--t
 .crumb{position:absolute;z-index:5;left:0;top:0;width:var(--z);height:var(--z);background:var(--k);clip-path:polygon(18% 6%,62% 0,96% 28%,88% 74%,54% 100%,12% 84%,0 40%);pointer-events:none}
 .oven{padding-top:28px!important;padding-bottom:22px!important;gap:0;min-height:0!important}
 
-/* phones and tablets: FEED stands on top of his head and the antlers grow through the letters up to the edge of the screen (the strip .ho is stretched for that) */
+/* phones and tablets: everything between the header and the bottom bar, no scrolling to reach a contact.
+   One line of letters, the antlers grow through it up to the edge (the strip .ho is stretched for that), the head sits on the cards and eats them from the middle.
+   --c = card height, --y = where the top of his head is, --m = his height: whatever is left of the visible height, svh = with Safari's bars shown */
 @media(max-width:999px){
- .fm{--w:min(100vw,760px);--u:calc(var(--w)*.0205);--f:calc(var(--w)*.485);--dy:calc(var(--w)*.4);grid-template-rows:auto;padding:calc(var(--w)*1.53) var(--pad) var(--s-6)}
- .fm h1 .a{left:50%;translate:-51% 0;top:66px}.fm h1 .b{right:calc(var(--w)*.045);top:calc(var(--w)*1.05)}
- html[lang=ru] .fm{--f:calc(var(--w)*.355);--dy:calc(var(--w)*.3);padding-top:calc(var(--w)*1.33)}html[lang=ru] .fm h1 .a{top:70px}html[lang=ru] .fm h1 .b{top:calc(var(--w)*.975)}
- .mo{top:var(--dy);height:calc(var(--w)*.95);margin-left:calc(var(--w)*-.415)}
- .ho{display:block;clip-path:inset(0 0 89%);transform-origin:50% 11%;transform:scaleY(calc(1 + var(--dy)/(var(--w)*.95)/.11))}.up{clip-path:inset(10.8% 0 28.7%)}
- .fm-t{position:static;width:auto}
- .fm-p{font-size:clamp(19px,4.9vw,30px)}
- .fm-s{margin-top:12px}
- .fm-c{grid-row:auto;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
- .ca{min-height:calc(var(--u)*17);padding:14px 16px;border-radius:22px;gap:4px}
- .ca b,.br b{font-size:clamp(28px,8.7vw,80px)}
- .ca span{font-size:clamp(14px,3.45vw,22px)}
+ .fm{--sv:100vh;--sv:100svh;--u:min(1.5vw,10px);--f:min(26vw,24*var(--sv)/100);--c:clamp(86px,calc(var(--sv)*.135),170px);--y:calc(84px + var(--f)*.62);--m:clamp(210px,calc((var(--sv) - 88px - 38px - 2*var(--c) - var(--y))/.76),min(114vw,900px));
+  padding:calc(var(--y) + var(--m)*.76) var(--pad) 0}
+ html[lang=ru] .fm{--f:min(17.6vw,20*var(--sv)/100)}
+ .fm h1{position:absolute;left:0;right:0;top:calc(80px - var(--f)*.04);display:flex;justify-content:center;gap:.24em}
+ .fm h1 span,html[lang=ru] .fm h1 span{position:static}
+ .mo{z-index:5;top:calc(var(--y) - var(--m)*.12);height:var(--m);margin-left:calc(var(--m)*-.548)}   /* the chin is over the seam between the cards */
+ .ho{display:block;height:calc((var(--y) - var(--m)*.01)/.11)!important;top:calc(var(--m)*.12 - var(--y))!important;clip-path:inset(0 0 89%)}.up{clip-path:inset(10.8% 0 28.7%)}
+ .fm-c{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ca{min-height:var(--c);padding:10px 14px;border-radius:20px;gap:3px}.ca:nth-child(even){--e:0%;--d:1;align-items:flex-end;text-align:right}.ca:nth-child(even) b{margin-right:.13em}.ca:nth-child(n+3){--bite:.8}
+ .ca b,.br b{font-size:clamp(28px,8.5vw,72px)}
+ .ca span{font-size:clamp(12.5px,3.6vw,22px);line-height:1.12}
+ .fm{display:flex;flex-direction:column}.fm-c{order:1}.fm-t{order:2;position:static;width:auto;height:38px;display:flex;align-items:flex-end;justify-content:center}
+ .fm-p{font-size:clamp(15px,4vw,24px);line-height:1.2}.fm-p span:first-child,.fm-s{display:none}
+ .oven{margin-top:calc(88px + var(--s-5))}
+}
+@media(max-width:999px) and (max-height:590px){.fm-t{visibility:hidden}}
+/* a phone on its side: four cards in a row */
+@media(max-width:999px) and (max-height:500px) and (orientation:landscape){
+ .fm,html[lang=ru] .fm{--u:5.5px;--f:80px;--y:112px;--m:132px;--c:88px}
+ .fm-c{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .ca:nth-child(n){--bite:.9;align-items:flex-start;text-align:left}.ca:nth-child(n) b{font-size:min(4.4vw,36px);margin:0}.ca:nth-child(2){--e:100%;--d:-1}.ca:nth-child(n+3){--e:100%;--d:-1}
+ .ca span{font-size:12.5px}
 }
 
 /* ── motion ── he drops in from above and snaps, the letters are painted from the start; then he breathes */
@@ -197,7 +209,7 @@ html[lang=ru] .fm{--f:calc(var(--u)*27)}html[lang=ru] .fm h1 .b{top:calc(var(--t
   <h1 id="fm-h"><span class="a" data-i="fm-a">FEED</span> <span class="b" data-i="fm-b">ME.</span></h1>
   <div class="mo" aria-hidden="true"><div class="hd"><img class="ho" src="img/ab/monster.svg" alt="" width="506" height="605"><img class="up" src="img/ab/monster.svg" alt="" width="506" height="605" fetchpriority="high"><img class="jw" src="img/ab/monster.svg" alt="" width="506" height="605"></div></div>
   <div class="fm-t">
-   <p class="fm-p" data-i="fm-p">Got a band or a brand? Throw me a brief, a link or one line. I answer within 48 hours, usually faster.</p>
+   <p class="fm-p"><span data-i="fm-p">Got a band or a brand? Throw me a brief, a link or one line.</span> <span data-i="fm-q">I answer within 48 hours, usually faster.</span></p>
    <p class="fm-s"><span data-i="fm-s">Taking orders. My time now:</span> <time id="ct-clock">UTC+2</time></p>
   </div>
   <div class="fm-c">
@@ -228,7 +240,7 @@ html[lang=ru] .fm{--f:calc(var(--u)*27)}html[lang=ru] .fm h1 .b{top:calc(var(--t
 const $$ = s => [...document.querySelectorAll(s)];
 const RU = {'f-logos':'Логотипы групп',
  'skip':'К содержимому','n-work':'Работы','n-about':'Обо мне','n-prices':'Цены','n-labels':'Лейблам','n-blog':'Блог','n-contact':'Контакты','go':'Заказать',
- 'fm-a':'КОРМИ','fm-b':'МЕНЯ.','fm-p':'Есть группа или бренд? Кинь мне бриф, ссылку или одну строчку. Отвечу за 48 часов, обычно быстрее.','fm-s':'Беру заказы. У меня сейчас','fm-br':'Бриф','fm-brt':'Пять минут, и пришлю точную цену','fm-ml':'Почта',
+ 'fm-a':'КОРМИ','fm-b':'МЕНЯ.','fm-p':'Есть группа или бренд? Кинь мне бриф, ссылку или одну строчку.','fm-q':'Отвечу за 48 часов, обычно быстрее.','fm-s':'Беру заказы. У меня сейчас','fm-br':'Бриф','fm-brt':'Пять минут, и пришлю цену','fm-ml':'Почта',
  'copy':'© 2026 cookiekiller™ · Испечено, пока горят небеса','l1':'Конфиденциальность','l2':'Cookies','l3':'Условия'
 };
 const EN = {}; $$('[data-i]').forEach(el => { EN[el.dataset.i] = el.textContent; });
@@ -261,7 +273,7 @@ apply();
   const feed = card => {
    if (performance.now() - last < 420) return; last = performance.now();
    const z = zoom(), B = box.getBoundingClientRect(), C = card.getBoundingClientRect(), M = head.getBoundingClientRect(), colour = getComputedStyle(card).getPropertyValue('--b').trim(), k = colour.startsWith('linear') ? ['#ff3df5', '#ff6a72', '#ff9000'] : [colour];
-   const from = [(C.right - B.left) / z - 40, (C.top - B.top) / z + 20], mouth = [(M.left - B.left + M.width * .63) / z, (M.top - B.top + M.height * .7) / z];
+   const left = getComputedStyle(card).getPropertyValue('--d').trim() === '1', from = [((left ? C.left : C.right) - B.left) / z + (left ? 40 : -40), (C.top - B.top) / z + 20], mouth = [(M.left - B.left + M.width * .63) / z, (M.top - B.top + M.height * .7) / z];
    for (let i = 0; i < 11; i++) { const c = document.createElement('i'), a = [from[0] + (Math.random() - .7) * 70, from[1] + Math.random() * 40], top = Math.min(a[1], mouth[1]) - 60 - Math.random() * 90, r = Math.random() * 700 - 350;
     c.className = 'crumb'; c.style.cssText = `--z:${8 + Math.random() * 18}px;--k:${k[i % k.length]}`; box.append(c);
     const at = (p, s, w) => `translate3d(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px,0) rotate(${w}deg) scale(${s})`;
