@@ -26,7 +26,7 @@ const json = o => `<script type="application/ld+json">${JSON.stringify(o).replac
 const date = (d, ru) => new Date(d).toLocaleDateString(ru ? 'ru-RU' : 'en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Chisinau'}).replace(' г.', '');
 const cut = (s, n) => { s = md.plain(s); if (s.length <= n) return s; const c = s.slice(0, n - 1); return c.slice(0, c.lastIndexOf(' ')).replace(/[,.;:-]+$/, '') + '…'; };
 
-const page = (o, ru) => { const t = W[ru ? 'ru' : 'en'], url = SITE + o.path, img = abs(o.img || '/og.jpg');
+const page = (o, ru) => { const t = W[ru ? 'ru' : 'en'], url = SITE + o.path, img = abs(o.img || '/og-stage.jpg');
  const nav = ['/work', '/about', '/prices', '/labels', '/blog', '/contact'].map(h => loc(h, ru)), cur = o.cur ?? '/blog';
  return `<!DOCTYPE html>
 <html lang="${ru ? 'ru' : 'en'}" data-path="${esc(o.path)}">
@@ -111,7 +111,7 @@ ${o.main}
 </html>`; };
 
 const author = {'@type': 'Person', '@id': SITE + '/about#cookie', name: 'Cookie', url: SITE + '/about', jobTitle: 'Designer', sameAs: ['https://instagram.com/cookiekiller.design', 'https://t.me/cookiekiller_design']};
-const org = {'@type': 'Organization', '@id': SITE + '/#org', name: 'cookiekiller™', url: SITE + '/', logo: {'@type': 'ImageObject', url: SITE + '/og.jpg'}};
+const org = {'@type': 'Organization', '@id': SITE + '/#org', name: 'cookiekiller™', url: SITE + '/', logo: {'@type': 'ImageObject', url: SITE + '/icon-512.png'}};
 const crumbs = (ru, items) => ({'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[W[ru ? 'ru' : 'en'].home, loc('/', ru)]].concat(items).map(([name, h], i) => ({'@type': 'ListItem', position: i + 1, name, item: SITE + h}))});
 
 const CACHE = 'public, max-age=0, s-maxage=60, stale-while-revalidate=600';

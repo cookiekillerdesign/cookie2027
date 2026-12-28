@@ -38,7 +38,7 @@ const article = (p, posts, works, prices, ru) => { const t = W[ru ? 'ru' : 'en']
  return page({cls: 'b-post', path, other: both ? pathOf(p, !ru) : (ru ? '/blog' : '/ru/blog'), who: s ? s.who : p.cat === 'brands' ? 'brands' : p.cat === 'artists' ? 'artists' : '', what: s ? s.what : '',
   title: brand((ru ? seo.tr : seo.t) || g('title')), og: g('title'), desc, img, alt: both ? [['en', pathOf(p, false)], ['ru', pathOf(p, true)], ['x-default', pathOf(p, false)]] : [], article: {at: p.published_at, mod},
   ld: [crumbs(ru, [[t.blog, loc('/blog', ru)], [g('title'), path]]), {'@context': 'https://schema.org', '@type': 'BlogPosting', '@id': url + '#post', mainEntityOfPage: url, headline: g('title'), description: desc, inLanguage: ru ? 'ru' : 'en', datePublished: p.published_at, dateModified: mod || p.published_at,
-    image: [abs(p.cover_url || '/og.jpg')].concat(p.og_url ? [abs(p.og_url)] : []), author, publisher: org, articleSection: CATS[p.cat][ru ? 1 : 0], wordCount: b.words, ...(seo[ru ? 'qr' : 'q'] ? {keywords: seo[ru ? 'qr' : 'q']} : {})}]
+    image: [abs(p.cover_url || '/og-stage.jpg')].concat(p.og_url ? [abs(p.og_url)] : []), author, publisher: org, articleSection: CATS[p.cat][ru ? 1 : 0], wordCount: b.words, ...(seo[ru ? 'qr' : 'q'] ? {keywords: seo[ru ? 'qr' : 'q']} : {})}]
    .concat(faq.length ? [{'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({'@type': 'Question', name: md.plain(f[0]), acceptedAnswer: {'@type': 'Answer', text: md.plain(f[1].replace(/\{\{price:([a-z-]+)\}\}/g, (m, k) => price(k)))}}))}] : []),
   main: `<article class="post">
  <header class="p-head">
