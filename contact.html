@@ -29,11 +29,10 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="type/antonck-lat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/ab/me-xerox-560.webp" as="image" type="image/webp" imagesrcset="img/ab/me-xerox-560.webp 560w, img/ab/me-xerox.webp 1000w" imagesizes="(max-width:999px) 74vw, 34vw">
 <link rel="preload" href="type/onest-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* =====================================================================
-   Contacts: a photocopied street flyer. WANTED is sprayed over, the designer is found, the contacts are tear-off tabs.
+   Contacts: four giant lines on the red wall, nothing else.
    Display: Anton, skewed −12°. Text: Onest SemiBold.
    ===================================================================== */
 @font-face{font-family:Anton;src:url(type/antonck-lat.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0102-0103,U+0131,U+0152-0153,U+0218-021B,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+221E,U+2264-2265,U+FEFF,U+FFFD}
@@ -110,99 +109,58 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <link rel="stylesheet" href="css/mobile.css?v=20261227h">
 <link rel="stylesheet" href="css/a11y.css?v=20261227h">
 <style>
-/* ── the flyer ── one sheet of paper: the poster on top, tear-off tabs cut into its lower edge.
-   --f = size of the big letters: it follows both the width and the height of the window, so the tabs are on the first screen */
-.fl{--paper:#FFF4E5;--f:min(12.4vw,18.4vh,232px);--th:clamp(240px,33vh,340px);--in:clamp(28px,3vw,56px);
- position:relative;width:min(100% - 2*var(--pad),1500px);margin:0 auto;padding:calc(87px + clamp(24px,3.6vh,56px)) 0 var(--s-7);color:var(--black)}
-.fl-p{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 41%;padding:var(--in) var(--in) 0;border-radius:6px 6px 0 0;background:
-  linear-gradient(90deg,transparent 49.9%,rgba(17,11,9,.07) 50%,transparent 50.6%),linear-gradient(transparent 53.8%,rgba(17,11,9,.06) 54%,transparent 54.8%),var(--paper)}   /* two folds: it was carried in a pocket */
-.fl-r{rotate:-1deg}
-#main{overflow-x:clip}   /* the tilted sheet and its tape must not widen the page */
-.tape{position:absolute;z-index:3;width:clamp(90px,10vw,170px);height:clamp(28px,2.6vw,42px);background:var(--black);clip-path:polygon(0 0,2% 14%,0 28%,2% 42%,0 57%,2% 71%,0 86%,2% 100%,98% 100%,100% 86%,98% 71%,100% 57%,98% 42%,100% 28%,98% 14%,100% 0)}
-.tape.a{left:-3.2%;top:clamp(6px,1vw,16px);rotate:-38deg}.tape.b{right:-3.2%;top:clamp(6px,1vw,16px);rotate:36deg}
-.fl-t{position:relative;z-index:2;display:flex;flex-direction:column;padding-bottom:clamp(18px,2.6vh,34px)}
-.fl h1{font:400 var(--f)/.96 var(--display);text-transform:uppercase}
-html[lang=ru] .fl{--f:min(11.2vw,17.2vh,212px)}html[lang=ru] .fl h1 ins{margin-top:.07em}   /* room for the dots over Ё */
-.fl h1 .l{display:block;width:max-content;text-decoration:none;transform:skewX(-12deg);transform-origin:0 80%}
-.fl h1 ins{color:var(--bg)}
-.fl h1 del{position:relative;display:block;width:max-content;font-size:.42em;line-height:1;text-decoration:none}
-.fl h1 del>span{display:block;transform:skewX(-12deg);transform-origin:0 80%}
-.fl h1 del svg{position:absolute;left:-7%;top:-6%;width:116%;height:112%;overflow:visible}
-.fl h1 del path{fill:none;stroke:var(--bg);stroke-width:15;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0}
-.fl dl{display:grid;grid-template-columns:auto auto;justify-content:start;gap:clamp(12px,1.8vh,20px) clamp(24px,3vw,56px);margin-top:clamp(16px,2.6vh,32px)}
-.fl dt{font-size:14px;line-height:1.2;opacity:.62}
-.fl dd{max-width:23ch;margin-top:3px;font-size:clamp(17px,1.35vw,22px);line-height:1.22;text-wrap:balance}
-.fl time{font-variant-numeric:tabular-nums}
-.fl-me{position:relative;align-self:end;margin-left:-14%;margin-right:calc(var(--in) * -.4)}
-.fl-me i{position:absolute;left:9%;top:3%;width:80%;aspect-ratio:1;border-radius:50%;background:var(--green);clip-path:inset(0 0 -1px)}
-.fl-me img{position:relative;width:100%}
-.fl-me b{position:absolute;right:2%;top:4%;display:flex;align-items:center;gap:8px;padding:9px 14px 10px;border-radius:99px;background:var(--black);color:var(--paper);font-size:15px;line-height:1;rotate:7deg}
-.fl-me b::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--green)}
-/* the cut line with the invitation */
-.fl-c{position:relative;z-index:2;display:flex;align-items:center;gap:16px;height:46px;padding:0 var(--in);background:var(--paper);font-size:16px;margin-top:-1px}
-.fl-c::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--black) 0 10px,transparent 10px 20px)}
-/* tabs */
-.fl-s{position:relative;display:grid;grid-template-columns:1.5fr 1.25fr .8fr 1.25fr 1.25fr .8fr;gap:3px;height:var(--th);margin-top:-1px}
-.tab{position:relative;display:block;min-width:0;color:var(--tc,var(--black));-webkit-tap-highlight-color:transparent}
-/* what is left on the sheet when a tab is gone */
-.tab::before{content:"";position:absolute;left:0;right:0;top:0;height:34px;background:var(--paper);clip-path:polygon(0 0,100% 0,100% 62%,91% 78%,84% 58%,73% 90%,66% 70%,54% 100%,47% 74%,36% 88%,28% 60%,17% 82%,9% 56%,0 74%)}
-.tab.gone::before{height:52px}.tab.g2::before{height:40px;scale:-1 1}
-.pp{position:absolute;inset:0;background:var(--tb,var(--paper));transform-origin:50% 0;container-type:size;transition:transform .7s var(--e-pop),background-color .25s,color .25s;will-change:transform}
-.pp::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(17,11,9,.13),transparent 16%);pointer-events:none}   /* the shade of the bend */
-.br{--tb:var(--green)}.tg{--k:22cqh}.ig{--k:21cqh}.ml{--k:27cqh}
-/* the words run up the tab: a box as wide as the tab is tall, turned on its side */
-.tx{position:absolute;left:50%;top:50%;width:100cqh;height:100cqw;display:flex;flex-direction:column;justify-content:center;gap:clamp(4px,3cqw,10px);padding:0 22px;transform:translate(-50%,-50%) rotate(-90deg);font-size:16px;line-height:1.1;white-space:nowrap}
-.tx b{font:400 min(46cqw,var(--k,30cqh))/1.02 var(--display);text-transform:uppercase;transform:skewX(-12deg);transform-origin:0 80%}
-.tx>span{font-size:min(16px,5.5cqh)}.tx small{font-size:14px;opacity:.7}.br .tx small{opacity:.85}
-.tab:focus-visible{outline:3px solid var(--black);outline-offset:-6px;z-index:3}
+/* ── four giant lines on the red wall ── nothing else on the page. A line under the cursor gets a full-width band of its own colour,
+   the word leans in, a sticker is slapped on and follows the cursor, the other lines step back.
+   --f = letter size: follows the width and the height of the window, so all four lines are on the first screen;
+   --vh = 1% of the height in page pixels, set by the script below: very wide screens are zoomed */
+.cb{--f:min(14.2vw,18.2*var(--vh,1vh),270px);position:relative;max-width:1920px;margin:0 auto;padding:calc(87px + clamp(22px,4*var(--vh,1vh),64px)) var(--pad) clamp(24px,3.4*var(--vh,1vh),72px)}
+#main{overflow-x:clip}
+.cb h1{max-width:27em;font:600 clamp(19px,1.7vw,32px)/1.3 Onest,"Onest Fallback",system-ui,sans-serif;text-wrap:balance}
+.cb-l{margin-top:clamp(8px,2*var(--vh,1vh),36px)}
+.ro{--c:var(--white);--on:var(--white);position:relative;display:flex;align-items:flex-end;gap:clamp(18px,2.4vw,46px);color:var(--c);-webkit-tap-highlight-color:transparent}
+.ro:nth-child(even){--c:var(--black);flex-direction:row-reverse}
+.ro b{position:relative;z-index:2;flex:none;font:400 var(--f)/.94 var(--display);text-transform:uppercase;transform:skewX(-12deg);transform-origin:0 80%;transition:translate .6s var(--e-out)}
+.ro>span{position:relative;z-index:2;padding-bottom:calc(var(--f)*.17);font-size:clamp(17px,1.5vw,28px);line-height:1.2;transition:translate .6s var(--e-out)}
+.bd{position:absolute;z-index:0;inset:-1px -100vw;background:var(--b);transform:scaleY(0);transform-origin:50% var(--o,0%);transition:transform .42s cubic-bezier(.65,0,.15,1)}
+.br{--b:var(--green)}.tg{--b:var(--tg)}.ml{--b:var(--black)}
+.ig .bd{inset:-1px calc(50% - 50vw);left:-100vw;right:-100vw;background:linear-gradient(90deg,#ff00fb 34%,#ff5666 50%,#ff9000 66%)}
+.br{--on:var(--black)}
+.st{position:absolute;z-index:1;left:0;top:50%;width:auto;height:calc(var(--f)*1.5);max-width:none;margin:0;opacity:0;scale:1.7;pointer-events:none;translate:-50% -50%;transform:translate3d(var(--x,60vw),0,0) rotate(var(--r,8deg));transition:opacity .12s,scale .42s var(--e-pop)}
+.br .st{height:calc(var(--f)*1.15)}.tg .st{filter:brightness(0)}
+.ro:focus-visible{outline:4px solid var(--white);outline-offset:-4px;z-index:3}
 @media(hover:hover) and (pointer:fine){
- .tab[href]:hover .pp{transform:perspective(900px) rotateX(-20deg) translateY(4px);background:var(--hb);color:var(--hc,var(--paper))}
- .tab[href]:active .pp{transform:rotate(3deg) translateY(10px)}
- .br{--hb:var(--black)}.tg{--hb:var(--tg)}.ig{--hb:linear-gradient(0deg,#ff00fb,#ff5666 52.6%,#ff9000)}.ml{--hb:var(--black)}
- .tab:hover .tx small{opacity:1}
+ .cb-l:has(.ro:hover) .ro:not(:hover)>:is(b,span){opacity:.34}
+ .ro>:is(b,span){transition:translate .6s var(--e-out),opacity .3s,color .2s}
+ .ro:hover{z-index:2;color:var(--on)}
+ .ro:hover .bd{transform:none}
+ .ro:hover .st{opacity:1;scale:1}
+ .ro:hover b{translate:2.2vw 0}.ro:nth-child(even):hover b{translate:-2.2vw 0}
+ .ro:hover>span{translate:2.2vw 0}.ro:nth-child(even):hover>span{translate:-2.2vw 0}
 }
-.fl-n{position:absolute;left:0;right:0;bottom:calc(var(--s-7) - 48px);text-align:center;color:var(--white);font-size:18px;min-height:1.2em}
+.ro:is(:active,:focus-visible){color:var(--on);z-index:2}.ro:is(:active,:focus-visible) .bd{transform:none}
+.cb-s{display:flex;align-items:center;gap:.45em;margin-top:clamp(12px,2.2*var(--vh,1vh),40px);font-size:clamp(16px,1.15vw,21px);line-height:1.3}
+.cb-s::before{content:"";flex:none;width:10px;height:10px;margin-right:4px;border-radius:50%;background:var(--green)}
+.cb-s time{font-variant-numeric:tabular-nums}
 .oven{padding-top:28px!important;padding-bottom:22px!important;gap:0;min-height:0!important}
 
-/* phones and tablets: the portrait stands under the headline, the tabs stay vertical and fall under the thumb */
 @media(max-width:999px){
- .fl{--f:min(23.6vw,190px);--th:min(78vw,400px);--in:clamp(18px,5vw,44px);width:calc(100% - 20px);padding-top:104px;padding-bottom:var(--s-7)}
- html[lang=ru] .fl{--f:min(20.4vw,170px)}
- .fl-p{display:flex;flex-direction:column;padding-top:34px}
- .fl-t{padding-bottom:0}
- .fl dl{gap:14px 20px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
- .fl dd{font-size:clamp(16px,4.2vw,24px)}
- .fl-me{width:min(92%,560px);margin:20px auto 0}
- .fl-me b{right:-5%;top:-5%}
- .fl h1 del path{stroke-width:9}
- .fl-s{grid-template-columns:repeat(4,1fr)}.tab.gone{display:none}
- .tx{padding:0 14px;font-size:14px}
- .tape{width:74px;height:24px}.tape.a{left:-16px;top:4px}.tape.b{right:-16px;top:4px}
+ .cb{--f:min(20.4vw,200px);padding-top:clamp(104px,16svh,170px);padding-bottom:var(--s-6)}
+ .cb h1{font-size:clamp(19px,5.1vw,32px)}
+ .cb-l{margin-top:clamp(18px,4svh,44px)}
+ .ro,.ro:nth-child(even){flex-direction:column;align-items:flex-start;gap:0;padding:2px 0 14px}
+ .ro:nth-child(even){align-items:flex-end}.ro:nth-child(even) b{margin-right:.13em}   /* the slant leans over the right edge */
+ .ro>span{padding:0;font-size:clamp(16px,4.3vw,26px)}
+ .cb-s{margin-top:18px}
 }
 
-/* ── motion ── the sheet is slapped on the wall, the spray crosses WANTED out, FOUND lands; then the tabs hang in a light draught */
+/* ── motion ── on load a band of each colour runs over its line, one after another; the words are painted from the start */
 @media(prefers-reduced-motion:no-preference){
- .js .fl-r{animation:flIn .7s var(--e-out) backwards}
- .js .fl h1 path{animation:flSpray .5s .55s cubic-bezier(.6,0,.3,1) backwards}
- .js .fl h1 ins{animation:flStamp .45s .95s var(--e-pop) backwards}
- .js .fl-me b{animation:flStamp .45s 1.2s var(--e-pop) backwards}
- .tape{animation:flTape .35s .35s var(--e-pop) backwards}.tape.b{animation-delay:.45s}
- .tab[href]{animation:flAir 4.6s ease-in-out infinite alternate;transform-origin:50% 0}
- .tg{animation-duration:3.9s!important;animation-delay:-1.2s!important}.ig{animation-duration:5.3s!important;animation-delay:-2.6s!important}.ml{animation-duration:4.2s!important;animation-delay:-3.4s!important}
- .fl.rest .tab{animation-play-state:paused}
- .tab.off .pp{animation:flTear 1.15s cubic-bezier(.45,0,.75,.6) forwards;pointer-events:none}
- .tab.off{z-index:5}
- .tab.fresh .pp{animation:flFresh .6s var(--e-out)}
+ .js .ro .bd{animation:cbRun .85s calc(var(--n)*.12s + .15s) cubic-bezier(.65,0,.2,1) backwards}
+ .js .ro b{animation:cbIn .9s calc(var(--n)*.12s + .1s) var(--e-out) backwards}
+ .ro:nth-child(1){--n:0;--d:-5vw}.ro:nth-child(2){--n:1;--d:5vw}.ro:nth-child(3){--n:2;--d:-5vw}.ro:nth-child(4){--n:3;--d:5vw}
 }
-@keyframes flIn{from{transform:translate3d(0,-26px,0) scale(1.03)}}
-@keyframes flSpray{from{stroke-dashoffset:1}}
-@keyframes flStamp{from{opacity:0;scale:1.5}}
-@keyframes flTape{from{opacity:0;scale:1.6}}
-@keyframes flAir{from{transform:perspective(900px) rotateX(0)}to{transform:perspective(900px) rotateX(-10deg)}}
-/* first one corner gives, then the paper lets go and falls turning */
-@keyframes flTear{0%{transform-origin:100% 0;transform:none;opacity:1}16%{transform-origin:100% 0;transform:rotate(5deg) translateY(5px)}30%{transform-origin:100% 0;transform:rotate(11deg) translateY(12px)}
- 100%{transform-origin:100% 0;transform:translate3d(-40px,85vh,0) rotate(58deg);opacity:1}}
-@keyframes flFresh{from{transform:scaleY(0)}}
+@keyframes cbRun{0%{transform:scaleY(0);transform-origin:50% 0}45%{transform:none;transform-origin:50% 0}46%{transform:none;transform-origin:50% 100%}100%{transform:scaleY(0);transform-origin:50% 100%}}
+@keyframes cbIn{from{translate:var(--d) 0}}
 </style>
 </head>
 <body>
@@ -221,32 +179,15 @@ html[lang=ru] .fl{--f:min(11.2vw,17.2vh,212px)}html[lang=ru] .fl h1 ins{margin-t
 </header>
 
 <main id="main">
- <section class="fl" id="fl" aria-labelledby="fl-h">
-  <div class="fl-r">
-  <div class="fl-p">
-   <i class="tape a" aria-hidden="true"></i><i class="tape b" aria-hidden="true"></i>
-   <div class="fl-t">
-    <h1 id="fl-h"><del><span data-i="fl-del">WANTED</span><svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-6 74C70 52 150 60 214 50S340 44 408 30L404 58C320 60 250 70 170 78S60 88 4 102"/></svg></del> <span class="l" data-i="fl-a">DESIGNER</span> <ins class="l" data-i="fl-b">FOUND.</ins></h1>
-    <dl>
-     <div><dt data-i="fl-1">Answers to</dt><dd data-i="fl-1v">Cookie</dd></div>
-     <div><dt data-i="fl-2">Last seen</dt><dd><span data-i="fl-2v">in Chișinău, at</span> <time id="ct-clock">UTC+2</time></dd></div>
-     <div><dt data-i="fl-3">Known for</dt><dd data-i="fl-3v">band logos, cover art, merch and websites</dd></div>
-     <div><dt data-i="fl-4">Reward</dt><dd data-i="fl-4v">scope, date and price in 48 hours, usually faster</dd></div>
-    </dl>
-   </div>
-   <div class="fl-me" aria-hidden="true"><i></i><img src="img/ab/me-xerox-560.webp" srcset="img/ab/me-xerox-560.webp 560w, img/ab/me-xerox.webp 1000w" sizes="(max-width:999px) 74vw, 34vw" alt="" width="1000" height="861" fetchpriority="high"><b data-i="fl-st">Taking orders</b></div>
+ <section class="cb" id="cb" aria-labelledby="cb-h">
+  <h1 id="cb-h" data-i="cb-h">Got a band or a brand? Write where it suits you. I answer within 48 hours, usually faster.</h1>
+  <div class="cb-l">
+   <a class="ro br" href="/#brief" data-brief><i class="bd" aria-hidden="true"></i><img class="st" src="img/ab/tag-bakery.webp" alt="" width="648" height="328" loading="lazy" aria-hidden="true"><b data-i="cb-br">Brief</b><span data-i="cb-brt">Five minutes, and you get an exact price</span></a>
+   <a class="ro tg" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener"><i class="bd" aria-hidden="true"></i><img class="st" src="img/s-wink.webp" alt="" width="360" height="366" loading="lazy" aria-hidden="true"><b>Telegram</b><span>@cookiekiller_design</span></a>
+   <a class="ro ig" href="https://instagram.com/cookiekiller.design" target="_blank" rel="noopener"><i class="bd" aria-hidden="true"></i><img class="st" src="img/ld-monster.webp" alt="" width="506" height="605" loading="lazy" aria-hidden="true"><b>Instagram</b><span>@cookiekiller.design</span></a>
+   <a class="ro ml" href="mailto:cookiekiller.design@gmail.com"><i class="bd" aria-hidden="true"></i><img class="st" src="img/s-king.webp" alt="" width="360" height="336" loading="lazy" aria-hidden="true"><b data-i="cb-ml">Email</b><span id="cb-mail">cookiekiller.design@gmail.com</span></a>
   </div>
-  <p class="fl-c"><span data-i="fl-tear">Tear one off</span></p>
-  <div class="fl-s">
-   <a class="tab br" href="/#brief" data-brief><span class="pp"><span class="tx"><small data-i="fl-br">Five minutes</small><b data-i="fl-brn">Brief</b><span data-i="fl-brt">and an exact price</span></span></span></a>
-   <a class="tab tg" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener"><span class="pp"><span class="tx"><small data-i="fl-tg">Fastest</small><b>Telegram</b><span>@cookiekiller_design</span></span></span></a>
-   <i class="tab gone" aria-hidden="true"></i>
-   <a class="tab ig" href="https://instagram.com/cookiekiller.design" target="_blank" rel="noopener"><span class="pp"><span class="tx"><small data-i="fl-ig">Process and drops</small><b>Instagram</b><span>@cookiekiller.design</span></span></span></a>
-   <a class="tab ml" href="mailto:cookiekiller.design@gmail.com"><span class="pp"><span class="tx"><small data-i="fl-ml">For documents</small><b data-i="fl-mln">Email</b><span>cookiekiller.design@gmail.com</span></span></span></a>
-   <i class="tab gone g2" aria-hidden="true"></i>
-  </div>
-  </div>
-  <p class="fl-n" role="status"></p>
+  <p class="cb-s"><span data-i="cb-st">Taking orders. My time now:</span> <time id="ct-clock">UTC+2</time></p>
  </section>
 </main>
 
@@ -269,9 +210,7 @@ html[lang=ru] .fl{--f:min(11.2vw,17.2vh,212px)}html[lang=ru] .fl h1 ins{margin-t
 const $$ = s => [...document.querySelectorAll(s)];
 const RU = {'f-logos':'Логотипы групп',
  'skip':'К содержимому','n-work':'Работы','n-about':'Обо мне','n-prices':'Цены','n-labels':'Лейблам','n-blog':'Блог','n-contact':'Контакты','go':'Заказать',
- 'fl-del':'НУЖЕН','fl-a':'ДИЗАЙНЕР','fl-b':'НАШЁЛСЯ.','fl-st':'Беру заказы',
- 'fl-1':'Откликается на','fl-1v':'Cookie','fl-2':'Видели','fl-2v':'в Кишинёве, в','fl-3':'Приметы','fl-3v':'логотипы групп, обложки, мерч и сайты','fl-4':'Награда','fl-4v':'объём, срок и цена за 48 часов, обычно быстрее',
- 'fl-tear':'Отрывай любой','fl-br':'Пять минут','fl-brn':'Бриф','fl-brt':'и точная цена','fl-tg':'Быстрее всего','fl-ig':'Процесс и новинки','fl-ml':'Для документов','fl-mln':'Почта',
+ 'cb-h':'Есть группа или бренд? Пиши, где удобно. Отвечу за 48 часов, обычно быстрее.','cb-br':'Бриф','cb-brt':'Пять минут, и пришлю точную цену','cb-ml':'Почта','cb-st':'Беру заказы. У меня сейчас',
  'copy':'© 2026 cookiekiller™ · Испечено, пока горят небеса','l1':'Конфиденциальность','l2':'Cookies','l3':'Условия'
 };
 const EN = {}; $$('[data-i]').forEach(el => { EN[el.dataset.i] = el.textContent; });
@@ -287,23 +226,34 @@ apply();
 }
 </script>
 <script>
-/* the flyer: a live clock for Chișinău and tabs that really come off */
+/* contacts: a live clock, bands that come in from the side the cursor came from, a sticker that follows it, an address that copies itself */
 (() => {
- const fl = document.getElementById('fl'), note = fl.querySelector('.fl-n'), ru = document.documentElement.lang === 'ru', still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const box = document.getElementById('cb'), ru = document.documentElement.lang === 'ru';
  const clock = document.getElementById('ct-clock'), f = new Intl.DateTimeFormat('en-GB', {hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Chisinau'});
  const tick = () => { clock.textContent = f.format(new Date()); }; tick(); setInterval(tick, 15000);
- /* a torn tab stays gone while the visitor is in the other window; when they are back, a new one is printed */
- const reprint = tab => { tab.classList.remove('off'); tab.classList.add('fresh'); setTimeout(() => tab.classList.remove('fresh'), 700); };
- const later = tab => setTimeout(() => { if (!document.hidden && !document.querySelector('.sh-brief.open')) reprint(tab); else later(tab); }, 1900);
- addEventListener('click', e => {
-  const tab = e.target.closest && e.target.closest('#fl .tab[href]'); if (!tab) return;
-  if (tab.classList.contains('ml')) { const mail = tab.href.slice(7), done = () => { note.textContent = ru ? `Адрес скопирован: ${mail}` : `Address copied: ${mail}`; };   // not everyone has a mail app behind mailto:
-   navigator.clipboard && navigator.clipboard.writeText(mail).then(done, () => {}); }
-  if (still || tab.classList.contains('off')) return;
-  tab.classList.add('off'); later(tab);
- }, true);   // on the window, in the capture phase: the brief stops the click on its way down
- /* the draught stops when the flyer is off the screen */
- new IntersectionObserver(es => fl.classList.toggle('rest', !es[0].isIntersecting)).observe(fl);
+
+ const zoom = () => parseFloat(document.body.style.zoom) || 1, fit = () => box.style.setProperty('--vh', innerHeight / zoom() / 100 + 'px'); fit(); addEventListener('resize', fit);
+
+ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let row = null, x = 0, to = 0, v = 0, raf = 0;
+  const side = (r, y) => { const b = r.getBoundingClientRect(); r.style.setProperty('--o', y < b.top + b.height / 2 ? '0%' : '100%'); };
+  const put = () => { row.style.setProperty('--x', x.toFixed(1) + 'px'); row.style.setProperty('--r', Math.max(-24, Math.min(24, 8 + v * .6)).toFixed(1) + 'deg'); };
+  const run = () => { raf = 0; if (!row) return; v += ((to - x) * .16 - v) * .5; x += v; put(); if (Math.abs(to - x) > .4 || Math.abs(v) > .2) raf = requestAnimationFrame(run); };
+  box.querySelectorAll('.ro').forEach(r => {
+   /* the sticker keeps to the empty part of the line, so it never covers the word or the address */
+   const st = r.querySelector('.st'), at = e => { const z = zoom(), R = r.getBoundingClientRect(), T = [...r.querySelectorAll('b,span')].map(q => q.getBoundingClientRect()), half = st.offsetWidth * z * .56, end = document.documentElement.clientWidth;
+    const left = Math.min(...T.map(q => q.left)), right = Math.max(...T.map(q => q.right)), room = left > end - right ? [half, left - half - 16] : [right + half + 16, end - half];
+    return (Math.max(room[0], Math.min(room[1], e.clientX)) - R.left) / z; };
+   r.addEventListener('pointerenter', e => { row = r; side(r, e.clientY); x = to = at(e); v = 0; put(); });
+   r.addEventListener('pointermove', e => { to = at(e); if (calm) { x = to; put(); } else if (!raf) raf = requestAnimationFrame(run); });
+   r.addEventListener('pointerleave', e => { side(r, e.clientY); if (row === r) row = null; });
+  });
+ }
+
+ /* not everyone has a mail app behind mailto:, so the address is copied as well */
+ const mail = document.getElementById('cb-mail'), address = mail.textContent; let t = 0;
+ box.querySelector('.ml').addEventListener('click', () => { navigator.clipboard && navigator.clipboard.writeText(address).then(() => { mail.textContent = ru ? 'Адрес скопирован' : 'Address copied'; clearTimeout(t); t = setTimeout(() => { mail.textContent = address; }, 2600); }, () => {}); });
 })();
 </script>
 <script src="js/track.js?v=20261227h" defer></script>
