@@ -29,10 +29,11 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="type/antonck-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/ab/monster.svg" as="image" type="image/svg+xml">
 <link rel="preload" href="type/onest-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* =====================================================================
-   Contacts: four giant lines on the red wall, nothing else.
+   Contacts: FEED ME. A hungry monster between two giant words and four bites, the ways to write to me.
    Display: Anton, skewed −12°. Text: Onest SemiBold.
    ===================================================================== */
 @font-face{font-family:Anton;src:url(type/antonck-lat.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0102-0103,U+0131,U+0152-0153,U+0218-021B,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+221E,U+2264-2265,U+FEFF,U+FFFD}
@@ -109,58 +110,70 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <link rel="stylesheet" href="css/mobile.css?v=20261227h">
 <link rel="stylesheet" href="css/a11y.css?v=20261227h">
 <style>
-/* ── four giant lines on the red wall ── nothing else on the page. A line under the cursor gets a full-width band of its own colour,
-   the word leans in, a sticker is slapped on and follows the cursor, the other lines step back.
-   --f = letter size: follows the width and the height of the window, so all four lines are on the first screen;
-   --vh = 1% of the height in page pixels, set by the script below: very wide screens are zoomed */
-.cb{--f:min(14.2vw,18.2*var(--vh,1vh),270px);position:relative;max-width:1920px;margin:0 auto;padding:calc(87px + clamp(22px,4*var(--vh,1vh),64px)) var(--pad) clamp(24px,3.4*var(--vh,1vh),72px)}
-#main{overflow-x:clip}
-.cb h1{max-width:27em;font:700 clamp(19px,1.7vw,32px)/1.3 Onest,"Onest Fallback",system-ui,sans-serif;text-wrap:balance}
-.cb-l{margin-top:clamp(8px,2*var(--vh,1vh),36px)}
-.ro{--c:var(--white);--on:var(--white);position:relative;display:flex;align-items:flex-end;gap:clamp(18px,2.4vw,46px);color:var(--c);-webkit-tap-highlight-color:transparent}
-.ro:nth-child(even){--c:var(--black);flex-direction:row-reverse}
-.ro b{position:relative;z-index:2;flex:none;font:400 var(--f)/.94 var(--display);text-transform:uppercase;transform:skewX(-12deg);transform-origin:0 80%;transition:translate .6s var(--e-out)}
-.ro>span{position:relative;z-index:2;color:var(--black);padding-bottom:calc(var(--f)*.17);font-size:clamp(17px,1.5vw,28px);line-height:1.2;transition:translate .6s var(--e-out)}
-.bd{position:absolute;z-index:0;inset:-1px -100vw;background:var(--b);transform:scaleY(0);transform-origin:50% var(--o,0%);transition:transform .42s cubic-bezier(.65,0,.15,1)}
-.br{--b:var(--green)}.tg{--b:var(--tg)}.ml{--b:var(--black)}
-.ig .bd{inset:-1px calc(50% - 50vw);left:-100vw;right:-100vw;background:linear-gradient(90deg,#ff00fb 34%,#ff5666 50%,#ff9000 66%)}
-.br{--on:var(--black)}
-.st{position:absolute;z-index:1;left:0;top:50%;width:auto;height:calc(var(--f)*1.5);max-width:none;margin:0;opacity:0;scale:1.7;pointer-events:none;translate:-50% -50%;transform:translate3d(var(--x,60vw),0,0) rotate(var(--r,8deg));transition:opacity .12s,scale .42s var(--e-pop)}
-.br .st{height:calc(var(--f)*1.15)}.tg .st{filter:brightness(0)}
-.ro:focus-visible{outline:4px solid var(--white);outline-offset:-4px;z-index:3}
-@media(hover:hover) and (pointer:fine){
- .cb-l:has(.ro:hover) .ro:not(:hover)>:is(b,span){opacity:.34}
- .ro>:is(b,span){transition:translate .6s var(--e-out),opacity .3s,color .2s}
- .ro:hover{z-index:2;color:var(--on)}.ro:hover>span{color:inherit}
- .ro:hover .bd{transform:none}
- .ro:hover .st{opacity:1;scale:1}
- .ro:hover b{translate:2.2vw 0}.ro:nth-child(even):hover b{translate:-2.2vw 0}
- .ro:hover>span{translate:2.2vw 0}.ro:nth-child(even):hover>span{translate:-2.2vw 0}
-}
-.ro:is(:active,:focus-visible){color:var(--on);z-index:2}.ro:is(:active,:focus-visible) .bd{transform:none}.ro:is(:active,:focus-visible)>span{color:inherit}
-.cb-s{color:var(--black);display:flex;align-items:center;gap:.45em;margin-top:clamp(12px,2.2*var(--vh,1vh),40px);font-size:clamp(16px,1.15vw,21px);line-height:1.3}
-.cb-s::before{content:"";flex:none;width:10px;height:10px;margin-right:4px;border-radius:50%;background:var(--green)}
-.cb-s time{font-variant-numeric:tabular-nums}
+/* ── FEED ME ── the hungry one from the footer sits here. His head hangs from the top edge between the two words: FEED is behind him, ME. is in front.
+   Below are four bites: the way to write to me. Everything is measured in --u, one hundredth of the stage height, so the picture keeps its composition;
+   --vh = 1% of the window height in page pixels, set by the script (very wide screens are zoomed). */
+@property --bite{syntax:"<number>";inherits:false;initial-value:1}
+#main{overflow:clip}   /* the stretched antlers and the falling head must not make the page longer */
+.fm{--u:clamp(6.1px,min(var(--vh,1vh),.66vw),11.4px);--f:calc(var(--u)*34);position:relative;max-width:1920px;margin:0 auto;padding:0 var(--pad) calc(var(--u)*3.4);display:grid;grid-template:calc(var(--u)*76) auto/minmax(0,1fr)}
+.fm h1{position:static;font:400 var(--f)/1 var(--display);text-transform:uppercase}
+.fm h1 span{position:absolute;white-space:nowrap;transform:skewX(-12deg);transform-origin:0 80%}
+.fm h1 .a{z-index:1;left:var(--pad);top:calc(var(--u)*9.4)}
+.fm h1 .b{z-index:3;right:calc(var(--pad) + var(--u)*3);top:calc(var(--u)*41.5)}
+html[lang=ru] .fm{--f:calc(var(--u)*27)}html[lang=ru] .fm h1 .a{top:calc(var(--u)*12)}html[lang=ru] .fm h1 .b{top:calc(var(--u)*47.5)}
+.mo{position:absolute;z-index:2;left:50%;top:0;height:calc(var(--u)*77);aspect-ratio:506/605;margin-left:calc(var(--u)*-23);pointer-events:none}
+.hd{position:absolute;inset:0;transform-origin:50% 0;transform:rotate(var(--ro,0deg)) translate3d(var(--mx,0px),0,0);will-change:transform}
+.mo img{position:absolute;inset:0;width:100%;height:100%}
+.up{clip-path:inset(0 0 28.7%)}.jw{clip-path:inset(71% 0 -40%);transform-origin:50% 71%}   /* the cut runs through the open mouth, the lower part stretches from it like a jaw */
+.ho{display:none}
+.fm-t{position:absolute;z-index:3;left:var(--pad);top:calc(var(--u)*47);width:min(29vw,21em)}
+.fm-p{font-size:clamp(19px,1.5vw,28px);font-weight:700;line-height:1.28;text-wrap:pretty}
+.fm-s{width:max-content;margin-top:calc(var(--u)*2.2);display:flex;align-items:center;gap:.45em;color:var(--black);font-size:clamp(16px,1.15vw,21px)}
+.fm-s::before{content:"";flex:none;width:10px;height:10px;margin-right:4px;border-radius:50%;background:var(--green)}
+.fm-s time{font-variant-numeric:tabular-nums}
+/* the bites: edge to edge like the buttons in the footer; a mask takes four round bites out of the top right corner, --bite is how greedy he is */
+.fm-c{position:relative;z-index:4;grid-row:2;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1.02fr) minmax(0,1.16fr) minmax(0,1.06fr)}
+.ca{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:calc(var(--u)*.7);min-height:calc(var(--u)*20);padding:calc(var(--u)*2.2) calc(var(--u)*2.6);border-radius:calc(var(--u)*3);background:var(--b);color:var(--w,var(--white));transition:--bite .4s steps(3),translate .5s var(--e-pop);-webkit-tap-highlight-color:transparent;
+ -webkit-mask:radial-gradient(circle calc(var(--u)*4.2*var(--bite)) at calc(100% - var(--u)*1.2) calc(var(--u)*-.6),#0000 97%,#000) ,radial-gradient(circle calc(var(--u)*3*var(--bite)) at calc(100% - var(--u)*6.4*var(--bite)) calc(var(--u)*-.8),#0000 97%,#000),radial-gradient(circle calc(var(--u)*3*var(--bite)) at calc(100% + var(--u)*.6) calc(var(--u)*5*var(--bite)),#0000 97%,#000),radial-gradient(circle calc(var(--u)*2.3*var(--bite)) at calc(100% - var(--u)*4.6*var(--bite)) calc(var(--u)*3*var(--bite)),#0000 97%,#000);
+ mask:radial-gradient(circle calc(var(--u)*4.2*var(--bite)) at calc(100% - var(--u)*1.2) calc(var(--u)*-.6),#0000 97%,#000) ,radial-gradient(circle calc(var(--u)*3*var(--bite)) at calc(100% - var(--u)*6.4*var(--bite)) calc(var(--u)*-.8),#0000 97%,#000),radial-gradient(circle calc(var(--u)*3*var(--bite)) at calc(100% + var(--u)*.6) calc(var(--u)*5*var(--bite)),#0000 97%,#000),radial-gradient(circle calc(var(--u)*2.3*var(--bite)) at calc(100% - var(--u)*4.6*var(--bite)) calc(var(--u)*3*var(--bite)),#0000 97%,#000);
+ -webkit-mask-composite:source-in;mask-composite:intersect}
+.ca b{font:400 min(calc(var(--u)*7.6),4.7vw)/.95 var(--display);text-transform:uppercase;transform:skewX(-12deg);transform-origin:0 80%}
+.ca span{color:var(--s,var(--black));font-size:clamp(15px,calc(var(--u)*1.95),22px);line-height:1.2;text-wrap:balance}
+.br{--b:var(--green);--w:var(--black)}.tg{--b:var(--tg)}.ig{--b:linear-gradient(90deg,#ff3df5,#ff6a72 52.6%,#ff9000)}.ml{--b:var(--black);--s:var(--white)}
+.br b{font-size:calc(var(--u)*10.6)}
+.ca:focus-visible{outline:4px solid var(--white);outline-offset:-8px}
+@media(hover:hover) and (pointer:fine){.ca:hover{--bite:1.5;translate:0 calc(var(--u)*-1)}}
+.ca:active{--bite:1.9}
+.crumb{position:absolute;z-index:5;left:0;top:0;width:var(--z);height:var(--z);background:var(--k);clip-path:polygon(18% 6%,62% 0,96% 28%,88% 74%,54% 100%,12% 84%,0 40%);pointer-events:none}
 .oven{padding-top:28px!important;padding-bottom:22px!important;gap:0;min-height:0!important}
 
+/* phones and tablets: FEED stands on top of his head and the antlers grow through the letters up to the edge of the screen (the strip .ho is stretched for that) */
 @media(max-width:999px){
- .cb{--f:min(20.4vw,200px);padding-top:clamp(104px,16svh,170px);padding-bottom:var(--s-6)}
- .cb h1{font-size:clamp(19px,5.1vw,32px)}
- .cb-l{margin-top:clamp(18px,4svh,44px)}
- .ro,.ro:nth-child(even){flex-direction:column;align-items:flex-start;gap:0;padding:2px 0 14px}
- .ro:nth-child(even){align-items:flex-end}.ro:nth-child(even) b{margin-right:.13em}   /* the slant leans over the right edge */
- .ro>span{padding:0;font-size:clamp(16px,4.3vw,26px)}
- .cb-s{margin-top:18px}
+ .fm{--w:min(100vw,760px);--u:calc(var(--w)*.0205);--f:calc(var(--w)*.485);--dy:calc(var(--w)*.4);grid-template-rows:auto;padding:calc(var(--w)*1.53) var(--pad) var(--s-6)}
+ .fm h1 .a{left:50%;translate:-51% 0;top:66px}.fm h1 .b{right:calc(var(--w)*.045);top:calc(var(--w)*1.05)}
+ html[lang=ru] .fm{--f:calc(var(--w)*.355);--dy:calc(var(--w)*.3);padding-top:calc(var(--w)*1.33)}html[lang=ru] .fm h1 .a{top:70px}html[lang=ru] .fm h1 .b{top:calc(var(--w)*.975)}
+ .mo{top:var(--dy);height:calc(var(--w)*.95);margin-left:calc(var(--w)*-.415)}
+ .ho{display:block;clip-path:inset(0 0 89%);transform-origin:50% 11%;transform:scaleY(calc(1 + var(--dy)/(var(--w)*.95)/.11))}.up{clip-path:inset(10.8% 0 28.7%)}
+ .fm-t{position:static;width:auto}
+ .fm-p{font-size:clamp(19px,4.9vw,30px)}
+ .fm-s{margin-top:12px}
+ .fm-c{grid-row:auto;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
+ .ca{min-height:calc(var(--u)*17);padding:14px 16px;border-radius:22px;gap:4px}
+ .ca b,.br b{font-size:clamp(28px,8.7vw,80px)}
+ .ca span{font-size:clamp(14px,3.45vw,22px)}
 }
 
-/* ── motion ── on load a band of each colour runs over its line, one after another; the words are painted from the start */
+/* ── motion ── he drops in from above and snaps, the letters are painted from the start; then he breathes */
 @media(prefers-reduced-motion:no-preference){
- .js .ro .bd{animation:cbRun .85s calc(var(--n)*.12s + .15s) cubic-bezier(.65,0,.2,1) backwards}
- .js .ro b{animation:cbIn .9s calc(var(--n)*.12s + .1s) var(--e-out) backwards}
- .ro:nth-child(1){--n:0;--d:-5vw}.ro:nth-child(2){--n:1;--d:5vw}.ro:nth-child(3){--n:2;--d:-5vw}.ro:nth-child(4){--n:3;--d:5vw}
+ .js .mo{animation:fmDrop .8s .1s var(--e-pop) backwards}
+ .js .jw{animation:fmSnap .9s .62s ease-out backwards,fmBreath 3.4s 1.7s ease-in-out infinite alternate}
+ .js .ca{animation:fmBite .5s calc(var(--n)*.13s + .8s) steps(3) backwards}
+ .ca:nth-child(1){--n:0}.ca:nth-child(2){--n:1}.ca:nth-child(3){--n:2}.ca:nth-child(4){--n:3}
 }
-@keyframes cbRun{0%{transform:scaleY(0);transform-origin:50% 0}45%{transform:none;transform-origin:50% 0}46%{transform:none;transform-origin:50% 100%}100%{transform:scaleY(0);transform-origin:50% 100%}}
-@keyframes cbIn{from{translate:var(--d) 0}}
+@keyframes fmDrop{from{transform:translate3d(0,-104%,0) rotate(-7deg)}}
+@keyframes fmSnap{0%{transform:scaleY(1.3)}24%{transform:scaleY(.8)}48%{transform:scaleY(1.16)}70%{transform:scaleY(.92)}100%{transform:none}}
+@keyframes fmBreath{to{transform:scaleY(1.05)}}
+@keyframes fmBite{from{--bite:0}}
 </style>
 </head>
 <body>
@@ -179,15 +192,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </header>
 
 <main id="main">
- <section class="cb" id="cb" aria-labelledby="cb-h">
-  <h1 id="cb-h" data-i="cb-h">Got a band or a brand? Write where it suits you. I answer within 48 hours, usually faster.</h1>
-  <div class="cb-l">
-   <a class="ro br" href="/#brief" data-brief><i class="bd" aria-hidden="true"></i><img class="st" src="img/ab/tag-bakery.webp" alt="" width="648" height="328" loading="lazy" aria-hidden="true"><b data-i="cb-br">Brief</b><span data-i="cb-brt">Five minutes, and you get an exact price</span></a>
-   <a class="ro tg" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener"><i class="bd" aria-hidden="true"></i><img class="st" src="img/s-wink.webp" alt="" width="360" height="366" loading="lazy" aria-hidden="true"><b>Telegram</b><span>@cookiekiller_design</span></a>
-   <a class="ro ig" href="https://instagram.com/cookiekiller.design" target="_blank" rel="noopener"><i class="bd" aria-hidden="true"></i><img class="st" src="img/ld-monster.webp" alt="" width="506" height="605" loading="lazy" aria-hidden="true"><b>Instagram</b><span>@cookiekiller.design</span></a>
-   <a class="ro ml" href="mailto:cookiekiller.design@gmail.com"><i class="bd" aria-hidden="true"></i><img class="st" src="img/s-king.webp" alt="" width="360" height="336" loading="lazy" aria-hidden="true"><b data-i="cb-ml">Email</b><span id="cb-mail">cookiekiller.design@gmail.com</span></a>
+ <section class="fm" id="fm" aria-labelledby="fm-h">
+  <h1 id="fm-h"><span class="a" data-i="fm-a">FEED</span> <span class="b" data-i="fm-b">ME.</span></h1>
+  <div class="mo" aria-hidden="true"><div class="hd"><img class="ho" src="img/ab/monster.svg" alt="" width="506" height="605"><img class="up" src="img/ab/monster.svg" alt="" width="506" height="605" fetchpriority="high"><img class="jw" src="img/ab/monster.svg" alt="" width="506" height="605"></div></div>
+  <div class="fm-t">
+   <p class="fm-p" data-i="fm-p">Got a band or a brand? Throw me a brief, a link or one line. I answer within 48 hours, usually faster.</p>
+   <p class="fm-s"><span data-i="fm-s">Taking orders. My time now:</span> <time id="ct-clock">UTC+2</time></p>
   </div>
-  <p class="cb-s"><span data-i="cb-st">Taking orders. My time now:</span> <time id="ct-clock">UTC+2</time></p>
+  <div class="fm-c">
+   <a class="ca br" href="/#brief" data-brief><b data-i="fm-br">Brief</b><span data-i="fm-brt">Five minutes, and you get an exact price</span></a>
+   <a class="ca tg" href="https://t.me/cookiekiller_design" target="_blank" rel="noopener"><b>Telegram</b><span>@cookiekiller_design</span></a>
+   <a class="ca ig" href="https://instagram.com/cookiekiller.design" target="_blank" rel="noopener"><b>Instagram</b><span>@cookiekiller.design</span></a>
+   <a class="ca ml" href="mailto:cookiekiller.design@gmail.com"><b data-i="fm-ml">Email</b><span id="fm-mail">cookiekiller.design<wbr>@gmail.com</span></a>
+  </div>
  </section>
 </main>
 
@@ -210,7 +227,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 const $$ = s => [...document.querySelectorAll(s)];
 const RU = {'f-logos':'Логотипы групп',
  'skip':'К содержимому','n-work':'Работы','n-about':'Обо мне','n-prices':'Цены','n-labels':'Лейблам','n-blog':'Блог','n-contact':'Контакты','go':'Заказать',
- 'cb-h':'Есть группа или бренд? Пиши, где удобно. Отвечу за 48 часов, обычно быстрее.','cb-br':'Бриф','cb-brt':'Пять минут, и пришлю точную цену','cb-ml':'Почта','cb-st':'Беру заказы. У меня сейчас',
+ 'fm-a':'КОРМИ','fm-b':'МЕНЯ.','fm-p':'Есть группа или бренд? Кинь мне бриф, ссылку или одну строчку. Отвечу за 48 часов, обычно быстрее.','fm-s':'Беру заказы. У меня сейчас','fm-br':'Бриф','fm-brt':'Пять минут, и пришлю точную цену','fm-ml':'Почта',
  'copy':'© 2026 cookiekiller™ · Испечено, пока горят небеса','l1':'Конфиденциальность','l2':'Cookies','l3':'Условия'
 };
 const EN = {}; $$('[data-i]').forEach(el => { EN[el.dataset.i] = el.textContent; });
@@ -226,33 +243,36 @@ apply();
 }
 </script>
 <script>
-/* contacts: a live clock, bands that come in from the side the cursor came from, a sticker that follows it, an address that copies itself */
+/* contacts: he watches the cursor, every card he bites flies into his mouth as crumbs, the clock is live, the e-mail address copies itself */
 (() => {
- const box = document.getElementById('cb'), ru = document.documentElement.lang === 'ru';
+ const box = document.getElementById('fm'), head = box.querySelector('.hd'), jaw = box.querySelector('.jw'), ru = document.documentElement.lang === 'ru', calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
  const clock = document.getElementById('ct-clock'), f = new Intl.DateTimeFormat('en-GB', {hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Chisinau'});
  const tick = () => { clock.textContent = f.format(new Date()); }; tick(); setInterval(tick, 15000);
-
  const zoom = () => parseFloat(document.body.style.zoom) || 1, fit = () => box.style.setProperty('--vh', innerHeight / zoom() / 100 + 'px'); fit(); addEventListener('resize', fit);
 
- if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
-  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let row = null, x = 0, to = 0, v = 0, raf = 0;
-  const side = (r, y) => { const b = r.getBoundingClientRect(); r.style.setProperty('--o', y < b.top + b.height / 2 ? '0%' : '100%'); };
-  const put = () => { row.style.setProperty('--x', x.toFixed(1) + 'px'); row.style.setProperty('--r', Math.max(-24, Math.min(24, 8 + v * .6)).toFixed(1) + 'deg'); };
-  const run = () => { raf = 0; if (!row) return; v += ((to - x) * .16 - v) * .5; x += v; put(); if (Math.abs(to - x) > .4 || Math.abs(v) > .2) raf = requestAnimationFrame(run); };
-  box.querySelectorAll('.ro').forEach(r => {
-   /* the sticker keeps to the empty part of the line, so it never covers the word or the address */
-   const st = r.querySelector('.st'), at = e => { const z = zoom(), R = r.getBoundingClientRect(), T = [...r.querySelectorAll('b,span')].map(q => q.getBoundingClientRect()), half = st.offsetWidth * z * .56, end = document.documentElement.clientWidth;
-    const left = Math.min(...T.map(q => q.left)), right = Math.max(...T.map(q => q.right)), room = left > end - right ? [half, left - half - 16] : [right + half + 16, end - half];
-    return (Math.max(room[0], Math.min(room[1], e.clientX)) - R.left) / z; };
-   r.addEventListener('pointerenter', e => { row = r; side(r, e.clientY); x = to = at(e); v = 0; put(); });
-   r.addEventListener('pointermove', e => { to = at(e); if (calm) { x = to; put(); } else if (!raf) raf = requestAnimationFrame(run); });
-   r.addEventListener('pointerleave', e => { side(r, e.clientY); if (row === r) row = null; });
-  });
+ if (!calm) {
+  /* the head turns after the cursor, a little and softly */
+  let to = 0, x = 0, raf = 0;
+  const turn = () => { x += (to - x) * .09; head.style.setProperty('--ro', (-x * 5).toFixed(2) + 'deg'); head.style.setProperty('--mx', (x * 16).toFixed(1) + 'px'); raf = Math.abs(to - x) > .002 ? requestAnimationFrame(turn) : 0; };
+  if (matchMedia('(pointer:fine)').matches) addEventListener('pointermove', e => { to = e.clientX / innerWidth * 2 - 1; raf = raf || requestAnimationFrame(turn); }, {passive: true});
+
+  let last = 0;
+  const feed = card => {
+   if (performance.now() - last < 420) return; last = performance.now();
+   const z = zoom(), B = box.getBoundingClientRect(), C = card.getBoundingClientRect(), M = head.getBoundingClientRect(), colour = getComputedStyle(card).getPropertyValue('--b').trim(), k = colour.startsWith('linear') ? ['#ff3df5', '#ff6a72', '#ff9000'] : [colour];
+   const from = [(C.right - B.left) / z - 40, (C.top - B.top) / z + 20], mouth = [(M.left - B.left + M.width * .63) / z, (M.top - B.top + M.height * .7) / z];
+   for (let i = 0; i < 11; i++) { const c = document.createElement('i'), a = [from[0] + (Math.random() - .7) * 70, from[1] + Math.random() * 40], top = Math.min(a[1], mouth[1]) - 60 - Math.random() * 90, r = Math.random() * 700 - 350;
+    c.className = 'crumb'; c.style.cssText = `--z:${8 + Math.random() * 18}px;--k:${k[i % k.length]}`; box.append(c);
+    const at = (p, s, w) => `translate3d(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px,0) rotate(${w}deg) scale(${s})`;
+    c.animate([{transform: at(a, 1, 0), easing: 'cubic-bezier(.2,.6,.5,1)'}, {transform: at([(a[0] + mouth[0]) / 2, top], 1.1, r / 2), easing: 'cubic-bezier(.5,0,.9,.5)', offset: .5}, {transform: at(mouth, .4, r)}], {duration: 480 + Math.random() * 260, delay: i * 22, fill: 'backwards'}).finished.then(() => c.remove(), () => c.remove()); }
+   jaw.animate([1, 1.22, 1.24, .8, 1.14, .84, 1.08, 1].map((s, i) => ({transform: `scaleY(${s})`, offset: [0, .22, .46, .58, .69, .8, .9, 1][i]})), {duration: 1000, easing: 'ease-out'});
+  };
+  box.querySelectorAll('.ca').forEach(c => { c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') feed(c); }); c.addEventListener('focus', () => { if (c.matches(':focus-visible')) feed(c); }); });
+  addEventListener('click', e => { const c = e.target.closest && e.target.closest('#fm .ca'); if (c) feed(c); }, true);   // on the window, in the capture phase: the brief stops the click on its way down
  }
 
  /* not everyone has a mail app behind mailto:, so the address is copied as well */
- const mail = document.getElementById('cb-mail'), address = mail.textContent; let t = 0;
+ const mail = document.getElementById('fm-mail'), address = mail.textContent; let t = 0;
  box.querySelector('.ml').addEventListener('click', () => { navigator.clipboard && navigator.clipboard.writeText(address).then(() => { mail.textContent = ru ? 'Адрес скопирован' : 'Address copied'; clearTimeout(t); t = setTimeout(() => { mail.textContent = address; }, 2600); }, () => {}); });
 })();
 </script>
