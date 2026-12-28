@@ -127,11 +127,10 @@ html[lang=ru] .fm{--f:calc(var(--u)*27)}html[lang=ru] .fm h1 .b{top:calc(var(--t
 .mo img{position:absolute;inset:0;width:100%;height:100%}
 .up{clip-path:inset(0 0 28.7%)}.jw{clip-path:inset(71% 0 -40%);transform-origin:50% 71%}   /* the cut runs through the open mouth, the lower part stretches from it like a jaw */
 .ho{display:none}
-.fm-t{position:absolute;z-index:3;left:var(--pad);top:calc(var(--t) + var(--u)*35.6);width:min(29vw,21em)}
-.fm-p{font-size:clamp(19px,1.5vw,28px);font-weight:700;line-height:1.28;text-wrap:pretty}
-.fm-s{width:max-content;margin-top:calc(var(--u)*2.2);display:flex;align-items:center;gap:.45em;color:var(--black);font-size:clamp(16px,1.15vw,21px)}
-.fm-s::before{content:"";flex:none;width:10px;height:10px;margin-right:4px;border-radius:50%;background:var(--green)}
-.fm-s time{font-variant-numeric:tabular-nums}
+/* the lead: one sentence per line, as wide as the monster lets it, in the middle of the gap between FEED and the cards */
+.fm-t{position:absolute;z-index:3;left:var(--pad);top:calc(var(--t) + var(--f)*.79);height:calc(var(--u)*64.8 - var(--f)*.79);width:calc(50% - var(--pad) - var(--u)*13);display:flex;align-items:center;container-type:inline-size}
+.fm-p{font-size:clamp(18px,min(calc(var(--u)*3.3),4.65cqi),32px);font-weight:700;line-height:1.3;text-wrap:balance}
+.fm-p span{display:block}
 /* the bites: edge to edge like the buttons in the footer; a mask takes four round bites out of the top right corner, --bite is how greedy he is */
 .fm-c{position:relative;z-index:4;grid-row:2;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1.02fr) minmax(0,1.16fr) minmax(0,1.06fr)}
 .ca{--e:100%;--d:-1;position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:calc(var(--u)*.7);min-height:calc(var(--u)*20);padding:calc(var(--u)*2.2) calc(var(--u)*2.6);border-radius:calc(var(--u)*3);background:var(--b);color:var(--w,var(--white));transition:--bite .4s steps(3),translate .5s var(--e-pop);-webkit-tap-highlight-color:transparent;
@@ -163,8 +162,8 @@ html[lang=ru] .fm{--f:calc(var(--u)*27)}html[lang=ru] .fm h1 .b{top:calc(var(--t
  .ca{min-height:var(--c);padding:10px 14px;border-radius:20px;gap:3px}.ca:nth-child(even){--e:0%;--d:1;align-items:flex-end;text-align:right}.ca:nth-child(even) b{margin-right:.13em}.ca:nth-child(n+3){--bite:.8}
  .ca b,.br b{font-size:clamp(28px,8.5vw,72px)}
  .ca span{font-size:clamp(12.5px,3.6vw,22px);line-height:1.12}
- .fm{display:flex;flex-direction:column}.fm-c{order:1}.fm-t{order:2;position:static;width:auto;height:38px;display:flex;align-items:flex-end;justify-content:center}
- .fm-p{font-size:clamp(15px,4vw,24px);line-height:1.2}.fm-p span:first-child,.fm-s{display:none}
+ .fm{display:flex;flex-direction:column}.fm-c{order:1}.fm-t{order:2;position:static;width:auto;height:38px;container-type:normal;align-items:flex-end;justify-content:center}
+ .fm-p{font-size:clamp(15px,4vw,24px);line-height:1.2}.fm-p span:not(:last-child){display:none}
  .oven{margin-top:calc(88px + var(--s-5))}
 }
 @media(max-width:999px) and (max-height:590px){.fm-t{visibility:hidden}}
@@ -209,8 +208,7 @@ html[lang=ru] .fm{--f:calc(var(--u)*27)}html[lang=ru] .fm h1 .b{top:calc(var(--t
   <h1 id="fm-h"><span class="a" data-i="fm-a">FEED</span> <span class="b" data-i="fm-b">ME.</span></h1>
   <div class="mo" aria-hidden="true"><div class="hd"><img class="ho" src="img/ab/monster.svg" alt="" width="506" height="605"><img class="up" src="img/ab/monster.svg" alt="" width="506" height="605" fetchpriority="high"><img class="jw" src="img/ab/monster.svg" alt="" width="506" height="605"></div></div>
   <div class="fm-t">
-   <p class="fm-p"><span data-i="fm-p">Got a band or a brand? Throw me a brief, a link or one line.</span> <span data-i="fm-q">I answer within 48 hours, usually faster.</span></p>
-   <p class="fm-s"><span data-i="fm-s">Taking orders. My time now:</span> <time id="ct-clock">UTC+2</time></p>
+   <p class="fm-p"><span data-i="fm-o">Got a band or a brand?</span> <span data-i="fm-p">Throw me a brief, a link or one line.</span> <span data-i="fm-q">I answer within 48 hours, usually faster.</span></p>
   </div>
   <div class="fm-c">
    <a class="ca br" href="/#brief" data-brief><b data-i="fm-br">Brief</b><span data-i="fm-brt">Five minutes, and you get an exact price</span></a>
@@ -240,7 +238,7 @@ html[lang=ru] .fm{--f:calc(var(--u)*27)}html[lang=ru] .fm h1 .b{top:calc(var(--t
 const $$ = s => [...document.querySelectorAll(s)];
 const RU = {'f-logos':'Логотипы групп',
  'skip':'К содержимому','n-work':'Работы','n-about':'Обо мне','n-prices':'Цены','n-labels':'Лейблам','n-blog':'Блог','n-contact':'Контакты','go':'Заказать',
- 'fm-a':'КОРМИ','fm-b':'МЕНЯ.','fm-p':'Есть группа или бренд? Кинь мне бриф, ссылку или одну строчку.','fm-q':'Отвечу за 48 часов, обычно быстрее.','fm-s':'Беру заказы. У меня сейчас','fm-br':'Бриф','fm-brt':'Пять минут, и пришлю цену','fm-ml':'Почта',
+ 'fm-a':'КОРМИ','fm-b':'МЕНЯ.','fm-o':'Есть группа или бренд?','fm-p':'Кинь мне бриф, ссылку или одну строчку.','fm-q':'Отвечу за 48 часов, обычно быстрее.','fm-br':'Бриф','fm-brt':'Пять минут, и пришлю цену','fm-ml':'Почта',
  'copy':'© 2026 cookiekiller™ · Испечено, пока горят небеса','l1':'Конфиденциальность','l2':'Cookies','l3':'Условия'
 };
 const EN = {}; $$('[data-i]').forEach(el => { EN[el.dataset.i] = el.textContent; });
@@ -256,11 +254,9 @@ apply();
 }
 </script>
 <script>
-/* contacts: he watches the cursor, every card he bites flies into his mouth as crumbs, the clock is live, the e-mail address copies itself */
+/* contacts: he watches the cursor, every card he bites flies into his mouth as crumbs, the e-mail address copies itself */
 (() => {
  const box = document.getElementById('fm'), head = box.querySelector('.hd'), jaw = box.querySelector('.jw'), ru = document.documentElement.lang === 'ru', calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
- const clock = document.getElementById('ct-clock'), f = new Intl.DateTimeFormat('en-GB', {hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Chisinau'});
- const tick = () => { clock.textContent = f.format(new Date()); }; tick(); setInterval(tick, 15000);
  const zoom = () => parseFloat(document.body.style.zoom) || 1, fit = () => box.style.setProperty('--vh', innerHeight / zoom() / 100 + 'px'); fit(); addEventListener('resize', fit);
 
  if (!calm) {
