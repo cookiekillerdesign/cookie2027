@@ -18,12 +18,12 @@
  /* ---------- words ---------- */
  const W = {
   en:{h:'Start a <em>project</em>', lead:'Five minutes. I answer with scope, date and price, usually within a day, 48 hours at most. 50% up front, 50% when you approve. All files and rights are yours.', who:'Who is it for?', what:'What do you need?', whatS:'pick any', when:'When is the release or show?', date:'Exact date, if there is one', bud:'Budget', music:'Link to the music, Instagram or website', src:'Where did you find me?', opt:'optional',
-   about:'Band name, genre, references you like and hate', name:'Your name', contact:'Email or Telegram', send:'Send the brief', tg:'Telegram', copy:'Send in Telegram',
-   needWhat:'Pick at least one thing you need.', needName:'How should I call you?', needContact:'I need an email or a Telegram handle to answer.', baked:'BAKED.', done:'Your mail app opened with the brief. Press send there - and it’s in the oven. Rather chat?', inTg:'Telegram is open, your brief is already in the message box - press send there.', copied:'The brief is long, so it is copied too: paste it into the chat.',
+   about:'Band name, genre, references you like and hate', name:'Your name', contact:'Email or Telegram', send:'Send the brief', tg:'Telegram',
+   needWhat:'Pick at least one thing you need.', needName:'How should I call you?', needContact:'I need an email or a Telegram handle to answer.', badMail:'This email doesn’t look right. It should be like name@band.com.', badNick:'A Telegram handle is @ and 4 to 32 letters, digits or _.', badOdd:'I need an email like name@band.com or a Telegram handle like @band.', askNick:'Is it your Telegram? Then with the @.', askTypo:'Looks like a typo in the email.', noMail:'This address can’t receive mail: check the part after the @.', fix:'Use', baked:'BAKED.', done:'Your mail app opened with the brief. Press send there - and it’s in the oven. Rather chat?', inTg:'Telegram is open, your brief is already in the message box - press send there.', copied:'The brief is long, so it is copied too: paste it into the chat.',
    tabs:['Privacy', 'Cookies', 'Terms'], radio:'Cursed Radio', onAir:'ON AIR · SPOTIFY', close:'Close', heat:'Heat'},
   ru:{h:'Начать <em>проект</em>', lead:'Пять минут. Отвечу объёмом, сроком и ценой, обычно за сутки, максимум за 48 часов. 50% вперёд, 50% - когда работа подтверждена. Все файлы и права твои.', who:'Для кого?', what:'Что нужно?', whatS:'можно несколько', when:'Когда релиз или концерт?', date:'Точная дата, если есть', bud:'Бюджет', music:'Ссылка на музыку, Instagram или сайт', src:'Откуда узнал обо мне?', opt:'по желанию',
-   about:'Название, жанр, референсы: что нравится и что бесит', name:'Как тебя зовут', contact:'Почта или Telegram', send:'Отправить бриф', tg:'Telegram', copy:'Отправить в Telegram',
-   needWhat:'Выбери хотя бы одно, что нужно.', needName:'Как к тебе обращаться?', needContact:'Нужна почта или Telegram, чтобы ответить.', baked:'ИСПЕЧЕНО.', done:'Открылась почта с брифом. Нажми «отправить» - и он в печи. Удобнее в чате?', inTg:'Telegram открыт, бриф уже в поле сообщения - нажми там «отправить».', copied:'Бриф длинный, поэтому он ещё и скопирован: вставь его в чат.',
+   about:'Название, жанр, референсы: что нравится и что бесит', name:'Как тебя зовут', contact:'Почта или Telegram', send:'Отправить бриф', tg:'Telegram',
+   needWhat:'Выбери хотя бы одно, что нужно.', needName:'Как к тебе обращаться?', needContact:'Нужна почта или Telegram, чтобы ответить.', badMail:'С почтой что-то не так. Нужно как name@band.com.', badNick:'Ник в Telegram - это @ и от 4 до 32 латинских букв, цифр или _.', badOdd:'Нужна почта вроде name@band.com или ник в Telegram вроде @band.', askNick:'Это ник в Telegram? Тогда с @.', askTypo:'Похоже на опечатку в почте.', noMail:'На этот адрес письма не дойдут: проверь то, что после @.', fix:'Исправить на', baked:'ИСПЕЧЕНО.', done:'Открылась почта с брифом. Нажми «отправить» - и он в печи. Удобнее в чате?', inTg:'Telegram открыт, бриф уже в поле сообщения - нажми там «отправить».', copied:'Бриф длинный, поэтому он ещё и скопирован: вставь его в чат.',
    tabs:['Конфиденциальность', 'Cookies', 'Условия'], radio:'Cursed Radio', onAir:'В ЭФИРЕ · SPOTIFY', close:'Закрыть', heat:'Жар'},
  };
  const t = k => W[ru() ? 'ru' : 'en'][k];
@@ -79,12 +79,13 @@
    <label class="sh-f" style="--d:7"><textarea name="about" rows="3" maxlength="3300" enterkeyhint="enter" autocapitalize="sentences">${esc(keep.about || '')}</textarea><span>${t('about')}</span></label>
    <label class="sh-f" style="--d:8"><input name="music" type="text" inputmode="url" autocapitalize="off" spellcheck="false" enterkeyhint="next" maxlength="300" value="${esc(keep.music || '')}"><span>${t('music')}</span></label>
    <label class="sh-f" style="--d:8"><input name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" value="${esc(keep.name || '')}"><span>${t('name')}</span></label>
-   <label class="sh-f" style="--d:9"><input name="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" value="${esc(keep.contact || '')}"><span>${t('contact')}</span></label>
+   <label class="sh-f" style="--d:9"><input name="contact" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" maxlength="200" aria-describedby="sh-fe" value="${esc(keep.contact || '')}"><span>${t('contact')}</span></label>
+   <p class="sh-fe" id="sh-fe" role="alert" hidden></p>
    <input class="sh-hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></fieldset>
    ${q('src', 8, t('src'), false, t('opt'))}
    <p class="sh-err" role="alert" style="--d:10"></p>
    <p class="sh-consent" style="--d:11">${ru() ? 'Данные нужны, чтобы ответить тебе и подготовить предложение. Подробности - в <a href="/ru/privacy" data-legal="privacy">политике конфиденциальности</a>. Черновик сохраняется в твоём браузере.' : 'I use your details to answer you and prepare an offer. More in the <a href="/privacy" data-legal="privacy">privacy policy</a>. The draft is kept in your browser.'}</p>
-   <div class="sh-send" style="--d:11"><button class="sh-btn go" type="submit"><span>${t('send')} →</span></button><button class="sh-btn tg" type="button" data-sh-copy aria-label="${t('copy')}"><span class="l">${t('copy')}</span><span class="s">Telegram</span>${TG_SVG}</button></div>
+   <div class="sh-send" style="--d:11"><button class="sh-btn go" type="submit"><span>${t('send')} →</span></button></div>
   </form>
   <div class="sh-done" role="status" tabindex="-1"><button class="sh-done-x" type="button" data-sh-close aria-label="${t('close')}">✕</button><div class="sh-done-in">
    <div class="rc-wrap"><div class="rc-slot" aria-hidden="true"></div><div class="rc-clip"><article class="rc">
@@ -172,7 +173,7 @@
    setTimeout(() => TOUCH ? legal.focus({preventScroll:true}) : sel.focus({preventScroll:true}), 400);
   };
   if (window.CK_LEGAL) show();
-  else { const s = document.createElement('script'); s.src = 'js/legal.js?v=20261227h'; s.onload = show; s.onerror = () => { location.href = (ru() ? '/ru/' : '/') + key; }; document.head.append(s); }
+  else { const s = document.createElement('script'); s.src = 'js/legal.js?v=20261228a'; s.onload = show; s.onerror = () => { location.href = (ru() ? '/ru/' : '/') + key; }; document.head.append(s); }
  };
  const closeAll = quiet => {
   const was = current; current = null;
@@ -193,17 +194,24 @@
   const text = about => [R ? 'БРИФ · cookiekiller™' : 'BRIEF · cookiekiller™', say(rows), about, say(end)].filter(Boolean).join('\n\n');
   return {f, what, text: text(v('about')), short: n => text(v('about').slice(0, n) + (v('about').length > n ? '…' : ''))};
  };
+ /* the contact is checked by the same rule as on the server (js/contact.js). A likely typo is offered as a one-tap correction; pressing Send again keeps it as typed. */
+ const WHY = {empty: 'needContact', mail: 'badMail', at: 'badNick', odd: 'badOdd', nick: 'askNick', typo: 'askTypo', nomail: 'noMail'};
+ let insist = '', refused = '';   // the typo the visitor confirmed; the address the server turned down
+ const contactOf = () => { const raw = $('[name=contact]', brief).value.trim(), c = window.CKcontact ? CKcontact(raw) : raw.length < 4 ? {why: 'empty'} : {value: raw};
+  return refused && raw === refused ? {why: 'nomail'} : c.why === 'typo' && raw === insist ? {value: c.value} : c; };
+ const contactSay = c => { const p = $('#sh-fe', brief), bad = !!c.why; p.hidden = !bad; $('[name=contact]', brief).closest('.sh-f').classList.toggle('bad', bad); $('[name=contact]', brief).setAttribute('aria-invalid', bad);
+  p.innerHTML = bad ? `${esc(t(WHY[c.why] || 'badMail'))}${c.fix ? ` <button type="button" data-fix="${esc(c.fix)}">${esc(t('fix'))} ${esc(c.fix)}</button>` : ''}` : ''; };
  /* what is missing, in the order of the form: one plain sentence and the cursor in the right place */
- const gaps = () => { const {f} = briefText(), v = k => String(f.get(k) || '').trim(); return [!f.getAll('what').length && 'needWhat', !v('name') && 'needName', v('contact').length < 4 && 'needContact'].filter(Boolean); };
+ const gaps = () => { const {f} = briefText(), v = k => String(f.get(k) || '').trim(); return [!f.getAll('what').length && 'needWhat', !v('name') && 'needName', WHY[contactOf().why]].filter(Boolean); };
  const valid = () => {
   const g = gaps(), er = $('.sh-err', brief);
-  $('[name=name]', brief).closest('.sh-f').classList.toggle('bad', g.includes('needName')); $('[name=contact]', brief).closest('.sh-f').classList.toggle('bad', g.includes('needContact'));
+  $('[name=name]', brief).closest('.sh-f').classList.toggle('bad', g.includes('needName')); const c = contactOf(); contactSay(c); if (c.why === 'typo') insist = $('[name=contact]', brief).value.trim();
   er.textContent = g.map(t).join(' ');
   $('[name=what]', brief).closest('fieldset').classList.toggle('bad', g.includes('needWhat'));
   if (g.length) { 
    toast(t(g[0]), true);   // on a phone the message under the form is off the screen: say it at the top too
    brief.classList.remove('shake'); void brief.offsetWidth; brief.classList.add('shake'); navigator.vibrate && navigator.vibrate([10, 40, 10]);
-   $({needWhat: '[name=what]', needName: '[name=name]', needContact: '[name=contact]'}[g[0]], brief).focus(); }
+   $({needWhat: '[name=what]', needName: '[name=name]'}[g[0]] || '[name=contact]', brief).focus(); }
   return !g.length;
  };
  const rain = () => {
@@ -220,7 +228,11 @@
    $('[data-rc=rows]', d).innerHTML = rows.filter(r => String(r[1] || '').trim()).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(String(v).trim().slice(0, 80))}</dd></div>`).join(''); } d.classList.add('on'); rain(); navigator.vibrate && navigator.vibrate([12, 60, 24]); setTimeout(() => d.focus({preventScroll:true}), 700); };
  brief.addEventListener('change', heat);
  const recheck = () => { if ($('.sh-err', brief).textContent && !gaps().length) { $('.sh-err', brief).textContent = ''; $$('.bad', brief).forEach(x => x.classList.remove('bad')); } };
- brief.addEventListener('input', e => { heat(); filled(); recheck(); const fm = e.target.form; if (fm) draft.save(fm); });
+ /* leaving the field checks it at once; while typing only a shown message can go away */
+ brief.addEventListener('focusout', e => { if (e.target.name === 'contact' && e.target.value.trim()) contactSay(contactOf()); });
+ brief.addEventListener('mousedown', e => { if (e.target.closest('[data-fix]')) e.preventDefault(); });   // the cursor stays in the field, otherwise leaving it redraws the button under the finger
+ brief.addEventListener('click', e => { const b = e.target.closest('[data-fix]'); if (!b) return; const i = $('[name=contact]', brief); i.value = b.dataset.fix; i.dispatchEvent(new Event('input', {bubbles: true})); i.focus(); });
+ brief.addEventListener('input', e => { if (e.target.name === 'contact' && !$('#sh-fe', brief).hidden) { const c = contactOf(); if (!c.why) contactSay(c); } heat(); filled(); recheck(); const fm = e.target.form; if (fm) draft.save(fm); });
  brief.addEventListener('change', e => { recheck(); const fm = e.target.form; if (fm) draft.save(fm); });
  brief.addEventListener('submit', e => {
   e.preventDefault(); if (!valid()) return;
@@ -232,7 +244,7 @@
    window.CKtrack && CKtrack('brief_fail', 'brief ' + (navigator.onLine === false ? 'offline' : why || 'error'));
    err.innerHTML = `<b>${offline ? (ru() ? 'Отправить отсюда не вышло.' : 'Can’t send from here right now.') : (ru() ? 'Бриф не дошёл.' : 'The brief didn’t go through.')}</b> ${ru() ? 'Всё, что ты ввёл, сохранено. Выбери другой путь:' : 'Everything you typed is saved. Pick another way:'}
     <span class="sh-alt"><button type="button" class="sh-alt-tg" data-sh-copy>${ru() ? 'Отправить в Telegram' : 'Send in Telegram'}</button><a href="${esc(href)}">${ru() ? 'Отправить почтой' : 'Send by email'}</a></span>`;
-   err.scrollIntoView({block: 'nearest', behavior: 'smooth'}); navigator.vibrate && navigator.vibrate([10, 40, 10]);
+   err.scrollIntoView({block: 'center', behavior: RM ? 'auto' : 'smooth'}); navigator.vibrate && navigator.vibrate([10, 40, 10]);
   };
   err.textContent = '';
   if (!(window.CK_SB && CK_SB.on)) return fail(true, 'off');
@@ -241,8 +253,9 @@
   /* date, music and source travel inside the text, so the briefs table stays as it is */
   const x = k => String(f.get(k) || '').trim(), extra = [['Release / show date', x('date')], ['Music', x('music')], ['Found me', x('src')], ['Page', location.pathname], ['Campaign', new URLSearchParams(location.search).get('utm_source') || '']].filter(r => r[1]).map(r => r.join(': ')).join('\n');
   Promise.race([CK_SB.brief({ hp: x('website'), who: x('who'), what: f.getAll('what').map(String), when: x('date') || x('when'), budget: x('budget'),
-   about: `${x('about').slice(0, 3300)}\n\n${extra}`.trim().slice(0, 4000), name: String(f.get('name')).trim().slice(0, 120), contact: String(f.get('contact')).trim().slice(0, 200), lang: ru() ? 'ru' : 'en' }).catch(() => false), timeout])
+   about: `${x('about').slice(0, 3300)}\n\n${extra}`.trim().slice(0, 4000), name: String(f.get('name')).trim().slice(0, 120), contact: contactOf().value || String(f.get('contact')).trim().slice(0, 200), lang: ru() ? 'ru' : 'en' }).catch(() => false), timeout])
    .then(ok => { btn.disabled = false; btn.removeAttribute('aria-busy');
+    if (ok && ok.why) { refused = ok.why === 'nomail' ? String(f.get('contact')).trim() : ''; const c = {why: ok.why}; contactSay(c); err.textContent = t(WHY[c.why] || 'badMail'); toast(err.textContent, true); return $('[name=contact]', brief).focus(); }
     if (ok !== true) return fail(false, ok || 'error');
     stepDue = false;
     $('.sh-done p', brief).textContent = ru() ? 'Бриф у меня. Обычно отвечаю за сутки, максимум за 48 часов: объём, срок и цена. Горит? Напиши в Telegram.' : 'The brief is with me. I usually answer within a day, 48 hours at most: scope, date and price. On fire? Write in Telegram.';

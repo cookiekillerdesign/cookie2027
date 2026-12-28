@@ -48,12 +48,12 @@ window.CK_SB = {
   if (C.on) (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => load(), {timeout: 3000});   // refresh quietly after the page settles
   return { cached: () => mem, get: load };
  })();
- /* a lead from the site (brief or audit request); resolves true/false, never throws.
+ /* a lead from the site (brief or audit request); resolves true/false, or {why} when the server says the contact is wrong; never throws.
     First our own endpoint: it saves the lead and pings Telegram. If it is unreachable, the lead goes straight to the database. */
  C.brief = async b => {
   try {
    const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b), signal: until(8000) });
-   if (r.ok) return true; if (r.status === 400) return false;
+   if (r.ok) return true; if (r.status === 400) return false; if (r.status === 422) return { why: (await r.json().catch(() => ({}))).why || 'mail' };
   } catch (e) {}
   try {
    if (!C.on || b.hp) return false;

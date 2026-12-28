@@ -2,7 +2,7 @@
    Used by api/blog.js and api/pages.js. */
 const {SITE} = require('./_site');
 const md = require('../js/md.js'), {esc, lean} = md;
-const V = '20261227h';
+const V = '20261228a';
 
 const W = {
  en: {skip: 'Skip to content', nav: ['Work', 'About', 'Prices', 'For labels', 'Blog', 'Contacts'], go: 'Let’s Work', lang: 'Переключить на русский', home: 'Home', blog: 'Blog',
@@ -101,6 +101,7 @@ ${o.main}
 <script>{const z=()=>{const w=document.documentElement.clientWidth;document.body.style.zoom=w>1920?(w/1920).toFixed(4):''};z();addEventListener('resize',z)}</script>
 <script src="js/lenis.min.js?v=20261207a"></script>
 <script src="js/fx.js?v=${V}"></script>
+<script src="js/contact.js?v=${V}"></script>
 <script src="js/sb.js?v=${V}"></script>
 <script src="js/shell.js?v=${V}"></script>
 <script src="js/mobile.js?v=20261207b" defer></script>

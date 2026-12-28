@@ -396,8 +396,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .lb h1{transform:none!important}
 .lb h1>span,.lb h1>em{display:block;transform:skewX(-12deg) scaleY(.98);transform-origin:0 100%}
 </style>
-<link rel="stylesheet" href="css/fx.css?v=20261227h">
-<link rel="stylesheet" href="css/shell.css?v=20261227h">
+<link rel="stylesheet" href="css/fx.css?v=20261228a">
+<link rel="stylesheet" href="css/shell.css?v=20261228a">
 <script>try{if(sessionStorage.getItem('ck-t'))document.documentElement.classList.add('ck-in')}catch(e){}</script>
 <style>/* Figma 48:4591: Anton is Regular only - no faux bold; buttons sit edge to edge */
 .oven .foot,.oven .foot *,.oven .btn,.oven .btn span,.oven h2{font-weight:400!important}
@@ -533,8 +533,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (min-width:641px) and (max-width:780px){.lb-cta a{flex:1 1 100%;justify-content:center}}   /* too narrow for both in a row */
 @media (prefers-reduced-motion:reduce){.lb [data-rv]{opacity:1;translate:none;animation:none}}
 </style>
-<link rel="stylesheet" href="css/mobile.css?v=20261227h">
-<link rel="stylesheet" href="css/a11y.css?v=20261227h">
+<link rel="stylesheet" href="css/mobile.css?v=20261228a">
+<link rel="stylesheet" href="css/a11y.css?v=20261228a">
 <style>
 /* rhythm (site scale, css/fx.css): hero → chapters → footer */
 .lb{padding-top:var(--s-top)!important;padding-bottom:var(--s-8)!important}
@@ -1017,10 +1017,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <script>{const z=()=>{const w=document.documentElement.clientWidth;document.body.style.zoom=w>1920?(w/1920).toFixed(4):''};z();addEventListener('resize',z)}</script>
 <script src="js/lenis.min.js?v=20261207a"></script>
-<script src="js/fx.js?v=20261227h"></script>
-<script src="js/sb.js?v=20261227h"></script>
-<script src="js/proof.js?v=20261227h" defer></script>
-<script src="js/shell.js?v=20261227h"></script>
+<script src="js/fx.js?v=20261228a"></script>
+<script src="js/contact.js?v=20261228a"></script>
+<script src="js/sb.js?v=20261228a"></script>
+<script src="js/proof.js?v=20261228a" defer></script>
+<script src="js/shell.js?v=20261228a"></script>
 <script src="js/mobile.js?v=20261207b" defer></script>
 <script>
 'use strict';
@@ -1043,7 +1044,7 @@ const RU = {'f-logos':'Логотипы групп',
  'q9h':'За дизайн отвечает один человек','q9p':'У брифов, сроков и качества один ответственный.','q9f':'За дизайн не отвечает никто: менеджер лейбла бегает за пятью фрилансерами.',
  'q10h':'Сайты артистов актуальны','q10p':'Последний релиз, даты тура и мерч на странице, куда приходят фанаты.','q10f':'На сайте прошлый год: фанаты уходят на страницу-визитку из био.',
  'au-pv':'Контакт нужен только для аудита и предложения. Подробности - в <a href="/ru/privacy" data-legal="privacy">политике конфиденциальности</a>.',
- 'au-h':'Бесплатный аудит за 48 часов','au-p':'Я пройдусь по каждому артисту ростера и пришлю письменный список: что ломается, во что это обходится и что чинить первым. Без созвонов и обязательств.','au-l':'Название лейбла или ссылка','au-ph':'Название лейбла или ссылка на Spotify / Instagram','au-c':'Почта или Telegram','au-cp':'Почта или Telegram для ответа','au-need':'Впиши название лейбла и контакт, куда прислать аудит.','au-wait':'Отправляю…','au-sent':'Заявка у меня. Аудит пришлю в течение 48 часов.','au-fail':'Не отправилось. Текст заявки скопирован, вставь его в Telegram.','au-go':'Запросить аудит',
+ 'au-h':'Бесплатный аудит за 48 часов','au-p':'Я пройдусь по каждому артисту ростера и пришлю письменный список: что ломается, во что это обходится и что чинить первым. Без созвонов и обязательств.','au-l':'Название лейбла или ссылка','au-ph':'Название лейбла или ссылка на Spotify / Instagram','au-c':'Почта или Telegram','au-cp':'Почта или Telegram для ответа','au-need':'Впиши название лейбла и контакт, куда прислать аудит.','au-bad':'Проверь контакт: нужна почта вроде name@label.com или ник в Telegram вроде @label.','au-typo':'Похоже на опечатку в почте. Может, ','au-wait':'Отправляю…','au-sent':'Заявка у меня. Аудит пришлю в течение 48 часов.','au-fail':'Не отправилось. Текст заявки скопирован, вставь его в Telegram.','au-go':'Запросить аудит',
  'g-h':'ЧТО ВЫ ПОЛУЧАЕТЕ','g-p':'На каждое «нет» выше есть файл, который это чинит. Настоящие форматы под каждую площадку.',
  'fx-k1':'чинит 01','fx-k2':'чинит 03','fx-k3':'чинит 02','fx-k4':'чинит 04','fx-k5':'чинит 05','fx-k6':'чинит 08',
  'fx1':'Логотип в любом размере','fx1p':'Леттеринг и сигил, которые читаются и на аватарке 40 px, и на 6-метровом бэкдропе.',
@@ -1089,7 +1090,7 @@ const RU = {'f-logos':'Логотипы групп',
 const EN = {}; $$('[data-i]').forEach(el => { EN[el.dataset.i] = el.hasAttribute('data-html') ? el.innerHTML : el.textContent; });
 const LANG = document.documentElement.dataset.loc === 'ru' ? 'ru' : 'en';   // the address decides: /ru/… is Russian (api/ru.js), everything else is English
 const lb = document.getElementById('lang');
-const EX = {'ex-x':'Hide','pl-inc':'included','pl-ret':'the retainer','pl-d1':'day','pl-dn':'days','pl-m1':'month','pl-mn':'months','pl-part':'part of the roster','pl-t1':'About','pl-t2':'One-off, or about','pl-t3':'on the retainer.','pl-msg':'My fix plan from the roster check-up:','pl-cp':'Link copied','au-ph':'Label name or a Spotify / Instagram link','au-cp':'Email or Telegram for the answer','au-need':'Add the label name and a contact for the audit.','au-wait':'Sending…','au-sent':'Got it. The audit lands in your inbox within 48 hours.','au-fail':'It did not go through. The request is copied, paste it in Telegram.','ck-t0':'Answer the questions','ck-s0':'Your score and what to fix first appear here.','ck-tp':'so far','ck-t1':'Strong roster','ck-t2':'Solid, with leaks','ck-t3':'Fans are scrolling past','ck-s1':'places where attention leaks. Fix these first:','ck-s2':'Nothing leaks so far. The audit will still find details.','ck-need':'Add the label name or a link first.','ck-ok':'Request copied. Paste it in Telegram.'};
+const EX = {'ex-x':'Hide','pl-inc':'included','pl-ret':'the retainer','pl-d1':'day','pl-dn':'days','pl-m1':'month','pl-mn':'months','pl-part':'part of the roster','pl-t1':'About','pl-t2':'One-off, or about','pl-t3':'on the retainer.','pl-msg':'My fix plan from the roster check-up:','pl-cp':'Link copied','au-ph':'Label name or a Spotify / Instagram link','au-cp':'Email or Telegram for the answer','au-need':'Add the label name and a contact for the audit.','au-bad':'Check the contact: an email like name@label.com or a Telegram handle like @label.','au-typo':'Looks like a typo in the email. Maybe ','au-wait':'Sending…','au-sent':'Got it. The audit lands in your inbox within 48 hours.','au-fail':'It did not go through. The request is copied, paste it in Telegram.','ck-t0':'Answer the questions','ck-s0':'Your score and what to fix first appear here.','ck-tp':'so far','ck-t1':'Strong roster','ck-t2':'Solid, with leaks','ck-t3':'Fans are scrolling past','ck-s1':'places where attention leaks. Fix these first:','ck-s2':'Nothing leaks so far. The audit will still find details.','ck-need':'Add the label name or a link first.','ck-ok':'Request copied. Paste it in Telegram.'};
 Object.keys(EX).forEach(k => { if (EN[k] == null) EN[k] = EX[k]; });
 const T = k => (LANG === 'ru' ? RU : EN)[k] || EN[k] || '';
 const apply = () => {
@@ -1157,9 +1158,10 @@ document.getElementById('ck-send').addEventListener('click', () => { const i = d
 document.getElementById('ck-share').addEventListener('click', async e => { const u = `${location.origin + location.pathname}?ck=${ans.map(a => a || '-').join('')}#ck`; try { await navigator.clipboard.writeText(u); } catch (x) {} flash(e.currentTarget, 'pl-cp'); });
 /* the audit request is a real lead: it lands in the same inbox as a brief. Telegram is only the way out when sending fails. */
 document.getElementById('ck-go').addEventListener('click', async e => {
- const inp = document.getElementById('ck-in'), ct = document.getElementById('ck-ct'), msg = document.getElementById('ck-msg'), b = e.currentTarget, l = inp.value.trim(), c = ct.value.trim();
- inp.toggleAttribute('aria-invalid', !l); ct.toggleAttribute('aria-invalid', c.length < 4);
- if (!l || c.length < 4) { msg.textContent = T('au-need'); (l ? ct : inp).focus(); return; }
+ const inp = document.getElementById('ck-in'), ct = document.getElementById('ck-ct'), msg = document.getElementById('ck-msg'), b = e.currentTarget, l = inp.value.trim(), c = ct.value.trim(), k = window.CKcontact ? CKcontact(c) : c.length < 4 ? {why: 'empty'} : {value: c}, typo = k.why === 'typo' && ct.dataset.sure !== c, bad = !k.value || typo;
+ inp.toggleAttribute('aria-invalid', !l); ct.toggleAttribute('aria-invalid', bad);
+ if (typo) ct.dataset.sure = c;   // pressed again: the address stays as typed
+ if (!l || bad) { msg.textContent = !l || k.why === 'empty' ? T('au-need') : typo ? T('au-typo') + k.fix + '?' : T('au-bad'); (l ? ct : inp).focus(); return; }
  const done = ans.filter(Boolean).length, sc = ans.reduce((t, a) => t + (a ? VAL[a] : 0), 0);
  const about = `Free roster audit
 Label: ${l}${done ? `
@@ -1167,8 +1169,9 @@ Self-check: ${sc}/10
 
 ${planText()}` : ''}`;
  b.disabled = true; msg.textContent = T('au-wait');
- const ok = window.CK_SB && await CK_SB.brief({who: 'labels', what: ['audit'], when: '', budget: '', about, name: l, contact: c, lang: LANG});
- b.disabled = false; msg.textContent = T(ok ? 'au-sent' : 'au-fail');
+ const ok = window.CK_SB && await CK_SB.brief({who: 'labels', what: ['audit'], when: '', budget: '', about, name: l, contact: k.value, lang: LANG});
+ b.disabled = false; if (ok && ok.why) { msg.textContent = T('au-bad'); ct.toggleAttribute('aria-invalid', true); ct.focus(); return; }
+ msg.textContent = T(ok ? 'au-sent' : 'au-fail');
  if (ok) { window.CKtrack && CKtrack('lead', 'audit'); inp.value = ct.value = ''; return; }
  window.CKtrack && CKtrack('brief_fail', 'audit ' + (navigator.onLine === false ? 'offline' : 'error'));
  try { await navigator.clipboard.writeText(`${about}
@@ -1182,6 +1185,6 @@ const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting
 $$('[data-rv=""]').forEach(el => io.observe(el));
 }
 </script>
-<script src="js/track.js?v=20261227h" defer></script>
+<script src="js/track.js?v=20261228a" defer></script>
 </body>
 </html>
