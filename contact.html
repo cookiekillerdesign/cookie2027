@@ -111,22 +111,23 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <link rel="stylesheet" href="css/a11y.css?v=20261227h">
 <style>
 /* ── FEED ME ── the hungry one from the footer sits here. His head hangs from the top edge between the two words: FEED is behind him, ME. is in front.
-   Below are four bites: the way to write to me. Everything is measured in --u, one hundredth of the stage height, so the picture keeps its composition;
+   Below are four bites: the way to write to me. The picture starts at --t, a clear gap under the header, and everything in it is measured in --u,
+   so the composition holds in any window and still fits the first screen;
    --vh = 1% of the window height in page pixels, set by the script (very wide screens are zoomed). */
 @property --bite{syntax:"<number>";inherits:false;initial-value:1}
 #main{overflow:clip}   /* the stretched antlers and the falling head must not make the page longer */
-.fm{--u:clamp(6.1px,min(var(--vh,1vh),.66vw),11.4px);--f:calc(var(--u)*34);position:relative;max-width:1920px;margin:0 auto;padding:0 var(--pad) calc(var(--u)*3.4);display:grid;grid-template:calc(var(--u)*76) auto/minmax(0,1fr)}
+.fm{--t:calc(87px + clamp(26px,4.4*var(--vh,1vh),52px));--u:clamp(5.4px,min(calc((100*var(--vh,1vh) - var(--t))/88.6),.66vw),11.4px);--f:calc(var(--u)*34);position:relative;max-width:1920px;margin:0 auto;padding:0 var(--pad) calc(var(--u)*3.4);display:grid;grid-template:calc(var(--t) + var(--u)*64.8) auto/minmax(0,1fr)}
 .fm h1{position:static;font:400 var(--f)/1 var(--display);text-transform:uppercase}
 .fm h1 span{position:absolute;white-space:nowrap;transform:skewX(-12deg);transform-origin:0 80%}
-.fm h1 .a{z-index:1;left:var(--pad);top:calc(var(--u)*9.4)}
-.fm h1 .b{z-index:3;right:calc(var(--pad) + var(--u)*3);top:calc(var(--u)*41.5)}
-html[lang=ru] .fm{--f:calc(var(--u)*27)}html[lang=ru] .fm h1 .a{top:calc(var(--u)*12)}html[lang=ru] .fm h1 .b{top:calc(var(--u)*47.5)}
-.mo{position:absolute;z-index:2;left:50%;top:0;height:calc(var(--u)*77);aspect-ratio:506/605;margin-left:calc(var(--u)*-23);pointer-events:none}
+.fm h1 .a{z-index:1;left:var(--pad);top:calc(var(--t) - var(--f)*.06)}
+.fm h1 .b{z-index:3;right:calc(var(--pad) + var(--u)*3);top:calc(var(--t) + var(--u)*30.1)}
+html[lang=ru] .fm{--f:calc(var(--u)*27)}html[lang=ru] .fm h1 .b{top:calc(var(--t) + var(--u)*36.1)}
+.mo{position:absolute;z-index:2;left:50%;top:0;height:calc(var(--t) + var(--u)*65.6);aspect-ratio:506/605;margin-left:calc(var(--u)*-23);pointer-events:none}
 .hd{position:absolute;inset:0;transform-origin:50% 0;transform:rotate(var(--ro,0deg)) translate3d(var(--mx,0px),0,0);will-change:transform}
 .mo img{position:absolute;inset:0;width:100%;height:100%}
 .up{clip-path:inset(0 0 28.7%)}.jw{clip-path:inset(71% 0 -40%);transform-origin:50% 71%}   /* the cut runs through the open mouth, the lower part stretches from it like a jaw */
 .ho{display:none}
-.fm-t{position:absolute;z-index:3;left:var(--pad);top:calc(var(--u)*47);width:min(29vw,21em)}
+.fm-t{position:absolute;z-index:3;left:var(--pad);top:calc(var(--t) + var(--u)*35.6);width:min(29vw,21em)}
 .fm-p{font-size:clamp(19px,1.5vw,28px);font-weight:700;line-height:1.28;text-wrap:pretty}
 .fm-s{width:max-content;margin-top:calc(var(--u)*2.2);display:flex;align-items:center;gap:.45em;color:var(--black);font-size:clamp(16px,1.15vw,21px)}
 .fm-s::before{content:"";flex:none;width:10px;height:10px;margin-right:4px;border-radius:50%;background:var(--green)}
