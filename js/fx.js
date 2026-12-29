@@ -277,31 +277,58 @@ const pageOf = path => (path.replace(/^\/ru(?=\/|$)/, '').match(/^\/([\w-]+?)(?:
  if (arrived && !document.getElementById('ld')) reveal();
 })();
 
-/* Nav links: split into rolling letters (hover), splat on press.
+/* Nav links: letters that roll (hover: green, press: orange) and the spotlight over the current page.
    The real text lives in a visually-hidden span that keeps data-i, so the page's EN/RU switch keeps working;
    the letters are rebuilt from it whenever it changes. */
 (() => {
- const RMq = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const still = matchMedia('(prefers-reduced-motion: reduce)').matches, links = [...document.querySelectorAll('.nav-l a')], bar = links[0] && links[0].closest('.nav');
+ if (!bar) return;
  const build = (a, src) => {
   const t = src.textContent.trim(), old = a.querySelector('.rl');
   const rl = document.createElement('span'); rl.className = 'rl'; rl.setAttribute('aria-hidden', 'true');
-  rl.innerHTML = [...t].map((c, i) => c === ' ' ? '<i class="sp"> </i>' : `<i style="--i:${i}"><b>${c}</b><b>${c}</b></i>`).join('');
+  rl.innerHTML = [...t].map((c, i) => c === ' ' ? '<i class="sp"> </i>' : `<i style="--i:${i}"><b>${c}</b><b>${c}</b><b>${c}</b></i>`).join('');
   old ? old.replaceWith(rl) : a.append(rl);
  };
- document.querySelectorAll('.nav-l a').forEach(a => {
+
+ const spot = document.createElement('div'); spot.className = 'nav-spot'; spot.setAttribute('aria-hidden', 'true');
+ spot.innerHTML = '<i><span class="beam"></span><span class="lamp"></span></i>'; bar.prepend(spot);
+ const rig = spot.firstChild, beam = rig.firstChild, home = links.find(a => a.getAttribute('aria-current') === 'page');
+ let at = null, x = 0;   // the lit link and where the lamp hangs, in the bar's own pixels
+ const strike = () => { spot.classList.add('on'); if (!still) { spot.classList.remove('strike'); void spot.offsetWidth; spot.classList.add('strike'); } };
+ const aim = a => {
+  if (!a.offsetWidth) return;   // the bar shows no links on phones
+  x = a.offsetLeft + a.offsetWidth / 2;
+  rig.style.setProperty('--x', x + 'px');
+  beam.style.setProperty('--a', (Math.atan((a.offsetWidth / 2 + 16) / (bar.offsetHeight + 16)) * 180 / Math.PI).toFixed(1) + 'deg');   // wide enough to cover the word
+ };
+ const light = a => {
+  const from = x, lit = at; at = a; aim(a);
+  if (!lit) return strike();
+  if (still || from === x) return;
+  spot.classList.remove('strike');
+  const d = Math.sign(x - from), ms = 460;   // the beam trails behind the lamp, swings past and settles
+  rig.animate([{transform: `translate3d(${from}px,0,0)`}, {transform: `translate3d(${x}px,0,0)`}], {duration: ms, easing: 'cubic-bezier(.55,0,.1,1)'});
+  beam.animate([{rotate: '0deg'}, {rotate: d * 20 + 'deg', offset: .3}, {rotate: d * -8 + 'deg', offset: .68}, {rotate: '0deg'}], {duration: ms * 1.5, easing: 'ease-in-out'});
+ };
+
+ let cool;
+ const reset = () => { clearTimeout(cool); links.forEach(a => a.classList.remove('hot')); if (home) { if (at !== home) light(home); } else { at = null; spot.classList.remove('on', 'strike'); } };
+ links.forEach(a => {
   if (a.dataset.split) return; a.dataset.split = 1;
   const src = document.createElement('span'); src.className = 'rl-t';
   src.textContent = a.textContent.trim();
   if (a.dataset.i) { src.dataset.i = a.dataset.i; a.removeAttribute('data-i'); }
   a.textContent = ''; a.append(src); build(a, src);
   new MutationObserver(() => build(a, src)).observe(src, {childList: true, characterData: true, subtree: true});
-  a.addEventListener('pointerdown', () => {
-   if (RMq) return;
-   a.style.setProperty('--sr', (Math.random() * 16 - 8).toFixed(1) + 'deg');   // every splat lands at its own angle
-   a.classList.remove('splat'); void a.offsetWidth; a.classList.add('splat');
+  a.addEventListener('click', e => {
+   if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // a new tab: this page keeps its light
+   links.forEach(l => l.classList.toggle('hot', l === a)); light(a);
+   clearTimeout(cool); cool = setTimeout(reset, 2500);   // the page did not change: back to where we are
   });
-  a.addEventListener('animationend', e => { if (e.animationName === 'navSplat') a.classList.remove('splat'); });
  });
+ addEventListener('pageshow', e => { if (e.persisted) reset(); });
+ new ResizeObserver(() => { if (at) aim(at); }).observe(bar.querySelector('.nav-l'));   // other language, late font, another window size
+ if (home) light(home);
 })();
 
 /* Cursed Radio pill: EQ bars + a label that tunes to "666 FM" on hover; live state is driven by aria-pressed. */

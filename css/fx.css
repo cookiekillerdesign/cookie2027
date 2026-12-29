@@ -120,44 +120,37 @@ html.ck-staged .ckc,html.ck-staged #cur{display:none!important}
 .nav{transition:transform .6s cubic-bezier(.16,1,.3,1)}
 .nav.ck-away{transform:translate3d(0,-150%,0)!important}
 
-/* Nav link states - Figma 59:161: Default cream · Hover green · Click/current red. Replaces the underline. */
-.nav-l a{color:#FFF4E5;transition:color .2s var(--e-out,ease)}
+/* ── Nav: rolling letters on hover, a stage spotlight on the current page ──
+   Every letter is a strip of three faces: cream (rest) · green (hover) · orange (pressed). The current page is lit by the lamp on the top edge of the bar (js/fx.js). */
+.nav-l a{position:relative;padding:6px 2px;color:#FFF4E5}
 .nav-l a::after{display:none}
-@media (hover:hover){.nav-l a:hover{color:#80F566}}
-.nav-l a{position:relative;isolation:isolate}
-/* Click/current (61:922): black text on a hand-sprayed red blob, 63×28 centred on the label */
-.nav-l a::before{content:"";position:absolute;left:50%;top:50%;z-index:-1;width:calc(100% + 40px);height:34px;translate:-50% -50%;background:url(../img/nav-click.svg) center/100% 100% no-repeat;opacity:0;scale:.4 .6;rotate:-8deg;transition:opacity .15s,scale .35s cubic-bezier(.34,1.8,.64,1),rotate .35s}
-.nav-l a:active,.nav-l a[aria-current=page]{color:#110B09}
-.nav-l a:active::before,.nav-l a[aria-current=page]::before{opacity:1;scale:1;rotate:0deg}
-.nav-l a:focus-visible:not([aria-current]){color:#80F566}
-.nav-l a:focus-visible{outline:2px solid #80F566;outline-offset:4px}
-
-/* ── Nav: rolling letters on hover, splat on press, living blob on the current page ── */
-.nav-l a{padding:6px 2px}
+.nav-l a[aria-current=page]{color:#F58634}
+.nav-l a:focus-visible{outline:2px solid #80F566;outline-offset:4px;border-radius:4px}
 .nav-l .rl{display:inline-flex}
 .nav-l .rl-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .nav-l .rl i{display:inline-flex;flex-direction:column;height:1.25em;overflow:hidden;font-style:normal;line-height:1.25}
 .nav-l .rl i.sp{width:.28em}
 .nav-l .rl b{display:block;font-weight:inherit;transition:transform .5s cubic-bezier(.7,0,.2,1) calc(var(--i) * 28ms)}
-.nav-l .rl b+b{color:#80F566}
+.nav-l .rl b:nth-child(2){color:#80F566}
+.nav-l .rl b:nth-child(3),.nav-l a[aria-current=page] .rl b{color:#F58634}
 @media (hover:hover){
- .nav-l a:hover{color:#FFF4E5}
  .nav-l a:hover .rl b{transform:translateY(-100%)}
  .nav-l a:hover .rl i:nth-child(odd) b{transition-timing-function:cubic-bezier(.34,1.6,.64,1)}
- /* hover on a non-current link: a ghost of the blob breathes in behind it */
- .nav-l a:not([aria-current]):hover::before{opacity:.16;scale:.85 .7;rotate:6deg}
 }
-.nav-l a[aria-current=page] .rl b+b,.nav-l a:active .rl b+b{color:#110B09}
-.nav-l a[aria-current=page]::before{animation:navBlob 5s ease-in-out infinite}
-@keyframes navBlob{0%,100%{rotate:0deg;scale:1}33%{rotate:-3deg;scale:1.05 .95}66%{rotate:2deg;scale:.97 1.04}}
-/* press: the blob slams in, overshoots and settles; the word squashes like it got hit */
-.nav-l a.splat{animation:navHit .45s cubic-bezier(.34,1.8,.64,1);color:#110B09}
-.nav-l a.splat::before{opacity:1;animation:navSplat .5s cubic-bezier(.2,1.6,.4,1)}
-.nav-l a.splat .rl b{transform:translateY(0);transition:none}
-.nav-l a.splat .rl b:first-child{color:#110B09}
-@keyframes navHit{0%{scale:1}25%{scale:1.14 .82}55%{scale:.94 1.08}100%{scale:1}}
-@keyframes navSplat{0%{scale:.2 .5;rotate:calc(var(--sr,0deg) * 3)}60%{scale:1.25 1.1}100%{scale:1;rotate:var(--sr,0deg)}}
-@media (prefers-reduced-motion:reduce){.nav-l .rl b{transition:none}.nav-l a[aria-current=page]::before{animation:none}}
+/* pressed: the letters go on rolling, quicker, and land on orange */
+.nav-l:has(.hot) a[aria-current=page]:not(.hot) .rl b{color:#FFF4E5}   /* the light has left this page */
+.nav-l a.hot .rl i b{transform:translateY(-200%);transition:transform .38s cubic-bezier(.3,1.35,.5,1) calc(var(--i) * 18ms)}
+/* the light lives behind the words and never leaves the bar */
+.nav-spot{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:inherit;pointer-events:none}
+.nav-spot>i{position:absolute;left:0;top:0;width:0;height:100%;transform:translate3d(var(--x,0),0,0);opacity:0}
+.nav-spot.on>i{opacity:1}
+/* soft-edged cone: a conic gradient seen from a point just above the bar */
+.nav-spot .beam{position:absolute;left:-130px;top:0;width:260px;height:100%;transform-origin:50% 0;background:conic-gradient(from calc(180deg - var(--a,30deg)) at 50% -16px,transparent 0,rgba(245,134,52,.62) calc(var(--a,30deg) * .55),rgba(255,190,130,.7) var(--a,30deg),rgba(245,134,52,.62) calc(var(--a,30deg) * 1.45),transparent calc(var(--a,30deg) * 2));-webkit-mask:linear-gradient(#000,rgba(0,0,0,.34) 52%,rgba(0,0,0,.1));mask:linear-gradient(#000,rgba(0,0,0,.34) 52%,rgba(0,0,0,.1))}
+.nav-spot .lamp{position:absolute;left:-15px;top:0;width:30px;height:4px;border-radius:0 0 4px 4px;background:#FFF4E5;box-shadow:0 0 14px 3px rgba(245,134,52,.75)}
+.nav-spot.strike>i{animation:navStrike .55s linear both}   /* the lamp catches: two short blinks, then steady */
+@keyframes navStrike{0%,8%{opacity:0}9%,18%{opacity:.7}19%,34%{opacity:.12}35%,46%{opacity:.85}47%,56%{opacity:.35}100%{opacity:1}}
+@media(max-width:999px){.nav-spot{display:none}}
+@media (prefers-reduced-motion:reduce){.nav-l .rl b,.nav-l a.hot .rl i b{transition:none}.nav-spot.strike>i{animation:none}}
 
 /* ── Cursed Radio pill ── */
 .b-radio{position:relative;isolation:isolate;overflow:visible;cursor:pointer;transition:background .3s,box-shadow .3s,transform .2s}

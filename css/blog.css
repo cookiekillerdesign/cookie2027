@@ -181,7 +181,7 @@ html:not(.ck-nav-away) .b-bar{top:99px}
 .faq summary{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;min-height:64px;padding:14px 0;cursor:pointer;list-style:none}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary h3{margin:0;font-size:1.05em}
-.faq summary::after{content:"+";font:400 34px/1 var(--display);color:var(--orange);transition:rotate .35s var(--e-out)}
+.faq summary::after{content:"";width:20px;height:20px;background:linear-gradient(currentColor,currentColor) center/18px 4px no-repeat,linear-gradient(currentColor,currentColor) center/4px 18px no-repeat;color:var(--orange);transition:rotate .35s var(--e-out)}
 .faq [open]>summary::after{rotate:45deg}
 .faq p{padding:0 40px 22px 0}
 .p-share{display:flex;flex-wrap:wrap;gap:10px;margin-top:2.6em}
@@ -245,7 +245,7 @@ html[lang=ru] .p-cta h2{font-size:min(18cqw,196px)}
  .p-body{grid-template-columns:minmax(0,1fr);gap:var(--s-5)}
  .toc{position:static;max-width:none;rotate:none;padding:6px 20px 18px}
  .toc summary{display:flex;align-items:center;justify-content:space-between;min-height:60px;padding:0;border:0;font-size:26px;cursor:pointer}
- .toc summary::after{content:"+";font-size:32px;color:#D3210C;transition:rotate .3s}
+ .toc summary::after{content:"";flex:none;width:18px;height:18px;margin-right:2px;background:linear-gradient(currentColor,currentColor) center/16px 4px no-repeat,linear-gradient(currentColor,currentColor) center/4px 16px no-repeat;color:#D3210C;transition:rotate .3s}
  .toc [open]>summary::after{rotate:45deg}
  .toc li a{min-height:44px;align-items:center}
  .ht,.tk-go{display:none}

@@ -42,7 +42,7 @@
 .be details.bx{margin-top:14px;padding:4px 20px;border-radius:20px;background:var(--ink2);border:1px solid var(--line)}
 .be details.bx>summary{display:flex;align-items:center;gap:10px;min-height:54px;cursor:pointer;font-weight:800;list-style:none}
 .be details.bx>summary::-webkit-details-marker{display:none}
-.be details.bx>summary::after{content:"+";margin-left:auto;font:400 26px/1 Anton,"Anton Fallback",sans-serif;color:var(--orange);transition:rotate .3s}
+.be details.bx>summary::after{content:"";flex:none;margin-left:auto;width:16px;height:16px;background:linear-gradient(currentColor,currentColor) center/14px 4px no-repeat,linear-gradient(currentColor,currentColor) center/4px 14px no-repeat;color:var(--orange);transition:rotate .3s}
 .be details.bx[open]>summary::after{rotate:45deg}
 .be details.bx>div{padding-bottom:20px}
 .be .fq{position:relative;padding:14px;margin-top:10px;border-radius:14px;background:var(--ink)}

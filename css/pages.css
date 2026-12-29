@@ -67,15 +67,16 @@
 .rules details{border-top:1px solid rgba(255,244,229,.14)}
 .rules summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px;padding:12px 0;cursor:pointer;list-style:none;font-weight:700;font-size:clamp(17px,1.3vw,22px);line-height:1.25}
 .rules summary::-webkit-details-marker{display:none}
-.rules summary::after{content:"+";flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(255,244,229,.1);font-weight:500;font-size:22px;transition:transform .4s var(--e-pop),background .25s,color .25s}
-.rules [open]>summary::after{transform:rotate(45deg);background:var(--green);color:var(--black)}
+/* the plus is drawn, not typed: a glyph sits on its baseline and drifts off centre when it turns into a cross */
+.rules summary::after{content:"";flex:none;width:36px;height:36px;border-radius:50%;background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 14px no-repeat;background-color:rgba(255,244,229,.1);transition:transform .4s var(--e-pop),background-color .25s,color .25s}
+.rules [open]>summary::after{transform:rotate(45deg);background-color:var(--green);color:var(--black)}
 .rules summary:hover{color:var(--green)}
 .rules details p{max-width:72ch;padding-bottom:20px;font-weight:450;font-size:clamp(16px,1.1vw,18px);line-height:1.55;opacity:.9}
 .rules.light{background:var(--white);color:var(--black)}
 .rules.light h2{font-size:clamp(46px,5vw,92px)}
 .rules.light details{border-color:rgba(17,11,9,.16)}
 .rules.light summary:hover{color:#B01E0C}
-.rules.light summary::after{background:rgba(17,11,9,.08)}
+.rules.light summary::after{background-color:rgba(17,11,9,.08)}
 
 .c-tabs{display:none}
 @media(max-width:1099px){.plans.three-up{grid-template-columns:1fr}.three-up .plan{min-height:0}}
