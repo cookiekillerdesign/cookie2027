@@ -43,6 +43,28 @@
   addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(mark); } }, {passive: true}); if (hs.length) mark();
  }
 
+ /* release calendar on the prices page: seven leaves counted from one date. It opens on a Friday four weeks ahead, so the leaves are real from the start */
+ const cal = $('.cal');
+ if (cal) {
+  const field = $('#cal-d'), leaves = $$('.leaf', cal), note = $('.tight', cal), lang = ru ? 'ru' : 'en-GB';
+  const plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12), iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const now = plus(new Date(), 0), start = plus(now, 28), clean = s => s.replace('.', '');
+  const draw = (day, turn) => {
+   let late = false;
+   leaves.forEach((li, i) => {
+    const n = +li.dataset.d, d = plus(day, n), past = iso(d) < iso(now), t = $('time', li); late = late || past && n < 0;
+    li.classList.toggle('late', past); t.dateTime = iso(d);
+    t.innerHTML = `<b>${d.getDate()}</b><small>${clean(d.toLocaleDateString(lang, {month: 'short'}))} · ${clean(d.toLocaleDateString(lang, {weekday: 'short'}))}</small>`;
+    if (turn && !RM) t.animate([{transform: 'perspective(500px) rotateX(-88deg)', opacity: 0}, {transform: 'none', opacity: 1}], {duration: 420, delay: i * 45, easing: 'cubic-bezier(.34,1.4,.64,1)', fill: 'backwards'});
+   });
+   late = late && iso(day) >= iso(now); if (note.hasChildNodes() !== late) note.innerHTML = late ? note.dataset.t : '';
+  };
+  const first = plus(start, (5 - start.getDay() + 7) % 7);
+  field.value = iso(first); field.min = iso(now); field.closest('label').hidden = false; draw(first);
+  field.closest('label').addEventListener('click', e => { if (e.target === field && field.showPicker) try { field.showPicker(); } catch (x) {} });   // the whole field opens the calendar, not only its icon
+  field.addEventListener('change', () => { const [y, m, d] = field.value.split('-').map(Number); if (y > 2000 && y < 2100) draw(new Date(y, m - 1, d, 12), true); });
+ }
+
  document.addEventListener('click', async e => {
   const y = e.target.closest('[data-yt]');   // nothing is loaded from YouTube until the visitor asks for it
   if (y) { e.preventDefault(); const f = document.createElement('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${y.dataset.yt}?autoplay=1`; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.title = 'YouTube'; y.replaceWith(f); return; }

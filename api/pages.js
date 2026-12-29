@@ -3,7 +3,7 @@
 const {SITE, rest, list, has, pathOf, SERVICES, pricer, pricing, works} = require('./_site');
 const md = require('../js/md.js'), {esc, lean} = md;
 const {W, loc, both, abs, cut, page, author, org, crumbs, send, CACHE, ticket} = require('./_layout');
-const {META, MONEY, TIME, PRICES, LOGOS, CASE} = require('./_copy');
+const {META, MONEY, TIME, PRICES, LOGOS, CASE, CAL} = require('./_copy');
 const {srcset, probe} = require('./_img');
 const LEGAL = require('../js/legal.js');
 
@@ -27,6 +27,14 @@ const kindName = (w, ru) => (ru ? w.kr : w.k) || SERVICES[KIND(w)].n[+ru];
 const card = (w, ru, i, tag = 'h3') => `<article class="rc-c"><a href="${loc('/work/' + esc(w.id), ru)}"><span class="rc-m"><img src="${esc(w.thumb_url || w.img_url)}" alt="${esc(w.t + ' - ' + kindName(w, ru))}" width="1600" height="900" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span class="bd">${esc(kindName(w, ru))}</span></span><${tag} class="rc-t">${lean(esc(w.t))}</${tag}></a>${(ru ? w.dr || w.d : w.d) ? `<p>${esc(cut(ru ? w.dr || w.d : w.d, 130))}</p>` : ''}</article>`;
 
 /* ---------- /prices ---------- */
+/* seven tear-off leaves. Without scripts they show the days left; js/blog.js turns them into real dates */
+const calendar = (ru, soft) => { const l = +ru, C = CAL;
+ return `<section class="cal" aria-labelledby="cal-h">
+ <div class="cal-t"><h2 class="ln" id="cal-h">${lean(C.h[l])}</h2><div><p>${C.lead[l]}</p><label class="cal-d" hidden><span>${C.date[l]}</span><input type="date" id="cal-d"></label></div></div>
+ <ol class="cal-w" tabindex="0" aria-labelledby="cal-h">${C.days.map(([d, t]) => `<li class="leaf${d ? '' : ' zero'}" data-d="${d}" data-late="${C.late[l]}"><span class="top">${d ? 'T' + (d < 0 ? '-' : '+') + Math.abs(d) : C.zero[l]}</span><time><b>${Math.abs(d)}</b><small>${!d ? C.date[l] : d > 0 ? C.after[l] : C.left[l]}</small></time><span class="job">${t[l]}</span></li>`).join('')}</ol>
+ <div class="cal-b">${soft ? `<a class="cta" href="${pathOf(soft, ru)}"><span class="cta-l">${C.go[l]}</span><span class="cta-a" aria-hidden="true">${AR}</span></a>` : ''}<p class="tight" role="status" data-t="${esc(C.tight[l])}"></p></div>
+</section>`; };
+
 const prices = (ru, price, posts) => { const l = +ru, soft = checklist(posts, ru), t = W[ru ? 'ru' : 'en'], C = PRICES, path = loc('/prices', ru), m = meta('/prices', ru, price), money = MONEY.map(x => x[l]);
  const cost = k => `<span class="pr" data-i="${SERVICES[k].k}"><i>${t.from}</i>${esc(price(k))}<em>${TIME[k][l]}</em></span>`;
  /* the facts under a package price. The saving is counted from the live price list and hides itself when there is none */
@@ -56,7 +64,7 @@ const prices = (ru, price, posts) => { const l = +ru, soft = checklist(posts, ru
  <div class="rules" id="rules"><h2 class="ln">${lean(C.rulesH[l])}</h2>${details(C.rules.map(x => x[l]))}</div>
  <div class="rules light" id="rights"><h2 class="ln">${lean(C.faqH[l])}</h2>${details(money, true)}</div>
 </div>
-${soft ? `<section class="p-next rd" aria-labelledby="rd"><h2 class="ln" id="rd">${lean(LOGOS.softH[l])}</h2><ul class="rl"><li><a href="${pathOf(soft, ru)}">${LOGOS.soft[l]} →</a></li></ul></section>` : ''}`}, ru); };
+${calendar(ru, soft)}`}, ru); };
 
 /* ---------- /band-logos ---------- */
 const logos = (ru, price, W_, posts) => { const l = +ru, t = W[ru ? 'ru' : 'en'], C = LOGOS, path = loc('/band-logos', ru), m = meta('/band-logos', ru, price);

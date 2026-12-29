@@ -132,12 +132,23 @@ const PRICES = {
  faqH: ['MONEY AND RIGHTS', 'ДЕНЬГИ И ПРАВА'],
 };
 
+/* the release calendar at the end of /prices. Days and tasks repeat the timeline of the article "release-artwork-checklist": change them together */
+const CAL = {
+ h: ['DROPPING SOON?', 'СКОРО РЕЛИЗ?'],
+ lead: ['Not ordering yet? Set your release date and see what has to be ready, and when.', 'Пока не заказываешь? Поставь дату релиза и смотри, что и к какому дню должно быть готово.'],
+ date: ['Release date', 'Дата релиза'], left: ['days before', 'дней до релиза'], after: ['days after', 'дней после'], zero: ['DAY 0', 'ДЕНЬ 0'],
+ go: ['Get the full checklist', 'Открыть весь чек-лист'], late: ['Passed', 'Прошло'],
+ tight: ['Less than three weeks left. It is tight, so <a href="https://t.me/cookiekiller_design" target="_blank" rel="noopener">message me in Telegram</a> first.', 'Меньше трёх недель, это впритык. Сначала <a href="https://t.me/cookiekiller_design" target="_blank" rel="noopener">напиши мне в Telegram</a>.'],
+ days: [[-21, ['Idea, colours and type', 'Идея, цвета и шрифт']], [-14, ['Cover approved, teaser goes out', 'Обложка утверждена, выходит тизер']], [-10, ['Cover sent to the distributor', 'Обложка у дистрибьютора']], [-7, ['Pre-save link everywhere', 'Пресейв стоит везде']],
+  [-3, ['Canvas is up, countdown runs', 'Canvas загружен, идёт отсчёт']], [0, ['Release day, “out now” posts', 'Релиз и посты «уже вышло»']], [7, ['Merch and tour posters', 'Мерч и афиши тура']]]
+};
+
 const LOGOS = {
  h: [['BAND LOGOS', 'FOR THE BACK ROW.'], ['ЛОГОТИПЫ ГРУПП', 'ДЛЯ ПОСЛЕДНЕГО РЯДА.']],
  lead: ['Hand-drawn wordmarks and sigils for metal, rock, punk and everything loud. One mark that reads on a 40 px avatar, on a patch and on the backdrop behind your drummer.',
   'Рисованный леттеринг и сигилы для метала, рока, панка и всего громкого. Один знак, который читается на аватарке 40 px, на нашивке и на бэкдропе за барабанщиком.'],
  go: ['Start a project', 'Начать проект'], all: ['All prices', 'Все цены'],
- softH: ['NOT READY YET?', 'ПОКА РАНО?'], soft: ['Take the release checklist: every file and its deadline', 'Забери чек-лист релиза: все файлы и сроки'],
+ soft: ['Take the release checklist: every file and its deadline', 'Забери чек-лист релиза: все файлы и сроки'],
  whoH: ['WHEN BANDS WRITE TO ME', 'КОГДА МНЕ ПИШУТ'],
  who: [
   [['First release', 'The songs are ready, but the name is still set in a free font that three other bands on the bill use too.'], ['Первый релиз', 'Песни готовы, а название всё ещё набрано бесплатным шрифтом, как у трёх других групп на той же афише.']],
@@ -177,4 +188,4 @@ const LOGOS = {
 const CASE = {story: [['task', ['The task', 'Задача']], ['sol', ['The solution', 'Решение']], ['res', ['The result', 'Результат']]], want: ['WANT ONE LIKE THIS?', 'ХОЧЕШЬ ТАК ЖЕ?'], more: ['MORE FROM THE OVEN', 'ЕЩЁ ИЗ ПЕЧИ'], all: ['All work', 'Все работы'],
  short: ['IN SHORT', 'КОРОТКО'], link: ['Open the project', 'Открыть проект'], work: ['Work', 'Работы']};
 
-module.exports = {META, MONEY, TIME, PRICES, LOGOS, CASE};
+module.exports = {META, MONEY, TIME, PRICES, LOGOS, CASE, CAL};
