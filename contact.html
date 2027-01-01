@@ -152,21 +152,20 @@ html[lang=ru] .fm{--f:min(calc(var(--u)*27),calc((50vw - 8px - var(--pad) - var(
    One line of letters, the antlers grow through it up to the edge (the strip .ho is stretched for that), the head sits on the cards and eats them from the middle.
    --c = card height, --y = where the top of his head is, --m = his height: whatever is left of the visible height, svh = with Safari's bars shown */
 @media(max-width:999px){
- .fm{--sv:100vh;--sv:100svh;--u:min(1.5vw,10px);--f:min(26vw,24*var(--sv)/100);--c:clamp(86px,calc(var(--sv)*.135),170px);--y:calc(84px + var(--f)*.62);--m:clamp(210px,calc((var(--sv) - 88px - 38px - 2*var(--c) - var(--y))/.76),min(114vw,900px));
+ .fm{--sv:100vh;--sv:100svh;--u:min(1.5vw,10px);--f:min(26vw,24*var(--sv)/100);--c:clamp(86px,calc(var(--sv)*.135),170px);--y:calc(84px + var(--f)*.62);--m:clamp(210px,calc((var(--sv) - 88px - 38px - 10px - 2*var(--c) - var(--y))/.76),min(114vw,900px));
   padding:calc(var(--y) + var(--m)*.76) var(--pad) 0}
  html[lang=ru] .fm{--f:min(17.6vw,20*var(--sv)/100)}
  .fm h1{position:absolute;left:0;right:0;top:calc(80px - var(--f)*.04);display:flex;justify-content:center;gap:.24em}
  .fm h1 span,html[lang=ru] .fm h1 span{position:static}
  .mo{z-index:5;top:calc(var(--y) - var(--m)*.12);height:var(--m);margin-left:calc(var(--m)*-.548)}   /* the chin is over the seam between the cards */
  .ho{display:block;height:calc((var(--y) - var(--m)*.01)/.11)!important;top:calc(var(--m)*.12 - var(--y))!important;clip-path:inset(0 0 89%)}.up{clip-path:inset(10.8% 0 28.7%)}
- .fm-c{grid-template-columns:repeat(2,minmax(0,1fr))}
- .ca{min-height:var(--c);padding:10px 14px;border-radius:20px;gap:3px}.ca:nth-child(even){--e:0%;--d:1;align-items:flex-end;text-align:right}.ca:nth-child(even) b{margin-right:.13em}.ca:nth-child(n+3){--bite:.8}
+ .fm-c{--g:10px;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
+ .ca{min-height:var(--c);padding:10px 14px;border-radius:20px;gap:3px}.ca{--e:calc(100% + var(--g)/2)}.ca:nth-child(even){--e:calc(var(--g)/-2);--d:1;align-items:flex-end;text-align:right}.ca:nth-child(even) b{margin-right:.13em}.ca:nth-child(n+3){--bite:.8}
  .ca b,.br b{font-size:clamp(28px,8.5vw,72px)}
  .ca span{font-size:clamp(12.5px,3.6vw,22px);line-height:1.12}
  .fm{display:flex;flex-direction:column}.fm-c{order:1}.fm-t{order:2;position:static;width:auto;height:38px;container-type:normal;align-items:flex-end;justify-content:center}
  .fm-p{font-size:clamp(15px,4vw,24px);line-height:1.2}.fm-p span:not(:last-child){display:none}
  .ca:nth-child(odd){border-top-right-radius:0}.ca:nth-child(even){border-top-left-radius:0}   /* this corner is bitten off: a rounded one leaves a hairline under the mask on iPhones */
- .ca:nth-child(n+3){margin-top:-1px}
  .ca:active,.ca.eat{--bite:1.6}
  .oven{margin-top:var(--s-4)}   /* the bottom bar lies on the black footer, the red part ends right under the last line */
 }
@@ -175,7 +174,7 @@ html[lang=ru] .fm{--f:min(calc(var(--u)*27),calc((50vw - 8px - var(--pad) - var(
 @media(max-width:999px) and (max-height:500px) and (orientation:landscape){
  .fm,html[lang=ru] .fm{--u:5.5px;--f:80px;--y:112px;--m:132px;--c:88px}
  .fm-c{grid-template-columns:repeat(4,minmax(0,1fr))}
- .ca:nth-child(n){--bite:.9;margin-top:0;border-radius:20px;align-items:flex-start;text-align:left}.ca:nth-child(n) b{font-size:min(4.4vw,36px);margin:0}.ca:nth-child(2){--e:100%;--d:-1}.ca:nth-child(n+3){--e:100%;--d:-1}
+ .ca:nth-child(n){--bite:.9;border-radius:20px;align-items:flex-start;text-align:left}.ca:nth-child(n) b{font-size:min(4.4vw,36px);margin:0}.ca:nth-child(2){--e:100%;--d:-1}.ca:nth-child(n+3){--e:100%;--d:-1}
  .ca span{font-size:12.5px}
 }
 
