@@ -221,7 +221,7 @@
  .sh-n{width:28px!important;height:28px!important;font:700 12px/1 Onest,"Onest Fallback",system-ui,sans-serif!important;border-width:1px!important}
  .sh-ch{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}
  .sh-ch label{min-width:0}
- .sh-ch span{display:flex!important;justify-content:space-between;width:100%;box-sizing:border-box;min-height:52px!important;height:auto!important;padding:12px 14px!important;border-radius:14px!important;font:600 15px/1.2 Onest,"Onest Fallback",system-ui,sans-serif!important;text-align:left;border-width:1px!important;background:rgba(255,244,229,.04)!important}
+ .sh-ch span{display:flex!important;justify-content:space-between;width:100%;box-sizing:border-box;min-height:52px!important;height:100%!important;padding:12px 14px!important;border-radius:14px!important;font:600 15px/1.2 Onest,"Onest Fallback",system-ui,sans-serif!important;text-align:left;border-width:1px!important;background:rgba(255,244,229,.04)!important}
  .sh-ch input:checked+span{transform:none!important;background:#FFF4E5!important}
  .sh-ch span:active{transform:scale(.97)!important}
  .sh-q-f .sh-f{display:block;margin-top:10px}
@@ -418,8 +418,17 @@ html.ck-radio-blind .sh-radio .sh-eq i{animation:shEq .9s ease-in-out infinite a
 .sh-done.on .sh-send .sh-btn:focus-visible{outline:2px solid #80F566;outline-offset:3px}
 @media (max-width:760px){.sh-done.on .sh-send .sh-btn{flex:1 1 100%!important;height:58px!important;font-size:24px!important}}
 
-/* brief: date field under the "when" chips, and a trap field people never see */
-.sh-date{max-width:320px;margin-top:14px!important}
-.sh-date input{color-scheme:dark}
-.sh-date>span{transform:translateY(-11px) scale(.74);opacity:.75}   /* a date input is never empty for the eye: the label always sits on top, like in a filled field */
+/* brief: date field under the "when" chips, and a trap field people never see.
+   iPhones size a date input by their own rules and add its padding on top of the width, so the frame and every padding belong to the label and the input is bare */
+.sh-date{max-width:320px;height:60px;margin-top:14px!important;padding:0 16px;border:1.5px solid rgba(255,244,229,.14);border-radius:16px;background:rgba(255,244,229,.06);transition:border-color .25s,background .25s,box-shadow .25s}
+.sh-date:focus-within{border-color:#80F566;background:rgba(255,244,229,.08);box-shadow:0 0 0 4px rgba(128,245,102,.14)}
+.sh-date input,.sh-date:focus-within input{width:100%;min-width:0;max-width:100%;height:28px;min-height:0;margin:24px 0 0;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color-scheme:dark;-webkit-appearance:none;appearance:none}
+.sh-date input::-webkit-date-and-time-value{margin:0;text-align:left}
+.sh-date>span{transform:translateY(-11px) scale(.74);opacity:.75}   /* a date input shows dd/mm/yyyy even when it is empty: the label sits on top from the start */
+@media(max-width:999px){.sh-date{max-width:none}}
+/* ...except on iPhones, where an empty one shows nothing at all: there the label is the placeholder and a calendar says what the field is */
+@supports (-webkit-touch-callout:none){
+ .sh-date:not(.filled):not(:focus-within)>span{transform:none}
+ .sh-date,.cal-d{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFF4E5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2.5'/%3E%3Cpath d='M3.5 10h17M8 2.8v4M16 2.8v4'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 18px center!important;background-size:20px!important}
+}
 .sh-hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}

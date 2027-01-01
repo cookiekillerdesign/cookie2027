@@ -97,7 +97,7 @@
 .h-p b{font:400 clamp(48px,4.6vw,84px)/1 var(--display);transform:skewX(-12deg)}
 .b-grid.few>.rc-c:nth-child(n){grid-column:span 12;margin-top:0}
 .b-grid.few>.rc-c:nth-child(n):not(:only-child){grid-column:span 6}
-.pg-logos .rc-m,.pg-case .p-next .rc-m{aspect-ratio:16/9}
+.pg-logos .b-grid:not(.three) .rc-m,.pg-case .p-next .rc-m{aspect-ratio:16/9}
 .sheet.flat{margin-top:0;padding-top:var(--s-7);padding-bottom:var(--s-7)}
 .sheet.flat .txt{max-width:1240px;margin:0 auto}
 .sheet.flat .txt>h2:not(:first-child){margin-top:var(--s-7)}
@@ -122,7 +122,7 @@
 .cal-d{position:relative;flex:none;display:grid;align-content:center;gap:4px;min-width:212px;min-height:76px;padding:10px 24px;border-radius:24px;background:var(--black);color:var(--white);cursor:pointer;transition:box-shadow .25s}
 .cal-d[hidden]{display:none}
 .cal-d span{font:600 13px/1.2 Onest,"Onest Fallback",sans-serif;color:#C9BFB4}
-.cal-d input{width:100%;min-height:28px;padding:0;border:0;background:none;color:inherit;font:700 20px/1.2 Onest,"Onest Fallback",sans-serif;color-scheme:dark;outline:0;-webkit-appearance:none;appearance:none}
+.cal-d input{width:100%;min-width:0;max-width:100%;margin:0;min-height:28px;padding:0;border:0;background:none;color:inherit;font:700 20px/1.2 Onest,"Onest Fallback",sans-serif;color-scheme:dark;outline:0;-webkit-appearance:none;appearance:none}
 .cal-d input::-webkit-date-and-time-value{text-align:left}
 .cal-d:hover,.cal-d:focus-within{box-shadow:0 0 0 3px var(--green)}
 .cal-w{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(8px,.9vw,18px);margin:var(--s-5) 0 0;padding:0;list-style:none}
@@ -144,7 +144,7 @@
 .cal-b .cta{margin:0;--line:var(--black);--fill:var(--black);--hover:var(--white)}
 .tight{max-width:44ch;font-weight:700;font-size:clamp(19px,1.2vw,22px);line-height:1.35}
 .tight a{text-decoration:underline;text-underline-offset:4px}
-@media(min-width:1000px) and (max-width:1240px){.cal-t>div{flex-direction:column;align-items:flex-start;gap:var(--s-3)}.cal-t p{max-width:38ch}}
+@media(min-width:1000px) and (max-width:1240px){.cal-t>div{flex-direction:column;align-items:flex-start;gap:var(--s-3)}.cal-t p{max-width:38ch}.leaf .job{margin-inline:6px;font-size:13px}}
 @media(max-width:999px){
  .cal-t{grid-template-columns:1fr}.cal-t>div{justify-content:space-between}
  /* a strip to swipe: the next leaf always looks in from the edge */
@@ -154,12 +154,6 @@
 }
 @media(max-width:560px){.cal-t>div{display:grid;gap:var(--s-3)}.cal-t p{max-width:34ch}}
 
-.rd{padding:var(--s-7) var(--pad)}
-.rd>h2{margin:0 0 var(--s-4);font-size:clamp(42px,5vw,96px)}
-.rl{padding:0;list-style:none}
-.rl a{display:flex;align-items:center;min-height:64px;padding:12px 0;border-top:1px solid rgba(17,11,9,.35);font-size:clamp(19px,1.6vw,28px);line-height:1.3;color:var(--black)}
-.rl li:last-child a{border-bottom:1px solid rgba(17,11,9,.35)}
-@media(hover:hover){.rl a:hover{color:var(--white)}}
 @media(max-width:999px){.h-go{margin-left:0}}
 @media(max-width:768px){.txt .who{grid-template-columns:1fr}.txt .how li{grid-template-columns:1fr}.b-grid.few>.rc-c:nth-child(n){grid-column:1/-1!important}}
 
@@ -167,7 +161,7 @@
 .pg-case .p-cov{aspect-ratio:16/9}
 .shots{display:grid;gap:clamp(12px,1.4vw,24px);width:min(100%,1240px);margin:var(--s-6) auto 0}
 .shots img{width:100%;height:auto;border-radius:clamp(12px,1.2vw,22px)}
-.pg-case .p-next{padding-top:var(--s-7)}
+:is(.pg-case,.pg-logos) .p-next{padding-top:var(--s-7)}
 
 /* ---------- /privacy, /cookies, /terms: long plain text, so the headings are quiet and the column is narrow ---------- */
 .pg-legal .p-head h1{max-width:none;font-size:clamp(28px,8.6vw,64px)}

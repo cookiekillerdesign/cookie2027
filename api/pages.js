@@ -4,7 +4,7 @@ const {SITE, rest, list, has, pathOf, SERVICES, pricer, pricing, works} = requir
 const md = require('../js/md.js'), {esc, lean} = md;
 const {W, loc, both, abs, cut, page, author, org, crumbs, send, CACHE, ticket} = require('./_layout');
 const {META, MONEY, TIME, PRICES, LOGOS, CASE, CAL} = require('./_copy');
-const {srcset, probe} = require('./_img');
+const {srcset, probe} = require('./_img'), {card: postCard} = require('./_post-card');
 const LEGAL = require('../js/legal.js');
 
 const AR = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -87,7 +87,7 @@ ${mine.length ? `<section class="b-grid${mine.length < 3 ? ' few' : ''}" aria-la
  <section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">${lean(C.faqH[l])}</h2>${faq.map(([q, a]) => `<details><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join('')}</section>
 </div></div>
 ${offer(ru, 'band-logo', price, posts)}
-${read.length ? `<section class="p-next rd" aria-labelledby="rd"><h2 class="ln" id="rd">${lean(C.readH[l])}</h2><ul class="rl">${read.map(p => `<li><a href="${pathOf(p, ru)}">${esc(ru ? p.title_r : p.title)} →</a></li>`).join('')}</ul></section>` : ''}`}, ru); };
+${read.length ? `<section class="p-next" aria-labelledby="rd"><h2 class="ln" id="rd">${lean(C.readH[l])}</h2><div class="b-grid three">${read.map(p => postCard({...p, lead: fill(p.lead, price), lead_r: fill(p.lead_r, price)}, ru, 9, 'h3')).join('')}</div></section>` : ''}`}, ru); };
 
 /* ---------- /work/<id> ---------- */
 /* story text as written in the admin: blank line = paragraph, line break kept, "1." / "-" lines = lists, "1. Title" + text = sub-heading, **bold**.

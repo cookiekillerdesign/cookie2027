@@ -3,16 +3,11 @@
 const {SITE, list, full, has, pathOf, SERVICES, pricer, pricing} = require('./_site');
 const md = require('../js/md.js'), {esc, lean} = md;
 const {W, loc, abs, date, cut, page, author, org, crumbs, send: reply, CACHE, ticket} = require('./_layout');
+const {CATS, cover, card} = require('./_post-card');
 /* the name goes last and only when the whole title still fits a search result */
 const brand = s => s.length > 45 ? s : s + ' · cookiekiller™';
 const edited = p => p.updated_at && p.published_at && new Date(p.updated_at) - new Date(p.published_at) > 864e5;
 
-const CATS = {artists: ['Artists & labels', 'Артистам и лейблам'], brands: ['Brands & products', 'Брендам и продуктам'], process: ['Process', 'Процесс'], life: ['Life', 'Жизнь']};
-/* a card; without a picture it gets a typographic cover in the colour of its topic */
-const cover = (p, ru, eager) => p.cover_url
- ? `<img src="${esc(p.cover_url)}" alt="${esc((ru ? p.cover_alt_r || p.cover_alt : p.cover_alt || p.cover_alt_r) || '')}" width="1600" height="1000" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
- : `<span class="nocov c-${esc(p.cat)}" aria-hidden="true"><b>${esc((ru ? p.title_r : p.title).split(/\s+/).slice(0, 3).join(' '))}</b></span>`;
-const card = (p, ru, i, h) => `<article class="rc-c" data-c="${esc(p.cat)}"><a href="${pathOf(p, ru)}"><span class="rc-m">${cover(p, ru, i < 2)}<span class="bd">${CATS[p.cat][ru ? 1 : 0]}</span></span><${h} class="rc-t">${lean(esc(ru ? p.title_r : p.title))}</${h}></a><p>${esc(cut(ru ? p.lead_r : p.lead, 130))}</p></article>`;
 
 const index = (posts, ru) => { const t = W[ru ? 'ru' : 'en'], L = posts.filter(p => has(p, ru)), n = c => L.filter(p => p.cat === c).length, path = ru ? '/ru/blog' : '/blog';
  return page({cls: 'b-index', path, other: ru ? '/blog' : '/ru/blog', title: t.title, desc: t.desc, noindex: !L.length, alt: [['en', '/blog'], ['ru', '/ru/blog'], ['x-default', '/blog']],

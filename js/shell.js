@@ -173,7 +173,7 @@
    setTimeout(() => TOUCH ? legal.focus({preventScroll:true}) : sel.focus({preventScroll:true}), 400);
   };
   if (window.CK_LEGAL) show();
-  else { const s = document.createElement('script'); s.src = 'js/legal.js?v=20261229b'; s.onload = show; s.onerror = () => { location.href = (ru() ? '/ru/' : '/') + key; }; document.head.append(s); }
+  else { const s = document.createElement('script'); s.src = 'js/legal.js?v=20270102a'; s.onload = show; s.onerror = () => { location.href = (ru() ? '/ru/' : '/') + key; }; document.head.append(s); }
  };
  const closeAll = quiet => {
   const was = current; current = null;
