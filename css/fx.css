@@ -238,11 +238,11 @@ html.ck-dock .ckm-b:active{transform:scale(.88)}
  .oven .btn img{width:28px!important;height:28px!important;filter:brightness(0) invert(.96)!important}
  .oven .btn.tg{background:#2396D0!important}
  .oven .btn.ig{background:linear-gradient(90deg,#FF00FB,#FF5666 52.6%,#FF9000)!important}
- .oven .foot{display:flex!important;flex-direction:column!important;align-items:center!important;gap:14px!important;margin-top:40px!important;padding:0!important;border:0!important;text-align:center!important;font:400 18px/1.15 Anton,"Anton Fallback",Impact,sans-serif!important;color:#FFF4E5!important;opacity:1!important}
+ .oven .foot{display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important;margin-top:40px!important;padding:0!important;border:0!important;text-align:center!important;font:400 18px/1.15 Anton,"Anton Fallback",Impact,sans-serif!important;color:#FFF4E5!important;opacity:1!important}
  .oven .foot p,.oven .foot span,.oven .foot a,.oven .foot nav{font:inherit!important;letter-spacing:0!important;color:inherit!important;opacity:1!important;margin:0}
- .oven .foot nav{display:flex!important;flex-wrap:wrap;justify-content:center;gap:4px 12px!important;text-transform:uppercase;opacity:.75}
+ .oven .foot nav{display:flex!important;flex-wrap:wrap;justify-content:center;gap:0 22px!important;text-transform:uppercase;opacity:.75}
  .oven .foot nav a{min-height:40px;display:inline-flex;align-items:center}
- .oven .foot nav i{font-style:normal;opacity:.3;display:inline-flex;align-items:center}
+ .oven .foot nav i{display:none}   /* the links wrap on phones, a slash would hang at the end of a line */
 }
 /* phones: the ice-cream illustration behind the footer, big enough to read as a drawing, not a smudge */
 @media (max-width:900px){ .oven{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important} .oven .ice{width:150vw!important;max-width:none!important;left:8vw!important;top:-14vw!important;opacity:.2!important} }

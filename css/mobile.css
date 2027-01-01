@@ -120,7 +120,7 @@ a,button,[role=button],label,summary{-webkit-tap-highlight-color:transparent}
 /* ---------- input: coarse pointers get fat targets ---------- */
 @media (pointer:coarse){
  .b-lang,.pv-f button,.pv-v button,.cs-bar button,.sh-x,.sh-tabs button,.sh-radio header button,
- .ckm .soc a,.ckm .lg a,.oven .foot nav a{min-width:44px;min-height:44px}
+ .ckm .soc a,.ckm .lg a,.oven .foot nav a{min-width:44px;min-height:44px;justify-content:center}
  .ckm .lg a{display:inline-flex;align-items:center}
  .sh-ch span{min-height:48px}
  .sh-radio header button{width:44px;height:44px}

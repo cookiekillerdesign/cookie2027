@@ -104,11 +104,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 @media(max-width:999px){.foot nav a{display:inline-flex;align-items:center;min-height:40px}}
 </style>
-<link rel="stylesheet" href="css/fx.css?v=20270102a">
-<link rel="stylesheet" href="css/shell.css?v=20270102a">
+<link rel="stylesheet" href="css/fx.css?v=20270102b">
+<link rel="stylesheet" href="css/shell.css?v=20270102b">
 <script>try{if(sessionStorage.getItem('ck-t'))document.documentElement.classList.add('ck-in')}catch(e){}</script>
-<link rel="stylesheet" href="css/mobile.css?v=20270102a">
-<link rel="stylesheet" href="css/a11y.css?v=20270102a">
+<link rel="stylesheet" href="css/mobile.css?v=20270102b">
+<link rel="stylesheet" href="css/a11y.css?v=20270102b">
 <style>
 /* ── FEED ME ── the hungry one from the footer sits here. His head hangs from the top edge between the two words: FEED is behind him, ME. is in front.
    Below are four bites: the way to write to me. The picture starts at --t, a clear gap under the header, and everything in it is measured in --u,
@@ -144,7 +144,7 @@ html[lang=ru] .fm{--f:min(calc(var(--u)*27),calc((50vw - 8px - var(--pad) - var(
 .br b{font-size:calc(var(--u)*10.6)}
 .ca:focus-visible{outline:4px solid var(--white);outline-offset:-8px}
 @media(hover:hover) and (pointer:fine){.ca:hover{--bite:1.5;translate:0 calc(var(--u)*-1)}}
-.ca:active{--bite:1.9}
+.ca:active,.ca.eat{--bite:1.9}
 .crumb{position:absolute;z-index:5;left:0;top:0;width:var(--z);height:var(--z);background:var(--k);clip-path:polygon(18% 6%,62% 0,96% 28%,88% 74%,54% 100%,12% 84%,0 40%);pointer-events:none}
 .oven{padding-top:28px!important;padding-bottom:22px!important;gap:0;min-height:0!important}
 
@@ -165,14 +165,17 @@ html[lang=ru] .fm{--f:min(calc(var(--u)*27),calc((50vw - 8px - var(--pad) - var(
  .ca span{font-size:clamp(12.5px,3.6vw,22px);line-height:1.12}
  .fm{display:flex;flex-direction:column}.fm-c{order:1}.fm-t{order:2;position:static;width:auto;height:38px;container-type:normal;align-items:flex-end;justify-content:center}
  .fm-p{font-size:clamp(15px,4vw,24px);line-height:1.2}.fm-p span:not(:last-child){display:none}
- .oven{margin-top:calc(88px + var(--s-5))}
+ .ca:nth-child(odd){border-top-right-radius:0}.ca:nth-child(even){border-top-left-radius:0}   /* this corner is bitten off: a rounded one leaves a hairline under the mask on iPhones */
+ .ca:nth-child(n+3){margin-top:-1px}
+ .ca:active,.ca.eat{--bite:1.6}
+ .oven{margin-top:var(--s-4)}   /* the bottom bar lies on the black footer, the red part ends right under the last line */
 }
-@media(max-width:999px) and (max-height:590px){.fm-t{visibility:hidden}}
+@media(max-width:999px) and (max-height:590px){.fm-t{display:none}.oven{margin-top:44px}}
 /* a phone on its side: four cards in a row */
 @media(max-width:999px) and (max-height:500px) and (orientation:landscape){
  .fm,html[lang=ru] .fm{--u:5.5px;--f:80px;--y:112px;--m:132px;--c:88px}
  .fm-c{grid-template-columns:repeat(4,minmax(0,1fr))}
- .ca:nth-child(n){--bite:.9;align-items:flex-start;text-align:left}.ca:nth-child(n) b{font-size:min(4.4vw,36px);margin:0}.ca:nth-child(2){--e:100%;--d:-1}.ca:nth-child(n+3){--e:100%;--d:-1}
+ .ca:nth-child(n){--bite:.9;margin-top:0;border-radius:20px;align-items:flex-start;text-align:left}.ca:nth-child(n) b{font-size:min(4.4vw,36px);margin:0}.ca:nth-child(2){--e:100%;--d:-1}.ca:nth-child(n+3){--e:100%;--d:-1}
  .ca span{font-size:12.5px}
 }
 
@@ -229,10 +232,10 @@ html[lang=ru] .fm{--f:min(calc(var(--u)*27),calc((50vw - 8px - var(--pad) - var(
 
 <script>{const z=()=>{const w=document.documentElement.clientWidth;document.body.style.zoom=w>1920?(w/1920).toFixed(4):''};z();addEventListener('resize',z)}</script>
 <script src="js/lenis.min.js?v=20261207a"></script>
-<script src="js/fx.js?v=20270102a"></script>
-<script src="js/contact.js?v=20270102a"></script>
-<script src="js/sb.js?v=20270102a"></script>
-<script src="js/shell.js?v=20270102a"></script>
+<script src="js/fx.js?v=20270102b"></script>
+<script src="js/contact.js?v=20270102b"></script>
+<script src="js/sb.js?v=20270102b"></script>
+<script src="js/shell.js?v=20270102b"></script>
 <script src="js/mobile.js?v=20261207b" defer></script>
 <script>
 'use strict';
@@ -267,19 +270,40 @@ apply();
   const turn = () => { x += (to - x) * .09; head.style.setProperty('--ro', (-x * 5).toFixed(2) + 'deg'); head.style.setProperty('--mx', (x * 16).toFixed(1) + 'px'); raf = Math.abs(to - x) > .002 ? requestAnimationFrame(turn) : 0; };
   if (matchMedia('(pointer:fine)').matches) addEventListener('pointermove', e => { to = e.clientX / innerWidth * 2 - 1; raf = raf || requestAnimationFrame(turn); }, {passive: true});
 
+  const touch = matchMedia('(pointer:coarse)').matches, cards = [...box.querySelectorAll('.ca')];
   let last = 0;
   const feed = card => {
    if (performance.now() - last < 420) return; last = performance.now();
    const z = zoom(), B = box.getBoundingClientRect(), C = card.getBoundingClientRect(), M = head.getBoundingClientRect(), colour = getComputedStyle(card).getPropertyValue('--b').trim(), k = colour.startsWith('linear') ? ['#ff3df5', '#ff6a72', '#ff9000'] : [colour];
-   const left = getComputedStyle(card).getPropertyValue('--d').trim() === '1', from = [((left ? C.left : C.right) - B.left) / z + (left ? 40 : -40), (C.top - B.top) / z + 20], mouth = [(M.left - B.left + M.width * .63) / z, (M.top - B.top + M.height * .7) / z];
-   for (let i = 0; i < 11; i++) { const c = document.createElement('i'), a = [from[0] + (Math.random() - .7) * 70, from[1] + Math.random() * 40], top = Math.min(a[1], mouth[1]) - 60 - Math.random() * 90, r = Math.random() * 700 - 350;
-    c.className = 'crumb'; c.style.cssText = `--z:${8 + Math.random() * 18}px;--k:${k[i % k.length]}`; box.append(c);
+   const left = getComputedStyle(card).getPropertyValue('--d').trim() === '1', small = innerWidth < 1000,
+    from = small ? [(C.left + C.width * (left ? .62 : .38) - B.left) / z, (C.top - B.top + C.height * .3) / z] : [((left ? C.left : C.right) - B.left) / z + (left ? 40 : -40), (C.top - B.top) / z + 20], mouth = [(M.left - B.left + M.width * .63) / z, (M.top - B.top + M.height * .7) / z];
+   for (let i = 0; i < (small ? 14 : 11); i++) { const c = document.createElement('i'), a = [from[0] + (Math.random() - .7) * 70, from[1] + Math.random() * 40], top = Math.min(a[1], mouth[1]) - 60 - Math.random() * 90, side = small ? (left ? 1 : -1) * (50 + Math.random() * 60) : 0, r = Math.random() * 700 - 350;
+    c.className = 'crumb'; c.style.cssText = `--z:${(small ? 11 : 8) + Math.random() * 18}px;--k:${k[i % k.length]}`; box.append(c);
     const at = (p, s, w) => `translate3d(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px,0) rotate(${w}deg) scale(${s})`;
-    c.animate([{transform: at(a, 1, 0), easing: 'cubic-bezier(.2,.6,.5,1)'}, {transform: at([(a[0] + mouth[0]) / 2, top], 1.1, r / 2), easing: 'cubic-bezier(.5,0,.9,.5)', offset: .5}, {transform: at(mouth, .4, r)}], {duration: 480 + Math.random() * 260, delay: i * 22, fill: 'backwards'}).finished.then(() => c.remove(), () => c.remove()); }
+    c.animate([{transform: at(a, 1, 0), easing: 'cubic-bezier(.2,.6,.5,1)'}, {transform: at([(a[0] + mouth[0]) / 2 + side, top], 1.1, r / 2), easing: 'cubic-bezier(.5,0,.9,.5)', offset: .5}, {transform: at(mouth, .4, r)}], {duration: 480 + Math.random() * 260, delay: i * 22, fill: 'backwards'}).finished.then(() => c.remove(), () => c.remove()); }
+   card.classList.add('eat'); setTimeout(() => card.classList.remove('eat'), 620);
+   if (small) head.animate([{transform: 'none'}, {transform: `rotate(${left ? -5 : 5}deg) translate3d(${left ? 10 : -10}px,0,0)`, offset: .3}, {transform: `rotate(${left ? 2 : -2}deg)`, offset: .62}, {transform: 'none'}], {duration: 1000, easing: 'ease-in-out'});
    jaw.animate([1, 1.22, 1.24, .8, 1.14, .84, 1.08, 1].map((s, i) => ({transform: `scaleY(${s})`, offset: [0, .22, .46, .58, .69, .8, .9, 1][i]})), {duration: 1000, easing: 'ease-out'});
   };
   box.querySelectorAll('.ca').forEach(c => { c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') feed(c); }); c.addEventListener('focus', () => { if (c.matches(':focus-visible')) feed(c); }); });
-  addEventListener('click', e => { const c = e.target.closest && e.target.closest('#fm .ca'); if (c) feed(c); }, true);   // on the window, in the capture phase: the brief stops the click on its way down
+  /* on the window, in the capture phase: the brief stops the click on its way down */
+  if (!touch) addEventListener('click', e => { const c = e.target.closest && e.target.closest('#fm .ca'); if (c) feed(c); }, true);
+  else {
+   /* a finger has no hover, and the tap covers the page with the brief or another app. So he is fed the moment the finger lands, the brief waits for the bite,
+      and while nobody touches anything he keeps eating card after card. Tap him and he bites at once. Links to apps open without any delay */
+   let turn = 0, seen = true, go = false, away = null;
+   const next = () => feed(cards[[0, 1, 2, 3][turn++ % 4]]);
+   cards.forEach(c => c.addEventListener('pointerdown', () => { feed(c); away = c; }));
+   addEventListener('click', e => {
+    const c = e.target.closest && e.target.closest('#fm .ca[data-brief]'); if (!c || go) return;
+    e.preventDefault(); e.stopImmediatePropagation(); feed(c); setTimeout(() => { go = true; c.click(); go = false; }, 560);
+   }, true);
+   box.addEventListener('click', e => { const M = head.getBoundingClientRect(); if (!e.target.closest('.ca') && e.clientX > M.left && e.clientX < M.right && e.clientY > M.top && e.clientY < M.bottom) next(); });
+   document.addEventListener('visibilitychange', () => { if (!document.hidden && away) { const c = away; away = null; setTimeout(() => feed(c), 350); } });
+   new IntersectionObserver(l => { seen = l[0].isIntersecting; }, {threshold: .35}).observe(box);
+   const idle = () => { if (seen && !document.hidden && !document.querySelector('.sh-brief.open,.sh-legal.open,.ckm.open') && performance.now() - last > 2000) next(); setTimeout(idle, turn < 5 ? 1700 : 4200); };
+   setTimeout(idle, 2400);
+  }
  }
 
  /* not everyone has a mail app behind mailto:, so the address is copied as well */
@@ -287,6 +311,6 @@ apply();
  box.querySelector('.ml').addEventListener('click', () => { navigator.clipboard && navigator.clipboard.writeText(address).then(() => { mail.textContent = ru ? 'Адрес скопирован' : 'Address copied'; clearTimeout(t); t = setTimeout(() => { mail.textContent = address; }, 2600); }, () => {}); });
 })();
 </script>
-<script src="js/track.js?v=20270102a" defer></script>
+<script src="js/track.js?v=20270102b" defer></script>
 </body>
 </html>
